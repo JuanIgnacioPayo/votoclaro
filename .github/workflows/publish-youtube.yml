@@ -1,0 +1,51 @@
+name: Publicar cola en YouTube Shorts y redes
+
+on:
+  schedule:
+    # Corre cada hora (gratuito en GitHub Actions) y publica ítems "Programado" vencidos.
+    - cron: '0 * * * *'
+  workflow_dispatch:
+    inputs:
+      dry_run:
+        description: 'Simular sin subir videos ni modificar Firestore'
+        required: false
+        default: false
+        type: boolean
+      limit:
+        description: 'Máximo de clips a publicar en esta corrida (cuota YT gratis: ~6/día)'
+        required: false
+        default: '5'
+        type: string
+
+permissions:
+  contents: read
+
+concurrency:
+  group: votoclaro-publish-queue
+  cancel-in-progress: false
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repositorio
+        uses: actions/checkout@v4
+
+      - name: Configurar Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+
+      - name: Ejecutar publicador de cola
+        env:
+          FIREBASE_SERVICE_ACCOUNT: ${{ secrets.FIREBASE_SERVICE_ACCOUNT }}
+          YOUTUBE_CLIENT_ID: ${{ secrets.YOUTUBE_CLIENT_ID }}
+          YOUTUBE_CLIENT_SECRET: ${{ secrets.YOUTUBE_CLIENT_SECRET }}
+          YOUTUBE_REFRESH_TOKEN: ${{ secrets.YOUTUBE_REFRESH_TOKEN }}
+          YOUTUBE_PRIVACY_STATUS: ${{ secrets.YOUTUBE_PRIVACY_STATUS || 'private' }}
+          YOUTUBE_CATEGORY_ID: ${{ secrets.YOUTUBE_CATEGORY_ID || '25' }}
+          SOCIAL_WEBHOOK_URL: ${{ secrets.SOCIAL_WEBHOOK_URL }}
+          PUBLIC_SITE_URL: ${{ vars.PUBLIC_SITE_URL || 'https://votoclaro-app.web.app' }}
+          DRY_RUN: ${{ inputs.dry_run || 'false' }}
+          PUBLISH_LIMIT: ${{ inputs.limit || '5' }}
+        run: node scripts/youtube-publisher.mjs
