@@ -1,0 +1,28 @@
+{
+  "name": "votoclaro",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "description": "VotoClaro: declaraciones verificables de figuras políticas en formato vertical (9:16).",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview",
+    "deploy": "vite build && firebase deploy --only hosting,firestore",
+    "youtube:token": "node scripts/get-youtube-refresh-token.mjs",
+    "youtube:publish": "node scripts/youtube-publisher.mjs"
+  },
+  "dependencies": {
+    "firebase": "^13.5.0",
+    "lucide-react": "^1.89.0",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "react-router-dom": "^7.18.7"
+  },
+  "devDependencies": {
+    "@tailwindcss/vite": "^4.3.5",
+    "@vitejs/plugin-react": "^6.3.1",
+    "tailwindcss": "^4.3.5",
+    "vite": "^8.4.2"
+  }
+}

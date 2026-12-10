@@ -1,0 +1,76 @@
+rules_version = '2';
+
+// VotoClaro — lectura pública del contenido, escritura sólo para administradores.
+// Un administrador es un usuario autenticado cuyo UID existe en /admins/{uid}.
+// Los documentos de /admins se crean únicamente desde la consola / Admin SDK.
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    function signedIn() {
+      return request.auth != null;
+    }
+
+    function isAdmin() {
+      return signedIn() && exists(/databases/$(database)/documents/admins/$(request.auth.uid));
+    }
+
+    function validPolitician() {
+      let d = request.resource.data;
+      return d.name is string && d.name.size() > 1 && d.name.size() <= 120
+        && (!('attributeIds' in d) || d.attributeIds is list);
+    }
+
+    function validAttribute() {
+      let d = request.resource.data;
+      return d.label is string && d.label.size() > 1 && d.label.size() <= 60;
+    }
+
+    function validStatement() {
+      let d = request.resource.data;
+      return d.politicianId is string
+        && d.quote is string && d.quote.size() > 0 && d.quote.size() <= 1000
+        && d.videoUrl is string && d.videoUrl.size() > 8
+        && d.attributeIds is list;
+    }
+
+    function validQueueItem() {
+      let d = request.resource.data;
+      return d.statementId is string
+        && d.status in ['Pendiente', 'Programado', 'Publicado', 'Error']
+        && d.title is string && d.title.size() <= 100;
+    }
+
+    match /politicians/{id} {
+      allow read: if true;
+      allow create, update: if isAdmin() && validPolitician();
+      allow delete: if isAdmin();
+    }
+
+    match /attributes/{id} {
+      allow read: if true;
+      allow create, update: if isAdmin() && validAttribute();
+      allow delete: if isAdmin();
+    }
+
+    match /statements/{id} {
+      allow read: if true;
+      allow create, update: if isAdmin() && validStatement();
+      allow delete: if isAdmin();
+    }
+
+    // Cola de publicación: privada (sólo admins).
+    match /publishQueue/{id} {
+      allow read, delete: if isAdmin();
+      allow create, update: if isAdmin() && validQueueItem();
+    }
+
+    match /admins/{uid} {
+      allow read: if signedIn() && request.auth.uid == uid;
+      allow write: if false;
+    }
+
+    match /{document=**} {
+      allow read, write: if false;
+    }
+  }
+}
