@@ -7,6 +7,7 @@ import {
   deleteQueueItem as fsDeleteQueueItem,
   deleteStatement as fsDeleteStatement,
   enqueueStatement as fsEnqueueStatement,
+  importNotebookLMAnalysis as fsImportNotebookLMAnalysis,
   saveAttribute as fsSaveAttribute,
   savePolitician as fsSavePolitician,
   saveStatement as fsSaveStatement,
@@ -19,7 +20,7 @@ import { createDemoQueue, DEMO_ATTRIBUTES, DEMO_POLITICIANS, DEMO_STATEMENTS } f
 import { detectVideo } from './video';
 
 const DataContext = createContext(null);
-const DEMO_STORAGE_KEY = 'votoclaro_demo_store_v1';
+const DEMO_STORAGE_KEY = 'votoclaro_demo_store_v2';
 
 function byDateDesc(a, b) {
   return String(b?.date ?? '').localeCompare(String(a?.date ?? ''));
@@ -122,7 +123,9 @@ export function DataProvider({ children }) {
         };
         updateDemo((s) => ({
           ...s,
-          politicians: data.id ? s.politicians.map((p) => (p.id === id ? entry : p)) : [...s.politicians, entry],
+          politicians: data.id
+            ? s.politicians.map((p) => (p.id === id ? { ...p, ...entry, ...(data.analysis ? { analysis: data.analysis } : {}) } : p))
+            : [...s.politicians, { ...entry, ...(data.analysis ? { analysis: data.analysis } : {}) }],
         }));
         return id;
       },
@@ -161,6 +164,11 @@ export function DataProvider({ children }) {
           id,
           politicianId: data.politicianId,
           attributeIds: Array.isArray(data.attributeIds) ? data.attributeIds : [],
+          axisId: data.axisId?.trim() || null,
+          angle: data.angle?.trim() || null,
+          hook: data.hook?.trim() || '',
+          startTime: data.startTime?.trim() || '',
+          endTime: data.endTime?.trim() || '',
           videoUrl: data.videoUrl.trim(),
           videoType: type,
           youtubeId: youtubeId ?? null,
@@ -220,6 +228,128 @@ export function DataProvider({ children }) {
       deleteQueueItem: async (id) => {
         updateDemo((s) => ({ ...s, queue: s.queue.filter((q) => q.id !== id) }));
       },
+      importNotebookLMAnalysis: async ({
+        parsed,
+        existingPoliticianId = '',
+        enqueueClips = true,
+        platforms = ['youtube'],
+      }) => {
+        const AUTO_COLORS = ['#38bdf8', '#34d399', '#f59e0b', '#a78bfa', '#f43f5e', '#818cf8'];
+        const polId = existingPoliticianId || `demo-${slugify(parsed.politician.name)}-${Math.random().toString(36).slice(2, 5)}`;
+        let createdClips = 0;
+        let pendingClips = 0;
+        let queuedCount = 0;
+
+        updateDemo((s) => {
+          const existingAttrIds = new Set(s.attributes.map((a) => a.id));
+          const addedAttrs = [];
+          (parsed.politician.attributeIds ?? []).forEach((attrId, idx) => {
+            if (!existingAttrIds.has(attrId)) {
+              existingAttrIds.add(attrId);
+              addedAttrs.push({
+                id: attrId,
+                label: attrId
+                  .split('-')
+                  .filter(Boolean)
+                  .map((w, i) => (i === 0 ? w.charAt(0).toUpperCase() + w.slice(1) : w))
+                  .join(' '),
+                description: 'Creado automáticamente desde análisis NotebookLM.',
+                color: AUTO_COLORS[idx % AUTO_COLORS.length],
+              });
+            }
+          });
+          const mergedAttrs = [...s.attributes, ...addedAttrs];
+
+          const quoteToStmtId = new Map();
+          const newStatements = [];
+          const pendingSuggested = [];
+
+          for (const clip of parsed.analysis.suggestedClips ?? []) {
+            const det = detectVideo(clip.videoUrl);
+            if (det.type) {
+              const sid = `demo-s-${Math.random().toString(36).slice(2, 7)}`;
+              const stmt = {
+                id: sid,
+                politicianId: polId,
+                attributeIds: clip.attributeIds?.length ? clip.attributeIds : parsed.politician.attributeIds?.slice(0, 2) ?? [],
+                axisId: clip.axisId ?? null,
+                angle: clip.angle ?? null,
+                hook: clip.hook ?? '',
+                startTime: clip.startTime ?? '',
+                endTime: clip.endTime ?? '',
+                videoUrl: clip.videoUrl.trim(),
+                videoType: det.type,
+                youtubeId: det.youtubeId ?? null,
+                quote: clip.quote,
+                date: clip.date ?? '',
+                sourceName: clip.sourceName ?? '',
+                sourceUrl: clip.sourceUrl ?? '',
+              };
+              newStatements.push(stmt);
+              quoteToStmtId.set(clip.quote.trim().toLowerCase(), sid);
+            } else {
+              pendingSuggested.push(clip);
+            }
+          }
+
+          createdClips = newStatements.length;
+          pendingClips = pendingSuggested.length;
+
+          const matchStmt = (quote, fallback) => fallback || quoteToStmtId.get(String(quote ?? '').trim().toLowerCase()) || null;
+          const linkedAnalysis = {
+            ...parsed.analysis,
+            axes: (parsed.analysis.axes ?? []).map((a) => ({ ...a, statementId: matchStmt(a.quote, a.statementId) })),
+            promises: (parsed.analysis.promises ?? []).map((p) => ({ ...p, statementId: matchStmt(p.quote, p.statementId) })),
+            archiveComparisons: (parsed.analysis.archiveComparisons ?? []).map((c) => ({
+              ...c,
+              before: { ...c.before, statementId: matchStmt(c.before?.quote, c.before?.statementId) },
+              after: { ...c.after, statementId: matchStmt(c.after?.quote, c.after?.statementId) },
+            })),
+            suggestedClips: pendingSuggested,
+          };
+
+          const polEntry = { id: polId, ...parsed.politician, analysis: linkedAnalysis };
+          const nextPoliticians = s.politicians.some((p) => p.id === polId)
+            ? s.politicians.map((p) => (p.id === polId ? { ...p, ...polEntry } : p))
+            : [...s.politicians, polEntry];
+
+          const newQueueItems = [];
+          if (enqueueClips && platforms.length) {
+            for (const stmt of newStatements) {
+              const meta = buildQueueMeta({ statement: stmt, politician: polEntry, attributes: mergedAttrs });
+              newQueueItems.push({
+                id: `demo-q-${Math.random().toString(36).slice(2, 7)}`,
+                statementId: stmt.id,
+                politicianId: polId,
+                videoUrl: stmt.videoUrl,
+                videoType: stmt.videoType,
+                status: 'Pendiente',
+                platforms,
+                title: meta.title,
+                description: meta.description,
+                hashtags: meta.hashtags,
+                tags: meta.tags,
+                scheduledAt: null,
+                publishedAt: null,
+                results: {},
+                error: null,
+                createdAt: new Date().toISOString(),
+              });
+            }
+          }
+          queuedCount = newQueueItems.length;
+
+          return {
+            ...s,
+            attributes: mergedAttrs,
+            politicians: nextPoliticians,
+            statements: [...newStatements, ...s.statements],
+            queue: [...newQueueItems, ...s.queue],
+          };
+        });
+
+        return { politicianId: polId, createdClips, pendingClips, queuedCount };
+      },
     }),
     [updateDemo],
   );
@@ -235,6 +365,7 @@ export function DataProvider({ children }) {
       enqueueStatement: fsEnqueueStatement,
       updateQueueItem: fsUpdateQueueItem,
       deleteQueueItem: fsDeleteQueueItem,
+      importNotebookLMAnalysis: fsImportNotebookLMAnalysis,
     }),
     [],
   );

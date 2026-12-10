@@ -9,8 +9,10 @@ import ClipsTab from './studio/ClipsTab';
 import ProfilesTab from './studio/ProfilesTab';
 import AttributesTab from './studio/AttributesTab';
 import QueueTab from './studio/QueueTab';
+import NotebookLMTab from './studio/NotebookLMTab';
 
 const TABS = [
+  { id: 'notebooklm', label: 'NotebookLM' },
   { id: 'clips', label: 'Clips' },
   { id: 'perfiles', label: 'Perfiles' },
   { id: 'atributos', label: 'Atributos' },
@@ -121,7 +123,7 @@ function LoginCard({ onEnterDemo }) {
 export default function StudioPage() {
   const { user, loading, isAdmin, logout } = useAuth();
   const { hasFirestoreData, demoStudio, setDemoStudio, resetDemo, real, demo, demoActions, firestoreActions } = useData();
-  const [tab, setTab] = useState('clips');
+  const [tab, setTab] = useState('notebooklm');
   const [importing, setImporting] = useState(false);
 
   const isLocalDemo = !isAdmin && demoStudio;
@@ -171,7 +173,7 @@ export default function StudioPage() {
                 key={t.id}
                 type="button"
                 onClick={() => setTab(t.id)}
-                className={`flex-1 rounded-lg px-3 py-2 text-sm font-semibold transition ${
+                className={`shrink-0 flex-1 whitespace-nowrap rounded-lg px-2.5 py-2 text-xs font-semibold transition ${
                   tab === t.id ? 'bg-white text-ink-950 shadow' : 'text-white/60 hover:text-white'
                 }`}
               >
@@ -239,6 +241,7 @@ export default function StudioPage() {
             </div>
           )}
 
+          {tab === 'notebooklm' && <NotebookLMTab data={studioData} actions={studioActions} />}
           {tab === 'clips' && <ClipsTab data={studioData} actions={studioActions} />}
           {tab === 'perfiles' && <ProfilesTab data={studioData} actions={studioActions} />}
           {tab === 'atributos' && <AttributesTab data={studioData} actions={studioActions} />}

@@ -2,12 +2,18 @@ import { useState } from 'react';
 import { CheckCircle2, Film, ListPlus, Loader2, Pencil, Trash2 } from 'lucide-react';
 import { detectVideo, isSafeHttpUrl } from '../../lib/video';
 import { PLATFORMS, formatDateEs } from '../../../shared/publishMeta';
+import { CLIP_ANGLES, STANDARD_AXES } from '../../../shared/analysisSchema';
 import { Field, Flash, MultiSelectChips, SectionTitle, useFlash } from './ui';
 
 const EMPTY = {
   id: '',
   politicianId: '',
   attributeIds: [],
+  axisId: '',
+  angle: '',
+  hook: '',
+  startTime: '',
+  endTime: '',
   videoUrl: '',
   quote: '',
   date: new Date().toISOString().slice(0, 10),
@@ -124,6 +130,33 @@ export default function ClipsTab({ data, actions }) {
         <Field label="Cita textual">
           <textarea className="input min-h-24 resize-y" maxLength={1000} placeholder="Transcripción literal de lo dicho en el clip" value={form.quote} onChange={set('quote')} required />
         </Field>
+
+        <Field label="Gancho para Short (opcional)" hint="Se usa como título automático en YouTube Shorts (≤ 100 chars con #Shorts).">
+          <input className="input" maxLength={95} placeholder="Ej.: Promete 0% tasas municipales por 2 años" value={form.hook} onChange={set('hook')} />
+        </Field>
+
+        <div className="grid grid-cols-2 gap-3">
+          <Field label="Eje temático">
+            <select className="input" value={form.axisId} onChange={set('axisId')}>
+              <option value="">Sin eje…</option>
+              {STANDARD_AXES.map((ax) => (
+                <option key={ax.id} value={ax.id}>
+                  {ax.label}
+                </option>
+              ))}
+            </select>
+          </Field>
+          <Field label="Ángulo editorial">
+            <select className="input" value={form.angle} onChange={set('angle')}>
+              <option value="">Sin ángulo…</option>
+              {CLIP_ANGLES.map((ang) => (
+                <option key={ang} value={ang}>
+                  {ang}
+                </option>
+              ))}
+            </select>
+          </Field>
+        </div>
 
         <div className="grid grid-cols-2 gap-3">
           <Field label="Fecha">

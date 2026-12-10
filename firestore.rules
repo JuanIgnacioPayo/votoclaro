@@ -17,7 +17,8 @@ service cloud.firestore {
     function validPolitician() {
       let d = request.resource.data;
       return d.name is string && d.name.size() > 1 && d.name.size() <= 120
-        && (!('attributeIds' in d) || d.attributeIds is list);
+        && (!('attributeIds' in d) || d.attributeIds is list)
+        && (!('analysis' in d) || d.analysis is map);
     }
 
     function validAttribute() {

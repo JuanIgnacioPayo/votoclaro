@@ -74,6 +74,7 @@ export async function savePolitician(data) {
     photoUrl: data.photoUrl?.trim() ?? '',
     bio: data.bio?.trim() ?? '',
     attributeIds: Array.isArray(data.attributeIds) ? data.attributeIds : [],
+    ...(data.analysis ? { analysis: data.analysis } : {}),
     updatedAt: serverTimestamp(),
   };
   if (data.id) {
@@ -125,6 +126,11 @@ export async function saveStatement(data) {
   const payload = {
     politicianId: data.politicianId,
     attributeIds: Array.isArray(data.attributeIds) ? data.attributeIds : [],
+    axisId: data.axisId?.trim() || null,
+    angle: data.angle?.trim() || null,
+    hook: data.hook?.trim() || '',
+    startTime: data.startTime?.trim() || '',
+    endTime: data.endTime?.trim() || '',
     videoUrl: data.videoUrl.trim(),
     videoType: type,
     youtubeId: youtubeId ?? null,
@@ -187,6 +193,159 @@ export async function updateQueueItem(id, patch) {
 
 export async function deleteQueueItem(id) {
   await deleteDoc(doc(requireDb(), COL.queue, id));
+}
+
+/* ───────────── Importación desde NotebookLM ───────────── */
+
+const AUTO_COLORS = ['#38bdf8', '#34d399', '#f59e0b', '#a78bfa', '#f43f5e', '#818cf8'];
+
+function prettyLabel(id = '') {
+  return String(id)
+    .split('-')
+    .filter(Boolean)
+    .map((w, i) => (i === 0 ? w.charAt(0).toUpperCase() + w.slice(1) : w))
+    .join(' ');
+}
+
+/**
+ * Importa de forma atómica un análisis validado de NotebookLM:
+ * - Crea o actualiza el perfil con su Matriz VotoClaro completa (`analysis`)
+ * - Asegura que los atributos referenciados existan
+ * - Crea los clips que tengan `videoUrl` válida y enlaza sus `statementId`
+ * - Opcionalmente encola esos clips en `publishQueue`
+ */
+export async function importNotebookLMAnalysis({
+  parsed,
+  existingPoliticianId = '',
+  existingAttributes = [],
+  enqueueClips = true,
+  platforms = ['youtube'],
+}) {
+  const d = requireDb();
+  const batch = writeBatch(d);
+
+  const polId = existingPoliticianId || `${slugify(parsed.politician.name)}-${Math.random().toString(36).slice(2, 6)}`;
+  const existingAttrIds = new Set(existingAttributes.map((a) => a.id));
+  const mergedAttributes = [...existingAttributes];
+
+  // 1. Crea atributos faltantes referenciados en el análisis
+  (parsed.politician.attributeIds ?? []).forEach((attrId, idx) => {
+    if (!existingAttrIds.has(attrId)) {
+      const attrDoc = {
+        id: attrId,
+        label: prettyLabel(attrId),
+        description: 'Creado automáticamente desde análisis NotebookLM.',
+        color: AUTO_COLORS[idx % AUTO_COLORS.length],
+      };
+      existingAttrIds.add(attrId);
+      mergedAttributes.push(attrDoc);
+      batch.set(doc(d, COL.attributes, attrId), {
+        label: attrDoc.label,
+        description: attrDoc.description,
+        color: attrDoc.color,
+        updatedAt: serverTimestamp(),
+      });
+    }
+  });
+
+  // 2. Crea statements para los clips que ya traen videoUrl y mapea citas → statementId
+  const quoteToStmtId = new Map();
+  const createdStatements = [];
+  const pendingSuggested = [];
+
+  for (const clip of parsed.analysis.suggestedClips ?? []) {
+    const det = detectVideo(clip.videoUrl);
+    if (det.type) {
+      const stmtRef = doc(collection(d, COL.statements));
+      const stmtPayload = {
+        politicianId: polId,
+        attributeIds: clip.attributeIds?.length ? clip.attributeIds : parsed.politician.attributeIds?.slice(0, 2) ?? [],
+        axisId: clip.axisId ?? null,
+        angle: clip.angle ?? null,
+        hook: clip.hook ?? '',
+        startTime: clip.startTime ?? '',
+        endTime: clip.endTime ?? '',
+        videoUrl: clip.videoUrl.trim(),
+        videoType: det.type,
+        youtubeId: det.youtubeId ?? null,
+        quote: clip.quote,
+        date: clip.date ?? '',
+        sourceName: clip.sourceName ?? '',
+        sourceUrl: clip.sourceUrl ?? '',
+        createdAt: serverTimestamp(),
+        updatedAt: serverTimestamp(),
+      };
+      batch.set(stmtRef, stmtPayload);
+      const saved = { id: stmtRef.id, ...stmtPayload };
+      createdStatements.push(saved);
+      quoteToStmtId.set(clip.quote.trim().toLowerCase(), stmtRef.id);
+    } else {
+      pendingSuggested.push(clip);
+    }
+  }
+
+  // Vincula statementId cuando una cita del eje / promesa / archivo coincide con un clip recién creado
+  const matchStmt = (quote, fallback) => fallback || quoteToStmtId.get(String(quote ?? '').trim().toLowerCase()) || null;
+  const linkedAnalysis = {
+    ...parsed.analysis,
+    axes: (parsed.analysis.axes ?? []).map((a) => ({ ...a, statementId: matchStmt(a.quote, a.statementId) })),
+    promises: (parsed.analysis.promises ?? []).map((p) => ({ ...p, statementId: matchStmt(p.quote, p.statementId) })),
+    archiveComparisons: (parsed.analysis.archiveComparisons ?? []).map((c) => ({
+      ...c,
+      before: { ...c.before, statementId: matchStmt(c.before?.quote, c.before?.statementId) },
+      after: { ...c.after, statementId: matchStmt(c.after?.quote, c.after?.statementId) },
+    })),
+    suggestedClips: pendingSuggested,
+  };
+
+  // 3. Guarda o actualiza el perfil con su análisis
+  const polDoc = {
+    ...parsed.politician,
+    analysis: linkedAnalysis,
+    updatedAt: serverTimestamp(),
+  };
+  batch.set(
+    doc(d, COL.politicians, polId),
+    existingPoliticianId ? polDoc : { ...polDoc, createdAt: serverTimestamp() },
+    { merge: true },
+  );
+
+  // 4. Opcionalmente encola los clips creados en publishQueue
+  let queuedCount = 0;
+  if (enqueueClips && platforms.length) {
+    const polForMeta = { id: polId, ...parsed.politician };
+    for (const stmt of createdStatements) {
+      const meta = buildQueueMeta({ statement: stmt, politician: polForMeta, attributes: mergedAttributes });
+      const qRef = doc(collection(d, COL.queue));
+      batch.set(qRef, {
+        statementId: stmt.id,
+        politicianId: polId,
+        videoUrl: stmt.videoUrl,
+        videoType: stmt.videoType,
+        status: 'Pendiente',
+        platforms,
+        title: meta.title,
+        description: meta.description,
+        hashtags: meta.hashtags,
+        tags: meta.tags,
+        scheduledAt: null,
+        publishedAt: null,
+        results: {},
+        error: null,
+        createdAt: serverTimestamp(),
+        updatedAt: serverTimestamp(),
+      });
+      queuedCount += 1;
+    }
+  }
+
+  await batch.commit();
+  return {
+    politicianId: polId,
+    createdClips: createdStatements.length,
+    pendingClips: pendingSuggested.length,
+    queuedCount,
+  };
 }
 
 /* ───────────── Datos de demo → Firestore ───────────── */

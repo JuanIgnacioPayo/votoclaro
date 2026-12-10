@@ -1,6 +1,6 @@
 import { useMemo, useState } from 'react';
 import { Link } from 'react-router-dom';
-import { ChevronRight, Search, SearchX } from 'lucide-react';
+import { BookOpen, ChevronRight, Search, SearchX } from 'lucide-react';
 import { useData, getProfileAttributes } from '../lib/DataContext';
 import Avatar from '../components/Avatar';
 import AttributeChip from '../components/AttributeChip';
@@ -91,8 +91,16 @@ export default function ProfilesPage() {
                     ))}
                     {p.attrs.length > 3 && <span className="self-center text-[11px] text-white/45">+{p.attrs.length - 3}</span>}
                   </div>
-                  <p className="mt-2 text-[11px] font-medium text-white/40">
-                    {p.clipCount} {p.clipCount === 1 ? 'declaración' : 'declaraciones'} en video
+                  <p className="mt-2 flex flex-wrap items-center gap-x-2.5 gap-y-1 text-[11px] font-medium text-white/40">
+                    <span>
+                      {p.clipCount} {p.clipCount === 1 ? 'declaración' : 'declaraciones'} en video
+                    </span>
+                    {p.analysis?.notebook && (
+                      <span className="inline-flex items-center gap-1 text-brand-300/85">
+                        <BookOpen size={11} />
+                        NotebookLM{p.analysis.notebook.sourcesCount ? ` · ${p.analysis.notebook.sourcesCount} fuentes` : ''}
+                      </span>
+                    )}
                   </p>
                 </div>
               </Link>

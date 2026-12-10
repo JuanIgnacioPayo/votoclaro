@@ -12,11 +12,17 @@
 1. **Feed Vertical (9:16) — `/`**
    - Scroll tipo Reels/Shorts con `scroll-snap`, reproducción automática del clip visible y soporte para **YouTube Shorts / YouTube** (embed sin cookies) y archivos **MP4**.
    - Filtros rápidos por figura política y por atributo, compartir nativo (Web Share API / portapapeles), enlace a la fuente original y atajos de teclado en desktop (`↑`/`↓` o `j`/`k`, `m` para silenciar).
-2. **Perfiles Verificables — `/perfiles` y `/perfiles/:id`**
-   - Directorio con buscador (nombre, partido, cargo, distrito) y filtro por atributo.
-   - Ficha detallada con atributos asignados y contador de respaldo. Al tocar un atributo, se filtran y reproducen exactamente las declaraciones en video que respaldan ese atributo.
-3. **Estudio / Panel de Carga — `/estudio`**
-   - Alta y edición de **Perfiles**, **Atributos** y **Clips** vinculados a atributos específicos.
+2. **Perfiles Verificables + Matriz VotoClaro — `/perfiles` y `/perfiles/:id`**
+   - Directorio con buscador (nombre, partido, cargo, distrito), filtro por atributo y badge de trazabilidad NotebookLM.
+   - Ficha estructurada en 4 pestañas (*Clips*, *Posturas*, *Archivo* y *Discurso*):
+     - **Trazabilidad NotebookLM:** cantidad de fuentes analizadas, resumen de fuentes, fecha y enlace al Notebook (si es público).
+     - **Mapa de Posturas (6 ejes estándar):** Economía, Seguridad, Educación, Salud, Trabajo e Institucionalidad, cada uno con semáforo de definición (`Clara`, `Ambigua`, `En evolución`, `Sin datos`), cita textual y botón `Ver clip`.
+     - **Archivo vs Presente:** pares contrastados `Antes` vs `Después` con etiqueta neutral (`Consistente`, `Matizó postura`, `Cambio de postura`) y acceso directo a los clips.
+     - **Verificómetro de Promesas:** compromisos explícitos clasificados por concreción (`Medible` vs `Intención`) y estado (`Vigente`, `En curso`, `Cumplida`, `Incumplida`, `Contradicha`).
+     - **Perfil Discursivo:** composición `% Propuestas / Crítica / Diagnóstico`, temas dominantes, tono, estilo de evidencia, trayectoria y guiones de clips pendientes.
+3. **Estudio / Panel de Carga + Conector NotebookLM — `/estudio`**
+   - **Pestaña NotebookLM:** generador de **Prompt Maestro** personalizado por candidato (copiable en 1 clic) + **Importador JSON** con validación en vivo, vista previa, carga de archivo `.json` y botón de ejemplo ficticio para probar al instante.
+   - Alta y edición de **Perfiles**, **Atributos** y **Clips** vinculados a ejes, ángulos editoriales, ganchos (`hook`) y atributos específicos.
    - **Cola de publicación** (`Pendiente` → `Programado` → `Publicado`) con generación automática de título (≤ 100 caracteres con `#Shorts`), descripción estructurada (cita, figura, fecha, fuente, enlace al perfil) y hashtags.
    - Incluye un **modo demo local** en el Estudio (guardado en `localStorage`) para probar el flujo completo sin configurar cuentas admin, manteniendo Firestore protegido en producción.
 
@@ -52,6 +58,28 @@ npm run dev
 | `npm run deploy` | Compila y despliega Hosting + reglas/índices de Firestore |
 | `npm run youtube:token` | Flujo OAuth 2.0 local para obtener `YOUTUBE_REFRESH_TOKEN` |
 | `npm run youtube:publish` | Ejecuta el publicador de cola (acepta `--dry-run` y `--limit=5`) |
+| `npm run nlm:prompt` | Imprime el Prompt Maestro de la Matriz VotoClaro para NotebookLM |
+| `npm run nlm:import` | Valida e importa un análisis JSON de NotebookLM directo a Firestore (`--dry-run`, `--enqueue`) |
+
+---
+
+## Flujo de análisis con NotebookLM (Costo $0)
+
+El esquema oficial y el Prompt Maestro viven en [`shared/analysisSchema.js`](./shared/analysisSchema.js):
+
+1. Creá un cuaderno en **NotebookLM** por figura política (ej. `VotoClaro — [Nombre]`) y cargá como fuentes sus discursos y entrevistas de YouTube, debates, transcripciones y plataformas electorales.
+2. Obtené el Prompt Maestro desde **`/estudio` → NotebookLM** (botón *Copiar Prompt Maestro*) o por consola (`npm run nlm:prompt -- "Nombre del Candidato"`).
+3. Ejecutá el prompt en NotebookLM (desde la web o mediante el MCP de NotebookLM con `notebook_query`).
+4. Importá la respuesta JSON de dos formas:
+   - **Desde la web (`/estudio` → NotebookLM):** pegá el JSON o subí el `.json`, revisá la vista previa y hacé clic en *Importar perfil y análisis*.
+   - **Desde consola / flujo MCP:**
+     ```bash
+     # Validar sin escribir en Firestore
+     npm run nlm:import -- ./analisis.json --dry-run
+
+     # Importar a Firestore y encolar clips con video en publishQueue
+     npm run nlm:import -- ./analisis.json --enqueue
+     ```
 
 ---
 

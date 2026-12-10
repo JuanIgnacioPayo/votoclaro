@@ -58,13 +58,16 @@ export function generatePublishMeta({ statement = {}, politician = {}, attribute
     .map((id) => attributes.find((a) => a.id === id)?.label)
     .filter(Boolean);
 
-  // Título: <Nombre>: "<cita>" #Shorts (máx. 100 caracteres)
+  // Título: si NotebookLM sugirió un hook, priorizarlo; si no, <Nombre>: "<cita>" #Shorts (máx. 100 chars)
+  const hook = (statement?.hook ?? '').replace(/\s+/g, ' ').trim();
   const suffix = ' #Shorts';
   const prefix = `${name}: `;
-  const room = YT_TITLE_MAX - prefix.length - suffix.length - 2; // comillas
-  const title = quote
-    ? `${prefix}"${truncate(quote, Math.max(20, room))}"${suffix}`
-    : truncate(`${name} — declaración verificada${suffix}`, YT_TITLE_MAX);
+  const room = YT_TITLE_MAX - prefix.length - suffix.length;
+  const title = hook
+    ? `${prefix}${truncate(hook, Math.max(20, room))}${suffix}`
+    : quote
+      ? `${prefix}"${truncate(quote, Math.max(20, room - 2))}"${suffix}`
+      : truncate(`${name} — declaración verificada${suffix}`, YT_TITLE_MAX);
 
   const hashtags = Array.from(
     new Set(

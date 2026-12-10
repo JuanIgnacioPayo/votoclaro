@@ -10,7 +10,9 @@
     "preview": "vite preview",
     "deploy": "vite build && firebase deploy --only hosting,firestore",
     "youtube:token": "node scripts/get-youtube-refresh-token.mjs",
-    "youtube:publish": "node scripts/youtube-publisher.mjs"
+    "youtube:publish": "node scripts/youtube-publisher.mjs",
+    "nlm:prompt": "node scripts/notebooklm-import.mjs --print-prompt",
+    "nlm:import": "node scripts/notebooklm-import.mjs"
   },
   "dependencies": {
     "firebase": "^13.5.0",
