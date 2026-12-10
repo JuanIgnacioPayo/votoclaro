@@ -1,9 +1,8 @@
-import { useState } from 'react';
-import { Database, FlaskConical, KeyRound, Loader2, LogOut, Mail, RotateCcw, ShieldAlert } from 'lucide-react';
+import { useEffect, useState } from 'react';
+import { useSearchParams } from 'react-router-dom';
+import { HardDrive, KeyRound, Loader2, LogOut, Mail, ShieldAlert, Trash2 } from 'lucide-react';
 import { useAuth } from '../lib/AuthContext';
 import { useData } from '../lib/DataContext';
-import { importDemoData } from '../lib/api';
-import { DEMO_ATTRIBUTES, DEMO_POLITICIANS, DEMO_STATEMENTS } from '../lib/demoData';
 import Logo from '../components/Logo';
 import ClipsTab from './studio/ClipsTab';
 import ProfilesTab from './studio/ProfilesTab';
@@ -18,8 +17,9 @@ const TABS = [
   { id: 'atributos', label: 'Atributos' },
   { id: 'cola', label: 'Cola' },
 ];
+const TAB_IDS = new Set(TABS.map((t) => t.id));
 
-function LoginCard({ onEnterDemo }) {
+function LoginCard({ onEnterLocal }) {
   const { login, resetPassword } = useAuth();
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
@@ -60,10 +60,25 @@ function LoginCard({ onEnterDemo }) {
 
   return (
     <div className="mx-4 mt-6 space-y-4">
+      <div className="card border-brand-400/25 bg-brand-400/[0.06] p-4">
+        <div className="flex items-start gap-3">
+          <HardDrive size={18} className="mt-0.5 shrink-0 text-brand-300" />
+          <div className="flex-1">
+            <p className="text-sm font-bold text-white">Cargar datos ahora (modo local)</p>
+            <p className="mt-0.5 text-xs text-white/60">
+              Mientras configurás Firebase Auth, podés cargar tus perfiles, análisis de NotebookLM y clips reales en este navegador sin escribir todavía en Firestore.
+            </p>
+            <button type="button" onClick={onEnterLocal} className="btn-primary mt-3 w-full py-2 text-xs">
+              Abrir Estudio en modo local
+            </button>
+          </div>
+        </div>
+      </div>
+
       <form onSubmit={onSubmit} className="card animate-fade-up space-y-4 p-5">
         <div>
-          <h2 className="text-lg font-bold text-white">Acceso al Estudio</h2>
-          <p className="text-sm text-white/50">Sólo editores autorizados pueden escribir en Firestore.</p>
+          <h2 className="text-base font-bold text-white">Acceso a producción (Firebase)</h2>
+          <p className="text-xs text-white/50">Sólo editores autorizados en Firestore pueden escribir en producción.</p>
         </div>
         <label className="block">
           <span className="label">Email</span>
@@ -94,55 +109,44 @@ function LoginCard({ onEnterDemo }) {
           </div>
         </label>
         {msg && <p className={`text-sm ${msg.type === 'error' ? 'text-rose-300' : 'text-emerald-300'}`}>{msg.text}</p>}
-        <button type="submit" disabled={busy} className="btn-primary w-full">
+        <button type="submit" disabled={busy} className="btn-ghost w-full">
           {busy && <Loader2 size={16} className="animate-spin" />} Ingresar con Firebase
         </button>
         <button type="button" onClick={onReset} className="w-full text-center text-xs text-white/50 underline">
           Olvidé / quiero cambiar mi contraseña
         </button>
       </form>
-
-      <div className="card border-brand-400/20 bg-brand-400/[0.06] p-4">
-        <div className="flex items-start gap-3">
-          <FlaskConical size={18} className="mt-0.5 shrink-0 text-brand-300" />
-          <div className="flex-1">
-            <p className="text-sm font-bold text-white">¿Querés probar el Estudio ahora?</p>
-            <p className="mt-0.5 text-xs text-white/60">
-              Probá el alta de perfiles, carga de clips y la cola de YouTube Shorts en modo demo local (se guarda sólo en este navegador).
-            </p>
-            <button type="button" onClick={onEnterDemo} className="btn-ghost mt-3 w-full py-2 text-xs">
-              Explorar Estudio en modo demo
-            </button>
-          </div>
-        </div>
-      </div>
     </div>
   );
 }
 
 export default function StudioPage() {
   const { user, loading, isAdmin, logout } = useAuth();
-  const { hasFirestoreData, demoStudio, setDemoStudio, resetDemo, real, demo, demoActions, firestoreActions } = useData();
-  const [tab, setTab] = useState('notebooklm');
-  const [importing, setImporting] = useState(false);
+  const { localStudio, setLocalStudio, clearLocalStore, real, local, localActions, firestoreActions } = useData();
+  const [params, setParams] = useSearchParams();
 
-  const isLocalDemo = !isAdmin && demoStudio;
-  const canEdit = Boolean((user && isAdmin) || isLocalDemo);
+  const tabParam = params.get('tab');
+  const initialPolId = params.get('p') ?? '';
+  const initialAxisId = params.get('axis') ?? '';
 
-  const studioData = isLocalDemo ? demo : real;
-  const studioActions = isLocalDemo ? demoActions : firestoreActions;
+  const [tab, setTab] = useState(TAB_IDS.has(tabParam) ? tabParam : 'notebooklm');
 
-  const onImportDemo = async () => {
-    if (!window.confirm('¿Importar los perfiles y clips FICTICIOS de demostración a Firestore? Podés borrarlos después.')) return;
-    setImporting(true);
-    try {
-      await importDemoData({ politicians: DEMO_POLITICIANS, attributes: DEMO_ATTRIBUTES, statements: DEMO_STATEMENTS });
-    } catch (e) {
-      window.alert(e?.message ?? 'Error al importar');
-    } finally {
-      setImporting(false);
-    }
+  useEffect(() => {
+    if (tabParam && TAB_IDS.has(tabParam)) setTab(tabParam);
+  }, [tabParam]);
+
+  const switchTab = (nextTab) => {
+    setTab(nextTab);
+    const next = new URLSearchParams(params);
+    next.set('tab', nextTab);
+    setParams(next, { replace: true });
   };
+
+  const isLocalMode = !isAdmin && localStudio;
+  const canEdit = Boolean((user && isAdmin) || isLocalMode);
+
+  const studioData = isLocalMode ? local : real;
+  const studioActions = isLocalMode ? localActions : firestoreActions;
 
   return (
     <div className="no-scrollbar h-full overflow-y-auto pb-24">
@@ -153,18 +157,18 @@ export default function StudioPage() {
             <button type="button" onClick={logout} className="inline-flex items-center gap-1.5 text-xs text-white/55 hover:text-white">
               <LogOut size={14} /> Salir
             </button>
-          ) : isLocalDemo ? (
+          ) : isLocalMode ? (
             <button
               type="button"
-              onClick={() => setDemoStudio(false)}
-              className="inline-flex items-center gap-1.5 text-xs text-amber-200/80 hover:text-white"
+              onClick={() => setLocalStudio(false)}
+              className="inline-flex items-center gap-1.5 text-xs text-brand-300 hover:text-white"
             >
-              <LogOut size={14} /> Salir de demo
+              <LogOut size={14} /> Cambiar a login
             </button>
           ) : null}
         </div>
         <h1 className="mt-4 text-2xl font-extrabold text-white">Estudio</h1>
-        <p className="text-sm text-white/50">Perfiles, clips y cola de publicación a YouTube Shorts y redes.</p>
+        <p className="text-sm text-white/50">Perfiles, análisis NotebookLM, clips y cola de publicación.</p>
 
         {canEdit && (
           <div className="no-scrollbar mt-4 flex gap-1 overflow-x-auto rounded-xl bg-white/5 p-1">
@@ -172,7 +176,7 @@ export default function StudioPage() {
               <button
                 key={t.id}
                 type="button"
-                onClick={() => setTab(t.id)}
+                onClick={() => switchTab(t.id)}
                 className={`shrink-0 flex-1 whitespace-nowrap rounded-lg px-2.5 py-2 text-xs font-semibold transition ${
                   tab === t.id ? 'bg-white text-ink-950 shadow' : 'text-white/60 hover:text-white'
                 }`}
@@ -190,62 +194,69 @@ export default function StudioPage() {
         </div>
       )}
 
-      {!loading && !user && !isLocalDemo && <LoginCard onEnterDemo={() => setDemoStudio(true)} />}
+      {!loading && !user && !isLocalMode && <LoginCard onEnterLocal={() => setLocalStudio(true)} />}
 
-      {!loading && user && !isAdmin && !isLocalDemo && (
+      {!loading && user && !isAdmin && !isLocalMode && (
         <div className="card mx-4 mt-6 space-y-3 p-5">
           <ShieldAlert className="text-amber-300" />
           <p className="font-bold text-white">Tu cuenta no tiene permisos de edición</p>
           <p className="text-sm text-white/55">
-            Creá el documento <code className="text-brand-300">admins/{user.uid}</code> en Firestore (con cualquier campo, p. ej.{' '}
-            <code className="text-brand-300">role: &quot;admin&quot;</code>) y recargá la página:
+            Creá el documento <code className="text-brand-300">admins/{user.uid}</code> en Firestore y recargá la página:
           </p>
           <code className="block break-all rounded-lg bg-black/40 p-2 text-xs text-white/80">{user.uid}</code>
-          <button type="button" onClick={() => setDemoStudio(true)} className="btn-ghost w-full text-xs">
-            <FlaskConical size={14} /> Mientras tanto, probar en modo demo local
+          <button type="button" onClick={() => setLocalStudio(true)} className="btn-ghost w-full text-xs">
+            <HardDrive size={14} /> Mientras tanto, usar modo local
           </button>
         </div>
       )}
 
       {!loading && canEdit && (
         <div className="animate-fade-up px-4 pt-4">
-          {isLocalDemo && (
-            <div className="card mb-4 flex items-start gap-3 border-brand-400/25 bg-brand-400/[0.06] p-3.5">
-              <FlaskConical size={18} className="mt-0.5 shrink-0 text-brand-300" />
-              <div className="flex-1">
-                <p className="text-xs font-bold text-white">Modo demo local activo</p>
-                <p className="mt-0.5 text-[11px] text-white/60">
-                  Los cambios se guardan sólo en este navegador y se ven al instante en Feed y Perfiles. Iniciá sesión con una cuenta admin de Firebase para escribir en producción.
+          {isLocalMode && (
+            <div className="card mb-4 flex items-center justify-between gap-3 border-brand-400/20 bg-brand-400/[0.05] px-3.5 py-2.5">
+              <div className="flex min-w-0 items-center gap-2.5">
+                <HardDrive size={15} className="shrink-0 text-brand-300" />
+                <p className="text-[11px] text-white/70">
+                  <b className="text-white">Modo local:</b> se guarda sólo en este navegador hasta conectar Firebase Auth.
                 </p>
+              </div>
+              {(local.politicians.length > 0 || local.statements.length > 0 || local.attributes.length > 0) && (
                 <button
                   type="button"
-                  onClick={() => window.confirm('¿Restaurar los datos iniciales de demostración?') && resetDemo()}
-                  className="btn-ghost mt-2 px-2.5 py-1.5 text-[11px]"
+                  onClick={() => window.confirm('¿Vaciar todos los datos locales de este navegador?') && clearLocalStore()}
+                  className="inline-flex shrink-0 items-center gap-1 rounded-lg border border-rose-400/25 bg-rose-500/10 px-2 py-1 text-[11px] font-semibold text-rose-200 hover:bg-rose-500/20"
+                  title="Vaciar datos locales"
                 >
-                  <RotateCcw size={12} /> Restaurar demo
+                  <Trash2 size={12} /> Vaciar
                 </button>
-              </div>
+              )}
             </div>
           )}
 
-          {!isLocalDemo && !hasFirestoreData && (
-            <div className="card mb-4 flex items-start gap-3 border-amber-300/20 bg-amber-400/[0.06] p-4">
-              <Database size={18} className="mt-0.5 shrink-0 text-amber-300" />
-              <div className="flex-1">
-                <p className="text-sm font-semibold text-amber-100">Firestore está vacío: el sitio muestra datos ficticios de demo.</p>
-                <p className="mt-0.5 text-xs text-amber-100/60">Cargá tu primer perfil o importá la demo para probar el flujo completo.</p>
-                <button type="button" onClick={onImportDemo} disabled={importing} className="btn-ghost mt-3 py-2 text-xs">
-                  {importing && <Loader2 size={14} className="animate-spin" />} Importar demo a Firestore
-                </button>
-              </div>
-            </div>
+          {tab === 'notebooklm' && (
+            <NotebookLMTab data={studioData} actions={studioActions} initialPoliticianId={initialPolId} />
           )}
-
-          {tab === 'notebooklm' && <NotebookLMTab data={studioData} actions={studioActions} />}
-          {tab === 'clips' && <ClipsTab data={studioData} actions={studioActions} />}
-          {tab === 'perfiles' && <ProfilesTab data={studioData} actions={studioActions} />}
+          {tab === 'clips' && (
+            <ClipsTab
+              data={studioData}
+              actions={studioActions}
+              initialPoliticianId={initialPolId}
+              initialAxisId={initialAxisId}
+              onSwitchTab={switchTab}
+            />
+          )}
+          {tab === 'perfiles' && (
+            <ProfilesTab
+              data={studioData}
+              actions={studioActions}
+              initialPoliticianId={initialPolId}
+              onSwitchTab={switchTab}
+            />
+          )}
           {tab === 'atributos' && <AttributesTab data={studioData} actions={studioActions} />}
-          {tab === 'cola' && <QueueTab data={studioData} actions={studioActions} isLocalDemo={isLocalDemo} />}
+          {tab === 'cola' && (
+            <QueueTab data={studioData} actions={studioActions} isLocalMode={isLocalMode} onSwitchTab={switchTab} />
+          )}
         </div>
       )}
     </div>

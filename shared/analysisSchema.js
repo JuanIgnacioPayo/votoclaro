@@ -45,6 +45,16 @@ export const STANDARD_AXES = [
   },
 ];
 
+/** 6 categorías de atributos base opcionales (sólo nombres de categorías, sin datos de personas). */
+export const DEFAULT_ATTRIBUTES = [
+  { id: 'promesa', label: 'Promesa de campaña', color: '#f59e0b', description: 'Compromisos explícitos asumidos en público.' },
+  { id: 'cambio-postura', label: 'Cambio de postura', color: '#f43f5e', description: 'Declaraciones que contradicen posiciones previas.' },
+  { id: 'educacion', label: 'Educación', color: '#38bdf8', description: 'Posiciones sobre el sistema educativo.' },
+  { id: 'seguridad', label: 'Seguridad', color: '#818cf8', description: 'Posiciones sobre seguridad ciudadana.' },
+  { id: 'economia', label: 'Economía', color: '#34d399', description: 'Inflación, empleo, impuestos y gasto público.' },
+  { id: 'transparencia', label: 'Transparencia', color: '#a78bfa', description: 'Acceso a la información y rendición de cuentas.' },
+];
+
 export const STANCE_CLARITY = ['Clara', 'Ambigua', 'En evolución', 'Sin datos'];
 export const ARCHIVE_VERDICTS = ['Consistente', 'Matizó postura', 'Cambio de postura'];
 export const PROMISE_SPECIFICITY = ['Medible', 'Intención'];
@@ -459,158 +469,55 @@ export function parseAndValidateAnalysis(rawInput) {
   };
 }
 
-/** Ejemplo ficticio completo para probar el importador NotebookLM en 1 clic. */
-export const SAMPLE_NOTEBOOKLM_JSON = JSON.stringify(
-  {
-    schemaVersion: ANALYSIS_SCHEMA_VERSION,
-    politician: {
-      name: 'Diego Santamaría',
-      party: 'Coalición Cívica del Sur',
-      role: 'Candidato a Gobernador',
-      district: 'Provincia Central',
-      bio: 'Perfil ficticio generado de ejemplo. Ex ministro de Producción (2020-2023) y docente universitario.',
+/** Plantilla JSON vacía (sin datos inventados) lista para completar manualmente o con NotebookLM. */
+export function buildEmptyNotebookLMTemplate({
+  name = '',
+  party = '',
+  role = '',
+  district = '',
+  notebookUrl = '',
+} = {}) {
+  return JSON.stringify(
+    {
+      schemaVersion: ANALYSIS_SCHEMA_VERSION,
+      politician: {
+        name,
+        party,
+        role,
+        district,
+        bio: '',
+      },
+      notebook: {
+        notebookUrl,
+        sourcesCount: 0,
+        sourcesSummary: '',
+        analyzedAt: new Date().toISOString().slice(0, 10),
+      },
+      executiveSummary: '',
+      trajectory: [],
+      axes: STANDARD_AXES.map((a) => ({
+        axisId: a.id,
+        clarity: 'Sin datos',
+        summary: '',
+        quote: '',
+        date: '',
+        sourceName: '',
+        sourceUrl: '',
+      })),
+      archiveComparisons: [],
+      promises: [],
+      discourseProfile: {
+        proposalsPct: 0,
+        critiquePct: 0,
+        diagnosisPct: 0,
+        topTopics: [],
+        toneSummary: '',
+        evidenceStyle: '',
+      },
+      attributeIds: [],
+      suggestedClips: [],
     },
-    notebook: {
-      notebookUrl: 'https://notebooklm.google.com/',
-      sourcesCount: 11,
-      sourcesSummary: '6 entrevistas televisivas, 3 debates y plataforma electoral 2026',
-      analyzedAt: '2026-10-15',
-    },
-    executiveSummary:
-      'En las fuentes analizadas prioriza la reducción de impuestos provinciales a pymes y la digitalización de compras estatales. Presenta posturas definidas en economía y seguridad, pero mantiene definiciones abiertas en salud pública.',
-    trajectory: [
-      '2016–2020: Diputado provincial (Comisión de Presupuesto)',
-      '2020–2023: Ministro de Producción',
-      '2024–actualidad: Candidato a Gobernador por Coalición Cívica del Sur',
-    ],
-    axes: [
-      {
-        axisId: 'economia',
-        clarity: 'Clara',
-        summary: 'Propone eliminar ingresos brutos a pymes industriales durante los primeros 24 meses de gestión.',
-        quote: 'Ninguna pyme nueva va a pagar ingresos brutos en sus primeros dos años.',
-        date: '2026-08-19',
-        sourceName: 'Debate Provincial (demo)',
-        sourceUrl: 'https://example.com/debate-central',
-      },
-      {
-        axisId: 'seguridad',
-        clarity: 'Clara',
-        summary: 'Plantea unificar el mapa del delito con monitoreo vecinal y fiscalías barriales.',
-        quote: 'Sin fiscalías en los barrios, las cámaras solas no resuelven la inseguridad.',
-        date: '2026-09-04',
-        sourceName: 'Entrevista Canal 9 (demo)',
-        sourceUrl: 'https://example.com/canal9',
-      },
-      {
-        axisId: 'educacion',
-        clarity: 'En evolución',
-        summary: 'Promueve evaluaciones censales obligatorias; recientemente sumó incentivos por presentismo docente.',
-        quote: 'Queremos evaluar resultados todos los años y premiar el esfuerzo en el aula.',
-        date: '2026-09-22',
-        sourceName: 'Foro Educativo (demo)',
-      },
-      {
-        axisId: 'salud',
-        clarity: 'Ambigua',
-        summary: 'Menciona modernizar guardias hospitalarias pero sin precisar presupuesto ni plazos.',
-        quote: 'Vamos a ordenar la gestión hospitalaria para bajar los tiempos de espera.',
-        date: '2026-07-11',
-        sourceName: 'Radio Norte (demo)',
-      },
-      {
-        axisId: 'trabajo',
-        clarity: 'Clara',
-        summary: 'Impulsa créditos blandos para primer empleo joven ligados a escuelas técnicas.',
-        quote: 'Cada egresado técnico tiene que salir con una pasantía paga garantizada.',
-        date: '2026-08-30',
-        sourceName: 'Congreso Pyme (demo)',
-      },
-      {
-        axisId: 'institucionalidad',
-        clarity: 'Clara',
-        summary: 'Propone licitaciones públicas en tiempo real y ficha limpia para cargos ejecutivos.',
-        quote: 'Si un funcionario tiene condena en segunda instancia no puede firmar un solo cheque del Estado.',
-        date: '2026-10-02',
-        sourceName: 'Charla Abierta (demo)',
-      },
-    ],
-    archiveComparisons: [
-      {
-        axisId: 'economia',
-        topic: 'Subsidios al transporte provincial',
-        verdict: 'Cambio de postura',
-        note: 'En 2022 defendió sostener el subsidio a la oferta; en 2026 propuso migrarlo a la demanda vía tarjeta nominada.',
-        before: {
-          quote: 'Sin subsidio directo a las empresas, el boleto se vuelve impagable para el trabajador.',
-          date: '2022-05-14',
-          sourceName: 'Comisión de Transporte (demo)',
-        },
-        after: {
-          quote: 'Hay que terminar con el subsidio a las empresas y depositarlo directo en la tarjeta del usuario.',
-          date: '2026-08-19',
-          sourceName: 'Debate Provincial (demo)',
-        },
-      },
-    ],
-    promises: [
-      {
-        axisId: 'economia',
-        title: 'Exención de Ingresos Brutos por 24 meses a nuevas pymes',
-        quote: 'Ninguna pyme nueva va a pagar ingresos brutos en sus primeros dos años.',
-        specificity: 'Medible',
-        status: 'Vigente',
-        date: '2026-08-19',
-        sourceName: 'Debate Provincial (demo)',
-      },
-      {
-        axisId: 'institucionalidad',
-        title: 'Portal abierto de licitaciones en tiempo real',
-        quote: 'En los primeros 100 días todas las licitaciones van a publicarse abiertas en línea.',
-        specificity: 'Medible',
-        status: 'Vigente',
-        date: '2026-10-02',
-        sourceName: 'Charla Abierta (demo)',
-      },
-    ],
-    discourseProfile: {
-      proposalsPct: 54,
-      critiquePct: 24,
-      diagnosisPct: 22,
-      topTopics: ['Economía', 'Institucionalidad', 'Seguridad'],
-      toneSummary: 'Tono técnico y moderado, con énfasis en gestión provincial y propuestas impositivas.',
-      evidenceStyle: 'Suele respaldar sus dichos con cifras presupuestarias y ejemplos de su gestión anterior.',
-    },
-    attributeIds: ['economia', 'promesa', 'cambio-postura', 'transparencia'],
-    suggestedClips: [
-      {
-        quote: 'Ninguna pyme nueva va a pagar ingresos brutos en sus primeros dos años.',
-        hook: 'Promete 0% Ingresos Brutos a nuevas pymes por 2 años',
-        angle: 'Promesa',
-        axisId: 'economia',
-        attributeIds: ['economia', 'promesa'],
-        date: '2026-08-19',
-        sourceName: 'Debate Provincial (demo)',
-        sourceUrl: 'https://example.com/debate-central',
-        videoUrl: 'https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ForBiggerBlazes.mp4',
-        startTime: '00:12',
-        endTime: '00:41',
-      },
-      {
-        quote: 'Hay que terminar con el subsidio a las empresas y depositarlo directo en la tarjeta del usuario.',
-        hook: 'Archivo vs Presente: su cambio sobre el subsidio al transporte',
-        angle: 'Archivo vs Presente',
-        axisId: 'economia',
-        attributeIds: ['cambio-postura', 'economia'],
-        date: '2026-08-19',
-        sourceName: 'Debate Provincial (demo)',
-        sourceUrl: 'https://example.com/debate-central',
-        videoUrl: '',
-        startTime: '14:20',
-        endTime: '14:58',
-      },
-    ],
-  },
-  null,
-  2,
-);
+    null,
+    2,
+  );
+}

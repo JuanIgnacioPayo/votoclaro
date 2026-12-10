@@ -6,6 +6,7 @@ import {
   Copy,
   ExternalLink,
   Loader2,
+  Plus,
   RefreshCw,
   RotateCcw,
   Send,
@@ -231,23 +232,23 @@ function QueueItem({ item, statement, politician, attributes, actions, onFlash }
   );
 }
 
-export default function QueueTab({ data, actions, isLocalDemo = false }) {
+export default function QueueTab({ data, actions, isLocalMode = false, onSwitchTab }) {
   const [fsItems, setFsItems] = useState(null);
   const [status, setStatus] = useState('Pendiente');
   const [error, setError] = useState('');
   const [flash, show] = useFlash();
 
   useEffect(() => {
-    if (isLocalDemo) return undefined;
+    if (isLocalMode) return undefined;
     try {
       return subscribeQueue(setFsItems, (e) => setError(e?.message ?? String(e)));
     } catch (e) {
       setError(e?.message);
       return undefined;
     }
-  }, [isLocalDemo]);
+  }, [isLocalMode]);
 
-  const items = isLocalDemo ? data.queue ?? [] : fsItems;
+  const items = isLocalMode ? data.queue ?? [] : fsItems;
 
   const counts = useMemo(() => {
     const c = {};
@@ -308,7 +309,14 @@ export default function QueueTab({ data, actions, isLocalDemo = false }) {
           );
         })}
         {items !== null && visible.length === 0 && (
-          <li className="py-8 text-center text-sm text-white/45">No hay ítems “{status}”.</li>
+          <li className="card space-y-3 border-dashed py-8 text-center text-sm text-white/45">
+            <p>No hay ítems “{status}”.</p>
+            {status === 'Pendiente' && (
+              <button type="button" onClick={() => onSwitchTab?.('clips')} className="btn-ghost px-3 py-1.5 text-xs">
+                <Plus size={13} /> Cargar y encolar un clip
+              </button>
+            )}
+          </li>
         )}
       </ul>
       <Flash flash={flash} />

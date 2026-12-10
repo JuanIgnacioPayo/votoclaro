@@ -1,4 +1,4 @@
-import { useMemo, useRef, useState } from 'react';
+import { useEffect, useMemo, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
 import {
   AlertTriangle,
@@ -8,25 +8,40 @@ import {
   Copy,
   ExternalLink,
   FileJson,
+  FilePlus2,
   ListPlus,
   Loader2,
-  Sparkles,
   Upload,
 } from 'lucide-react';
 import {
+  buildEmptyNotebookLMTemplate,
   buildNotebookLMPrompt,
   parseAndValidateAnalysis,
-  SAMPLE_NOTEBOOKLM_JSON,
   STANDARD_AXES,
 } from '../../../shared/analysisSchema';
 import { PLATFORMS } from '../../../shared/publishMeta';
 import { Field, Flash, MultiSelectChips, SectionTitle, useFlash } from './ui';
 
-export default function NotebookLMTab({ data, actions }) {
+export default function NotebookLMTab({ data, actions, initialPoliticianId = '' }) {
   const { politicians, attributes } = data;
-  const [targetId, setTargetId] = useState('');
+  const [targetId, setTargetId] = useState(initialPoliticianId);
   const [meta, setMeta] = useState({ name: '', party: '', role: '', district: '', notebookUrl: '' });
   const [showPrompt, setShowPrompt] = useState(false);
+
+  useEffect(() => {
+    if (!initialPoliticianId) return;
+    const p = politicians.find((x) => x.id === initialPoliticianId);
+    if (p) {
+      setTargetId(p.id);
+      setMeta({
+        name: p.name ?? '',
+        party: p.party ?? '',
+        role: p.role ?? '',
+        district: p.district ?? '',
+        notebookUrl: p.analysis?.notebook?.notebookUrl ?? '',
+      });
+    }
+  }, [initialPoliticianId, politicians]);
 
   const [rawJson, setRawJson] = useState('');
   const [enqueueClips, setEnqueueClips] = useState(true);
@@ -222,14 +237,13 @@ export default function NotebookLMTab({ data, actions }) {
           <button
             type="button"
             onClick={() => {
-              setRawJson(SAMPLE_NOTEBOOKLM_JSON);
-              setTargetId('');
+              setRawJson(buildEmptyNotebookLMTemplate(meta));
               setImported(null);
-              show('Ejemplo ficticio cargado — revisá la vista previa');
+              show('Plantilla JSON vacía cargada');
             }}
             className="btn-ghost px-3 py-2 text-xs"
           >
-            <Sparkles size={14} /> Cargar ejemplo
+            <FilePlus2 size={14} /> Plantilla vacía
           </button>
           {rawJson && (
             <button

@@ -21,10 +21,10 @@
      - **Verificómetro de Promesas:** compromisos explícitos clasificados por concreción (`Medible` vs `Intención`) y estado (`Vigente`, `En curso`, `Cumplida`, `Incumplida`, `Contradicha`).
      - **Perfil Discursivo:** composición `% Propuestas / Crítica / Diagnóstico`, temas dominantes, tono, estilo de evidencia, trayectoria y guiones de clips pendientes.
 3. **Estudio / Panel de Carga + Conector NotebookLM — `/estudio`**
-   - **Pestaña NotebookLM:** generador de **Prompt Maestro** personalizado por candidato (copiable en 1 clic) + **Importador JSON** con validación en vivo, vista previa, carga de archivo `.json` y botón de ejemplo ficticio para probar al instante.
+   - **Pestaña NotebookLM:** generador de **Prompt Maestro** personalizado por candidato (copiable en 1 clic) + **Importador JSON** con validación en vivo, vista previa, subida de archivo `.json` y botón de **Plantilla vacía**.
    - Alta y edición de **Perfiles**, **Atributos** y **Clips** vinculados a ejes, ángulos editoriales, ganchos (`hook`) y atributos específicos.
    - **Cola de publicación** (`Pendiente` → `Programado` → `Publicado`) con generación automática de título (≤ 100 caracteres con `#Shorts`), descripción estructurada (cita, figura, fecha, fuente, enlace al perfil) y hashtags.
-   - Incluye un **modo demo local** en el Estudio (guardado en `localStorage`) para probar el flujo completo sin configurar cuentas admin, manteniendo Firestore protegido en producción.
+   - Arranca **100% vacío** (sin datos ficticios ni fuentes inventadas), con accesos rápidos en cada bloque vacío para completarlo en 1 clic, e incluye un **modo local** en el Estudio (`localStorage`) mientras configurás Firebase Auth.
 
 ---
 

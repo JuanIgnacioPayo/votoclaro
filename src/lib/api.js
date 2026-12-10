@@ -347,23 +347,3 @@ export async function importNotebookLMAnalysis({
     queuedCount,
   };
 }
-
-/* ───────────── Datos de demo → Firestore ───────────── */
-
-export async function importDemoData({ politicians, attributes, statements }) {
-  const d = requireDb();
-  const batch = writeBatch(d);
-  attributes.forEach(({ id, ...rest }) => batch.set(doc(d, COL.attributes, id), { ...rest, updatedAt: serverTimestamp() }));
-  politicians.forEach(({ id, ...rest }) =>
-    batch.set(doc(d, COL.politicians, id), { ...rest, createdAt: serverTimestamp(), updatedAt: serverTimestamp() }),
-  );
-  statements.forEach(({ id, ...rest }) =>
-    batch.set(doc(d, COL.statements, id), {
-      ...rest,
-      youtubeId: rest.youtubeId ?? null,
-      createdAt: serverTimestamp(),
-      updatedAt: serverTimestamp(),
-    }),
-  );
-  await batch.commit();
-}

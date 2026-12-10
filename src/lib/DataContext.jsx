@@ -15,50 +15,50 @@ import {
   subscribeCollection,
   updateQueueItem as fsUpdateQueueItem,
 } from './api';
-import { isFirebaseConfigured, SITE_URL } from './firebase';
-import { createDemoQueue, DEMO_ATTRIBUTES, DEMO_POLITICIANS, DEMO_STATEMENTS } from './demoData';
+import { isFirebaseConfigured } from './firebase';
 import { detectVideo } from './video';
 
 const DataContext = createContext(null);
-const DEMO_STORAGE_KEY = 'votoclaro_demo_store_v2';
+const LOCAL_STORAGE_KEY = 'votoclaro_local_store_v1';
+const LOCAL_MODE_KEY = 'votoclaro_local_studio_mode';
 
 function byDateDesc(a, b) {
   return String(b?.date ?? '').localeCompare(String(a?.date ?? ''));
 }
 
-function defaultDemoState() {
-  return {
-    politicians: DEMO_POLITICIANS,
-    attributes: DEMO_ATTRIBUTES,
-    statements: DEMO_STATEMENTS,
-    queue: createDemoQueue(SITE_URL),
-  };
+function emptyStore() {
+  return { politicians: [], attributes: [], statements: [], queue: [] };
 }
 
-function loadDemoState() {
+function loadLocalStore() {
   try {
-    const raw = window?.localStorage?.getItem(DEMO_STORAGE_KEY);
-    if (!raw) return defaultDemoState();
+    const raw = window?.localStorage?.getItem(LOCAL_STORAGE_KEY);
+    if (!raw) return emptyStore();
     const parsed = JSON.parse(raw);
-    if (Array.isArray(parsed?.politicians) && Array.isArray(parsed?.attributes) && Array.isArray(parsed?.statements)) {
-      return {
-        politicians: parsed.politicians,
-        attributes: parsed.attributes,
-        statements: parsed.statements,
-        queue: Array.isArray(parsed.queue) ? parsed.queue : createDemoQueue(SITE_URL),
-      };
-    }
+    return {
+      politicians: Array.isArray(parsed?.politicians) ? parsed.politicians : [],
+      attributes: Array.isArray(parsed?.attributes) ? parsed.attributes : [],
+      statements: Array.isArray(parsed?.statements) ? parsed.statements : [],
+      queue: Array.isArray(parsed?.queue) ? parsed.queue : [],
+    };
   } catch {
-    /* webviews restrictivos o localStorage bloqueado */
+    return emptyStore();
   }
-  return defaultDemoState();
 }
 
-function persistDemoState(state) {
+function persistLocalStore(state) {
   try {
-    window?.localStorage?.setItem(DEMO_STORAGE_KEY, JSON.stringify(state));
+    window?.localStorage?.setItem(LOCAL_STORAGE_KEY, JSON.stringify(state));
   } catch {
-    /* noop */
+    /* webviews restrictivos */
+  }
+}
+
+function loadLocalMode() {
+  try {
+    return window?.localStorage?.getItem(LOCAL_MODE_KEY) === '1';
+  } catch {
+    return false;
   }
 }
 
@@ -74,8 +74,18 @@ export function DataProvider({ children }) {
   const [attributes, setAttributes] = useState(null);
   const [statements, setStatements] = useState(null);
   const [error, setError] = useState(null);
-  const [demoStore, setDemoStore] = useState(loadDemoState);
-  const [demoStudio, setDemoStudio] = useState(false);
+  const [localStore, setLocalStore] = useState(loadLocalStore);
+  const [localStudio, setLocalStudioState] = useState(loadLocalMode);
+
+  const setLocalStudio = useCallback((next) => {
+    setLocalStudioState(Boolean(next));
+    try {
+      if (next) window?.localStorage?.setItem(LOCAL_MODE_KEY, '1');
+      else window?.localStorage?.removeItem(LOCAL_MODE_KEY);
+    } catch {
+      /* noop */
+    }
+  }, []);
 
   useEffect(() => {
     const onErr = (e) => {
@@ -93,21 +103,21 @@ export function DataProvider({ children }) {
     return () => unsubs.forEach((u) => u?.());
   }, []);
 
-  const updateDemo = useCallback((updater) => {
-    setDemoStore((prev) => {
+  const updateLocal = useCallback((updater) => {
+    setLocalStore((prev) => {
       const next = updater(prev);
-      persistDemoState(next);
+      persistLocalStore(next);
       return next;
     });
   }, []);
 
-  const resetDemo = useCallback(() => {
-    const fresh = defaultDemoState();
-    persistDemoState(fresh);
-    setDemoStore(fresh);
+  const clearLocalStore = useCallback(() => {
+    const fresh = emptyStore();
+    persistLocalStore(fresh);
+    setLocalStore(fresh);
   }, []);
 
-  const demoActions = useMemo(
+  const localActions = useMemo(
     () => ({
       savePolitician: async (data) => {
         const id = data.id || `${slugify(data.name)}-${Math.random().toString(36).slice(2, 6)}`;
@@ -121,7 +131,7 @@ export function DataProvider({ children }) {
           bio: data.bio?.trim() ?? '',
           attributeIds: Array.isArray(data.attributeIds) ? data.attributeIds : [],
         };
-        updateDemo((s) => ({
+        updateLocal((s) => ({
           ...s,
           politicians: data.id
             ? s.politicians.map((p) => (p.id === id ? { ...p, ...entry, ...(data.analysis ? { analysis: data.analysis } : {}) } : p))
@@ -130,7 +140,7 @@ export function DataProvider({ children }) {
         return id;
       },
       deletePolitician: async (id) => {
-        updateDemo((s) => ({
+        updateLocal((s) => ({
           ...s,
           politicians: s.politicians.filter((p) => p.id !== id),
           statements: s.statements.filter((st) => st.politicianId !== id),
@@ -145,7 +155,7 @@ export function DataProvider({ children }) {
           description: data.description?.trim() ?? '',
           color: data.color || '#38bdf8',
         };
-        updateDemo((s) => ({
+        updateLocal((s) => ({
           ...s,
           attributes: s.attributes.some((a) => a.id === id)
             ? s.attributes.map((a) => (a.id === id ? entry : a))
@@ -154,12 +164,12 @@ export function DataProvider({ children }) {
         return id;
       },
       deleteAttribute: async (id) => {
-        updateDemo((s) => ({ ...s, attributes: s.attributes.filter((a) => a.id !== id) }));
+        updateLocal((s) => ({ ...s, attributes: s.attributes.filter((a) => a.id !== id) }));
       },
       saveStatement: async (data) => {
         const { type, youtubeId } = detectVideo(data.videoUrl);
         if (!type) throw new Error('La URL del video no es válida.');
-        const id = data.id || `demo-s-${Math.random().toString(36).slice(2, 7)}`;
+        const id = data.id || `clip-${Math.random().toString(36).slice(2, 7)}`;
         const entry = {
           id,
           politicianId: data.politicianId,
@@ -177,14 +187,14 @@ export function DataProvider({ children }) {
           sourceName: data.sourceName?.trim() ?? '',
           sourceUrl: data.sourceUrl?.trim() ?? '',
         };
-        updateDemo((s) => ({
+        updateLocal((s) => ({
           ...s,
           statements: data.id ? s.statements.map((st) => (st.id === id ? entry : st)) : [entry, ...s.statements],
         }));
         return id;
       },
       deleteStatement: async (id) => {
-        updateDemo((s) => ({
+        updateLocal((s) => ({
           ...s,
           statements: s.statements.filter((st) => st.id !== id),
           queue: s.queue.filter((q) => q.statementId !== id),
@@ -192,7 +202,7 @@ export function DataProvider({ children }) {
       },
       enqueueStatement: async ({ statement, politician, attributes: attrs, platforms = ['youtube'] }) => {
         const meta = buildQueueMeta({ statement, politician, attributes: attrs });
-        const id = `demo-q-${Math.random().toString(36).slice(2, 7)}`;
+        const id = `q-${Math.random().toString(36).slice(2, 7)}`;
         const item = {
           id,
           statementId: statement.id,
@@ -211,7 +221,7 @@ export function DataProvider({ children }) {
           error: null,
           createdAt: new Date().toISOString(),
         };
-        updateDemo((s) => ({ ...s, queue: [item, ...s.queue] }));
+        updateLocal((s) => ({ ...s, queue: [item, ...s.queue] }));
         return id;
       },
       updateQueueItem: async (id, patch) => {
@@ -220,13 +230,13 @@ export function DataProvider({ children }) {
           ...('scheduledAt' in patch ? { scheduledAt: toIsoIfTimestamp(patch.scheduledAt) } : {}),
           ...('publishedAt' in patch ? { publishedAt: toIsoIfTimestamp(patch.publishedAt) } : {}),
         };
-        updateDemo((s) => ({
+        updateLocal((s) => ({
           ...s,
           queue: s.queue.map((q) => (q.id === id ? { ...q, ...normalized } : q)),
         }));
       },
       deleteQueueItem: async (id) => {
-        updateDemo((s) => ({ ...s, queue: s.queue.filter((q) => q.id !== id) }));
+        updateLocal((s) => ({ ...s, queue: s.queue.filter((q) => q.id !== id) }));
       },
       importNotebookLMAnalysis: async ({
         parsed,
@@ -235,12 +245,12 @@ export function DataProvider({ children }) {
         platforms = ['youtube'],
       }) => {
         const AUTO_COLORS = ['#38bdf8', '#34d399', '#f59e0b', '#a78bfa', '#f43f5e', '#818cf8'];
-        const polId = existingPoliticianId || `demo-${slugify(parsed.politician.name)}-${Math.random().toString(36).slice(2, 5)}`;
+        const polId = existingPoliticianId || `${slugify(parsed.politician.name)}-${Math.random().toString(36).slice(2, 6)}`;
         let createdClips = 0;
         let pendingClips = 0;
         let queuedCount = 0;
 
-        updateDemo((s) => {
+        updateLocal((s) => {
           const existingAttrIds = new Set(s.attributes.map((a) => a.id));
           const addedAttrs = [];
           (parsed.politician.attributeIds ?? []).forEach((attrId, idx) => {
@@ -253,7 +263,7 @@ export function DataProvider({ children }) {
                   .filter(Boolean)
                   .map((w, i) => (i === 0 ? w.charAt(0).toUpperCase() + w.slice(1) : w))
                   .join(' '),
-                description: 'Creado automáticamente desde análisis NotebookLM.',
+                description: 'Creado desde análisis NotebookLM.',
                 color: AUTO_COLORS[idx % AUTO_COLORS.length],
               });
             }
@@ -267,7 +277,7 @@ export function DataProvider({ children }) {
           for (const clip of parsed.analysis.suggestedClips ?? []) {
             const det = detectVideo(clip.videoUrl);
             if (det.type) {
-              const sid = `demo-s-${Math.random().toString(36).slice(2, 7)}`;
+              const sid = `clip-${Math.random().toString(36).slice(2, 7)}`;
               const stmt = {
                 id: sid,
                 politicianId: polId,
@@ -318,7 +328,7 @@ export function DataProvider({ children }) {
             for (const stmt of newStatements) {
               const meta = buildQueueMeta({ statement: stmt, politician: polEntry, attributes: mergedAttrs });
               newQueueItems.push({
-                id: `demo-q-${Math.random().toString(36).slice(2, 7)}`,
+                id: `q-${Math.random().toString(36).slice(2, 7)}`,
                 statementId: stmt.id,
                 politicianId: polId,
                 videoUrl: stmt.videoUrl,
@@ -351,7 +361,7 @@ export function DataProvider({ children }) {
         return { politicianId: polId, createdClips, pendingClips, queuedCount };
       },
     }),
-    [updateDemo],
+    [updateLocal],
   );
 
   const firestoreActions = useMemo(
@@ -372,17 +382,17 @@ export function DataProvider({ children }) {
 
   const value = useMemo(() => {
     const loading = politicians === null || attributes === null || statements === null;
-    const hasFirestoreData = !loading && (politicians?.length ?? 0) > 0;
-    const isDemo = !loading && (!hasFirestoreData || demoStudio);
+    const hasFirestoreData = !loading && ((politicians?.length ?? 0) > 0 || (statements?.length ?? 0) > 0);
+    const useLocal = !loading && (localStudio || (!hasFirestoreData && localStore.politicians.length > 0));
 
-    const pols = (isDemo ? demoStore.politicians : politicians ?? [])
+    const pols = (useLocal ? localStore.politicians : politicians ?? [])
       .slice()
       .sort((a, b) => (a?.name ?? '').localeCompare(b?.name ?? '', 'es'));
-    const attrs = (isDemo ? demoStore.attributes : attributes?.length ? attributes : DEMO_ATTRIBUTES)
+    const attrs = (useLocal ? localStore.attributes : attributes ?? [])
       .slice()
       .sort((a, b) => (a?.label ?? '').localeCompare(b?.label ?? '', 'es'));
     const polIds = new Set(pols.map((p) => p.id));
-    const stmts = (isDemo ? demoStore.statements : statements ?? [])
+    const stmts = (useLocal ? localStore.statements : statements ?? [])
       .filter((s) => s?.videoUrl && polIds.has(s?.politicianId))
       .slice()
       .sort(byDateDesc);
@@ -396,17 +406,17 @@ export function DataProvider({ children }) {
       statements: (statements ?? []).slice().sort(byDateDesc),
     };
 
-    const demoSorted = {
-      politicians: demoStore.politicians.slice().sort((a, b) => (a?.name ?? '').localeCompare(b?.name ?? '', 'es')),
-      attributes: demoStore.attributes.slice().sort((a, b) => (a?.label ?? '').localeCompare(b?.label ?? '', 'es')),
-      statements: demoStore.statements.slice().sort(byDateDesc),
-      queue: demoStore.queue,
+    const localSorted = {
+      politicians: localStore.politicians.slice().sort((a, b) => (a?.name ?? '').localeCompare(b?.name ?? '', 'es')),
+      attributes: localStore.attributes.slice().sort((a, b) => (a?.label ?? '').localeCompare(b?.label ?? '', 'es')),
+      statements: localStore.statements.slice().sort(byDateDesc),
+      queue: localStore.queue,
     };
 
     return {
       loading,
-      isDemo,
       hasFirestoreData,
+      usingLocal: useLocal,
       error,
       firebaseReady: isFirebaseConfigured,
       politicians: pols,
@@ -415,14 +425,14 @@ export function DataProvider({ children }) {
       politiciansById,
       attributesById,
       real,
-      demoStudio,
-      setDemoStudio,
-      resetDemo,
-      demo: demoSorted,
-      demoActions,
+      localStudio,
+      setLocalStudio,
+      clearLocalStore,
+      local: localSorted,
+      localActions,
       firestoreActions,
     };
-  }, [politicians, attributes, statements, error, demoStore, demoStudio, resetDemo, demoActions, firestoreActions]);
+  }, [politicians, attributes, statements, error, localStore, localStudio, setLocalStudio, clearLocalStore, localActions, firestoreActions]);
 
   return <DataContext.Provider value={value}>{children}</DataContext.Provider>;
 }

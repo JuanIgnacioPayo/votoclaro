@@ -1,18 +1,24 @@
-import { useState } from 'react';
-import { Loader2, Pencil, Trash2, UserPlus } from 'lucide-react';
+import { useEffect, useState } from 'react';
+import { Loader2, Pencil, Plus, Trash2, UserPlus } from 'lucide-react';
 import { isSafeHttpUrl } from '../../lib/video';
 import Avatar from '../../components/Avatar';
 import { Field, Flash, MultiSelectChips, SectionTitle, useFlash } from './ui';
 
 const EMPTY = { id: '', name: '', party: '', role: '', district: '', photoUrl: '', bio: '', attributeIds: [] };
 
-export default function ProfilesTab({ data, actions }) {
+export default function ProfilesTab({ data, actions, initialPoliticianId = '', onSwitchTab }) {
   const { politicians, attributes, statements } = data;
   const { savePolitician, deletePolitician } = actions;
   const [form, setForm] = useState(EMPTY);
   const [busy, setBusy] = useState(false);
   const [flash, show] = useFlash();
   const set = (k) => (e) => setForm((f) => ({ ...f, [k]: e?.target ? e.target.value : e }));
+
+  useEffect(() => {
+    if (!initialPoliticianId) return;
+    const found = politicians.find((p) => p.id === initialPoliticianId);
+    if (found) setForm({ ...EMPTY, ...found });
+  }, [initialPoliticianId, politicians]);
 
   const onSubmit = async (e) => {
     e.preventDefault();
@@ -69,7 +75,12 @@ export default function ProfilesTab({ data, actions }) {
           <textarea className="input min-h-20 resize-y" maxLength={500} value={form.bio} onChange={set('bio')} />
         </Field>
         <Field label="Atributos asignados" hint="Se mostrarán en el perfil; cada uno debería estar respaldado por clips.">
-          <MultiSelectChips options={attributes} value={form.attributeIds} onChange={set('attributeIds')} emptyText="Creá atributos primero." />
+          <MultiSelectChips options={attributes} value={form.attributeIds} onChange={set('attributeIds')} emptyText="Sin atributos creados todavía." />
+          {!attributes.length && (
+            <button type="button" onClick={() => onSwitchTab?.('atributos')} className="btn-ghost mt-2 px-3 py-1.5 text-xs">
+              <Plus size={13} /> Crear atributos ahora
+            </button>
+          )}
         </Field>
         <div className="flex gap-2">
           <button type="submit" disabled={busy} className="btn-primary flex-1">

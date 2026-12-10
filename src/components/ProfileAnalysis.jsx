@@ -1,3 +1,4 @@
+import { Link } from 'react-router-dom';
 import {
   ArrowRight,
   BookOpen,
@@ -8,6 +9,7 @@ import {
   GitCompareArrows,
   MessageSquareQuote,
   Play,
+  Plus,
   Scissors,
   Sparkles,
   Target,
@@ -39,8 +41,28 @@ const PROMISE_STYLE = {
   Contradicha: 'border-rose-400/45 bg-rose-500/20 text-rose-200',
 };
 
-export function NotebookBadge({ notebook }) {
-  if (!notebook) return null;
+export function NotebookBadge({ notebook, politicianId }) {
+  const hasNotebook = Boolean(
+    notebook && (notebook.sourcesCount > 0 || notebook.sourcesSummary || isSafeHttpUrl(notebook.notebookUrl)),
+  );
+
+  if (!hasNotebook) {
+    return (
+      <div className="card mt-4 flex items-center justify-between gap-3 border-dashed border-white/15 px-3.5 py-2.5">
+        <div className="flex min-w-0 items-center gap-2.5">
+          <BookOpen size={15} className="shrink-0 text-white/40" />
+          <p className="truncate text-xs text-white/55">Sin análisis de NotebookLM</p>
+        </div>
+        <Link
+          to={`/estudio?tab=notebooklm${politicianId ? `&p=${politicianId}` : ''}`}
+          className="inline-flex shrink-0 items-center gap-1 rounded-lg bg-brand-400/20 px-2.5 py-1.5 text-[11px] font-bold text-brand-300 transition hover:bg-brand-400/30"
+        >
+          <Plus size={12} /> Analizar
+        </Link>
+      </div>
+    );
+  }
+
   const hasUrl = isSafeHttpUrl(notebook.notebookUrl);
   return (
     <div className="card mt-4 flex items-center gap-3 border-brand-400/20 bg-brand-400/[0.06] px-3.5 py-2.5">
@@ -53,7 +75,7 @@ export function NotebookBadge({ notebook }) {
           {notebook.sourcesCount > 0 && <span className="font-semibold text-brand-300"> · {notebook.sourcesCount} fuentes</span>}
         </p>
         <p className="truncate text-[11px] text-white/55">
-          {notebook.sourcesSummary || (notebook.analyzedAt ? `Actualizado ${formatDateEs(notebook.analyzedAt)}` : 'Basado en fuentes verificables')}
+          {notebook.sourcesSummary || (notebook.analyzedAt ? `Actualizado ${formatDateEs(notebook.analyzedAt)}` : 'Basado en fuentes')}
         </p>
       </div>
       {hasUrl && (
@@ -84,19 +106,26 @@ function PlayClipButton({ statementId, onPlayStatement, label = 'Ver clip' }) {
 }
 
 /** Pestaña: Mapa de posturas por los 6 ejes temáticos */
-export function AxesPanel({ axes = [], statementsById = {}, onPlayStatement }) {
+export function AxesPanel({ axes = [], statementsById = {}, onPlayStatement, politicianId }) {
   const list = axes.length ? axes : STANDARD_AXES.map((a) => ({ axisId: a.id, label: a.label, clarity: 'Sin datos' }));
   return (
     <section className="animate-fade-up space-y-3 px-4">
-      <p className="text-xs text-white/50">
-        Posturas extraídas exclusivamente de discursos, entrevistas y plataformas cargadas en NotebookLM.
-      </p>
+      <div className="flex items-center justify-between gap-2">
+        <p className="text-xs text-white/50">Posturas verificadas sobre los 6 ejes temáticos.</p>
+        <Link
+          to={`/estudio?tab=notebooklm&p=${politicianId}`}
+          className="inline-flex shrink-0 items-center gap-1 rounded-lg border border-white/10 bg-white/5 px-2.5 py-1 text-[11px] font-semibold text-brand-300 hover:bg-white/10"
+        >
+          <BookOpen size={12} /> Completar
+        </Link>
+      </div>
+
       {list.map((ax) => {
         const meta = AXIS_META[ax.axisId] ?? { label: ax.label || ax.axisId, color: '#38bdf8' };
         const hasData = ax.clarity !== 'Sin datos' && (ax.summary || ax.quote);
         const linkedStmt = ax.statementId && statementsById[ax.statementId] ? ax.statementId : null;
         return (
-          <article key={ax.axisId} className={`card p-3.5 ${hasData ? '' : 'opacity-65'}`}>
+          <article key={ax.axisId} className={`card p-3.5 ${hasData ? '' : 'border-dashed opacity-80'}`}>
             <div className="flex items-center justify-between gap-2">
               <div className="flex items-center gap-2">
                 <span className="h-2.5 w-2.5 rounded-full" style={{ background: meta.color }} />
@@ -139,7 +168,15 @@ export function AxesPanel({ axes = [], statementsById = {}, onPlayStatement }) {
                 </div>
               </>
             ) : (
-              <p className="mt-2 text-xs text-white/40">Sin declaraciones registradas en las fuentes analizadas.</p>
+              <div className="mt-2.5 flex items-center justify-between gap-2">
+                <p className="text-xs text-white/40">Sin declaraciones cargadas.</p>
+                <Link
+                  to={`/estudio?tab=clips&p=${politicianId}&axis=${ax.axisId}`}
+                  className="inline-flex shrink-0 items-center gap-1 rounded-full border border-white/15 bg-white/5 px-2.5 py-1 text-[11px] font-semibold text-white/80 hover:bg-white/10"
+                >
+                  <Plus size={11} /> Cargar clip
+                </Link>
+              </div>
             )}
           </article>
         );
@@ -154,19 +191,33 @@ export function ArchivePromisesPanel({
   promises = [],
   statementsById = {},
   onPlayStatement,
+  politicianId,
 }) {
   return (
     <section className="animate-fade-up space-y-6 px-4">
       {/* Archivo vs Presente */}
       <div>
-        <div className="flex items-center gap-2">
-          <GitCompareArrows size={17} className="text-rose-300" />
-          <h2 className="font-bold text-white">Archivo vs Presente</h2>
+        <div className="flex items-center justify-between gap-2">
+          <div className="flex items-center gap-2">
+            <GitCompareArrows size={17} className="text-rose-300" />
+            <h2 className="font-bold text-white">Archivo vs Presente</h2>
+          </div>
+          <Link
+            to={`/estudio?tab=notebooklm&p=${politicianId}`}
+            className="inline-flex items-center gap-1 text-[11px] font-semibold text-brand-300 hover:underline"
+          >
+            <Plus size={12} /> Llenar
+          </Link>
         </div>
         <p className="mt-0.5 text-xs text-white/50">Declaraciones contrastadas sobre un mismo tema a lo largo del tiempo.</p>
 
         {archiveComparisons.length === 0 ? (
-          <p className="card mt-3 p-4 text-xs text-white/45">Sin contrastes de archivo registrados en las fuentes actuales.</p>
+          <div className="card mt-3 flex items-center justify-between gap-3 border-dashed p-4">
+            <p className="text-xs text-white/45">Vacío — sin contrastes cargados.</p>
+            <Link to={`/estudio?tab=notebooklm&p=${politicianId}`} className="btn-ghost shrink-0 px-3 py-1.5 text-xs">
+              <BookOpen size={13} /> NotebookLM
+            </Link>
+          </div>
         ) : (
           <div className="mt-3 space-y-3">
             {archiveComparisons.map((cmp) => {
@@ -178,7 +229,11 @@ export function ArchivePromisesPanel({
                   <div className="flex items-start justify-between gap-2">
                     <div>
                       <p className="text-sm font-bold text-white">{cmp.topic}</p>
-                      {meta && <p className="text-[11px] font-semibold" style={{ color: meta.color }}>{meta.label}</p>}
+                      {meta && (
+                        <p className="text-[11px] font-semibold" style={{ color: meta.color }}>
+                          {meta.label}
+                        </p>
+                      )}
                     </div>
                     <span className={`shrink-0 rounded-full border px-2 py-0.5 text-[10px] font-bold ${VERDICT_STYLE[cmp.verdict] ?? VERDICT_STYLE['Matizó postura']}`}>
                       {cmp.verdict}
@@ -188,7 +243,6 @@ export function ArchivePromisesPanel({
                   {cmp.note && <p className="text-xs leading-relaxed text-white/65">{cmp.note}</p>}
 
                   <div className="space-y-2">
-                    {/* Antes */}
                     <div className="rounded-xl border border-white/10 bg-black/30 p-3">
                       <div className="flex items-center justify-between gap-2">
                         <span className="text-[10px] font-extrabold uppercase tracking-wider text-white/50">
@@ -204,7 +258,6 @@ export function ArchivePromisesPanel({
                       <ArrowRight size={14} className="rotate-90" />
                     </div>
 
-                    {/* Después */}
                     <div className="rounded-xl border border-brand-400/20 bg-brand-400/[0.06] p-3">
                       <div className="flex items-center justify-between gap-2">
                         <span className="text-[10px] font-extrabold uppercase tracking-wider text-brand-300">
@@ -225,14 +278,27 @@ export function ArchivePromisesPanel({
 
       {/* Verificómetro de Promesas */}
       <div>
-        <div className="flex items-center gap-2">
-          <Target size={17} className="text-amber-300" />
-          <h2 className="font-bold text-white">Verificómetro de promesas</h2>
+        <div className="flex items-center justify-between gap-2">
+          <div className="flex items-center gap-2">
+            <Target size={17} className="text-amber-300" />
+            <h2 className="font-bold text-white">Verificómetro de promesas</h2>
+          </div>
+          <Link
+            to={`/estudio?tab=notebooklm&p=${politicianId}`}
+            className="inline-flex items-center gap-1 text-[11px] font-semibold text-brand-300 hover:underline"
+          >
+            <Plus size={12} /> Llenar
+          </Link>
         </div>
         <p className="mt-0.5 text-xs text-white/50">Compromisos explícitos diferenciando metas medibles de declaraciones de intención.</p>
 
         {promises.length === 0 ? (
-          <p className="card mt-3 p-4 text-xs text-white/45">Sin promesas concretas relevadas en las fuentes actuales.</p>
+          <div className="card mt-3 flex items-center justify-between gap-3 border-dashed p-4">
+            <p className="text-xs text-white/45">Vacío — sin promesas cargadas.</p>
+            <Link to={`/estudio?tab=notebooklm&p=${politicianId}`} className="btn-ghost shrink-0 px-3 py-1.5 text-xs">
+              <BookOpen size={13} /> NotebookLM
+            </Link>
+          </div>
         ) : (
           <ul className="mt-3 space-y-2.5">
             {promises.map((p) => {
@@ -273,9 +339,30 @@ export function ArchivePromisesPanel({
 }
 
 /** Pestaña: Perfil Discursivo + Clips sugeridos pendientes de producir */
-export function DiscoursePanel({ discourseProfile, trajectory = [], suggestedClips = [] }) {
+export function DiscoursePanel({ discourseProfile, trajectory = [], suggestedClips = [], politicianId }) {
   const dp = discourseProfile ?? {};
   const totalPct = (dp.proposalsPct ?? 0) + (dp.critiquePct ?? 0) + (dp.diagnosisPct ?? 0);
+  const hasComm = Boolean(dp.toneSummary || dp.evidenceStyle || dp.topTopics?.length > 0);
+  const isAllEmpty = totalPct === 0 && !hasComm && trajectory.length === 0 && suggestedClips.length === 0;
+
+  if (isAllEmpty) {
+    return (
+      <section className="animate-fade-up px-4">
+        <div className="card space-y-3 border-dashed p-5 text-center">
+          <MessageSquareQuote size={24} className="mx-auto text-white/35" />
+          <div>
+            <p className="text-sm font-bold text-white">Perfil discursivo vacío</p>
+            <p className="mt-1 text-xs text-white/50">
+              Todavía no se cargó el análisis discursivo ni la trayectoria desde NotebookLM.
+            </p>
+          </div>
+          <Link to={`/estudio?tab=notebooklm&p=${politicianId}`} className="btn-primary w-full text-xs">
+            <BookOpen size={14} /> Completar con NotebookLM
+          </Link>
+        </div>
+      </section>
+    );
+  }
 
   return (
     <section className="animate-fade-up space-y-4 px-4">
@@ -310,7 +397,7 @@ export function DiscoursePanel({ discourseProfile, trajectory = [], suggestedCli
         </div>
       )}
 
-      {(dp.toneSummary || dp.evidenceStyle || dp.topTopics?.length > 0) && (
+      {hasComm && (
         <div className="card space-y-3 p-4">
           <div className="flex items-center gap-2">
             <Sparkles size={16} className="text-violet-glow" />
@@ -361,9 +448,14 @@ export function DiscoursePanel({ discourseProfile, trajectory = [], suggestedCli
 
       {suggestedClips.length > 0 && (
         <div className="card p-4">
-          <div className="flex items-center gap-2">
-            <Scissors size={16} className="text-amber-300" />
-            <h3 className="text-sm font-bold text-white">Clips sugeridos pendientes ({suggestedClips.length})</h3>
+          <div className="flex items-center justify-between gap-2">
+            <div className="flex items-center gap-2">
+              <Scissors size={16} className="text-amber-300" />
+              <h3 className="text-sm font-bold text-white">Clips pendientes de video ({suggestedClips.length})</h3>
+            </div>
+            <Link to={`/estudio?tab=clips&p=${politicianId}`} className="text-[11px] font-semibold text-brand-300 hover:underline">
+              + Cargar clip
+            </Link>
           </div>
           <p className="mt-0.5 text-[11px] text-white/45">Detectados por NotebookLM; falta cargar su URL de video en el Estudio.</p>
           <ul className="mt-3 space-y-2">

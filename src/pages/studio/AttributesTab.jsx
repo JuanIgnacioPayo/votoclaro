@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { Loader2, Plus, Sparkles, Trash2 } from 'lucide-react';
-import { DEMO_ATTRIBUTES } from '../../lib/demoData';
+import { DEFAULT_ATTRIBUTES } from '../../../shared/analysisSchema';
 import AttributeChip from '../../components/AttributeChip';
 import { Field, Flash, SectionTitle, useFlash } from './ui';
 
@@ -30,8 +30,8 @@ export default function AttributesTab({ data, actions }) {
   const seedCatalog = async () => {
     setBusy(true);
     try {
-      await Promise.all(DEMO_ATTRIBUTES.map((a) => saveAttribute(a)));
-      show('Catálogo sugerido creado');
+      await Promise.all(DEFAULT_ATTRIBUTES.map((a) => saveAttribute(a)));
+      show('6 categorías base creadas');
     } catch (err) {
       show(err?.message, 'error');
     } finally {
@@ -97,7 +97,7 @@ export default function AttributesTab({ data, actions }) {
         action={
           !attributes.length && (
             <button type="button" onClick={seedCatalog} disabled={busy} className="btn-ghost px-3 py-1.5 text-xs">
-              <Sparkles size={14} /> Crear catálogo sugerido
+              <Sparkles size={14} /> Crear 6 categorías base
             </button>
           )
         }
@@ -116,7 +116,7 @@ export default function AttributesTab({ data, actions }) {
             </button>
           </li>
         ))}
-        {!attributes.length && <li className="text-sm text-white/45">Todavía no hay atributos en Firestore.</li>}
+        {!attributes.length && <li className="text-sm text-white/45">Todavía no hay atributos creados.</li>}
       </ul>
       <Flash flash={flash} />
     </div>

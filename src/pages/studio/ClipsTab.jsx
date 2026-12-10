@@ -1,5 +1,5 @@
-import { useState } from 'react';
-import { CheckCircle2, Film, ListPlus, Loader2, Pencil, Trash2 } from 'lucide-react';
+import { useEffect, useState } from 'react';
+import { BookOpen, CheckCircle2, Film, ListPlus, Loader2, Pencil, Plus, Trash2 } from 'lucide-react';
 import { detectVideo, isSafeHttpUrl } from '../../lib/video';
 import { PLATFORMS, formatDateEs } from '../../../shared/publishMeta';
 import { CLIP_ANGLES, STANDARD_AXES } from '../../../shared/analysisSchema';
@@ -21,14 +21,26 @@ const EMPTY = {
   sourceUrl: '',
 };
 
-export default function ClipsTab({ data, actions }) {
+export default function ClipsTab({ data, actions, initialPoliticianId = '', initialAxisId = '', onSwitchTab }) {
   const { politicians, attributes, statements } = data;
   const { saveStatement, deleteStatement, enqueueStatement } = actions;
-  const [form, setForm] = useState(EMPTY);
+  const [form, setForm] = useState({
+    ...EMPTY,
+    politicianId: initialPoliticianId || '',
+    axisId: initialAxisId || '',
+  });
   const [enqueue, setEnqueue] = useState(true);
   const [platforms, setPlatforms] = useState(['youtube']);
   const [busy, setBusy] = useState(false);
   const [flash, show] = useFlash();
+
+  useEffect(() => {
+    setForm((f) => ({
+      ...f,
+      ...(initialPoliticianId ? { politicianId: initialPoliticianId } : {}),
+      ...(initialAxisId ? { axisId: initialAxisId } : {}),
+    }));
+  }, [initialPoliticianId, initialAxisId]);
 
   const set = (k) => (e) => setForm((f) => ({ ...f, [k]: e?.target ? e.target.value : e }));
   const video = detectVideo(form.videoUrl);
@@ -89,9 +101,19 @@ export default function ClipsTab({ data, actions }) {
 
   if (!politicians.length) {
     return (
-      <div className="card p-5 text-sm text-white/60">
-        Primero creá al menos un perfil en la pestaña <b className="text-white">Perfiles</b> y algunos atributos en{' '}
-        <b className="text-white">Atributos</b>.
+      <div className="card space-y-3 border-dashed p-5 text-center">
+        <p className="text-sm font-bold text-white">Primero necesitás al menos un perfil</p>
+        <p className="text-xs text-white/55">
+          Creá el perfil del candidato manualmente o importalo directo desde NotebookLM.
+        </p>
+        <div className="flex flex-col gap-2">
+          <button type="button" onClick={() => onSwitchTab?.('notebooklm')} className="btn-primary w-full text-xs">
+            <BookOpen size={14} /> Importar desde NotebookLM
+          </button>
+          <button type="button" onClick={() => onSwitchTab?.('perfiles')} className="btn-ghost w-full text-xs">
+            <Plus size={14} /> Crear primer perfil
+          </button>
+        </div>
       </div>
     );
   }
@@ -175,8 +197,17 @@ export default function ClipsTab({ data, actions }) {
             options={attrOptions}
             value={form.attributeIds}
             onChange={set('attributeIds')}
-            emptyText="Creá atributos en la pestaña Atributos."
+            emptyText="No hay atributos creados todavía."
           />
+          {!attrOptions.length && (
+            <button
+              type="button"
+              onClick={() => onSwitchTab?.('atributos')}
+              className="btn-ghost mt-2 px-3 py-1.5 text-xs"
+            >
+              <Plus size={13} /> Crear atributos ahora
+            </button>
+          )}
         </Field>
 
         {!form.id && (
