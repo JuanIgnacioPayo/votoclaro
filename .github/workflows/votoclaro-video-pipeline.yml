@@ -65,15 +65,21 @@ jobs:
           YOUTUBE_DAILY_LIMIT: ${{ vars.YOUTUBE_DAILY_LIMIT || '5' }}
           SAFETY_MARGIN: ${{ vars.SAFETY_MARGIN || '0.85' }}
           PUBLIC_SITE_URL: ${{ vars.PUBLIC_SITE_URL || 'https://votoclaro-app.web.app/' }}
+          INPUT_DRY_RUN: ${{ inputs.dry_run }}
+          INPUT_MAX_VIDEOS: ${{ inputs.max_videos }}
         run: |
-          ARGS=""
-          if [ "${{ inputs.dry_run }}" = "true" ]; then
-            ARGS="$ARGS --dry-run"
+          ARGS=()
+          if [ "${INPUT_DRY_RUN:-false}" = "true" ]; then
+            ARGS+=(--dry-run)
           fi
-          if [ -n "${{ inputs.max_videos }}" ]; then
-            ARGS="$ARGS --max-videos ${{ inputs.max_videos }}"
+          if [ -n "${INPUT_MAX_VIDEOS:-}" ]; then
+            if [[ ! "$INPUT_MAX_VIDEOS" =~ ^[0-9]+$ ]]; then
+              echo "::error::max_videos debe ser un número entero positivo."
+              exit 1
+            fi
+            ARGS+=(--max-videos "$INPUT_MAX_VIDEOS")
           fi
-          python -m automation.main $ARGS
+          python -m automation.main "${ARGS[@]}"
 
       - name: Subir video .mp4 como Artifact (solo en dry-run)
         if: ${{ inputs.dry_run == true }}

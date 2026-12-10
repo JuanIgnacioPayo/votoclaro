@@ -1,10 +1,12 @@
 import { useEffect, useRef, useState } from 'react';
 import { Play } from 'lucide-react';
-import { detectVideo, youTubeEmbedUrl, youTubeThumb } from '../lib/video';
+import { detectVideo, isSafeHttpUrl, youTubeEmbedUrl, youTubeThumb } from '../lib/video';
+
+const YOUTUBE_EMBED_ORIGIN = 'https://www.youtube-nocookie.com';
 
 function ytCommand(iframe, func, args = []) {
   try {
-    iframe?.contentWindow?.postMessage(JSON.stringify({ event: 'command', func, args }), '*');
+    iframe?.contentWindow?.postMessage(JSON.stringify({ event: 'command', func, args }), YOUTUBE_EMBED_ORIGIN);
   } catch {
     /* webviews restrictivos: ignorar */
   }
@@ -120,8 +122,8 @@ export default function VideoPlayer({ statement, active, near = true, muted }) {
         <div className="absolute inset-0 grid place-items-center p-8 text-center text-sm text-white/60">
           No se pudo cargar el video.
           <br />
-          {statement?.videoUrl && (
-            <a href={statement.videoUrl} target="_blank" rel="noreferrer" className="mt-2 underline">
+          {isSafeHttpUrl(statement?.videoUrl) && (
+            <a href={statement.videoUrl} target="_blank" rel="noreferrer noopener" className="mt-2 underline">
               Abrir fuente original
             </a>
           )}

@@ -114,7 +114,8 @@ class QueueManager:
         if not snap.exists:
             return None
         data = snap.to_dict() or {}
-        data["analisis_id"] = data.get("analisis_id") or snap.id
+        # Siempre usar el ID autoritativo del documento (evita manipulación del campo interno)
+        data["analisis_id"] = snap.id
         return data
 
     def ensure_jobs_for_analyses(

@@ -14,9 +14,19 @@ service cloud.firestore {
       return signedIn() && exists(/databases/$(database)/documents/admins/$(request.auth.uid));
     }
 
+    function validHttpUrl(u) {
+      return u is string && u.size() > 8 && u.size() <= 500 && u.matches('^https?://.+');
+    }
+
+    function optionalHttpUrl(d, field) {
+      return !(field in d) || d[field] == '' || validHttpUrl(d[field]);
+    }
+
     function validPolitician() {
       let d = request.resource.data;
       return d.name is string && d.name.size() > 1 && d.name.size() <= 120
+        && (!('bio' in d) || (d.bio is string && d.bio.size() <= 1000))
+        && optionalHttpUrl(d, 'photoUrl')
         && (!('attributeIds' in d) || d.attributeIds is list)
         && (!('analysis' in d) || d.analysis is map);
     }
@@ -28,17 +38,19 @@ service cloud.firestore {
 
     function validStatement() {
       let d = request.resource.data;
-      return d.politicianId is string
+      return d.politicianId is string && d.politicianId.size() <= 120
         && d.quote is string && d.quote.size() > 0 && d.quote.size() <= 1000
-        && d.videoUrl is string && d.videoUrl.size() > 8
+        && validHttpUrl(d.videoUrl)
+        && optionalHttpUrl(d, 'sourceUrl')
         && d.attributeIds is list;
     }
 
     function validQueueItem() {
       let d = request.resource.data;
-      return d.statementId is string
+      return d.statementId is string && d.statementId.size() <= 120
         && d.status in ['Pendiente', 'Programado', 'Publicado', 'Error']
-        && d.title is string && d.title.size() <= 100;
+        && d.title is string && d.title.size() <= 100
+        && optionalHttpUrl(d, 'videoUrl');
     }
 
     match /politicians/{id} {

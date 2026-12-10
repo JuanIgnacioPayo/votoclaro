@@ -16,7 +16,9 @@
  */
 
 import crypto from 'node:crypto';
+import dns from 'node:dns/promises';
 import fs from 'node:fs';
+import net from 'node:net';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { generatePublishMeta } from '../shared/publishMeta.js';
@@ -237,19 +239,65 @@ async function getYouTubeAccessToken() {
   return data.access_token;
 }
 
-async function downloadMp4(url) {
+function isPrivateOrReservedIp(ip) {
+  const clean = ip.startsWith('::ffff:') ? ip.slice(7) : ip;
+  const kind = net.isIP(clean);
+  if (kind === 4) {
+    const [a, b] = clean.split('.').map(Number);
+    if (a === 0 || a === 10 || a === 127) return true;
+    if (a === 169 && b === 254) return true; // link-local / cloud metadata
+    if (a === 172 && b >= 16 && b <= 31) return true;
+    if (a === 192 && b === 168) return true;
+    if (a === 100 && b >= 64 && b <= 127) return true; // CGNAT
+    return false;
+  }
+  if (kind === 6) {
+    const low = clean.toLowerCase();
+    return low === '::' || low === '::1' || low.startsWith('fe80:') || low.startsWith('fc') || low.startsWith('fd');
+  }
+  return true;
+}
+
+async function assertPublicHttpUrl(rawUrl) {
   let parsed;
   try {
-    parsed = new URL(url);
+    parsed = new URL(rawUrl);
   } catch {
     throw new Error('URL de video inválida.');
   }
   if (parsed.protocol !== 'https:' && parsed.protocol !== 'http:') {
     throw new Error('Sólo se permiten URLs HTTP/HTTPS para descargar el MP4.');
   }
+  const host = parsed.hostname.toLowerCase();
+  if (host === 'localhost' || host.endsWith('.local') || host.endsWith('.internal')) {
+    throw new Error(`Host bloqueado por política SSRF: ${host}`);
+  }
+  if (net.isIP(host)) {
+    if (isPrivateOrReservedIp(host)) throw new Error(`IP privada/reservada bloqueada por política SSRF: ${host}`);
+    return parsed;
+  }
+  const records = await dns.lookup(host, { all: true });
+  if (!records.length || records.some((r) => isPrivateOrReservedIp(r.address))) {
+    throw new Error(`El host ${host} resuelve a una IP privada o reservada (bloqueado por SSRF).`);
+  }
+  return parsed;
+}
 
-  const res = await fetch(url);
-  if (!res.ok) throw new Error(`No se pudo descargar el video (${res.status}).`);
+async function downloadMp4(url) {
+  let currentUrl = url;
+  let res = null;
+  for (let hop = 0; hop <= 3; hop += 1) {
+    await assertPublicHttpUrl(currentUrl);
+    res = await fetch(currentUrl, { redirect: 'manual', signal: AbortSignal.timeout(60_000) });
+    if (res.status >= 300 && res.status < 400) {
+      const loc = res.headers.get('location');
+      if (!loc) throw new Error('Redirección sin destino.');
+      currentUrl = new URL(loc, currentUrl).toString();
+      continue;
+    }
+    break;
+  }
+  if (!res || !res.ok) throw new Error(`No se pudo descargar el video (${res?.status ?? 'sin respuesta'}).`);
   const contentType = res.headers.get('content-type') || 'video/mp4';
   const len = Number(res.headers.get('content-length') || 0);
   if (len > MAX_VIDEO_BYTES) throw new Error(`El archivo supera el límite de 256 MB (${Math.round(len / 1e6)} MB).`);

@@ -14,10 +14,14 @@ import re
 import unicodedata
 from datetime import datetime, timedelta, timezone
 from typing import Any, Callable, Iterable
+from urllib.request import Request, urlopen
 
 from automation.firestore_client import get_manual_boost, get_politician_aliases, list_politicians
 
 logger = logging.getLogger(__name__)
+
+RSS_FETCH_TIMEOUT_SEC = 15
+RSS_MAX_BYTES = 2 * 1024 * 1024  # 2 MB máximo por feed RSS
 
 DEFAULT_RSS_FEEDS: list[tuple[str, str]] = [
     (
@@ -54,6 +58,16 @@ def _entry_published_utc(entry: Any) -> datetime | None:
         return None
 
 
+def _default_fetch_and_parse(url: str) -> Any:
+    """Descarga el RSS con timeout explícito (15s) y límite de tamaño antes de parsear."""
+    import feedparser
+
+    req = Request(url, headers={"User-Agent": RSS_USER_AGENT})
+    with urlopen(req, timeout=RSS_FETCH_TIMEOUT_SEC) as resp:
+        raw_bytes = resp.read(RSS_MAX_BYTES)
+    return feedparser.parse(raw_bytes)
+
+
 def fetch_recent_articles(
     feeds: Iterable[tuple[str, str]] = DEFAULT_RSS_FEEDS,
     max_age_hours: int = 48,
@@ -61,10 +75,7 @@ def fetch_recent_articles(
     feed_parser_fn: Callable[..., Any] | None = None,
 ) -> list[dict[str, str]]:
     """Descarga y filtra artículos recientes de feeds RSS argentinos sin gastar tokens."""
-    if feed_parser_fn is None:
-        import feedparser
-
-        feed_parser_fn = feedparser.parse
+    parser_fn = feed_parser_fn or _default_fetch_and_parse
 
     now = now_utc or datetime.now(timezone.utc)
     cutoff = now - timedelta(hours=max(1, int(max_age_hours)))
@@ -73,14 +84,7 @@ def fetch_recent_articles(
 
     for source_name, url in feeds:
         try:
-            parsed = feed_parser_fn(url, request_headers={"User-Agent": RSS_USER_AGENT})
-        except TypeError:
-            # Permite mocks simples que sólo aceptan `(url,)`
-            try:
-                parsed = feed_parser_fn(url)
-            except Exception as exc:
-                logger.warning("RSS falló (%s): %s", source_name, exc)
-                continue
+            parsed = parser_fn(url)
         except Exception as exc:
             logger.warning("RSS falló (%s): %s", source_name, exc)
             continue

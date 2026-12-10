@@ -18,7 +18,7 @@ from typing import Any, Callable
 from urllib.parse import urlparse
 
 from automation.config import PipelineConfig
-from automation.firestore_client import AnalysisUnit, init_firestore
+from automation.firestore_client import AnalysisUnit, _safe_doc_id, init_firestore
 from automation.queue_manager import QueueManager
 from automation.quota_manager import QuotaManager
 from automation.radar_coyuntura import update_coyuntura_scores
@@ -43,14 +43,28 @@ class RunSummary:
     lock_released: bool = False
 
 
-def _cleanup_job_files(job_dir: Path, keep_mp4: Path | None = None) -> None:
-    """Limpia archivos temporales locales tras publicar (o preserva el .mp4 en dry-run)."""
-    if not job_dir.exists():
+def _resolve_safe_job_dir(output_dir: Path, analisis_id: str) -> tuple[Path, str]:
+    """Construye un subdirectorio seguro dentro de `output_dir` bloqueando path traversal."""
+    base_dir = output_dir.resolve()
+    safe_name = _safe_doc_id(analisis_id)
+    job_dir = (base_dir / safe_name).resolve()
+    if job_dir == base_dir or not job_dir.is_relative_to(base_dir):
+        raise ValueError(f"Ruta de trabajo insegura para analisis_id='{analisis_id}'.")
+    return job_dir, safe_name
+
+
+def _cleanup_job_files(job_dir: Path, output_dir: Path, keep_mp4: Path | None = None) -> None:
+    """Limpia archivos temporales locales tras publicar (verificando confinamiento en `output_dir`)."""
+    base_dir = output_dir.resolve()
+    resolved_job = job_dir.resolve()
+    if resolved_job == base_dir or not resolved_job.is_relative_to(base_dir):
+        raise ValueError(f"Se bloqueó limpieza fuera del directorio permitido: {resolved_job}")
+    if not resolved_job.exists():
         return
     if keep_mp4 is None:
-        shutil.rmtree(job_dir, ignore_errors=True)
+        shutil.rmtree(resolved_job, ignore_errors=True)
         return
-    for item in job_dir.iterdir():
+    for item in resolved_job.iterdir():
         if item.resolve() == keep_mp4.resolve():
             continue
         if item.is_dir():
@@ -146,10 +160,10 @@ def run_pipeline(
             logger.info("Pausando %s (video_renderizado): cupo diario de YouTube agotado.", analisis_id)
             break
 
-        job_dir = config.output_dir / analisis_id
-        audio_path = job_dir / f"{analisis_id}.mp3"
-        ass_path = job_dir / f"{analisis_id}.ass"
-        mp4_path = job_dir / f"{analisis_id}.mp4"
+        job_dir, safe_name = _resolve_safe_job_dir(config.output_dir, analisis_id)
+        audio_path = job_dir / f"{safe_name}.mp3"
+        ass_path = job_dir / f"{safe_name}.ass"
+        mp4_path = job_dir / f"{safe_name}.mp4"
         duration_hint = 60.0
 
         try:
@@ -232,7 +246,7 @@ def run_pipeline(
             # ─── Modo --dry-run: frena antes de YouTube y conserva el .mp4 para previsualizar ───
             if dry_run:
                 logger.info("[DRY-RUN] Video 9:16 listo en %s (se omite subida a YouTube).", mp4_path)
-                _cleanup_job_files(job_dir, keep_mp4=mp4_path)
+                _cleanup_job_files(job_dir, config.output_dir, keep_mp4=mp4_path)
                 continue
 
             # ─── Paso 4: video_renderizado → publicado (YouTube Data API v3) ───
@@ -266,7 +280,7 @@ def run_pipeline(
             summary.published_jobs += 1
 
             if not keep_artifacts:
-                _cleanup_job_files(job_dir, keep_mp4=None)
+                _cleanup_job_files(job_dir, config.output_dir, keep_mp4=None)
 
         except Exception as exc:
             summary.failed_jobs += 1
