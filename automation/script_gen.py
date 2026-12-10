@@ -1,0 +1,239 @@
+"""Generación de guion y metadatos para YouTube Shorts usando Gemini (google-genai) + Pydantic.
+
+Reglas clave:
+- Una sola llamada a `gemini-2.5-flash` (configurable vía GEMINI_MODEL) con Structured Outputs.
+- Pre-vuelo obligatorio con `models.count_tokens` + buffer de 1200 tokens y freno al 85%.
+- Post-vuelo obligatorio registrando `response.usage_metadata.total_token_count`.
+- Tono estrictamente neutral, verificable y en español rioplatense periodístico (~130–165 palabras).
+"""
+
+from __future__ import annotations
+
+import json
+import logging
+from typing import Any
+
+from pydantic import BaseModel, Field
+
+from automation.config import PipelineConfig
+from automation.firestore_client import AnalysisUnit
+from automation.quota_manager import QuotaManager
+
+logger = logging.getLogger(__name__)
+
+
+class QuotaExhaustedError(RuntimeError):
+    """Se dispara cuando el cupo diario/semanal o RPD de Gemini impide realizar la llamada."""
+
+    def __init__(self, reason: str, details: str = "") -> None:
+        self.reason = reason
+        super().__init__(details or f"Cupo de Gemini agotado: {reason}")
+
+
+class CitaVerificable(BaseModel):
+    texto: str = Field(..., description="Cita textual o dato verificable breve para placa en pantalla (máx. 150 caracteres)")
+    fuente: str = Field(..., description="Nombre del medio/discurso y fecha verificable")
+
+
+class GuionShort(BaseModel):
+    guion_locucion: str = Field(
+        ...,
+        description="Guion listo para locutar en español rioplatense neutro, objetivo y riguroso, entre 130 y 165 palabras (~55–70s).",
+    )
+    citas_verificables: list[CitaVerificable] = Field(
+        ...,
+        min_length=2,
+        max_length=4,
+        description="Lista de 2 a 4 citas textuales o datos clave verificables con su fuente.",
+    )
+    titulo_yt: str = Field(
+        ...,
+        max_length=90,
+        description="Título claro, informativo y neutral de máximo 90 caracteres que incluya #Shorts.",
+    )
+    descripcion_yt: str = Field(
+        ...,
+        description="Descripción neutral con resumen verificable, fuentes y enlace a https://votoclaro-app.web.app/.",
+    )
+    tags: list[str] = Field(
+        ...,
+        min_length=3,
+        max_length=15,
+        description="Etiquetas relevantes para YouTube (sin #).",
+    )
+
+
+def build_script_prompt(unit: AnalysisUnit, public_site_url: str) -> str:
+    """Construye el prompt estructurado usando únicamente los datos verificables del análisis."""
+    site = public_site_url.rstrip("/")
+    profile_url = f"{site}/perfiles/{unit.personaje_id}"
+    payload_json = json.dumps(unit.payload, ensure_ascii=False, indent=2)
+
+    return f"""Sos redactor periodístico de VotoClaro, un medio cívico neutral de verificación política de Argentina.
+Tu tarea es redactar el guion de un YouTube Short vertical (9:16) basado EXCLUSIVAMENTE en el siguiente análisis verificable proveniente de NotebookLM.
+
+REGLAS EDITORIALES ESTRICTAS:
+1. NO inventes ninguna cita, fecha, fuente, cargo ni dato que no esté presente en el JSON de entrada.
+2. Mantené tono neutral, sobrio, periodístico y sin sesgo partidario. Usá español rioplatense neutro (argentino periodístico claro).
+3. `guion_locucion`:
+   - Extensión objetivo: entre 130 y 165 palabras (aproximadamente 55 a 70 segundos de locución fluida).
+   - Escribilo listo para ser leído en voz alta por TTS: sin marcas escénicas, sin corchetes, sin asteriscos, sin emojis y sin URLs habladas.
+   - Empezá con un gancho informativo claro mencionando al personaje y el tema, desarrollá las declaraciones/datos con fecha y fuente, y cerrá invitando a consultar las fuentes completas en VotoClaro.
+4. `citas_verificables`:
+   - Entre 2 y 4 placas cortas (máx. 150 caracteres por `texto`) con `fuente` concreta (medio/evento y fecha si consta en el JSON).
+5. `titulo_yt`:
+   - Máximo 90 caracteres en total, SIEMPRE incluyendo `#Shorts` al final.
+6. `descripcion_yt`:
+   - Resumen objetivo, mención a las fuentes y enlace directo a {profile_url} y {site}/ junto con `#Shorts #VotoClaro`.
+
+CONTEXTO DEL ANÁLISIS:
+- Personaje: {unit.personaje_nombre} ({unit.personaje_cargo or 'Figura política'}{f' · {unit.personaje_partido}' if unit.personaje_partido else ''})
+- Tipo de pieza: {unit.kind}
+- Enfoque: {unit.titulo_contexto}
+
+DATOS VERIFICABLES (JSON):
+{payload_json}
+"""
+
+
+def _normalize_script_output(script: GuionShort, unit: AnalysisUnit, public_site_url: str) -> dict[str, Any]:
+    """Garantiza invariantes de YouTube Shorts (largo título, #Shorts y URL de VotoClaro)."""
+    data = script.model_dump()
+    site = public_site_url.rstrip("/")
+    profile_url = f"{site}/perfiles/{unit.personaje_id}"
+
+    # Título <= 90 caracteres e incluye #Shorts
+    titulo = " ".join(str(data.get("titulo_yt") or "").split()).strip()
+    if "#shorts" not in titulo.lower():
+        room = 90 - len(" #Shorts")
+        titulo = f"{titulo[:room].rstrip()} #Shorts"
+    elif len(titulo) > 90:
+        sin_tag = titulo.replace("#Shorts", "").replace("#shorts", "").strip()
+        titulo = f"{sin_tag[: 90 - len(' #Shorts')].rstrip()} #Shorts"
+    data["titulo_yt"] = titulo
+
+    # Descripción incluye link a VotoClaro y #Shorts
+    desc = str(data.get("descripcion_yt") or "").strip()
+    if site not in desc:
+        desc = f"{desc}\n\nPerfil verificable y fuentes: {profile_url}\n{site}/"
+    if "#shorts" not in desc.lower():
+        desc = f"{desc}\n\n#Shorts #VotoClaro"
+    data["descripcion_yt"] = desc
+
+    # Limpia marcas markdown residuales del guion de locución
+    locucion = str(data.get("guion_locucion") or "").replace("**", "").replace("*", "").strip()
+    data["guion_locucion"] = " ".join(locucion.split())
+
+    # Tags sin '#' duplicados
+    raw_tags = data.get("tags") or []
+    clean_tags = [str(t).lstrip("#").strip() for t in raw_tags if str(t).strip()]
+    for base_tag in ("VotoClaro", "Shorts", unit.personaje_nombre, "Política Argentina"):
+        if base_tag and base_tag not in clean_tags:
+            clean_tags.append(base_tag)
+    data["tags"] = clean_tags[:15]
+
+    return data
+
+
+class ScriptGenerator:
+    """Genera guiones estructurados respetando el pre-vuelo y post-vuelo de cupo."""
+
+    def __init__(
+        self,
+        config: PipelineConfig,
+        quota_manager: QuotaManager,
+        genai_client: Any | None = None,
+    ) -> None:
+        self.config = config
+        self.quota_manager = quota_manager
+        self._client = genai_client
+
+    def _get_client(self) -> Any:
+        if self._client is not None:
+            return self._client
+        if not self.config.gemini_api_key:
+            raise ValueError("Falta GEMINI_API_KEY en el entorno.")
+        from google import genai
+
+        self._client = genai.Client(api_key=self.config.gemini_api_key)
+        return self._client
+
+    def _count_tokens(self, prompt_text: str) -> int:
+        client = self._get_client()
+        res = client.models.count_tokens(model=self.config.gemini_model, contents=prompt_text)
+        total = getattr(res, "total_tokens", None)
+        if total is None and isinstance(res, dict):
+            total = res.get("total_tokens", 0)
+        return int(total or 0)
+
+    def generate(self, unit: AnalysisUnit) -> dict[str, Any]:
+        """Ejecuta pre-vuelo, llama a Gemini una sola vez y registra el consumo real."""
+        prompt = build_script_prompt(unit, self.config.public_site_url)
+
+        check = self.quota_manager.can_consume_gemini(prompt, self._count_tokens)
+        if not check.allowed:
+            logger.warning(
+                "Pre-vuelo Gemini bloqueado (%s): usados=%d, estimado=%d, tope_efectivo=%d, rpd=%d/%d",
+                check.reason,
+                check.tokens_used_today,
+                check.estimated_tokens,
+                check.daily_effective_limit,
+                check.requests_used_today,
+                check.daily_rpd_limit,
+            )
+            raise QuotaExhaustedError(
+                check.reason,
+                f"Cupo Gemini detenido preventivamente ({check.reason}): "
+                f"{check.tokens_used_today}+{check.estimated_tokens} > {check.daily_effective_limit}",
+            )
+
+        logger.info(
+            "Pre-vuelo Gemini OK (%s): estimado=%d tokens (hoy=%d/%d).",
+            unit.analisis_id,
+            check.estimated_tokens,
+            check.tokens_used_today,
+            check.daily_effective_limit,
+        )
+
+        client = self._get_client()
+        try:
+            from google.genai import types
+
+            gen_config: Any = types.GenerateContentConfig(
+                response_mime_type="application/json",
+                response_schema=GuionShort,
+                temperature=0.3,
+            )
+        except ImportError:
+            # Permite ejecución con mocks sin el paquete instalado
+            gen_config = {
+                "response_mime_type": "application/json",
+                "response_schema": GuionShort,
+                "temperature": 0.3,
+            }
+
+        response = client.models.generate_content(
+            model=self.config.gemini_model,
+            contents=prompt,
+            config=gen_config,
+        )
+
+        # Post-vuelo: leer consumo real de tokens
+        usage = getattr(response, "usage_metadata", None)
+        total_tokens = getattr(usage, "total_token_count", None)
+        if total_tokens is None and isinstance(usage, dict):
+            total_tokens = usage.get("total_token_count")
+        if total_tokens is None:
+            total_tokens = check.estimated_tokens
+        self.quota_manager.record_gemini_usage(int(total_tokens))
+
+        parsed = getattr(response, "parsed", None)
+        if isinstance(parsed, GuionShort):
+            guion = parsed
+        elif isinstance(parsed, dict):
+            guion = GuionShort.model_validate(parsed)
+        else:
+            raw_text = str(getattr(response, "text", "") or "").strip()
+            guion = GuionShort.model_validate_json(raw_text)
+
+        return _normalize_script_output(guion, unit, self.config.public_site_url)

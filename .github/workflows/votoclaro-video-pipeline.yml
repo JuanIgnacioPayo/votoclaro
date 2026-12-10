@@ -1,0 +1,85 @@
+name: VotoClaro — Pipeline Audio + Video (9:16)
+
+on:
+  schedule:
+    # 2 veces por día: 09:00 UTC (06:00 ART, tras el reset 05:00 ART de AI Studio) y 21:00 UTC (18:00 ART)
+    - cron: '0 9,21 * * *'
+  workflow_dispatch:
+    inputs:
+      dry_run:
+        description: 'Modo dry-run (genera .mp4 9:16 como Artifact sin subir a YouTube)'
+        required: false
+        default: false
+        type: boolean
+      max_videos:
+        description: 'Límite opcional de videos en esta corrida (vacío = automático según cupo)'
+        required: false
+        default: ''
+        type: string
+
+permissions:
+  contents: read
+
+concurrency:
+  group: votoclaro-video-pipeline
+  cancel-in-progress: false
+
+jobs:
+  video-pipeline:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+
+    steps:
+      - name: Checkout repositorio
+        uses: actions/checkout@v4
+
+      - name: Configurar Python 3.12
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+          cache: 'pip'
+          cache-dependency-path: 'automation/requirements.txt'
+
+      - name: Instalar FFmpeg y tipografías DejaVu
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq ffmpeg fonts-dejavu-core
+
+      - name: Instalar dependencias Python
+        run: python -m pip install --upgrade pip && pip install -r automation/requirements.txt
+
+      - name: Ejecutar pipeline VotoClaro 9:16
+        env:
+          FIREBASE_SERVICE_ACCOUNT: ${{ secrets.FIREBASE_SERVICE_ACCOUNT }}
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          GEMINI_MODEL: ${{ vars.GEMINI_MODEL || 'gemini-2.5-flash' }}
+          TTS_VOICE: ${{ vars.TTS_VOICE || 'es-AR-TomasNeural' }}
+          YOUTUBE_CLIENT_ID: ${{ secrets.YOUTUBE_CLIENT_ID }}
+          YOUTUBE_CLIENT_SECRET: ${{ secrets.YOUTUBE_CLIENT_SECRET }}
+          YOUTUBE_REFRESH_TOKEN: ${{ secrets.YOUTUBE_REFRESH_TOKEN }}
+          YOUTUBE_PRIVACY_STATUS: ${{ secrets.YOUTUBE_PRIVACY_STATUS || 'private' }}
+          YOUTUBE_CATEGORY_ID: ${{ vars.YOUTUBE_CATEGORY_ID || '25' }}
+          DAILY_TOKEN_LIMIT: ${{ vars.DAILY_TOKEN_LIMIT || '250000' }}
+          WEEKLY_TOKEN_LIMIT: ${{ vars.WEEKLY_TOKEN_LIMIT || '1400000' }}
+          DAILY_RPD_LIMIT: ${{ vars.DAILY_RPD_LIMIT || '20' }}
+          YOUTUBE_DAILY_LIMIT: ${{ vars.YOUTUBE_DAILY_LIMIT || '5' }}
+          SAFETY_MARGIN: ${{ vars.SAFETY_MARGIN || '0.85' }}
+          PUBLIC_SITE_URL: ${{ vars.PUBLIC_SITE_URL || 'https://votoclaro-app.web.app/' }}
+        run: |
+          ARGS=""
+          if [ "${{ inputs.dry_run }}" = "true" ]; then
+            ARGS="$ARGS --dry-run"
+          fi
+          if [ -n "${{ inputs.max_videos }}" ]; then
+            ARGS="$ARGS --max-videos ${{ inputs.max_videos }}"
+          fi
+          python -m automation.main $ARGS
+
+      - name: Subir video .mp4 como Artifact (solo en dry-run)
+        if: ${{ inputs.dry_run == true }}
+        uses: actions/upload-artifact@v4
+        with:
+          name: votoclaro-short-preview-${{ github.run_number }}
+          path: automation/output/**/*.mp4
+          if-no-files-found: warn
+          retention-days: 7
