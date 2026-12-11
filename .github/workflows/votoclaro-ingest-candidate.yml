@@ -1,0 +1,122 @@
+name: VotoClaro — Ingesta Automática de Candidato (YouTube + Gemini)
+
+on:
+  workflow_dispatch:
+    inputs:
+      candidate_name:
+        description: 'Nombre completo del personaje político (ej.: Javier Milei)'
+        required: true
+        type: string
+      party:
+        description: 'Partido o alianza (opcional)'
+        required: false
+        default: ''
+        type: string
+      role:
+        description: 'Cargo actual o candidatura (opcional)'
+        required: false
+        default: ''
+        type: string
+      district:
+        description: 'Distrito (default: Argentina)'
+        required: false
+        default: 'Argentina'
+        type: string
+      aliases:
+        description: 'Aliases para el radar RSS separados por coma (opcional)'
+        required: false
+        default: ''
+        type: string
+      youtube_urls:
+        description: 'URLs de YouTube separadas por coma o espacio (vacío = búsqueda automática)'
+        required: false
+        default: ''
+        type: string
+      notebook_url:
+        description: 'URL pública opcional del cuaderno NotebookLM'
+        required: false
+        default: ''
+        type: string
+      max_sources:
+        description: 'Cantidad máxima de videos con transcripción a analizar (1 a 8)'
+        required: false
+        default: '5'
+        type: string
+      dry_run:
+        description: 'Solo generar JSON como Artifact sin escribir en Firestore'
+        required: false
+        default: true
+        type: boolean
+
+permissions:
+  contents: read
+
+concurrency:
+  group: votoclaro-candidate-ingest
+  cancel-in-progress: false
+
+jobs:
+  ingest:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+
+    steps:
+      - name: Checkout repositorio
+        uses: actions/checkout@v4
+
+      - name: Configurar Python 3.12
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+          cache: 'pip'
+          cache-dependency-path: 'automation/requirements.txt'
+
+      - name: Instalar dependencias Python
+        run: python -m pip install --upgrade pip && pip install -r automation/requirements.txt
+
+      - name: Ingestar análisis verificable del candidato
+        env:
+          FIREBASE_SERVICE_ACCOUNT: ${{ secrets.FIREBASE_SERVICE_ACCOUNT }}
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          GEMINI_MODEL: ${{ vars.GEMINI_MODEL || 'gemini-3.5-flash-lite' }}
+          DAILY_TOKEN_LIMIT: ${{ vars.DAILY_TOKEN_LIMIT || '250000' }}
+          WEEKLY_TOKEN_LIMIT: ${{ vars.WEEKLY_TOKEN_LIMIT || '1400000' }}
+          DAILY_RPD_LIMIT: ${{ vars.DAILY_RPD_LIMIT || '20' }}
+          SAFETY_MARGIN: ${{ vars.SAFETY_MARGIN || '0.85' }}
+          INPUT_NAME: ${{ inputs.candidate_name }}
+          INPUT_PARTY: ${{ inputs.party }}
+          INPUT_ROLE: ${{ inputs.role }}
+          INPUT_DISTRICT: ${{ inputs.district }}
+          INPUT_ALIASES: ${{ inputs.aliases }}
+          INPUT_YOUTUBE_URLS: ${{ inputs.youtube_urls }}
+          INPUT_NOTEBOOK_URL: ${{ inputs.notebook_url }}
+          INPUT_MAX_SOURCES: ${{ inputs.max_sources }}
+          INPUT_DRY_RUN: ${{ inputs.dry_run }}
+        run: |
+          if [[ ! "${INPUT_MAX_SOURCES:-5}" =~ ^[1-8]$ ]]; then
+            echo "::error::max_sources debe ser un entero entre 1 y 8."
+            exit 1
+          fi
+          ARGS=(
+            --name "$INPUT_NAME"
+            --party "$INPUT_PARTY"
+            --role "$INPUT_ROLE"
+            --district "${INPUT_DISTRICT:-Argentina}"
+            --aliases "$INPUT_ALIASES"
+            --youtube-urls "$INPUT_YOUTUBE_URLS"
+            --notebook-url "$INPUT_NOTEBOOK_URL"
+            --max-sources "${INPUT_MAX_SOURCES:-5}"
+          )
+          if [ "${INPUT_DRY_RUN:-false}" = "true" ]; then
+            ARGS+=(--dry-run)
+          fi
+          python -m automation.candidate_ingest "${ARGS[@]}"
+
+      - name: Subir JSON de auditoría como Artifact
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: votoclaro-analysis-${{ github.run_number }}
+          path: automation/output/ingest/*.json
+          if-no-files-found: warn
+          retention-days: 14

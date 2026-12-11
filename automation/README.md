@@ -18,6 +18,8 @@ Pipeline en Python 3.11+ de **costo \$0** que toma los análisis políticos term
 | `video_renderer.py` | Placas editoriales VotoClaro con Pillow + render `1080x1920`, 30fps, H.264 (`yuv420p`) + AAC con FFmpeg y subtítulos quemados. |
 | `youtube_uploader.py` | Subida resumable a YouTube Data API v3 con OAuth 2.0 (`privacyStatus` por defecto `"private"`). |
 | `main.py` | Orquestador principal con soporte `--dry-run`, `--max-videos` y limpieza automática de temporales. |
+| `candidate_ingest.py` | Ingesta automática en la nube a costo \$0: descubre videos reales de YouTube (`yt-dlp`, 0 cuota API), baja transcripciones en español con timestamps (`youtube-transcript-api`), analiza con Gemini bajo `QuotaManager` (freno 85%) + anti-alucinación de URLs y guarda en Firestore. |
+| `notebooklm_bridge.py` | Puente local con **NotebookLM real** vía `nlm` CLI / MCP (crea cuaderno, agrega fuentes, ejecuta Prompt Maestro, habilita enlace público y sincroniza a Firestore a 0 tokens Gemini). |
 | `scripts/get_youtube_refresh_token.py` | Asistente OAuth 2.0 local para generar `YOUTUBE_REFRESH_TOKEN` por única vez. |
 
 ### Colecciones en Firestore
@@ -94,4 +96,29 @@ El video vertical **1080×1920** quedará guardado en `automation/output/<analis
 
 ```bash
 python -m unittest discover -s automation/tests -v
+```
+
+---
+
+## Ingesta automática de candidatos (Híbrido — Opción 3)
+
+### A. En la nube (GitHub Actions, 1 clic)
+1. Entrá a **Actions → VotoClaro — Ingesta Automática de Candidato (YouTube + Gemini) → Run workflow**.
+2. Completá `candidate_name` (y opcionalmente `youtube_urls`, `party`, `role`, `aliases`).
+3. Dejá `dry_run = true` la primera vez para revisar el JSON en Artifacts, y luego corrilo con `dry_run = false` para guardarlo directo en Firestore.
+
+Localmente:
+```bash
+python -m automation.candidate_ingest --name "Nombre Apellido" --dry-run
+```
+
+### B. Desde tu PC con NotebookLM real (`nlm` CLI / MCP, 0 tokens de Gemini)
+1. Autenticá `nlm` una sola vez: `nlm login`
+2. Creá cuaderno, cargá fuentes, analizá y sincronizá en 1 comando:
+```bash
+python -m automation.notebooklm_bridge --name "Nombre Apellido" --youtube-urls "https://youtu.be/...,https://youtube.com/watch?v=..." --share-public
+```
+O consultá un cuaderno ya creado:
+```bash
+python -m automation.notebooklm_bridge --name "Nombre Apellido" --notebook-id <NOTEBOOK_ID>
 ```
