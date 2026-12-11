@@ -1,9 +1,10 @@
 name: Publicar cola en YouTube Shorts y redes
 
 on:
-  schedule:
-    # Corre cada hora (gratuito en GitHub Actions) y publica ítems "Programado" vencidos.
-    - cron: '0 * * * *'
+  # Cron horario pausado para no consumir minutos gratis de GitHub Actions mientras la cola manual esté vacía.
+  # Para reactivar cada hora, descomentar las 2 líneas siguientes:
+  # schedule:
+  #   - cron: '0 * * * *'
   workflow_dispatch:
     inputs:
       dry_run:
