@@ -11,6 +11,8 @@ from __future__ import annotations
 import asyncio
 import inspect
 import logging
+import re
+import unicodedata
 from dataclasses import dataclass
 from pathlib import Path
 from typing import Any
@@ -18,7 +20,7 @@ from typing import Any
 logger = logging.getLogger(__name__)
 
 TICKS_PER_SECOND = 10_000_000  # 100-nanosecond ticks usados por edge-tts
-SHORTS_BOTTOM_SAFE_MARGIN_V = 390  # > 320px para evitar la UI inferior de YouTube Shorts
+SHORTS_BOTTOM_SAFE_MARGIN_V = 460  # Zona limpia entre tarjeta (y=1225) y pie (y=1562), bien por encima de 320px UI Shorts
 
 
 @dataclass(frozen=True)
@@ -66,13 +68,44 @@ def escape_ass_text(text: str) -> str:
     )
 
 
+def _norm_token(token: str) -> str:
+    nfd = unicodedata.normalize("NFD", str(token or ""))
+    plain = "".join(ch for ch in nfd if unicodedata.category(ch) != "Mn").lower()
+    return re.sub(r"[^a-z0-9]+", "", plain)
+
+
+def restore_punctuation_to_words(original_text: str, words: list[WordTiming]) -> list[WordTiming]:
+    """Restaura signos de puntuación y mayúsculas del guion original en los eventos WordBoundary de edge-tts."""
+    src_tokens = [t for t in str(original_text or "").split() if t.strip()]
+    if not src_tokens or not words:
+        return words
+
+    src_norms = [_norm_token(t) for t in src_tokens]
+    restored: list[WordTiming] = []
+    cursor = 0
+
+    for w in words:
+        wnorm = _norm_token(w.text)
+        matched_text = w.text.strip()
+        if wnorm:
+            limit = min(len(src_tokens), cursor + 5)
+            for idx in range(cursor, limit):
+                snorm = src_norms[idx]
+                if snorm == wnorm or (len(wnorm) >= 3 and snorm and (snorm.startswith(wnorm) or wnorm.startswith(snorm))):
+                    matched_text = src_tokens[idx]
+                    cursor = idx + 1
+                    break
+        restored.append(WordTiming(text=matched_text, start_sec=w.start_sec, end_sec=w.end_sec))
+    return restored
+
+
 def group_words_into_blocks(
     words: list[WordTiming],
     min_words: int = 3,
     max_words: int = 5,
     max_chars: int = 28,
 ) -> list[CaptionBlock]:
-    """Agrupa palabras sincronizadas en bloques legibles de 3–5 palabras para pantalla vertical."""
+    """Agrupa palabras sincronizadas en bloques legibles de 3–5 palabras respetando cortes de oración."""
     if not words:
         return []
 
@@ -98,8 +131,11 @@ def group_words_into_blocks(
             _flush()
 
         buf.append(w)
-        # Corte natural en puntuación fuerte si ya tenemos al menos 3 palabras
-        if len(buf) >= min_words and token[-1] in ".?!;:":
+        # Cierra siempre en fin de oración (.?!) para no mezclar dos frases en un mismo subtítulo
+        stripped_end = token.rstrip('"\'”»)')
+        if stripped_end and stripped_end[-1] in ".?!":
+            _flush()
+        elif len(buf) >= min_words and stripped_end and stripped_end[-1] in ";:,":
             _flush()
 
     _flush()
@@ -154,8 +190,8 @@ def build_ass_content(
             "Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, "
             "Shadow, Alignment, MarginL, MarginR, MarginV, Encoding",
             # Primary white, thick dark navy outline, soft shadow, bottom-center (Alignment=2)
-            f"Style: Default,{font_name},58,&H00FFFFFF,&H0038BDF8,&H00120A05,&H9605070D,"
-            f"-1,0,0,0,100,100,0,0,1,4,2,2,72,72,{margin_v},1",
+            f"Style: Default,{font_name},54,&H00FFFFFF,&H0038BDF8,&H00120A05,&H9605070D,"
+            f"-1,0,0,0,100,100,0,0,1,4,2,2,76,76,{margin_v},1",
             "",
             "[Events]",
             "Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text",
@@ -210,6 +246,7 @@ async def _synthesize_async(
                     sentence_timings.append(WordTiming(text=sent, start_sec=start, end_sec=start + max(dur, 0.2)))
 
     if word_timings:
+        word_timings = restore_punctuation_to_words(text, word_timings)
         duration_sec = max(w.end_sec for w in word_timings)
         blocks = group_words_into_blocks(word_timings)
     elif sentence_timings:

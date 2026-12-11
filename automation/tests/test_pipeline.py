@@ -23,7 +23,14 @@ from automation.queue_manager import QueueManager
 from automation.quota_manager import QuotaManager
 from automation.radar_coyuntura import count_mentions_for_aliases, normalize_text, update_coyuntura_scores
 from automation.script_gen import GuionShort, QuotaExhaustedError, ScriptGenerator
-from automation.tts_generator import SHORTS_BOTTOM_SAFE_MARGIN_V, TTSResult, WordTiming, build_ass_content, group_words_into_blocks
+from automation.tts_generator import (
+    SHORTS_BOTTOM_SAFE_MARGIN_V,
+    TTSResult,
+    WordTiming,
+    build_ass_content,
+    group_words_into_blocks,
+    restore_punctuation_to_words,
+)
 from automation.youtube_uploader import UploadResult
 
 
@@ -613,6 +620,36 @@ class TestRadarAndSubtitles(unittest.TestCase):
         self.assertIn("PlayResY: 1920", ass)
         self.assertIn(f",{SHORTS_BOTTOM_SAFE_MARGIN_V},1", ass)
         self.assertGreater(SHORTS_BOTTOM_SAFE_MARGIN_V, 320)
+
+    def test_restore_punctuation_and_split_sentences_cleanly(self) -> None:
+        original = "Trabajar por el bien común. Este análisis revisa sus fuentes."
+        # edge-tts WordBoundary suele entregar palabras sin signos de puntuación
+        raw_words = [
+            WordTiming(text=w, start_sec=i * 0.3, end_sec=(i + 1) * 0.3)
+            for i, w in enumerate(["Trabajar", "por", "el", "bien", "común", "Este", "análisis", "revisa", "sus", "fuentes"])
+        ]
+        restored = restore_punctuation_to_words(original, raw_words)
+        self.assertEqual(restored[4].text, "común.")
+        self.assertEqual(restored[-1].text, "fuentes.")
+
+        blocks = group_words_into_blocks(restored, min_words=3, max_words=5)
+        self.assertFalse(
+            any("común. Este" in b.text for b in blocks),
+            f"No debe mezclar dos oraciones en el mismo subtítulo: {[b.text for b in blocks]}",
+        )
+        self.assertTrue(any(b.text.endswith("común.") for b in blocks))
+
+    def test_single_verifiable_quote_allowed_without_filler(self) -> None:
+        model = GuionShort.model_validate(
+            {
+                "guion_locucion": "Texto de prueba neutral.",
+                "citas_verificables": [{"texto": "Cita literal única.", "fuente": "Canal Real, 2026"}],
+                "titulo_yt": "Postura sobre economía #Shorts",
+                "descripcion_yt": "Resumen verificable en https://votoclaro-app.web.app/",
+                "tags": ["VotoClaro", "Shorts", "Argentina"],
+            }
+        )
+        self.assertEqual(len(model.citas_verificables), 1)
 
 
 if __name__ == "__main__":

@@ -38,13 +38,13 @@ class CitaVerificable(BaseModel):
 class GuionShort(BaseModel):
     guion_locucion: str = Field(
         ...,
-        description="Guion listo para locutar en español rioplatense neutro, objetivo y riguroso, entre 130 y 165 palabras (~55–70s).",
+        description="Guion ágil y listo para locutar en español rioplatense neutro, objetivo y riguroso, entre 95 y 150 palabras (~35–55s).",
     )
     citas_verificables: list[CitaVerificable] = Field(
         ...,
-        min_length=2,
+        min_length=1,
         max_length=4,
-        description="Lista de 2 a 4 citas textuales o datos clave verificables con su fuente.",
+        description="Lista de 1 a 4 citas textuales o datos concretos verificables del JSON con su fuente real (sin placas de relleno).",
     )
     titulo_yt: str = Field(
         ...,
@@ -76,11 +76,13 @@ REGLAS EDITORIALES ESTRICTAS:
 1. NO inventes ninguna cita, fecha, fuente, cargo ni dato que no esté presente en el JSON de entrada.
 2. Mantené tono neutral, sobrio, periodístico y sin sesgo partidario. Usá español rioplatense neutro (argentino periodístico claro).
 3. `guion_locucion`:
-   - Extensión objetivo: entre 130 y 165 palabras (aproximadamente 55 a 70 segundos de locución fluida).
-   - Escribilo listo para ser leído en voz alta por TTS: sin marcas escénicas, sin corchetes, sin asteriscos, sin emojis y sin URLs habladas.
-   - Empezá con un gancho informativo claro mencionando al personaje y el tema, desarrollá las declaraciones/datos con fecha y fuente, y cerrá invitando a consultar las fuentes completas en VotoClaro.
+   - Extensión objetivo: entre 95 y 150 palabras (aproximadamente 35 a 55 segundos de locución ágil y clara para Shorts).
+   - Escribilo listo para ser leído en voz alta por TTS: sin marcas escénicas, sin corchetes, sin asteriscos, sin emojis y sin URLs habladas. Usá puntuación clara (puntos y comas) para pausas naturales.
+   - Empezá en los primeros 3 segundos con un gancho informativo directo (por ej. "¿Qué dijo [Nombre] sobre [tema]?" o "Esto declaró [Nombre] sobre [tema]."), citá textualmente sus declaraciones/datos con contexto y fuente, y cerrá de forma natural ("Todas las fuentes y videos completos están en VotoClaro.").
+   - Evitá frases vacías o burocráticas como "este análisis se desprende del relevamiento de registros audiovisuales públicos".
 4. `citas_verificables`:
-   - Entre 2 y 4 placas cortas (máx. 150 caracteres por `texto`) con `fuente` concreta (medio/evento y fecha si consta en el JSON).
+   - Entre 1 y 4 placas cortas (máx. 150 caracteres por `texto`) con `fuente` concreta (medio/canal y fecha si consta en el JSON).
+   - PROHIBIDO agregar placas de relleno genéricas o meta-comentarios (como "Análisis basado en fuentes relevadas por VotoClaro"). Si el JSON contiene una sola cita/dato verificable concreto, devolvé exactamente 1 placa (o 2 solo si el JSON aporta un segundo dato o postura concreta y verificable).
 5. `titulo_yt`:
    - Máximo 90 caracteres en total, SIEMPRE incluyendo `#Shorts` al final.
 6. `descripcion_yt`:

@@ -25,6 +25,7 @@ from automation.candidate_ingest import (
     format_timestamped_transcript,
     ground_and_normalize_analysis,
     ingest_candidate,
+    rank_and_filter_discovered_videos,
 )
 from automation.config import PipelineConfig
 from automation.notebooklm_bridge import extract_json_object, normalize_notebooklm_json
@@ -277,6 +278,19 @@ class TestCandidateIngest(unittest.TestCase):
         contents = build_gemini_contents("Prompt de prueba", sources)
         self.assertIsInstance(contents, list)
         self.assertEqual(len(contents), 1)
+
+    def test_rank_and_filter_excludes_homonyms_and_prioritizes_full_name_solo(self) -> None:
+        entries = [
+            {"id": "homonym0001", "title": "Alejandro Biondini en A24: discurso completo", "channel": "A24", "duration": 900},
+            {"id": "multi000002", "title": "Interviews with Horacio Rodríguez Larreta and César Biondini", "channel": "Canal", "duration": 1200},
+            {"id": "solo0000003", "title": "Entrevista a César Biondini sobre economía y seguridad", "channel": "Canal Politica", "duration": 1500},
+            {"id": "noise000004", "title": "Debate político en Argentina hoy", "channel": "Noticias", "duration": 800},
+        ]
+        ranked = rank_and_filter_discovered_videos(entries, "César Biondini", max_results=5)
+        ids = [r["video_id"] for r in ranked]
+        self.assertNotIn("homonym0001", ids, "Debe descartar videos de homónimo con otro nombre de pila")
+        self.assertNotIn("noise000004", ids, "Debe descartar videos que no nombran al candidato")
+        self.assertEqual(ids[0], "solo0000003", "Debe priorizar entrevista individual con nombre completo")
 
 
 class TestNotebookLMBridge(unittest.TestCase):

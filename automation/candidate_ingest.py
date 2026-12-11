@@ -44,7 +44,7 @@ INGEST_OUTPUT_TOKEN_BUFFER = 3500
 MAX_CHARS_PER_SOURCE = 5500
 MAX_TOTAL_TRANSCRIPT_CHARS = 24_000
 MAX_NATIVE_YOUTUBE_VIDEOS = 3
-MAX_NATIVE_SECONDS = 300  # 5 min por video a 0.1 fps ≈ 11.7k tokens
+MAX_NATIVE_SECONDS = 420  # 7 min por video a 0.1 fps ≈ 16.4k tokens (~49k para 3 videos, <25% del tope diario)
 NATIVE_VIDEO_FPS = 0.1
 
 STANDARD_AXES: tuple[dict[str, str], ...] = (
@@ -303,55 +303,148 @@ def format_timestamped_transcript(
 # ─────────────────────── Descubrimiento YouTube + Transcripciones reales ───────────────────────
 
 
+# Stopwords comunes para no confundir palabras previas al apellido con un nombre propio homónimo
+_NON_FIRSTNAME_WORDS = frozenset(
+    {
+        "el", "la", "los", "las", "de", "del", "con", "por", "para", "sobre", "en", "a", "al", "y", "e", "o",
+        "entrevista", "discurso", "debate", "nota", "charla", "reportaje", "habla", "dijo", "propone",
+        "opina", "candidato", "presidente", "diputado", "senador", "gobernador", "dirigente", "politico",
+        "argentina", "contra", "hacia", "ante", "segun", "cara", "frente", "espacio", "partido",
+        "dr", "lic", "ing", "sr", "sra", "hijo", "padre", "vs", "en vivo",
+    }
+)
+
+
+def rank_and_filter_discovered_videos(
+    entries: list[dict[str, Any]],
+    candidate_name: str,
+    max_results: int = 5,
+) -> list[dict[str, Any]]:
+    """Filtra homónimos (ej. padre/hijo con distinto nombre) y prioriza entrevistas directas del candidato."""
+    norm_full = normalize_text(candidate_name)
+    name_parts = [p for p in norm_full.split() if len(p) >= 2]
+    first_names = name_parts[:-1] if len(name_parts) >= 2 else []
+    surname = name_parts[-1] if name_parts else ""
+
+    scored: list[tuple[int, int, dict[str, Any]]] = []
+    seen: set[str] = set()
+
+    for idx, entry in enumerate(entries or []):
+        if not isinstance(entry, dict):
+            continue
+        vid = str(entry.get("video_id") or entry.get("id") or "").strip()
+        if not vid or vid in seen or not re.fullmatch(r"[\w-]{11}", vid):
+            continue
+
+        duration = entry.get("duration_sec") if "duration_sec" in entry else entry.get("duration")
+        if isinstance(duration, (int, float)) and duration > 0 and (duration < 45 or duration > 10800):
+            continue
+
+        title = str(entry.get("title") or "").strip()
+        channel = str(entry.get("channel") or entry.get("uploader") or "").strip()
+        title_norm = normalize_text(title)
+        channel_norm = normalize_text(channel)
+        haystack = f"{title_norm} {channel_norm}".strip()
+
+        has_full = bool(norm_full and norm_full in haystack)
+        has_first = any(re.search(rf"(?<!\w){re.escape(fn)}(?!\w)", haystack) for fn in first_names)
+        has_surname = bool(surname and re.search(rf"(?<!\w){re.escape(surname)}(?!\w)", haystack))
+
+        # Exclusión anti-homónimos: si el candidato tiene nombre + apellido y el video nombra otro nombre
+        # propio justo antes del apellido sin mencionar el nombre del candidato (ej. "Alejandro Biondini" al buscar "César Biondini"),
+        # descartarlo para no mezclar declaraciones de otra persona.
+        if first_names and surname and not has_first:
+            if has_surname:
+                m_prev = re.search(rf"(?<!\w)([a-z]+)\s+{re.escape(surname)}(?!\w)", title_norm)
+                if m_prev and m_prev.group(1) not in _NON_FIRSTNAME_WORDS and m_prev.group(1) not in first_names:
+                    logger.info(
+                        "Descartando posible homónimo (%s %s) al buscar '%s': %s",
+                        m_prev.group(1),
+                        surname,
+                        candidate_name,
+                        title,
+                    )
+                    continue
+            else:
+                # Si ni siquiera aparece el apellido en título ni canal, descartar ruido
+                continue
+
+        score = 0
+        if has_full:
+            score += 100
+        elif has_first and has_surname:
+            score += 80
+        elif has_surname:
+            score += 20
+
+        # Penaliza videos multi-invitado ("... y César Biondini" / "interviews with X and Y") donde puede hablar tarde
+        if re.search(r"\b(and|vs|versus|con varios|interviews with)\b", title_norm):
+            score -= 25
+        # Favorece entrevistas/discursos sustanciosos (3 a 60 minutos)
+        dur_int = int(duration) if isinstance(duration, (int, float)) and duration > 0 else 0
+        if 180 <= dur_int <= 3600:
+            score += 15
+        if re.search(r"\b(entrevista|propuestas|discurso|debate|economia|seguridad|educacion)\b", title_norm):
+            score += 10
+
+        seen.add(vid)
+        scored.append(
+            (
+                score,
+                -idx,
+                {
+                    "video_id": vid,
+                    "url": f"https://www.youtube.com/watch?v={vid}",
+                    "title": title,
+                    "channel": channel,
+                    "upload_date": _normalize_yyyymmdd(str(entry.get("upload_date") or "")),
+                    "duration_sec": dur_int,
+                },
+            )
+        )
+
+    scored.sort(key=lambda t: (t[0], t[1]), reverse=True)
+    return [item for _, _, item in scored[: max_results * 2]]
+
+
 def discover_youtube_videos(
     candidate_name: str,
     max_results: int = 5,
-    extra_terms: str = "discurso entrevista debate Argentina",
-) -> list[dict[str, str]]:
-    """Busca videos relevantes en YouTube usando `yt-dlp` (0 unidades de cuota YouTube API)."""
-    query = f"ytsearch{max(max_results * 2, 8)}:{candidate_name} {extra_terms}".strip()
-    cmd = ["yt-dlp", "--flat-playlist", "--dump-single-json", "--no-warnings", query]
-    try:
-        proc = subprocess.run(cmd, capture_output=True, text=True, timeout=45)
-    except Exception as exc:
-        logger.warning("yt-dlp search falló: %s", exc)
-        return []
+    extra_terms: str = "entrevista discurso propuestas Argentina",
+) -> list[dict[str, Any]]:
+    """Busca videos relevantes en YouTube usando `yt-dlp` (0 unidades de cuota YouTube API) con filtro anti-homónimos."""
+    fetch_count = max(max_results * 3, 15)
+    # Comillas alrededor del nombre completo reducen colisiones con homónimos/familiares
+    queries = [
+        f'ytsearch{fetch_count}:"{candidate_name}" {extra_terms}'.strip(),
+        f"ytsearch{max(max_results * 2, 10)}:{candidate_name} {extra_terms}".strip(),
+    ]
 
-    if proc.returncode != 0 or not proc.stdout.strip():
-        logger.warning("yt-dlp search no devolvió resultados (%s).", (proc.stderr or "")[:200])
-        return []
+    raw_entries: list[dict[str, Any]] = []
+    for query in queries:
+        cmd = ["yt-dlp", "--flat-playlist", "--dump-single-json", "--no-warnings", query]
+        try:
+            proc = subprocess.run(cmd, capture_output=True, text=True, timeout=45)
+        except Exception as exc:
+            logger.warning("yt-dlp search falló: %s", exc)
+            continue
 
-    try:
-        data = json.loads(proc.stdout)
-    except json.JSONDecodeError:
-        return []
+        if proc.returncode != 0 or not proc.stdout.strip():
+            logger.warning("yt-dlp search no devolvió resultados (%s).", (proc.stderr or "")[:200])
+            continue
 
-    picked: list[dict[str, str]] = []
-    seen: set[str] = set()
-    for entry in data.get("entries") or []:
-        if not isinstance(entry, dict):
+        try:
+            data = json.loads(proc.stdout)
+        except json.JSONDecodeError:
             continue
-        vid = str(entry.get("id") or "").strip()
-        if not vid or vid in seen or not re.fullmatch(r"[\w-]{11}", vid):
-            continue
-        duration = entry.get("duration")
-        # Evita clips demasiado cortos (< 45s) o transmisiones de > 3 horas
-        if isinstance(duration, (int, float)) and (duration < 45 or duration > 10800):
-            continue
-        seen.add(vid)
-        picked.append(
-            {
-                "video_id": vid,
-                "url": f"https://www.youtube.com/watch?v={vid}",
-                "title": str(entry.get("title") or "").strip(),
-                "channel": str(entry.get("channel") or entry.get("uploader") or "").strip(),
-                "upload_date": _normalize_yyyymmdd(str(entry.get("upload_date") or "")),
-                "duration_sec": int(duration) if isinstance(duration, (int, float)) and duration > 0 else 0,
-            }
-        )
-        if len(picked) >= max_results * 2:
-            break
-    return picked
+
+        entries = [e for e in (data.get("entries") or []) if isinstance(e, dict)]
+        raw_entries.extend(entries)
+        filtered_so_far = rank_and_filter_discovered_videos(raw_entries, candidate_name, max_results=max_results)
+        if len(filtered_so_far) >= max_results:
+            return filtered_so_far
+
+    return rank_and_filter_discovered_videos(raw_entries, candidate_name, max_results=max_results)
 
 
 def _fetch_oembed_metadata(video_id: str) -> dict[str, str]:
@@ -636,11 +729,12 @@ Analizá ÚNICAMENTE las fuentes reales adjuntas (transcripciones o videos de Yo
 
 REGLAS ANTI-ALUCINACIÓN OBLIGATORIAS:
 1. PROHIBIDO inventar citas, fechas, cargos, promesas, contradicciones o URLs que NO aparezcan literalmente en las FUENTES adjuntas.
-2. Si un eje temático NO está abordado en estas fuentes, poné `clarity: "Sin datos"` y dejá `summary`, `quote`, `date`, `sourceName`, `sourceUrl` vacíos (`""`).
-3. Toda `quote` debe ser una cita literal (o transcripción fiel limpia de muletillas) de lo dicho en las fuentes adjuntas, acompañada de su `sourceUrl` EXACTA copiada de `URL exacta` y el `startTime` (`mm:ss`) aproximado del video.
-4. En `archiveComparisons`, sólo incluí pares si las fuentes adjuntas realmente muestran dos declaraciones contrastables en distintos momentos; si no hay contraste real en las fuentes, devolvé lista vacía `[]`.
-5. Mantené tono 100% descriptivo y neutral, sin adjetivos partidarios.
-6. Incluí los 6 ejes obligatorios:
+2. DESAMBIGUACIÓN DE PERSONA: Si un video incluye a otros entrevistados o menciona a familiares/homónimos con el mismo apellido, atribuí a {candidate_name} ÚNICAMENTE lo dicho o atribuido explícitamente a {candidate_name} (nunca declaraciones ni biografía de otra persona).
+3. Si un eje temático NO está abordado en estas fuentes, poné `clarity: "Sin datos"` y dejá `summary`, `quote`, `date`, `sourceName`, `sourceUrl` vacíos (`""`).
+4. Toda `quote` debe ser una cita literal (o transcripción fiel limpia de muletillas) de lo dicho en las fuentes adjuntas, acompañada de su `sourceUrl` EXACTA copiada de `URL exacta` y el `startTime` (`mm:ss`) aproximado del video.
+5. En `archiveComparisons`, sólo incluí pares si las fuentes adjuntas realmente muestran dos declaraciones contrastables en distintos momentos; si no hay contraste real en las fuentes, devolvé lista vacía `[]`.
+6. Mantené tono 100% descriptivo y neutral, sin adjetivos partidarios.
+7. Incluí los 6 ejes obligatorios:
 {axes_block}
 
 En `discourseProfile`, estimá `proposalsPct + critiquePct + diagnosisPct = 100` sólo a partir de las fuentes adjuntas.

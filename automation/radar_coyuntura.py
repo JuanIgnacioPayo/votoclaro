@@ -32,7 +32,9 @@ DEFAULT_RSS_FEEDS: list[tuple[str, str]] = [
     ("La Nación Política", "https://www.lanacion.com.ar/arc/outboundfeeds/rss/category/politica/"),
     ("Clarín Política", "https://www.clarin.com/rss/politica/"),
     ("Ámbito Política", "https://www.ambito.com/rss/pages/politica.xml"),
-    ("Página/12 El País", "https://www.pagina12.com.ar/rss/secciones/el-pais/notas"),
+    ("Perfil Política", "https://www.perfil.com/feed/politica"),
+    ("El Cronista Economía y Política", "https://www.cronista.com/files/rss/economia-politica.xml"),
+    ("Tiempo Argentino", "https://www.tiempoar.com.ar/feed/"),
 ]
 
 RSS_USER_AGENT = "VotoClaro-Radar/1.0 (+https://votoclaro-app.web.app/)"

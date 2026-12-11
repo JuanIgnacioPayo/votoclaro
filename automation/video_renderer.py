@@ -127,28 +127,32 @@ def render_slide_image(
             draw.text((76, y_cursor + 4), sline, fill=TEXT_SECONDARY, font=font_sub)
             y_cursor += 38
 
-    # ─── Zona central: tarjeta con cita verificable (y: 430 → 1210) ───
-    card_rect = [68, 430, VIDEO_WIDTH - 68, 1210]
+    # ─── Zona central: tarjeta con cita verificable (y: 405 → 1185) ───
+    card_rect = [68, 405, VIDEO_WIDTH - 68, 1185]
     draw.rounded_rectangle(card_rect, radius=36, fill=CARD_FILL, outline=CARD_BORDER, width=3)
 
     # Barra de acento vertical izquierda dentro de la tarjeta
-    draw.rounded_rectangle([96, 470, 108, 530], radius=6, fill=ACCENT_CYAN)
-    step_label = f"DATO VERIFICABLE  {slide_index + 1} / {max(1, total_slides)}"
-    draw.text((126, 486), step_label, fill=ACCENT_CYAN, font=font_step)
+    draw.rounded_rectangle([96, 445, 108, 505], radius=6, fill=ACCENT_CYAN)
+    step_label = (
+        f"DATO VERIFICABLE  {slide_index + 1} / {total_slides}"
+        if total_slides > 1
+        else "DATO VERIFICABLE"
+    )
+    draw.text((126, 461), step_label, fill=ACCENT_CYAN, font=font_step)
 
     # Cita principal
     quote_clean = f"“{str(cita_texto or '').strip()}”"
     quote_lines = textwrap.wrap(quote_clean, width=28)[:9]
-    qy = 570
+    qy = 545
     for qline in quote_lines:
         draw.text((108, qy), qline, fill=TEXT_PRIMARY, font=font_quote)
         qy += 58
 
     # Línea divisoria y fuente verificable
-    draw.line([(108, 1075), (VIDEO_WIDTH - 108, 1075)], fill=(38, 54, 82), width=2)
+    draw.line([(108, 1050), (VIDEO_WIDTH - 108, 1050)], fill=(38, 54, 82), width=2)
     src_text = f"Fuente: {cita_fuente}" if cita_fuente else "Fuente verificable en VotoClaro"
     src_lines = textwrap.wrap(src_text, width=44)[:2]
-    sy = 1100
+    sy = 1076
     for sline in src_lines:
         draw.text((108, sy), sline, fill=TEXT_SECONDARY, font=font_source)
         sy += 36
@@ -162,14 +166,14 @@ def render_slide_image(
         for i in range(total_slides):
             x0 = start_x + i * (dot_w + gap)
             color = ACCENT_CYAN if i == slide_index else (40, 56, 82)
-            draw.rounded_rectangle([x0, 1236, x0 + dot_w, 1246], radius=5, fill=color)
+            draw.rounded_rectangle([x0, 1212, x0 + dot_w, 1222], radius=5, fill=color)
 
-    # ─── Zona inferior segura: 1270–1530 reservada para subtítulos .ass (MarginV=390) ───
-    # Pie discreto en y=1552 (encima de los últimos 320px de UI de Shorts: 1920-320 = 1600)
+    # ─── Zona inferior segura: 1255–1465 reservada para subtítulos .ass (MarginV=460) ───
+    # Pie discreto en y=1562 (con ~100px de aire debajo de subtítulos y por encima de los últimos 320px UI Shorts)
     footer_text = f"Fuentes y archivo completo en  {site_label}"
     bbox = draw.textbbox((0, 0), footer_text, font=font_footer)
     fw = bbox[2] - bbox[0]
-    draw.text(((VIDEO_WIDTH - fw) // 2, 1552), footer_text, fill=TEXT_MUTED, font=font_footer)
+    draw.text(((VIDEO_WIDTH - fw) // 2, 1562), footer_text, fill=TEXT_MUTED, font=font_footer)
 
     output_path.parent.mkdir(parents=True, exist_ok=True)
     img.save(output_path, format="PNG", optimize=True)
@@ -229,7 +233,9 @@ def render_vertical_video(
         citas = [{"texto": f"Análisis verificable sobre {personaje_nombre}.", "fuente": site_label}]
 
     duration_sec = probe_audio_duration(audio_path, fallback_sec=duration_hint_sec)
-    slide_duration = max(2.0, duration_sec / len(citas))
+    # Margen breve (0.35s) tras la última palabra y tope duro `-t` para evitar silencios largos al final
+    target_duration = round(duration_sec + 0.35, 3)
+    slide_duration = max(2.0, target_duration / len(citas))
 
     slide_paths: list[Path] = []
     for idx, cita in enumerate(citas):
@@ -292,11 +298,13 @@ def render_vertical_video(
         "44100",
         "-movflags",
         "+faststart",
+        "-t",
+        f"{target_duration:.3f}",
         "-shortest",
         str(output_mp4),
     ]
 
-    logger.info("Renderizando 9:16 con FFmpeg (%d placas, %.1fs) → %s", len(slide_paths), duration_sec, output_mp4.name)
+    logger.info("Renderizando 9:16 con FFmpeg (%d placas, %.1fs) → %s", len(slide_paths), target_duration, output_mp4.name)
     proc = subprocess.run(cmd, capture_output=True, text=True)
     if proc.returncode != 0:
         tail = (proc.stderr or proc.stdout or "")[-600:]
