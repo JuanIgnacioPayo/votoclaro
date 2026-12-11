@@ -82,6 +82,17 @@ service cloud.firestore {
       allow write: if false;
     }
 
+    // Medidor de cuotas y lock del pipeline: lectura sólo para admins, escritura exclusiva del Admin SDK.
+    match /system_config/quota_state {
+      allow read: if isAdmin();
+      allow write: if false;
+    }
+
+    match /pipeline_state/current_lock {
+      allow read: if isAdmin();
+      allow write: if false;
+    }
+
     match /{document=**} {
       allow read, write: if false;
     }

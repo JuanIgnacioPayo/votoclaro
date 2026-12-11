@@ -24,6 +24,7 @@ import ProfilesTab from './studio/ProfilesTab';
 import AttributesTab from './studio/AttributesTab';
 import QueueTab from './studio/QueueTab';
 import NotebookLMTab from './studio/NotebookLMTab';
+import QuotaStatusCard from './studio/QuotaStatusCard';
 
 const TABS = [
   { id: 'notebooklm', label: 'NotebookLM', desc: 'Prompt maestro e importación de análisis', icon: BookOpen },
@@ -396,6 +397,8 @@ export default function StudioPage() {
                 )}
               </div>
             )}
+
+            <QuotaStatusCard isAdmin={isAdmin} isLocalMode={isLocalMode} />
 
             {tab === 'notebooklm' && (
               <NotebookLMTab data={studioData} actions={studioActions} initialPoliticianId={initialPolId} />
