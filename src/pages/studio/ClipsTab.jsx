@@ -119,9 +119,10 @@ export default function ClipsTab({ data, actions, initialPoliticianId = '', init
   }
 
   return (
-    <div>
-      <SectionTitle>{form.id ? 'Editar clip' : 'Nuevo clip'}</SectionTitle>
-      <form onSubmit={onSubmit} className="card space-y-4 p-4">
+    <div className="grid gap-6 lg:grid-cols-12 lg:items-start">
+      <div className="lg:col-span-5 lg:sticky lg:top-24">
+        <SectionTitle>{form.id ? 'Editar clip' : 'Nuevo clip'}</SectionTitle>
+        <form onSubmit={onSubmit} className="card space-y-4 p-4 md:p-5">
         <Field label="Figura política">
           <select className="input" value={form.politicianId} onChange={set('politicianId')} required>
             <option value="">Elegí un perfil…</option>
@@ -240,10 +241,12 @@ export default function ClipsTab({ data, actions, initialPoliticianId = '', init
             </button>
           )}
         </div>
-      </form>
+        </form>
+      </div>
 
-      <SectionTitle>Clips cargados ({statements.length})</SectionTitle>
-      <ul className="space-y-2">
+      <div className="lg:col-span-7">
+        <SectionTitle>Clips cargados ({statements.length})</SectionTitle>
+        <ul className="space-y-2.5">
         {statements.map((s) => {
           const p = politicians.find((x) => x.id === s.politicianId);
           return (
@@ -289,8 +292,9 @@ export default function ClipsTab({ data, actions, initialPoliticianId = '', init
             </li>
           );
         })}
-        {!statements.length && <li className="text-sm text-white/45">Todavía no hay clips.</li>}
-      </ul>
+        {!statements.length && <li className="card border-dashed p-6 text-center text-sm text-white/45">Todavía no hay clips cargados.</li>}
+        </ul>
+      </div>
       <Flash flash={flash} />
     </div>
   );

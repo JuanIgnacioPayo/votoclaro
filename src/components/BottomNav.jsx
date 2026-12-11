@@ -7,12 +7,12 @@ const ITEMS = [
   { to: '/estudio', label: 'Estudio', icon: Clapperboard },
 ];
 
-export default function BottomNav({ overlay = false }) {
+export default function BottomNav({ overlay = false, className = '' }) {
   return (
     <nav
       className={`safe-bottom absolute inset-x-0 bottom-0 z-30 border-t ${
         overlay ? 'border-white/5 bg-black/55 backdrop-blur-xl' : 'border-white/10 bg-ink-950/90 backdrop-blur-xl'
-      }`}
+      } ${className}`}
     >
       <ul className="mx-auto flex h-16 max-w-md items-stretch justify-around">
         {ITEMS.map(({ to, label, icon: Icon, end }) => (

@@ -37,7 +37,7 @@ export function Flash({ flash }) {
   const ok = flash.type === 'ok';
   return (
     <div
-      className={`animate-pop fixed bottom-20 left-1/2 z-50 flex max-w-[90vw] -translate-x-1/2 items-center gap-2 rounded-full px-4 py-2.5 text-sm font-semibold shadow-xl ${
+      className={`animate-pop fixed bottom-20 left-1/2 z-50 flex max-w-[90vw] -translate-x-1/2 items-center gap-2 rounded-full px-4 py-2.5 text-sm font-semibold shadow-xl md:bottom-6 md:left-auto md:right-6 md:translate-x-0 ${
         ok ? 'bg-emerald-400 text-ink-950' : 'bg-rose-500 text-white'
       }`}
     >

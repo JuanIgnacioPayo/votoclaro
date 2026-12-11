@@ -41,10 +41,23 @@ class ErrorBoundary extends Component {
 function AppShell() {
   const { pathname } = useLocation();
   const isFeed = pathname === '/';
+  const isStudio = pathname.startsWith('/estudio');
 
   return (
-    <div className="flex h-[100dvh] w-full items-center justify-center bg-[#03050a] sm:p-4">
-      <div className="relative h-full w-full overflow-hidden bg-ink-950 sm:h-[min(92dvh,860px)] sm:aspect-[9/16] sm:w-auto sm:max-w-[440px] sm:rounded-[32px] sm:border sm:border-white/10 sm:shadow-[0_24px_90px_rgba(0,0,0,.75)]">
+    <div
+      className={
+        isStudio
+          ? 'h-[100dvh] w-full bg-ink-950'
+          : 'flex h-[100dvh] w-full items-center justify-center bg-[#03050a] sm:p-4'
+      }
+    >
+      <div
+        className={
+          isStudio
+            ? 'relative h-full w-full overflow-hidden bg-ink-950'
+            : 'relative h-full w-full overflow-hidden bg-ink-950 sm:h-[min(92dvh,860px)] sm:aspect-[9/16] sm:w-auto sm:max-w-[440px] sm:rounded-[32px] sm:border sm:border-white/10 sm:shadow-[0_24px_90px_rgba(0,0,0,.75)]'
+        }
+      >
         <Routes>
           <Route path="/" element={<FeedPage />} />
           <Route path="/perfiles" element={<ProfilesPage />} />
@@ -65,7 +78,7 @@ function AppShell() {
           />
           <Route path="*" element={<Navigate to="/" replace />} />
         </Routes>
-        <BottomNav overlay={isFeed} />
+        <BottomNav overlay={isFeed} className={isStudio ? 'md:hidden' : ''} />
       </div>
     </div>
   );

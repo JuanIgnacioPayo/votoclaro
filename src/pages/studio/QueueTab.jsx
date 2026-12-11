@@ -118,113 +118,117 @@ function QueueItem({ item, statement, politician, attributes, actions, onFlash }
       </button>
 
       {open && (
-        <div className="animate-fade-up space-y-3 border-t border-white/5 p-3">
-          <Field label={`Título (${titleLen}/100)`}>
-            <input
-              className={`input ${titleLen > 100 ? 'border-rose-400' : ''}`}
-              value={draft.title}
-              onChange={(e) => setDraft((d) => ({ ...d, title: e.target.value }))}
-            />
-          </Field>
-          <Field label="Descripción">
-            <textarea
-              className="input min-h-40 resize-y font-mono text-xs"
-              value={draft.description}
-              onChange={(e) => setDraft((d) => ({ ...d, description: e.target.value }))}
-            />
-          </Field>
-          <Field label="Hashtags" hint="Debe incluir #Shorts para que YouTube lo clasifique como Short.">
-            <input className="input" value={draft.hashtags} onChange={(e) => setDraft((d) => ({ ...d, hashtags: e.target.value }))} />
-          </Field>
+        <div className="animate-fade-up grid gap-4 border-t border-white/5 p-3.5 md:grid-cols-12 md:p-4">
+          <div className="space-y-3 md:col-span-7">
+            <Field label={`Título (${titleLen}/100)`}>
+              <input
+                className={`input ${titleLen > 100 ? 'border-rose-400' : ''}`}
+                value={draft.title}
+                onChange={(e) => setDraft((d) => ({ ...d, title: e.target.value }))}
+              />
+            </Field>
+            <Field label="Descripción">
+              <textarea
+                className="input min-h-40 resize-y font-mono text-xs"
+                value={draft.description}
+                onChange={(e) => setDraft((d) => ({ ...d, description: e.target.value }))}
+              />
+            </Field>
+            <Field label="Hashtags" hint="Debe incluir #Shorts para que YouTube lo clasifique como Short.">
+              <input className="input" value={draft.hashtags} onChange={(e) => setDraft((d) => ({ ...d, hashtags: e.target.value }))} />
+            </Field>
 
-          <div className="flex flex-wrap gap-2">
-            <button type="button" disabled={busy} onClick={saveDraft} className="btn-primary px-3 py-2 text-xs">
-              Guardar
-            </button>
-            <button type="button" disabled={busy} onClick={regenerate} className="btn-ghost px-3 py-2 text-xs">
-              <RefreshCw size={14} /> Regenerar
-            </button>
-            <button
-              type="button"
-              onClick={async () => {
-                try {
-                  await navigator.clipboard.writeText(`${draft.title}\n\n${draft.description}`);
-                  onFlash('Copiado al portapapeles');
-                } catch {
-                  onFlash('No se pudo copiar', 'error');
-                }
-              }}
-              className="btn-ghost px-3 py-2 text-xs"
-            >
-              <Copy size={14} /> Copiar
-            </button>
-          </div>
-
-          <div className="rounded-xl border border-white/10 bg-black/20 p-3">
-            <span className="label">Programación</span>
-            <div className="flex gap-2">
-              <input type="datetime-local" className="input" value={when} onChange={(e) => setWhen(e.target.value)} />
+            <div className="flex flex-wrap gap-2">
+              <button type="button" disabled={busy} onClick={saveDraft} className="btn-primary px-3 py-2 text-xs">
+                Guardar
+              </button>
+              <button type="button" disabled={busy} onClick={regenerate} className="btn-ghost px-3 py-2 text-xs">
+                <RefreshCw size={14} /> Regenerar
+              </button>
               <button
                 type="button"
-                disabled={busy || !when}
-                onClick={() => schedule(new Date(when))}
-                className="btn-ghost shrink-0 px-3 text-xs"
-              >
-                <CalendarClock size={14} /> Programar
-              </button>
-            </div>
-            <div className="mt-2 flex flex-wrap gap-2">
-              <button type="button" disabled={busy} onClick={() => schedule(new Date())} className="btn-ghost px-3 py-2 text-xs">
-                <Send size={14} /> Publicar en la próxima corrida
-              </button>
-              {item.status !== 'Pendiente' && (
-                <button
-                  type="button"
-                  disabled={busy}
-                  onClick={() => run(() => updateQueueItem(item.id, { status: 'Pendiente', scheduledAt: null, error: null }), 'Vuelto a Pendiente')}
-                  className="btn-ghost px-3 py-2 text-xs"
-                >
-                  <RotateCcw size={14} /> A pendiente
-                </button>
-              )}
-              {item.status !== 'Publicado' && (
-                <button
-                  type="button"
-                  disabled={busy}
-                  onClick={() =>
-                    run(() => updateQueueItem(item.id, { status: 'Publicado', publishedAt: Timestamp.now(), error: null }), 'Marcado como publicado')
+                onClick={async () => {
+                  try {
+                    await navigator.clipboard.writeText(`${draft.title}\n\n${draft.description}`);
+                    onFlash('Copiado al portapapeles');
+                  } catch {
+                    onFlash('No se pudo copiar', 'error');
                   }
-                  className="btn-ghost px-3 py-2 text-xs"
-                >
-                  <CheckCheck size={14} /> Marcar publicado (manual)
-                </button>
-              )}
+                }}
+                className="btn-ghost px-3 py-2 text-xs"
+              >
+                <Copy size={14} /> Copiar
+              </button>
             </div>
-            <p className="mt-2 text-[11px] text-white/40">
-              El workflow de GitHub Actions corre cada hora y publica en YouTube los ítems “Programado” cuya fecha ya pasó.
-            </p>
           </div>
 
-          {youtubeResult?.videoId && (
-            <a
-              href={`https://youtube.com/shorts/${youtubeResult.videoId}`}
-              target="_blank"
-              rel="noreferrer noopener"
-              className="inline-flex items-center gap-1.5 text-xs font-semibold text-brand-300 underline"
-            >
-              <ExternalLink size={14} /> Ver en YouTube
-            </a>
-          )}
+          <div className="flex flex-col justify-between gap-3 md:col-span-5">
+            <div className="rounded-xl border border-white/10 bg-black/20 p-3.5">
+              <span className="label">Programación</span>
+              <div className="flex gap-2">
+                <input type="datetime-local" className="input" value={when} onChange={(e) => setWhen(e.target.value)} />
+                <button
+                  type="button"
+                  disabled={busy || !when}
+                  onClick={() => schedule(new Date(when))}
+                  className="btn-ghost shrink-0 px-3 text-xs"
+                >
+                  <CalendarClock size={14} /> Programar
+                </button>
+              </div>
+              <div className="mt-2.5 flex flex-wrap gap-2">
+                <button type="button" disabled={busy} onClick={() => schedule(new Date())} className="btn-ghost px-3 py-2 text-xs">
+                  <Send size={14} /> Publicar en la próxima corrida
+                </button>
+                {item.status !== 'Pendiente' && (
+                  <button
+                    type="button"
+                    disabled={busy}
+                    onClick={() => run(() => updateQueueItem(item.id, { status: 'Pendiente', scheduledAt: null, error: null }), 'Vuelto a Pendiente')}
+                    className="btn-ghost px-3 py-2 text-xs"
+                  >
+                    <RotateCcw size={14} /> A pendiente
+                  </button>
+                )}
+                {item.status !== 'Publicado' && (
+                  <button
+                    type="button"
+                    disabled={busy}
+                    onClick={() =>
+                      run(() => updateQueueItem(item.id, { status: 'Publicado', publishedAt: Timestamp.now(), error: null }), 'Marcado como publicado')
+                    }
+                    className="btn-ghost px-3 py-2 text-xs"
+                  >
+                    <CheckCheck size={14} /> Marcar publicado (manual)
+                  </button>
+                )}
+              </div>
+              <p className="mt-2.5 text-[11px] text-white/40">
+                El workflow de GitHub Actions corre cada hora y publica en YouTube los ítems “Programado” cuya fecha ya pasó.
+              </p>
+            </div>
 
-          <div className="flex justify-end">
-            <button
-              type="button"
-              disabled={busy}
-              onClick={() => window.confirm('¿Quitar de la cola?') && run(() => deleteQueueItem(item.id), 'Eliminado de la cola')}
-              className="btn-danger px-3 py-2 text-xs"
-            >
-              {busy ? <Loader2 size={14} className="animate-spin" /> : <Trash2 size={14} />} Quitar
-            </button>
+            {youtubeResult?.videoId && (
+              <a
+                href={`https://youtube.com/shorts/${youtubeResult.videoId}`}
+                target="_blank"
+                rel="noreferrer noopener"
+                className="inline-flex items-center gap-1.5 text-xs font-semibold text-brand-300 underline"
+              >
+                <ExternalLink size={14} /> Ver en YouTube
+              </a>
+            )}
+
+            <div className="flex justify-end">
+              <button
+                type="button"
+                disabled={busy}
+                onClick={() => window.confirm('¿Quitar de la cola?') && run(() => deleteQueueItem(item.id), 'Eliminado de la cola')}
+                className="btn-danger px-3 py-2 text-xs"
+              >
+                {busy ? <Loader2 size={14} className="animate-spin" /> : <Trash2 size={14} />} Quitar
+              </button>
+            </div>
           </div>
         </div>
       )}

@@ -51,9 +51,10 @@ export default function AttributesTab({ data, actions }) {
   };
 
   return (
-    <div>
-      <SectionTitle>Nuevo atributo</SectionTitle>
-      <form onSubmit={onSubmit} className="card space-y-4 p-4">
+    <div className="grid gap-6 lg:grid-cols-12 lg:items-start">
+      <div className="lg:col-span-5 lg:sticky lg:top-24">
+        <SectionTitle>Nuevo atributo</SectionTitle>
+        <form onSubmit={onSubmit} className="card space-y-4 p-4 md:p-5">
         <Field label="Nombre" hint="Ej.: Promesa de campaña, Cambio de postura, Educación…">
           <input
             className="input"
@@ -91,33 +92,40 @@ export default function AttributesTab({ data, actions }) {
         <button type="submit" disabled={busy} className="btn-primary w-full">
           {busy ? <Loader2 size={16} className="animate-spin" /> : <Plus size={16} />} Guardar atributo
         </button>
-      </form>
+        </form>
+      </div>
 
-      <SectionTitle
-        action={
-          !attributes.length && (
-            <button type="button" onClick={seedCatalog} disabled={busy} className="btn-ghost px-3 py-1.5 text-xs">
-              <Sparkles size={14} /> Crear 6 categorías base
-            </button>
-          )
-        }
-      >
-        Catálogo ({attributes.length})
-      </SectionTitle>
-      <ul className="space-y-2">
-        {attributes.map((a) => (
-          <li key={a.id} className="card flex items-center gap-3 p-3">
-            <div className="min-w-0 flex-1">
-              <AttributeChip attribute={a} count={statements.filter((s) => (s.attributeIds ?? []).includes(a.id)).length} />
-              {a.description && <p className="mt-1.5 text-xs text-white/45">{a.description}</p>}
-            </div>
-            <button type="button" onClick={() => onDelete(a)} className="btn-danger px-2.5 py-1.5 text-xs">
-              <Trash2 size={14} />
-            </button>
-          </li>
-        ))}
-        {!attributes.length && <li className="text-sm text-white/45">Todavía no hay atributos creados.</li>}
-      </ul>
+      <div className="lg:col-span-7">
+        <SectionTitle
+          action={
+            !attributes.length && (
+              <button type="button" onClick={seedCatalog} disabled={busy} className="btn-ghost px-3 py-1.5 text-xs">
+                <Sparkles size={14} /> Crear 6 categorías base
+              </button>
+            )
+          }
+        >
+          Catálogo ({attributes.length})
+        </SectionTitle>
+        <ul className="grid gap-2.5 sm:grid-cols-2">
+          {attributes.map((a) => (
+            <li key={a.id} className="card flex items-start gap-3 p-3.5">
+              <div className="min-w-0 flex-1">
+                <AttributeChip attribute={a} count={statements.filter((s) => (s.attributeIds ?? []).includes(a.id)).length} />
+                {a.description && <p className="mt-1.5 text-xs text-white/45">{a.description}</p>}
+              </div>
+              <button type="button" onClick={() => onDelete(a)} className="btn-danger px-2.5 py-1.5 text-xs">
+                <Trash2 size={14} />
+              </button>
+            </li>
+          ))}
+          {!attributes.length && (
+            <li className="card col-span-full border-dashed p-6 text-center text-sm text-white/45">
+              Todavía no hay atributos creados.
+            </li>
+          )}
+        </ul>
+      </div>
       <Flash flash={flash} />
     </div>
   );

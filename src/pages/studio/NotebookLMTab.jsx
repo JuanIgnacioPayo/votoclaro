@@ -140,10 +140,11 @@ export default function NotebookLMTab({ data, actions, initialPoliticianId = '' 
   };
 
   return (
-    <div>
+    <div className="grid gap-6 lg:grid-cols-12 lg:items-start">
       {/* Paso 1: Prompt Maestro */}
-      <SectionTitle>1. Prompt Maestro para NotebookLM</SectionTitle>
-      <div className="card space-y-3.5 p-4">
+      <div className="lg:col-span-5">
+        <SectionTitle>1. Prompt Maestro para NotebookLM</SectionTitle>
+        <div className="card space-y-3.5 p-4 md:p-5">
         <div className="flex items-start gap-2.5 text-xs text-white/65">
           <BookOpen size={16} className="mt-0.5 shrink-0 text-brand-300" />
           <p>
@@ -220,15 +221,17 @@ export default function NotebookLMTab({ data, actions, initialPoliticianId = '' 
         </div>
 
         {showPrompt && (
-          <pre className="no-scrollbar max-h-60 overflow-auto rounded-xl border border-white/10 bg-black/50 p-3 font-mono text-[11px] leading-relaxed text-white/75 whitespace-pre-wrap">
+          <pre className="no-scrollbar max-h-64 overflow-auto rounded-xl border border-white/10 bg-black/50 p-3 font-mono text-[11px] leading-relaxed text-white/75 whitespace-pre-wrap">
             {prompt}
           </pre>
         )}
+        </div>
       </div>
 
       {/* Paso 2: Importar JSON */}
-      <SectionTitle>2. Importar salida JSON de NotebookLM</SectionTitle>
-      <div className="card space-y-3.5 p-4">
+      <div className="lg:col-span-7">
+        <SectionTitle>2. Importar salida JSON de NotebookLM</SectionTitle>
+        <div className="card space-y-3.5 p-4 md:p-5">
         <div className="flex flex-wrap gap-2">
           <input ref={fileRef} type="file" accept=".json,application/json,text/plain" onChange={onFileUpload} className="hidden" />
           <button type="button" onClick={() => fileRef.current?.click()} className="btn-ghost px-3 py-2 text-xs">
@@ -264,7 +267,7 @@ export default function NotebookLMTab({ data, actions, initialPoliticianId = '' 
           hint="Acepta el bloque ```json ... ``` completo tal cual lo devuelve NotebookLM."
         >
           <textarea
-            className="input min-h-40 resize-y font-mono text-xs"
+            className="input min-h-40 resize-y font-mono text-xs md:min-h-64"
             placeholder='{ "schemaVersion": "1.0", "politician": { "name": "..." }, ... }'
             value={rawJson}
             onChange={(e) => {
@@ -378,6 +381,7 @@ export default function NotebookLMTab({ data, actions, initialPoliticianId = '' 
             </Link>
           </div>
         )}
+        </div>
       </div>
 
       <Flash flash={flash} />
