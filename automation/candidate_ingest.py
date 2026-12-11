@@ -26,7 +26,8 @@ from dataclasses import dataclass, field
 from datetime import datetime, timezone
 from pathlib import Path
 from typing import Any, Callable
-from urllib.parse import urlparse
+from urllib.parse import quote, urlparse
+from urllib.request import Request, urlopen
 
 from pydantic import BaseModel, Field
 
@@ -42,6 +43,9 @@ SCHEMA_VERSION = "1.0"
 INGEST_OUTPUT_TOKEN_BUFFER = 3500
 MAX_CHARS_PER_SOURCE = 5500
 MAX_TOTAL_TRANSCRIPT_CHARS = 24_000
+MAX_NATIVE_YOUTUBE_VIDEOS = 3
+MAX_NATIVE_SECONDS = 300  # 5 min por video a 0.1 fps ≈ 11.7k tokens
+NATIVE_VIDEO_FPS = 0.1
 
 STANDARD_AXES: tuple[dict[str, str], ...] = (
     {"id": "economia", "label": "Economía", "description": "Inflación, impuestos, gasto público, moneda y producción."},
@@ -88,6 +92,8 @@ class FetchedSource:
     upload_date: str  # YYYY-MM-DD o ""
     transcript_text: str
     segment_count: int = 0
+    mode: str = "transcript"  # "transcript" | "youtube_native"
+    duration_sec: int = 0
 
 
 @dataclass
@@ -340,6 +346,7 @@ def discover_youtube_videos(
                 "title": str(entry.get("title") or "").strip(),
                 "channel": str(entry.get("channel") or entry.get("uploader") or "").strip(),
                 "upload_date": _normalize_yyyymmdd(str(entry.get("upload_date") or "")),
+                "duration_sec": int(duration) if isinstance(duration, (int, float)) and duration > 0 else 0,
             }
         )
         if len(picked) >= max_results * 2:
@@ -347,24 +354,59 @@ def discover_youtube_videos(
     return picked
 
 
-def fetch_video_metadata(video_id: str) -> dict[str, str]:
-    """Obtiene título, canal y fecha exacta de un video de YouTube vía `yt-dlp`."""
+def _fetch_oembed_metadata(video_id: str) -> dict[str, str]:
+    """Endpoint público de oEmbed de YouTube (no sufre bloqueos de IP en GitHub Actions)."""
+    yt_url = f"https://www.youtube.com/watch?v={video_id}"
+    oembed_url = f"https://www.youtube.com/oembed?url={quote(yt_url, safe='')}&format=json"
+    try:
+        req = Request(oembed_url, headers={"User-Agent": "VotoClaro-Ingest/1.0"})
+        with urlopen(req, timeout=12) as resp:
+            data = json.loads(resp.read(65536).decode("utf-8", errors="ignore"))
+        return {
+            "title": str(data.get("title") or "").strip(),
+            "channel": str(data.get("author_name") or "").strip(),
+        }
+    except Exception:
+        return {}
+
+
+def fetch_video_metadata(video_id: str) -> dict[str, Any]:
+    """Obtiene título, canal, fecha y duración combinando yt-dlp y YouTube oEmbed."""
     url = f"https://www.youtube.com/watch?v={video_id}"
+    meta: dict[str, Any] = {
+        "video_id": video_id,
+        "url": url,
+        "title": "",
+        "channel": "",
+        "upload_date": "",
+        "duration_sec": 0,
+    }
     cmd = ["yt-dlp", "--dump-single-json", "--skip-download", "--no-warnings", url]
     try:
-        proc = subprocess.run(cmd, capture_output=True, text=True, timeout=30)
+        proc = subprocess.run(cmd, capture_output=True, text=True, timeout=25)
         if proc.returncode == 0 and proc.stdout.strip():
             data = json.loads(proc.stdout)
-            return {
-                "video_id": video_id,
-                "url": url,
-                "title": str(data.get("title") or f"Video {video_id}").strip(),
-                "channel": str(data.get("channel") or data.get("uploader") or "YouTube").strip(),
-                "upload_date": _normalize_yyyymmdd(str(data.get("upload_date") or "")),
-            }
+            meta["title"] = str(data.get("title") or "").strip()
+            meta["channel"] = str(data.get("channel") or data.get("uploader") or "").strip()
+            meta["upload_date"] = _normalize_yyyymmdd(str(data.get("upload_date") or ""))
+            dur = data.get("duration")
+            if isinstance(dur, (int, float)) and dur > 0:
+                meta["duration_sec"] = int(dur)
     except Exception as exc:
-        logger.debug("No se pudo enriquecer metadata de %s: %s", video_id, exc)
-    return {"video_id": video_id, "url": url, "title": f"Video {video_id}", "channel": "YouTube", "upload_date": ""}
+        logger.debug("No se pudo enriquecer metadata vía yt-dlp de %s: %s", video_id, exc)
+
+    if not meta["title"] or not meta["channel"]:
+        oembed = _fetch_oembed_metadata(video_id)
+        if not meta["title"] and oembed.get("title"):
+            meta["title"] = oembed["title"]
+        if not meta["channel"] and oembed.get("channel"):
+            meta["channel"] = oembed["channel"]
+
+    if not meta["title"]:
+        meta["title"] = f"Video {video_id}"
+    if not meta["channel"]:
+        meta["channel"] = "YouTube"
+    return meta
 
 
 def _fetch_transcript_via_api(
@@ -435,15 +477,33 @@ def _fetch_transcript_via_ytdlp(video_id: str) -> list[TranscriptSegment]:
         return segments
 
 
+def _merge_meta_preserving_existing(base: dict[str, Any], extra: dict[str, Any]) -> dict[str, Any]:
+    """Completa campos vacíos sin pisar título/canal/duración reales ya obtenidos."""
+    merged = dict(base)
+    vid = str(base.get("video_id") or extra.get("video_id") or "")
+    for key in ("title", "channel", "upload_date", "duration_sec"):
+        cur = merged.get(key)
+        val = extra.get(key)
+        is_placeholder = (key == "title" and val == f"Video {vid}") or (key == "channel" and val == "YouTube")
+        if (not cur) and val and not is_placeholder:
+            merged[key] = val
+    if not merged.get("title"):
+        merged["title"] = extra.get("title") or f"Video {vid}"
+    if not merged.get("channel"):
+        merged["channel"] = extra.get("channel") or "YouTube"
+    return merged
+
+
 def collect_real_sources(
     candidate_name: str,
     youtube_urls: list[str] | None = None,
     max_sources: int = 5,
-    discover_fn: Callable[..., list[dict[str, str]]] | None = None,
-    metadata_fn: Callable[[str], dict[str, str]] | None = None,
+    allow_native_youtube: bool = True,
+    discover_fn: Callable[..., list[dict[str, Any]]] | None = None,
+    metadata_fn: Callable[[str], dict[str, Any]] | None = None,
     transcript_fn: Callable[[str], list[TranscriptSegment]] | None = None,
 ) -> list[FetchedSource]:
-    """Recolecta fuentes reales de YouTube con transcripción en español verificable."""
+    """Recolecta fuentes reales de YouTube: primero transcripciones (0 tokens video); si hay bloqueo de IP, usa modo nativo Gemini."""
     discover = discover_fn or discover_youtube_videos
     get_meta = metadata_fn or fetch_video_metadata
 
@@ -462,7 +522,7 @@ def collect_real_sources(
 
     get_transcript = transcript_fn or _default_transcript
 
-    candidates: list[dict[str, str]] = []
+    candidates: list[dict[str, Any]] = []
     seen_ids: set[str] = set()
 
     for raw_url in youtube_urls or []:
@@ -476,12 +536,12 @@ def collect_real_sources(
             vid = item.get("video_id")
             if vid and vid not in seen_ids:
                 seen_ids.add(vid)
-                # Enriquecemos fecha/canal si flat-playlist no la trajo
-                if not item.get("upload_date"):
-                    item = {**item, **get_meta(vid)}
+                if not item.get("upload_date") or not item.get("title") or not item.get("channel"):
+                    item = _merge_meta_preserving_existing(item, get_meta(vid))
                 candidates.append(item)
 
     fetched: list[FetchedSource] = []
+    native_fallback_candidates: list[dict[str, Any]] = []
     total_chars = 0
     for item in candidates:
         if len(fetched) >= max_sources or total_chars >= MAX_TOTAL_TRANSCRIPT_CHARS:
@@ -489,12 +549,14 @@ def collect_real_sources(
         vid = item["video_id"]
         segs = get_transcript(vid)
         if not segs:
-            logger.info("Omitiendo %s (%s): sin transcripción en español disponible.", vid, item.get("title", ""))
+            logger.info("Sin subtítulos descargables para %s (%s).", vid, item.get("title", ""))
+            native_fallback_candidates.append(item)
             continue
 
         remaining = MAX_TOTAL_TRANSCRIPT_CHARS - total_chars
         formatted = format_timestamped_transcript(segs, max_chars=min(MAX_CHARS_PER_SOURCE, remaining))
         if len(formatted) < 120:
+            native_fallback_candidates.append(item)
             continue
 
         total_chars += len(formatted)
@@ -507,9 +569,37 @@ def collect_real_sources(
                 upload_date=item.get("upload_date") or "",
                 transcript_text=formatted,
                 segment_count=len(segs),
+                mode="transcript",
+                duration_sec=int(item.get("duration_sec") or 0),
             )
         )
-        logger.info("Fuente real recolectada (%d/%d): %s (%s) — %d chars", len(fetched), max_sources, item.get("title"), vid, len(formatted))
+        logger.info("Fuente (transcripción) recolectada (%d/%d): %s (%s)", len(fetched), max_sources, item.get("title"), vid)
+
+    # Si no se pudieron bajar subtítulos (típico por bloqueo de IP de datacenter en GitHub Actions),
+    # pasamos las URLs públicas directamente a Gemini (los servidores de Google las procesan sin bloqueo).
+    if not fetched and allow_native_youtube and native_fallback_candidates:
+        native_cap = min(max_sources, MAX_NATIVE_YOUTUBE_VIDEOS)
+        logger.info(
+            "Activando modo multimodal nativo de YouTube en Gemini para %d video(s) (sin bloqueo de IP, máx. %ds c/u a %.1f fps).",
+            min(native_cap, len(native_fallback_candidates)),
+            MAX_NATIVE_SECONDS,
+            NATIVE_VIDEO_FPS,
+        )
+        for item in native_fallback_candidates[:native_cap]:
+            vid = item["video_id"]
+            fetched.append(
+                FetchedSource(
+                    video_id=vid,
+                    url=f"https://www.youtube.com/watch?v={vid}",
+                    title=item.get("title") or f"Video {vid}",
+                    channel=item.get("channel") or "YouTube",
+                    upload_date=item.get("upload_date") or "",
+                    transcript_text="",
+                    segment_count=0,
+                    mode="youtube_native",
+                    duration_sec=int(item.get("duration_sec") or 0),
+                )
+            )
 
     return fetched
 
@@ -527,33 +617,72 @@ def build_ingest_prompt(
     axes_block = "\n".join(f'- "{a["id"]}" ({a["label"]}: {a["description"]})' for a in STANDARD_AXES)
     sources_blocks: list[str] = []
     for idx, src in enumerate(sources, start=1):
+        if src.mode == "youtube_native":
+            clip_end = min(src.duration_sec, MAX_NATIVE_SECONDS) if src.duration_sec > 0 else MAX_NATIVE_SECONDS
+            body = f"[Video/audio de YouTube adjunto en la entrada multimodal #{idx}: primeros {clip_end}s. Escuchá únicamente lo dicho en el video.]"
+        else:
+            body = f"Transcripción con timestamps [mm:ss]:\n{src.transcript_text}"
         sources_blocks.append(
             f"=== FUENTE #{idx} ===\n"
             f"Título: {src.title}\n"
             f"Canal/Medio: {src.channel}\n"
             f"Fecha publicación: {src.upload_date or 'No informada'}\n"
             f"URL exacta: {src.url}\n"
-            f"Transcripción con timestamps [mm:ss]:\n{src.transcript_text}"
+            f"{body}"
         )
 
     return f"""Actuá como un analista editorial estrictamente neutral de VotoClaro (Argentina).
-Analizá ÚNICAMENTE las transcripciones reales adjuntas sobre {candidate_name} ({role or 'Figura política'}{f', {party}' if party else ''}{f', {district}' if district else ''}).
+Analizá ÚNICAMENTE las fuentes reales adjuntas (transcripciones o videos de YouTube) sobre {candidate_name} ({role or 'Figura política'}{f', {party}' if party else ''}{f', {district}' if district else ''}).
 
 REGLAS ANTI-ALUCINACIÓN OBLIGATORIAS:
 1. PROHIBIDO inventar citas, fechas, cargos, promesas, contradicciones o URLs que NO aparezcan literalmente en las FUENTES adjuntas.
-2. Si un eje temático NO está abordado en estas transcripciones, poné `clarity: "Sin datos"` y dejá `summary`, `quote`, `date`, `sourceName`, `sourceUrl` vacíos (`""`).
-3. Toda `quote` debe ser una cita literal (o transcripción fiel limpia de muletillas) de las fuentes adjuntas, acompañada de su `sourceUrl` EXACTA copiada de `URL exacta` y el `startTime` (`mm:ss`) más cercano de la transcripción.
+2. Si un eje temático NO está abordado en estas fuentes, poné `clarity: "Sin datos"` y dejá `summary`, `quote`, `date`, `sourceName`, `sourceUrl` vacíos (`""`).
+3. Toda `quote` debe ser una cita literal (o transcripción fiel limpia de muletillas) de lo dicho en las fuentes adjuntas, acompañada de su `sourceUrl` EXACTA copiada de `URL exacta` y el `startTime` (`mm:ss`) aproximado del video.
 4. En `archiveComparisons`, sólo incluí pares si las fuentes adjuntas realmente muestran dos declaraciones contrastables en distintos momentos; si no hay contraste real en las fuentes, devolvé lista vacía `[]`.
 5. Mantené tono 100% descriptivo y neutral, sin adjetivos partidarios.
 6. Incluí los 6 ejes obligatorios:
 {axes_block}
 
-En `discourseProfile`, estimá `proposalsPct + critiquePct + diagnosisPct = 100` sólo a partir de las transcripciones adjuntas.
-En `suggestedClips`, proponé de 1 a 4 recortes reales de 15 a 55 segundos (`startTime`–`endTime`) de las transcripciones adjuntas con `hook` neutral y `sourceUrl` exacta.
+En `discourseProfile`, estimá `proposalsPct + critiquePct + diagnosisPct = 100` sólo a partir de las fuentes adjuntas.
+En `suggestedClips`, proponé de 1 a 4 recortes reales de 15 a 55 segundos (`startTime`–`endTime`) de las fuentes adjuntas con `hook` neutral y `sourceUrl` exacta.
 
-FUENTES REALES DESCARGADAS ({len(sources)}):
+FUENTES REALES ({len(sources)}):
 {chr(10).join(sources_blocks)}
 """
+
+
+def build_gemini_contents(prompt: str, sources: list[FetchedSource]) -> Any:
+    """Construye `contents` texto o multimodal (Part con FileData + VideoMetadata para URLs de YouTube)."""
+    native_sources = [s for s in sources if s.mode == "youtube_native"]
+    if not native_sources:
+        return prompt
+
+    try:
+        from google.genai import types
+
+        parts: list[Any] = []
+        for src in native_sources:
+            vm_kwargs: dict[str, Any] = {"start_offset": "0s", "fps": NATIVE_VIDEO_FPS}
+            if src.duration_sec <= 0 or src.duration_sec > MAX_NATIVE_SECONDS:
+                vm_kwargs["end_offset"] = f"{MAX_NATIVE_SECONDS}s"
+            parts.append(
+                types.Part(
+                    file_data=types.FileData(file_uri=src.url),
+                    video_metadata=types.VideoMetadata(**vm_kwargs),
+                )
+            )
+        parts.append(types.Part.from_text(text=prompt))
+        return [types.Content(role="user", parts=parts)]
+    except ImportError:
+        # Compatible con mocks en tests sin google-genai instalado
+        parts_dict: list[dict[str, Any]] = []
+        for src in native_sources:
+            vm: dict[str, Any] = {"startOffset": "0s", "fps": NATIVE_VIDEO_FPS}
+            if src.duration_sec <= 0 or src.duration_sec > MAX_NATIVE_SECONDS:
+                vm["endOffset"] = f"{MAX_NATIVE_SECONDS}s"
+            parts_dict.append({"fileData": {"fileUri": src.url}, "videoMetadata": vm})
+        parts_dict.append({"text": prompt})
+        return [{"role": "user", "parts": parts_dict}]
 
 
 def _ground_url(raw_url: str, start_time: str, allowed_by_vid: dict[str, FetchedSource]) -> str:
@@ -731,6 +860,8 @@ def ground_and_normalize_analysis(
 
     channels = ", ".join(dict.fromkeys(s.channel for s in sources if s.channel))[:140]
     safe_nb_url = notebook_url.strip() if is_safe_http_url(notebook_url) else ""
+    uses_native = any(s.mode == "youtube_native" for s in sources)
+    source_kind_label = "videos de YouTube (audio/video directo)" if uses_native else "transcripciones reales de YouTube"
 
     return {
         "schemaVersion": SCHEMA_VERSION,
@@ -748,7 +879,7 @@ def ground_and_normalize_analysis(
                 "notebookId": "",
                 "notebookUrl": safe_nb_url,
                 "sourcesCount": len(sources),
-                "sourcesSummary": f"{len(sources)} transcripciones reales de YouTube ({channels})" if channels else f"{len(sources)} transcripciones de YouTube",
+                "sourcesSummary": f"{len(sources)} {source_kind_label} ({channels})" if channels else f"{len(sources)} {source_kind_label}",
                 "analyzedAt": today,
             },
             "executiveSummary": model_output.executiveSummary.strip()[:600],
@@ -878,6 +1009,7 @@ def ingest_candidate(
         )
 
     prompt = build_ingest_prompt(candidate_name, party, role, district, sources)
+    contents = build_gemini_contents(prompt, sources)
 
     client = genai_client
     if client is None:
@@ -887,14 +1019,14 @@ def ingest_candidate(
 
         client = genai.Client(api_key=config.gemini_api_key)
 
-    def _count_tokens(text: str) -> int:
-        res = client.models.count_tokens(model=config.gemini_model, contents=text)
+    def _count_tokens(payload: Any) -> int:
+        res = client.models.count_tokens(model=config.gemini_model, contents=payload)
         total = getattr(res, "total_tokens", None)
         if total is None and isinstance(res, dict):
             total = res.get("total_tokens", 0)
         return int(total or 0)
 
-    check = qm.can_consume_gemini(prompt, _count_tokens, output_buffer=INGEST_OUTPUT_TOKEN_BUFFER)
+    check = qm.can_consume_gemini(contents, _count_tokens, output_buffer=INGEST_OUTPUT_TOKEN_BUFFER)
     if not check.allowed:
         raise QuotaExhaustedError(
             check.reason,
@@ -927,7 +1059,7 @@ def ingest_candidate(
 
     response = client.models.generate_content(
         model=config.gemini_model,
-        contents=prompt,
+        contents=contents,
         config=gen_config,
     )
 

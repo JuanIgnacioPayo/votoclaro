@@ -17,8 +17,11 @@ if str(ROOT_DIR) not in sys.path:
 from automation.candidate_ingest import (
     CandidateAnalysisModel,
     FetchedSource,
+    MAX_NATIVE_YOUTUBE_VIDEOS,
     NoSourcesFoundError,
     TranscriptSegment,
+    build_gemini_contents,
+    collect_real_sources,
     format_timestamped_transcript,
     ground_and_normalize_analysis,
     ingest_candidate,
@@ -250,6 +253,30 @@ class TestCandidateIngest(unittest.TestCase):
             assert res.output_json_path is not None
             self.assertTrue(res.output_json_path.is_file())
             self.assertFalse(db.collection("politicians").document(res.politician_id).get().exists)
+
+    def test_native_youtube_fallback_when_transcripts_blocked(self) -> None:
+        """Si YouTube bloquea subtítulos (ej. IP de GitHub Actions), activa modo nativo Gemini y preserva título/canal reales."""
+        fake_discovered = [
+            {"video_id": f"vid0000000{i}", "title": f"Entrevista real {i}", "channel": f"Canal {i}", "duration_sec": 600}
+            for i in range(5)
+        ]
+
+        sources = collect_real_sources(
+            candidate_name="Candidato Test",
+            max_sources=5,
+            discover_fn=lambda name, max_results=5: fake_discovered,
+            metadata_fn=lambda vid: {"video_id": vid, "title": f"Video {vid}", "channel": "YouTube", "upload_date": ""},
+            transcript_fn=lambda vid: [],  # Simula IpBlocked en GitHub Actions
+        )
+
+        self.assertEqual(len(sources), MAX_NATIVE_YOUTUBE_VIDEOS)
+        self.assertTrue(all(s.mode == "youtube_native" for s in sources))
+        self.assertEqual(sources[0].title, "Entrevista real 0", "No debe pisar título real con placeholder")
+        self.assertEqual(sources[0].channel, "Canal 0", "No debe pisar canal real con placeholder")
+
+        contents = build_gemini_contents("Prompt de prueba", sources)
+        self.assertIsInstance(contents, list)
+        self.assertEqual(len(contents), 1)
 
 
 class TestNotebookLMBridge(unittest.TestCase):
