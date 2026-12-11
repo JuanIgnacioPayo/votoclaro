@@ -60,7 +60,7 @@ class PipelineConfig:
 
     # Gemini
     gemini_api_key: str = ""
-    gemini_model: str = "gemini-2.5-flash"
+    gemini_model: str = "gemini-3.5-flash-lite"
 
     # Cupos y seguridad (defaults conservadores para Free Tier)
     daily_token_limit: int = 250_000
@@ -99,7 +99,7 @@ class PipelineConfig:
             politicians_collection=os.getenv("POLITICIANS_COLLECTION", "politicians").strip() or "politicians",
             analysis_granularity=os.getenv("ANALYSIS_GRANULARITY", "items").strip().lower() or "items",
             gemini_api_key=os.getenv("GEMINI_API_KEY", "").strip(),
-            gemini_model=os.getenv("GEMINI_MODEL", "gemini-2.5-flash").strip() or "gemini-2.5-flash",
+            gemini_model=os.getenv("GEMINI_MODEL", "gemini-3.5-flash-lite").strip() or "gemini-3.5-flash-lite",
             daily_token_limit=_env_int("DAILY_TOKEN_LIMIT", 250_000),
             weekly_token_limit=_env_int("WEEKLY_TOKEN_LIMIT", 1_400_000),
             daily_rpd_limit=_env_int("DAILY_RPD_LIMIT", 20),

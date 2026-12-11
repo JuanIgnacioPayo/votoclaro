@@ -46,7 +46,7 @@ Cargá los **Secrets** en tu repositorio GitHub (`Settings → Secrets and varia
 
 | Variable | Default | Descripción |
 | --- | --- | --- |
-| `GEMINI_MODEL` | `gemini-2.5-flash` | Modelo Gemini para generar el guion estructurado. |
+| `GEMINI_MODEL` | `gemini-3.5-flash-lite` | Modelo Gemini activo para generar el guion estructurado (también soporta `gemini-3.5-flash` o `gemini-flash-latest`). |
 | `TTS_VOICE` | `es-AR-TomasNeural` | Voz argentina (`es-AR-TomasNeural` o `es-AR-ElenaNeural`). |
 | `DAILY_TOKEN_LIMIT` | `250000` | Límite diario de tokens de Gemini (se frena al `SAFETY_MARGIN`). |
 | `WEEKLY_TOKEN_LIMIT` | `1400000` | Límite semanal de tokens de Gemini. |
