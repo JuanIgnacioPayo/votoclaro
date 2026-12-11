@@ -152,7 +152,7 @@ def generate_broadsheet_swaps(
                         break
                     d.text(
                         (cx, y),
-                        f"REG {(li + 1):02d} · {clean_topic[:15]}",
+                        f"REG {(li + 1):02d} · {clean_topic[:11]}",
                         font=f_body,
                         fill=ink_mid if li % 3 else ink,
                     )
@@ -258,10 +258,13 @@ def generate_subject_polaroid(
         bd.rectangle((34, 34, win_w - 34, win_h - 34), outline=(148, 163, 184, 90), width=1)
         initials = "".join(w[0].upper() for w in (personaje_nombre or "VC").split()[:2] if w) or "VC"
         bd.text((win_w // 2, 185), initials, font=_find_font(SERIF_BOLD_CANDIDATES, 138), fill=(236, 232, 222, 245), anchor="mm")
-        bd.line((88, 286, win_w - 88, 286), fill=(201, 162, 75, 220), width=3)
-        sub_short = (personaje_subtitulo or "FIGURA POLÍTICA · ARGENTINA").upper()[:32]
-        bd.text((win_w // 2, 326), sub_short, font=_find_font(MONO_BOLD_CANDIDATES, 18), fill=(203, 213, 225, 235), anchor="mm")
-        bd.text((win_w // 2, 370), "ARCHIVO PÚBLICO VERIFICABLE", font=_find_font(MONO_BOLD_CANDIDATES, 15), fill=(163, 180, 204, 210), anchor="mm")
+        bd.line((76, 282, win_w - 76, 282), fill=(201, 162, 75, 220), width=3)
+        sub_parts = [p.strip().upper() for p in (personaje_subtitulo or "FIGURA POLÍTICA · ARGENTINA").split("·") if p.strip()]
+        line1 = (sub_parts[0] if sub_parts else "FIGURA POLÍTICA")[:26]
+        line2 = (sub_parts[1] if len(sub_parts) > 1 else "ARGENTINA")[:26]
+        bd.text((win_w // 2, 316), line1, font=_find_font(MONO_BOLD_CANDIDATES, 16), fill=(215, 224, 236, 240), anchor="mm")
+        bd.text((win_w // 2, 344), line2, font=_find_font(MONO_BOLD_CANDIDATES, 16), fill=(201, 162, 75, 240), anchor="mm")
+        bd.text((win_w // 2, 384), "ARCHIVO PÚBLICO VERIFICABLE", font=_find_font(MONO_BOLD_CANDIDATES, 14), fill=(163, 180, 204, 210), anchor="mm")
         photo_graded = base
 
     draw = ImageDraw.Draw(card)

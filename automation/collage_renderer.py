@@ -60,7 +60,7 @@ def _esc(text: str) -> str:
 
 
 def _format_highlighted_quote(quote_text: str, highlight_phrase: str) -> str:
-    """Envuelve la frase clave dentro de la cita en un `<span class='hl-mark'>` animable."""
+    """Envuelve la frase clave dentro de la cita en un `<span class='hl-mark'>` compatible con múltiples líneas."""
     q = str(quote_text or "").strip()
     if not q:
         return ""
@@ -71,8 +71,7 @@ def _format_highlighted_quote(quote_text: str, highlight_phrase: str) -> str:
             before = _esc(q[:idx])
             target = _esc(q[idx : idx + len(phrase)])
             after = _esc(q[idx + len(phrase) :])
-            return f'“{before}<span class="hl-mark"><span class="hl-bg"></span><span class="hl-txt">{target}</span></span>{after}”'
-    # Si no hubo coincidencia literal, resalta la porción más contundente (palabras centrales)
+            return f'“{before}<span class="hl-mark">{target}</span>{after}”'
     words = q.split()
     if len(words) >= 6:
         mid_start = max(1, len(words) // 3)
@@ -82,8 +81,8 @@ def _format_highlighted_quote(quote_text: str, highlight_phrase: str) -> str:
         after = _esc(" ".join(words[mid_end:]))
         sep_l = " " if before else ""
         sep_r = " " if after else ""
-        return f'“{before}{sep_l}<span class="hl-mark"><span class="hl-bg"></span><span class="hl-txt">{target}</span></span>{sep_r}{after}”'
-    return f'“<span class="hl-mark"><span class="hl-bg"></span><span class="hl-txt">{_esc(q)}</span></span>”'
+        return f'“{before}{sep_l}<span class="hl-mark">{target}</span>{sep_r}{after}”'
+    return f'“<span class="hl-mark">{_esc(q)}</span>”'
 
 
 def build_fallback_beats(
@@ -222,15 +221,21 @@ def schedule_beats(
     weights = [max(1, min(4, int(b.get("weight") or 2))) for b in raw_beats]
     total_w = float(sum(weights))
 
-    # Garantiza que nunca se repitan 2 archetypes seguidos
+    # Garantiza que nunca se repitan 2 archetypes seguidos y preserva el cierre stamp_verdict del último beat
     norm_beats: list[dict[str, Any]] = []
     prev_arch = ""
+    n_raw = len(raw_beats)
     for i, b in enumerate(raw_beats):
         arch = str(b.get("archetype") or "flash_title").strip().lower()
         if arch not in VALID_BEAT_ARCHETYPES:
             arch = VALID_BEAT_ARCHETYPES[i % len(VALID_BEAT_ARCHETYPES)]
         if arch == prev_arch:
             arch = VALID_BEAT_ARCHETYPES[(VALID_BEAT_ARCHETYPES.index(arch) + 1) % len(VALID_BEAT_ARCHETYPES)]
+        # Si el anteúltimo beat coincide con el stamp_verdict final, usar kinetic_stat para no pisar el cierre
+        if n_raw >= 3 and i == n_raw - 2 and arch == "stamp_verdict":
+            next_arch = str(raw_beats[-1].get("archetype") or "").strip().lower()
+            if next_arch == "stamp_verdict":
+                arch = "kinetic_stat" if prev_arch != "kinetic_stat" else "broadsheet_swap"
         prev_arch = arch
         sfx = str(b.get("sfx") or "whoosh").strip().lower()
         if sfx not in VALID_BEAT_SFX:
@@ -551,10 +556,10 @@ def _build_gsap_js(beats: list[ScheduledBeat]) -> str:
                 f'tl.fromTo("#card-{i}", {{ y: 420, rotation: 6, scale: 1.08, opacity: 1 }}, '
                 f'{{ y: 0, rotation: -1.2, scale: 1.0, opacity: 1, duration: 0.34, ease: "power4.out" }}, {t0 + 0.06:.3f});'
             )
-            # Subrayado marcador vivo sobre la frase verificable
+            # Subrayado marcador vivo multilínea sobre la frase verificable
             lines.append(
-                f'tl.fromTo("#quote-{i} .hl-bg", {{ clipPath: "inset(0 100% 0 0)" }}, '
-                f'{{ clipPath: "inset(0 0% 0 0)", duration: 0.52, ease: "expo.out" }}, {t0 + 0.42:.3f});'
+                f'tl.fromTo("#quote-{i} .hl-mark", {{ backgroundSize: "0% 100%" }}, '
+                f'{{ backgroundSize: "100% 100%", duration: 0.56, ease: "expo.out" }}, {t0 + 0.44:.3f});'
             )
 
         elif b.archetype == "stamp_verdict":
@@ -857,7 +862,7 @@ def build_hyperframes_project(
       .pol-title {{
         font-family: 'Oswald', 'DejaVu Sans', sans-serif;
         font-weight: 700;
-        font-size: 52px;
+        font-size: 46px;
         letter-spacing: 0.04em;
         text-transform: uppercase;
         color: var(--ink-light);
@@ -986,19 +991,14 @@ def build_hyperframes_project(
         color: #19140f;
       }}
       .hl-mark {{
-        position: relative;
         display: inline;
         padding: 1px 4px;
-      }}
-      .hl-bg {{
-        position: absolute;
-        inset: 2px -2px;
-        background: var(--amber-hl);
-        z-index: 0;
-      }}
-      .hl-txt {{
-        position: relative;
-        z-index: 1;
+        background-image: linear-gradient(transparent 14%, rgba(238, 190, 62, 0.62) 14%, rgba(238, 190, 62, 0.62) 92%, transparent 92%);
+        background-repeat: no-repeat;
+        background-position: 0 0;
+        background-size: 0% 100%;
+        box-decoration-break: clone;
+        -webkit-box-decoration-break: clone;
       }}
       .dossier-who {{
         margin-top: 24px;

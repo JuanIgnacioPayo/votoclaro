@@ -65,28 +65,23 @@ class VisualBeat(BaseModel):
     )
     hero_text: str = Field(
         ...,
-        max_length=48,
-        description="Titular visual ultracorto de 1 a 4 palabras de alto impacto (sin párrafos).",
+        description="Titular visual ultracorto de 1 a 4 palabras de alto impacto (máx. 40 caracteres, sin párrafos).",
     )
     quote_text: str = Field(
         default="",
-        max_length=165,
-        description="Cita textual real del JSON (solo para dossier_highlight o evidence_polaroid).",
+        description="Cita textual real del JSON (máx. 160 caracteres, solo para dossier_highlight o evidence_polaroid).",
     )
     highlight_phrase: str = Field(
         default="",
-        max_length=60,
         description="Fragmento exacto de 2 a 6 palabras dentro de quote_text para subrayar en vivo con marcador.",
     )
     source_label: str = Field(
         default="",
-        max_length=60,
         description="Etiqueta real de fuente/medio (ej. RADIO REALPOLITIK FM) sin inventar fechas.",
     )
     stamp_text: str = Field(
         default="",
-        max_length=24,
-        description="Texto breve de sello físico neutral (ej. PROPUESTA, VERIFICABLE, EN ARCHIVO).",
+        description="Texto breve de sello físico neutral de 1 a 2 palabras (ej. PROPUESTA, VERIFICABLE, EN ARCHIVO).",
     )
     weight: int = Field(
         default=2,
@@ -118,7 +113,6 @@ class GuionShort(BaseModel):
     )
     titulo_yt: str = Field(
         ...,
-        max_length=90,
         description="Título claro, informativo y neutral de máximo 90 caracteres que incluya #Shorts.",
     )
     descripcion_yt: str = Field(
