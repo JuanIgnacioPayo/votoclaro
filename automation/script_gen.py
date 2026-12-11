@@ -30,9 +30,74 @@ class QuotaExhaustedError(RuntimeError):
         super().__init__(details or f"Cupo de Gemini agotado: {reason}")
 
 
+VALID_BEAT_ARCHETYPES = (
+    "flash_title",
+    "broadsheet_swap",
+    "dossier_highlight",
+    "stamp_verdict",
+    "evidence_polaroid",
+    "kinetic_stat",
+)
+VALID_BEAT_SFX = (
+    "whoosh",
+    "paper_rip",
+    "stamp_slam",
+    "marker_slash",
+    "typewriter",
+    "page_flip",
+    "thud",
+    "shutter",
+    "crinkle",
+    "pen",
+    "pop",
+)
+
+
 class CitaVerificable(BaseModel):
     texto: str = Field(..., description="Cita textual o dato verificable breve para placa en pantalla (máx. 150 caracteres)")
     fuente: str = Field(..., description="Nombre del medio/discurso y fecha verificable")
+
+
+class VisualBeat(BaseModel):
+    archetype: str = Field(
+        default="flash_title",
+        description="Escena visual: flash_title | broadsheet_swap | dossier_highlight | stamp_verdict | evidence_polaroid | kinetic_stat",
+    )
+    hero_text: str = Field(
+        ...,
+        max_length=48,
+        description="Titular visual ultracorto de 1 a 4 palabras de alto impacto (sin párrafos).",
+    )
+    quote_text: str = Field(
+        default="",
+        max_length=165,
+        description="Cita textual real del JSON (solo para dossier_highlight o evidence_polaroid).",
+    )
+    highlight_phrase: str = Field(
+        default="",
+        max_length=60,
+        description="Fragmento exacto de 2 a 6 palabras dentro de quote_text para subrayar en vivo con marcador.",
+    )
+    source_label: str = Field(
+        default="",
+        max_length=60,
+        description="Etiqueta real de fuente/medio (ej. RADIO REALPOLITIK FM) sin inventar fechas.",
+    )
+    stamp_text: str = Field(
+        default="",
+        max_length=24,
+        description="Texto breve de sello físico neutral (ej. PROPUESTA, VERIFICABLE, EN ARCHIVO).",
+    )
+    weight: int = Field(
+        default=2,
+        ge=1,
+        le=4,
+        description="Peso relativo de duración del beat (1=rápido ~1.8s, 2=estándar ~2.8s, 3=cita subrayada ~4.0s).",
+    )
+    sfx: str = Field(
+        default="whoosh",
+        description="Efecto Foley sincronizado: whoosh | paper_rip | stamp_slam | marker_slash | typewriter | page_flip | thud | shutter | crinkle",
+    )
 
 
 class GuionShort(BaseModel):
@@ -45,6 +110,11 @@ class GuionShort(BaseModel):
         min_length=1,
         max_length=4,
         description="Lista de 1 a 4 citas textuales o datos concretos verificables del JSON con su fuente real (sin placas de relleno).",
+    )
+    visual_beats: list[VisualBeat] = Field(
+        default_factory=list,
+        max_length=12,
+        description="Guion visual de 7 a 10 beats dinámicos de collage documental sincronizados al relato (nunca repetir el mismo archetype dos veces seguidas).",
     )
     titulo_yt: str = Field(
         ...,
@@ -83,9 +153,19 @@ REGLAS EDITORIALES ESTRICTAS:
 4. `citas_verificables`:
    - Entre 1 y 4 placas cortas (máx. 150 caracteres por `texto`) con `fuente` concreta (medio/canal y fecha si consta en el JSON).
    - PROHIBIDO agregar placas de relleno genéricas o meta-comentarios (como "Análisis basado en fuentes relevadas por VotoClaro"). Si el JSON contiene una sola cita/dato verificable concreto, devolvé exactamente 1 placa (o 2 solo si el JSON aporta un segundo dato o postura concreta y verificable).
-5. `titulo_yt`:
+5. `visual_beats` (Storyboard Documentary Collage estilo Vox / EarnEdits):
+   - Devolvé entre **7 y 9 beats visuales** que cubran toda la narración en orden cronológico (cada beat ~2–4s).
+   - **NUNCA repitas el mismo `archetype` en dos beats consecutivos.** Alterná entre:
+     * `flash_title`: gancho editorial minimalista con 1–4 palabras gigantes (`hero_text`).
+     * `evidence_polaroid`: ficha/Polaroid 3D del personaje con titular de 2–4 palabras y fuente real.
+     * `broadsheet_swap`: recorte de diario con fondo stop-motion de prensa y titular de 2–4 palabras (`sfx: "page_flip"` o `"paper_rip"`).
+     * `dossier_highlight`: cita textual REAL del JSON (`quote_text`) con `highlight_phrase` exacta (2–6 palabras presentes textualmente en `quote_text`) para subrayar en vivo con marcador (`sfx: "marker_slash"`, `weight: 3`).
+     * `stamp_verdict`: sello físico neutral (`stamp_text`: ej. `"PROPUESTA"`, `"EN ARCHIVO"`, `"CON FUENTE"`, `"VIGENTE"`) + `hero_text` breve (`sfx: "stamp_slam"`).
+     * `kinetic_stat`: palabra clave o cifra/concepto central en tipografía condensada gigante (`sfx: "thud"` o `"whoosh"`).
+   - Reservá el último beat para el cierre editorial de VotoClaro (`archetype: "stamp_verdict"`, `hero_text: "FUENTES COMPLETAS"`, `stamp_text: "VOTOCLARO"`, `sfx: "stamp_slam"`).
+6. `titulo_yt`:
    - Máximo 90 caracteres en total, SIEMPRE incluyendo `#Shorts` al final.
-6. `descripcion_yt`:
+7. `descripcion_yt`:
    - Resumen objetivo, mención a las fuentes y enlace directo a {profile_url} y {site}/ junto con `#Shorts #VotoClaro`.
 
 CONTEXTO DEL ANÁLISIS:
@@ -133,6 +213,39 @@ def _normalize_script_output(script: GuionShort, unit: AnalysisUnit, public_site
         if base_tag and base_tag not in clean_tags:
             clean_tags.append(base_tag)
     data["tags"] = clean_tags[:15]
+
+    # Normaliza visual_beats (garantiza enums válidos y cero repetición adyacente)
+    raw_beats = data.get("visual_beats") or []
+    clean_beats: list[dict[str, Any]] = []
+    prev_arch = ""
+    for idx, b in enumerate(raw_beats):
+        if not isinstance(b, dict):
+            continue
+        arch = str(b.get("archetype") or "flash_title").strip().lower()
+        if arch not in VALID_BEAT_ARCHETYPES:
+            arch = VALID_BEAT_ARCHETYPES[idx % len(VALID_BEAT_ARCHETYPES)]
+        if arch == prev_arch:
+            arch = VALID_BEAT_ARCHETYPES[(VALID_BEAT_ARCHETYPES.index(arch) + 1) % len(VALID_BEAT_ARCHETYPES)]
+        prev_arch = arch
+        sfx = str(b.get("sfx") or "whoosh").strip().lower()
+        if sfx not in VALID_BEAT_SFX:
+            sfx = "whoosh"
+        hero = " ".join(str(b.get("hero_text") or "").split()).strip()[:48]
+        if not hero:
+            continue
+        clean_beats.append(
+            {
+                "archetype": arch,
+                "hero_text": hero,
+                "quote_text": " ".join(str(b.get("quote_text") or "").split()).strip()[:165],
+                "highlight_phrase": " ".join(str(b.get("highlight_phrase") or "").split()).strip()[:60],
+                "source_label": " ".join(str(b.get("source_label") or "").split()).strip()[:60],
+                "stamp_text": " ".join(str(b.get("stamp_text") or "").split()).strip().upper()[:24],
+                "weight": max(1, min(4, int(b.get("weight") or 2))),
+                "sfx": sfx,
+            }
+        )
+    data["visual_beats"] = clean_beats[:12]
 
     return data
 

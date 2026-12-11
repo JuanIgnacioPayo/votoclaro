@@ -17,6 +17,7 @@ from pathlib import Path
 from typing import Any, Callable
 from urllib.parse import urlparse
 
+from automation.collage_renderer import render_collage_video
 from automation.config import PipelineConfig
 from automation.firestore_client import AnalysisUnit, _safe_doc_id, init_firestore
 from automation.queue_manager import QueueManager
@@ -124,6 +125,7 @@ def run_pipeline(
 
     pol_id = batch.politician["id"]
     pol_name = str(batch.politician.get("name") or pol_id)
+    pol_photo = str(batch.politician.get("photoUrl") or "").strip()
     pol_subtitle = " · ".join(
         p for p in (str(batch.politician.get("role") or "").strip(), str(batch.politician.get("party") or "").strip()) if p
     )
@@ -223,17 +225,39 @@ def run_pipeline(
             # ─── Paso 3: audio_generado → video_renderizado (0 tokens Gemini) ───
             need_render = status == "audio_generado" or (status == "video_renderizado" and not mp4_path.is_file())
             if need_render:
-                rendered_mp4 = renderer(
-                    audio_path=audio_path,
-                    ass_path=ass_path,
-                    output_mp4=mp4_path,
-                    personaje_nombre=pol_name,
-                    personaje_subtitulo=pol_subtitle,
-                    citas_verificables=script_data.get("citas_verificables") or [],
-                    duration_hint_sec=duration_hint,
-                    site_label=site_label,
-                    work_dir=job_dir / "slides",
-                )
+                if render_fn is not None or config.video_engine == "legacy":
+                    rendered_mp4 = renderer(
+                        audio_path=audio_path,
+                        ass_path=ass_path,
+                        output_mp4=mp4_path,
+                        personaje_nombre=pol_name,
+                        personaje_subtitulo=pol_subtitle,
+                        citas_verificables=script_data.get("citas_verificables") or [],
+                        duration_hint_sec=duration_hint,
+                        site_label=site_label,
+                        work_dir=job_dir / "slides",
+                    )
+                else:
+                    chosen_look = config.video_look.upper()
+                    if chosen_look not in ("A", "B"):
+                        chosen_look = "B" if unit.kind == "archivo" else "A"
+                    rendered_mp4 = render_collage_video(
+                        audio_path=audio_path,
+                        ass_path=ass_path,
+                        output_mp4=mp4_path,
+                        personaje_nombre=pol_name,
+                        personaje_subtitulo=pol_subtitle,
+                        citas_verificables=script_data.get("citas_verificables") or [],
+                        visual_beats=script_data.get("visual_beats") or [],
+                        guion_locucion=str(script_data.get("guion_locucion") or ""),
+                        titulo_contexto=unit.titulo_contexto,
+                        photo_url=pol_photo,
+                        duration_hint_sec=duration_hint,
+                        site_label=site_label,
+                        look=chosen_look,
+                        foley_enabled=config.foley_enabled,
+                        work_dir=job_dir / "collage",
+                    )
                 mp4_path = Path(rendered_mp4)
                 if status == "audio_generado":
                     if not dry_run:

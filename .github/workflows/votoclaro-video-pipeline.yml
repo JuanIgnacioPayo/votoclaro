@@ -1,9 +1,10 @@
 name: VotoClaro — Pipeline Audio + Video (9:16)
 
 on:
-  schedule:
-    # 2 veces por día: 09:00 UTC (06:00 ART, tras el reset 05:00 ART de AI Studio) y 21:00 UTC (18:00 ART)
-    - cron: '0 9,21 * * *'
+  # Cron pausado temporalmente mientras migramos y validamos el nuevo motor Documentary Collage Motion.
+  # Para reactivar 2 veces por día (06:00 y 18:00 ART), descomentar las 2 líneas siguientes:
+  # schedule:
+  #   - cron: '0 9,21 * * *'
   workflow_dispatch:
     inputs:
       dry_run:
@@ -16,6 +17,23 @@ on:
         required: false
         default: ''
         type: string
+      video_look:
+        description: 'Look analógico: auto (B en archivo, A en resto) | A (CRT 10fps) | B (Archivo 12fps)'
+        required: false
+        default: 'auto'
+        type: choice
+        options:
+          - auto
+          - A
+          - B
+      video_engine:
+        description: 'Motor visual: collage (HyperFrames + GSAP + Foley) | legacy (Pillow)'
+        required: false
+        default: 'collage'
+        type: choice
+        options:
+          - collage
+          - legacy
 
 permissions:
   contents: read
@@ -40,13 +58,30 @@ jobs:
           cache: 'pip'
           cache-dependency-path: 'automation/requirements.txt'
 
-      - name: Instalar FFmpeg y tipografías DejaVu
+      - name: Configurar Node.js 22 (HyperFrames + GSAP)
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+
+      - name: Instalar FFmpeg y tipografías editoriales
         run: |
           sudo apt-get update -qq
-          sudo apt-get install -y -qq ffmpeg fonts-dejavu-core
+          sudo apt-get install -y -qq ffmpeg fonts-dejavu-core fonts-liberation
 
       - name: Instalar dependencias Python
         run: python -m pip install --upgrade pip && pip install -r automation/requirements.txt
+
+      - name: Cachear navegador Chrome de HyperFrames
+        uses: actions/cache@v4
+        with:
+          path: |
+            ~/.cache/hyperframes
+            ~/.cache/puppeteer
+          key: hyperframes-chrome-0.10.34-${{ runner.os }}
+
+      - name: Asegurar HyperFrames y navegador headless
+        if: ${{ inputs.video_engine != 'legacy' }}
+        run: npx --yes hyperframes@0.10.34 browser ensure
 
       - name: Ejecutar pipeline VotoClaro 9:16
         env:
@@ -65,6 +100,9 @@ jobs:
           YOUTUBE_DAILY_LIMIT: ${{ vars.YOUTUBE_DAILY_LIMIT || '5' }}
           SAFETY_MARGIN: ${{ vars.SAFETY_MARGIN || '0.85' }}
           PUBLIC_SITE_URL: ${{ vars.PUBLIC_SITE_URL || 'https://votoclaro-app.web.app/' }}
+          VIDEO_ENGINE: ${{ inputs.video_engine || vars.VIDEO_ENGINE || 'collage' }}
+          VIDEO_LOOK: ${{ inputs.video_look || vars.VIDEO_LOOK || 'auto' }}
+          FOLEY_ENABLED: ${{ vars.FOLEY_ENABLED || 'true' }}
           INPUT_DRY_RUN: ${{ inputs.dry_run }}
           INPUT_MAX_VIDEOS: ${{ inputs.max_videos }}
         run: |

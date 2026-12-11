@@ -77,6 +77,11 @@ class PipelineConfig:
     tts_voice: str = "es-AR-TomasNeural"
     tts_rate: str = "+0%"
 
+    # Motor visual Documentary Collage Motion (HyperFrames + GSAP + Foley + Grading)
+    video_engine: str = "collage"  # "collage" (HyperFrames + GSAP) | "legacy" (Pillow)
+    video_look: str = "auto"       # "auto" (B para archivo, A para resto) | "A" (CRT 10fps) | "B" (Pergamino 12fps)
+    foley_enabled: bool = True
+
     # YouTube Data API v3
     youtube_client_id: str = ""
     youtube_client_secret: str = ""
@@ -109,6 +114,9 @@ class PipelineConfig:
             rss_max_age_hours=_env_int("RSS_MAX_AGE_HOURS", 48),
             tts_voice=os.getenv("TTS_VOICE", "es-AR-TomasNeural").strip() or "es-AR-TomasNeural",
             tts_rate=os.getenv("TTS_RATE", "+0%").strip() or "+0%",
+            video_engine=os.getenv("VIDEO_ENGINE", "collage").strip().lower() or "collage",
+            video_look=os.getenv("VIDEO_LOOK", "auto").strip() or "auto",
+            foley_enabled=os.getenv("FOLEY_ENABLED", "true").strip().lower() not in ("0", "false", "no"),
             youtube_client_id=os.getenv("YOUTUBE_CLIENT_ID", "").strip(),
             youtube_client_secret=os.getenv("YOUTUBE_CLIENT_SECRET", "").strip(),
             youtube_refresh_token=os.getenv("YOUTUBE_REFRESH_TOKEN", "").strip(),

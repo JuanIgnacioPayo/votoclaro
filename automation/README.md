@@ -13,9 +13,13 @@ Pipeline en Python 3.11+ de **costo \$0** que toma los análisis políticos term
 | `quota_manager.py` | Control de dosis en `system_config/quota_state`: reset diario a las **05:00 ART** (`00:00 America/Los_Angeles`), pre-vuelo `countTokens + 1200` con freno al **85%**, post-vuelo con `usageMetadata.totalTokenCount` y límite diario de YouTube (`5`/día). |
 | `radar_coyuntura.py` | Descarga feeds RSS de política argentina (Google News AR, Infobae, La Nación, Clarín, Ámbito y Página/12) a **0 tokens**, normaliza texto y guarda `coyuntura_score` + `coyuntura_updated_at`. |
 | `queue_manager.py` | Lock secuencial estricto (`pipeline_state/current_lock`, 1 personaje a la vez con transacción en Firestore) y máquina de estados idempotente (`video_jobs/{analisisId}`). |
-| `script_gen.py` | Llamada única a `gemini-2.5-flash` (`google-genai` + Structured Outputs con Pydantic) para generar `guion_locucion`, `citas_verificables`, `titulo_yt`, `descripcion_yt` y `tags`. |
-| `tts_generator.py` | Síntesis de voz argentina (`es-AR-TomasNeural` / `es-AR-ElenaNeural`) con `edge-tts` y subtítulos `.ass` por bloques de 3–5 palabras desde eventos `WordBoundary` (zona segura > 320px). |
-| `video_renderer.py` | Placas editoriales VotoClaro con Pillow + render `1080x1920`, 30fps, H.264 (`yuv420p`) + AAC con FFmpeg y subtítulos quemados. |
+| `script_gen.py` | Llamada única a `gemini-3.5-flash-lite` (`google-genai` + Structured Outputs con Pydantic) para generar `guion_locucion`, `citas_verificables`, `visual_beats` (storyboard Documentary Collage), `titulo_yt`, `descripcion_yt` y `tags`. |
+| `tts_generator.py` | Síntesis de voz argentina (`es-AR-TomasNeural` / `es-AR-ElenaNeural`) con `edge-tts`, restauración de puntuación y subtítulos `.ass` por bloques de 3–5 palabras (zona segura Shorts). |
+| `tactile_assets.py` | Generación procedural de superficies táctiles (papel prensa, pergamino, kraft, papel oscuro de estudio), 4 hojas alternadas *broadsheet/ledger* y tarjetas Polaroid envejecidas. |
+| `foley_synth.py` | Síntesis procedural de Foley documental (`whoosh`, `paper_rip`, `stamp_slam`, `marker_slash`, `typewriter`, `page_flip`, `thud`, `shutter`) + mezcla broadcast `-14 LUFS` con *sidechain ducking*. |
+| `style_grade.py` | Acabado analógico forense calibrado: **Look A** (10fps Editorial Archival CRT con scanlines sinusoidales 240p y aberración RGB) y **Look B** (12fps Archivo/Pergamino cálido). |
+| `collage_renderer.py` | Motor principal **Documentary Collage Motion** (HyperFrames + GSAP 3 + entradas físicas + Speed-Blur Seam Law + Foley + grading analógico + subtítulos quemados). |
+| `video_renderer.py` | Motor legado (Pillow + FFmpeg, disponible con `VIDEO_ENGINE=legacy`) y utilidades compartidas de `ffprobe`. |
 | `youtube_uploader.py` | Subida resumable a YouTube Data API v3 con OAuth 2.0 (`privacyStatus` por defecto `"private"`). |
 | `main.py` | Orquestador principal con soporte `--dry-run`, `--max-videos` y limpieza automática de temporales. |
 | `candidate_ingest.py` | Ingesta automática en la nube a costo \$0: descubre videos reales de YouTube (`yt-dlp`, 0 cuota API), baja transcripciones en español con timestamps (`youtube-transcript-api`), analiza con Gemini bajo `QuotaManager` (freno 85%) + anti-alucinación de URLs y guarda en Firestore. |
@@ -57,6 +61,9 @@ Cargá los **Secrets** en tu repositorio GitHub (`Settings → Secrets and varia
 | `SAFETY_MARGIN` | `0.85` | Freno preventivo al 85% del cupo. |
 | `YOUTUBE_CATEGORY_ID` | `25` | Categoría de YouTube (`25` = News & Politics). |
 | `PUBLIC_SITE_URL` | `https://votoclaro-app.web.app/` | URL incluida en la descripción y pie del video. |
+| `VIDEO_ENGINE` | `collage` | `collage` (HyperFrames + GSAP + Foley + grading analógico) o `legacy` (Pillow). |
+| `VIDEO_LOOK` | `auto` | `auto` (Look B en *Archivo vs Presente*, Look A en resto), `A` (CRT 10fps) o `B` (Archivo 12fps). |
+| `FOLEY_ENABLED` | `true` | Activa Foley documental procedural y cama sonora sutil con *ducking* a `-14 LUFS`. |
 
 ---
 

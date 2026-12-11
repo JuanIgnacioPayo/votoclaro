@@ -189,9 +189,9 @@ def build_ass_content(
             "Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, "
             "Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, "
             "Shadow, Alignment, MarginL, MarginR, MarginV, Encoding",
-            # Primary white, thick dark navy outline, soft shadow, bottom-center (Alignment=2)
-            f"Style: Default,{font_name},54,&H00FFFFFF,&H0038BDF8,&H00120A05,&H9605070D,"
-            f"-1,0,0,0,100,100,0,0,1,4,2,2,76,76,{margin_v},1",
+            # Primary editorial warm-white, thick dark ink outline, crisp shadow, bottom-center (Alignment=2)
+            f"Style: Default,{font_name},54,&H00EEF3F5,&H0038BDF8,&H000E1012,&HA805070D,"
+            f"-1,0,0,0,100,100,0,0,1,5,3,2,76,76,{margin_v},1",
             "",
             "[Events]",
             "Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text",
