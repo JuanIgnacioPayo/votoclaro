@@ -1,0 +1,114 @@
+name: VotoClaro — Cola Automática de Candidatos (/estudio)
+
+on:
+  schedule:
+    # Revisa cada 30 min si el admin agregó un candidato en /estudio (Job 1 tarda ~10s si no hay pendientes)
+    - cron: '*/30 * * * *'
+  workflow_dispatch:
+    inputs:
+      max_videos:
+        description: 'Cantidad de videos a generar tras investigar el candidato'
+        required: false
+        default: '1'
+        type: string
+
+permissions:
+  contents: read
+
+concurrency:
+  group: votoclaro-auto-queue
+  cancel-in-progress: false
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    outputs:
+      has_pending: ${{ steps.check_queue.outputs.has_pending }}
+    steps:
+      - name: Checkout repositorio
+        uses: actions/checkout@v4
+
+      - name: Configurar Python 3.12
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+          cache: 'pip'
+          cache-dependency-path: 'automation/requirements.txt'
+
+      - name: Instalar firebase-admin (liviano)
+        run: python -m pip install --quiet firebase-admin python-dotenv tzdata
+
+      - name: Verificar solicitudes pendientes en Firestore
+        id: check_queue
+        env:
+          FIREBASE_SERVICE_ACCOUNT: ${{ secrets.FIREBASE_SERVICE_ACCOUNT }}
+        run: python -m automation.process_requests --check-only
+
+  process:
+    needs: check
+    if: needs.check.outputs.has_pending == 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - name: Checkout repositorio
+        uses: actions/checkout@v4
+
+      - name: Configurar Python 3.12
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+          cache: 'pip'
+          cache-dependency-path: 'automation/requirements.txt'
+
+      - name: Configurar Node.js 22 (HyperFrames + GSAP)
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+
+      - name: Instalar FFmpeg y tipografías editoriales
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq ffmpeg fonts-dejavu-core fonts-liberation
+
+      - name: Instalar dependencias Python
+        run: python -m pip install --upgrade pip && pip install -r automation/requirements.txt
+
+      - name: Cachear navegador Chrome de HyperFrames
+        uses: actions/cache@v4
+        with:
+          path: |
+            ~/.cache/hyperframes
+            ~/.cache/puppeteer
+          key: hyperframes-chrome-0.10.34-${{ runner.os }}
+
+      - name: Asegurar HyperFrames y navegador headless
+        run: npx --yes hyperframes@0.10.34 browser ensure
+
+      - name: Investigar candidato y generar primer Short 9:16
+        env:
+          FIREBASE_SERVICE_ACCOUNT: ${{ secrets.FIREBASE_SERVICE_ACCOUNT }}
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          GEMINI_MODEL: ${{ vars.GEMINI_MODEL || 'gemini-3.5-flash-lite' }}
+          TTS_VOICE: ${{ vars.TTS_VOICE || 'es-AR-TomasNeural' }}
+          YOUTUBE_CLIENT_ID: ${{ secrets.YOUTUBE_CLIENT_ID }}
+          YOUTUBE_CLIENT_SECRET: ${{ secrets.YOUTUBE_CLIENT_SECRET }}
+          YOUTUBE_REFRESH_TOKEN: ${{ secrets.YOUTUBE_REFRESH_TOKEN }}
+          YOUTUBE_PRIVACY_STATUS: ${{ secrets.YOUTUBE_PRIVACY_STATUS || 'unlisted' }}
+          YOUTUBE_CATEGORY_ID: ${{ vars.YOUTUBE_CATEGORY_ID || '25' }}
+          DAILY_TOKEN_LIMIT: ${{ vars.DAILY_TOKEN_LIMIT || '250000' }}
+          WEEKLY_TOKEN_LIMIT: ${{ vars.WEEKLY_TOKEN_LIMIT || '1400000' }}
+          DAILY_RPD_LIMIT: ${{ vars.DAILY_RPD_LIMIT || '20' }}
+          YOUTUBE_DAILY_LIMIT: ${{ vars.YOUTUBE_DAILY_LIMIT || '5' }}
+          SAFETY_MARGIN: ${{ vars.SAFETY_MARGIN || '0.85' }}
+          PUBLIC_SITE_URL: ${{ vars.PUBLIC_SITE_URL || 'https://votoclaro-app.web.app/' }}
+          VIDEO_ENGINE: ${{ vars.VIDEO_ENGINE || 'collage' }}
+          VIDEO_LOOK: ${{ vars.VIDEO_LOOK || 'auto' }}
+          FOLEY_ENABLED: ${{ vars.FOLEY_ENABLED || 'true' }}
+          INPUT_MAX_VIDEOS: ${{ inputs.max_videos || '1' }}
+        run: |
+          if [[ ! "${INPUT_MAX_VIDEOS:-1}" =~ ^[0-5]$ ]]; then
+            echo "::error::max_videos debe ser un entero entre 0 y 5."
+            exit 1
+          fi
+          python -m automation.process_requests --run --max-videos "${INPUT_MAX_VIDEOS:-1}"

@@ -301,6 +301,41 @@ def run_pipeline(
                     "youtube_url": upload_res.url,
                 },
             )
+            # Registra también el Short en la colección pública `statements` para que aparezca en /videos y /perfiles/:id
+            try:
+                from datetime import datetime, timezone
+
+                first_cita = (script_data.get("citas_verificables") or [{}])[0]
+                stmt_quote = str(
+                    first_cita.get("texto")
+                    or unit.payload.get("quote")
+                    or unit.payload.get("summary")
+                    or unit.titulo_contexto
+                    or ""
+                ).strip()[:980]
+                stmt_source = str(
+                    unit.payload.get("sourceName") or first_cita.get("fuente") or ""
+                ).strip()[:120]
+                stmt_source_url = str(unit.payload.get("sourceUrl") or "").strip()[:480]
+                firestore_db.collection("statements").document(_safe_doc_id(analisis_id)).set(
+                    {
+                        "politicianId": pol_id,
+                        "quote": stmt_quote or unit.titulo_contexto,
+                        "videoUrl": upload_res.url,
+                        "youtubeId": upload_res.video_id,
+                        "videoType": "youtube",
+                        "sourceName": stmt_source,
+                        "sourceUrl": stmt_source_url if stmt_source_url.startswith(("http://", "https://")) else "",
+                        "date": str(unit.payload.get("date") or datetime.now(timezone.utc).strftime("%Y-%m-%d")),
+                        "axisId": str(unit.payload.get("axisId") or ""),
+                        "angle": unit.titulo_contexto[:80],
+                        "attributeIds": [],
+                        "createdAt": datetime.now(timezone.utc).isoformat(),
+                    },
+                    merge=True,
+                )
+            except Exception as sync_exc:
+                logger.warning("No se pudo sincronizar %s en colección statements: %s", analisis_id, sync_exc)
             summary.published_jobs += 1
 
             if not keep_artifacts:

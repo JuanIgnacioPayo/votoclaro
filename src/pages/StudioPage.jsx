@@ -1,10 +1,20 @@
 import { useEffect, useState } from 'react';
-import { Link, useSearchParams } from 'react-router-dom';
+import { Link } from 'react-router-dom';
 import {
-  BookOpen,
-  CalendarClock,
-  Film,
-  HardDrive,
+  addDoc,
+  collection,
+  deleteDoc,
+  doc,
+  onSnapshot,
+  orderBy,
+  query,
+  serverTimestamp,
+} from 'firebase/firestore';
+import {
+  AlertCircle,
+  CheckCircle2,
+  Clock,
+  ExternalLink,
   KeyRound,
   Loader2,
   LogOut,
@@ -12,30 +22,26 @@ import {
   PlaySquare,
   ShieldAlert,
   ShieldCheck,
-  Tags,
+  Sparkles,
   Trash2,
   Users,
 } from 'lucide-react';
 import { useAuth } from '../lib/AuthContext';
 import { useData } from '../lib/DataContext';
+import { db } from '../lib/firebase';
 import Logo from '../components/Logo';
-import ClipsTab from './studio/ClipsTab';
-import ProfilesTab from './studio/ProfilesTab';
-import AttributesTab from './studio/AttributesTab';
-import QueueTab from './studio/QueueTab';
-import NotebookLMTab from './studio/NotebookLMTab';
+import Avatar from '../components/Avatar';
 import QuotaStatusCard from './studio/QuotaStatusCard';
 
-const TABS = [
-  { id: 'notebooklm', label: 'NotebookLM', desc: 'Prompt maestro e importación de análisis', icon: BookOpen },
-  { id: 'clips', label: 'Clips', desc: 'Declaraciones en video vinculadas a atributos', icon: Film },
-  { id: 'perfiles', label: 'Perfiles', desc: 'Alta y edición de figuras políticas', icon: Users },
-  { id: 'atributos', label: 'Atributos', desc: 'Categorías verificables del catálogo', icon: Tags },
-  { id: 'cola', label: 'Cola YouTube', desc: 'Programación y metadatos #Shorts', icon: CalendarClock },
-];
-const TAB_IDS = new Set(TABS.map((t) => t.id));
+const STATUS_META = {
+  pendiente: { label: 'En cola', icon: Clock, cls: 'border-amber-400/35 bg-amber-400/15 text-amber-200' },
+  investigando: { label: 'Investigando…', icon: Loader2, spin: true, cls: 'border-sky-400/35 bg-sky-400/15 text-sky-200' },
+  generando_videos: { label: 'Generando videos…', icon: Loader2, spin: true, cls: 'border-violet-400/35 bg-violet-400/15 text-violet-200' },
+  completado: { label: 'Completado', icon: CheckCircle2, cls: 'border-emerald-400/35 bg-emerald-400/15 text-emerald-200' },
+  error: { label: 'Error', icon: AlertCircle, cls: 'border-rose-400/35 bg-rose-500/15 text-rose-200' },
+};
 
-function LoginCard({ onEnterLocal }) {
+function AdminLoginCard() {
   const { login, resetPassword } = useAuth();
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
@@ -54,9 +60,7 @@ function LoginCard({ onEnterLocal }) {
         text:
           err?.code === 'auth/invalid-credential'
             ? 'Email o contraseña incorrectos.'
-            : err?.code === 'auth/operation-not-allowed'
-              ? 'Activá Email/Password en Firebase Authentication primero.'
-              : err?.message ?? 'No se pudo iniciar sesión.',
+            : err?.message ?? 'No se pudo iniciar sesión.',
       });
     } finally {
       setBusy(false);
@@ -64,10 +68,10 @@ function LoginCard({ onEnterLocal }) {
   };
 
   const onReset = async () => {
-    if (!email) return setMsg({ type: 'error', text: 'Ingresá tu email para recibir el enlace.' });
+    if (!email) return setMsg({ type: 'error', text: 'Ingresá tu email para restablecer la contraseña.' });
     try {
       await resetPassword(email);
-      setMsg({ type: 'ok', text: 'Si el email existe, te enviamos un enlace para restablecer la contraseña.' });
+      setMsg({ type: 'ok', text: 'Si el email existe, te enviamos un enlace para restablecer tu contraseña.' });
     } catch (err) {
       setMsg({ type: 'error', text: err?.message });
     }
@@ -75,355 +79,351 @@ function LoginCard({ onEnterLocal }) {
   };
 
   return (
-    <div className="mx-auto mt-6 max-w-4xl px-4 md:mt-12 md:px-8">
-      <div className="grid gap-6 md:grid-cols-12">
-        <form onSubmit={onSubmit} className="card animate-fade-up space-y-4 p-6 md:col-span-7">
-          <div>
-            <span className="inline-flex items-center gap-1.5 rounded-full border border-emerald-400/30 bg-emerald-400/10 px-2.5 py-0.5 text-[11px] font-bold text-emerald-300">
-              <ShieldCheck size={12} /> Producción · Firestore
-            </span>
-            <h2 className="mt-2.5 text-xl font-extrabold text-white">Acceso de Administrador</h2>
-            <p className="mt-1 text-sm text-white/55">
-              Iniciá sesión con tu usuario habilitado en <code className="text-brand-300">admins/{'{uid}'}</code> para publicar directo en producción.
-            </p>
-          </div>
-          <label className="block">
-            <span className="label">Email</span>
-            <div className="relative">
-              <Mail size={16} className="pointer-events-none absolute left-3.5 top-1/2 -translate-y-1/2 text-white/35" />
-              <input
-                className="input pl-10"
-                type="email"
-                autoComplete="email"
-                required
-                value={email}
-                onChange={(e) => setEmail(e.target.value)}
-              />
-            </div>
-          </label>
-          <label className="block">
-            <span className="label">Contraseña</span>
-            <div className="relative">
-              <KeyRound size={16} className="pointer-events-none absolute left-3.5 top-1/2 -translate-y-1/2 text-white/35" />
-              <input
-                className="input pl-10"
-                type="password"
-                autoComplete="current-password"
-                required
-                value={password}
-                onChange={(e) => setPassword(e.target.value)}
-              />
-            </div>
-          </label>
-          {msg && <p className={`text-sm ${msg.type === 'error' ? 'text-rose-300' : 'text-emerald-300'}`}>{msg.text}</p>}
-          <button type="submit" disabled={busy} className="btn-primary w-full">
-            {busy && <Loader2 size={16} className="animate-spin" />} Ingresar con Firebase
-          </button>
-          <button type="button" onClick={onReset} className="w-full text-center text-xs text-white/50 underline">
-            Olvidé / quiero cambiar mi contraseña
-          </button>
-        </form>
-
-        <div className="card flex flex-col justify-between border-brand-400/25 bg-brand-400/[0.06] p-6 md:col-span-5">
-          <div className="space-y-3">
-            <div className="grid h-11 w-11 place-items-center rounded-xl bg-brand-400/15 text-brand-300">
-              <HardDrive size={20} />
-            </div>
-            <h3 className="text-lg font-bold text-white">Modo local (este navegador)</h3>
-            <p className="text-sm leading-relaxed text-white/60">
-              Si todavía no activaste Firebase Auth, podés usar el panel completo en modo local para probar el importador de NotebookLM, armar borradores y ver cómo quedan en el Feed 9:16.
-            </p>
-          </div>
-          <button type="button" onClick={onEnterLocal} className="btn-ghost mt-6 w-full">
-            Abrir Estudio en modo local
-          </button>
+    <div className="mx-auto mt-10 max-w-md px-4">
+      <form onSubmit={onSubmit} className="card animate-fade-up space-y-4 p-6">
+        <div>
+          <span className="inline-flex items-center gap-1.5 rounded-full border border-emerald-400/30 bg-emerald-400/10 px-2.5 py-0.5 text-[11px] font-bold text-emerald-300">
+            <ShieldCheck size={12} /> Solo administrador
+          </span>
+          <h1 className="mt-2.5 text-xl font-extrabold text-white">Panel VotoClaro</h1>
+          <p className="mt-1 text-sm text-white/55">
+            Iniciá sesión para agregar candidatos y monitorear los cupos en vivo.
+          </p>
         </div>
-      </div>
+
+        <label className="block">
+          <span className="label">Email</span>
+          <div className="relative">
+            <Mail size={16} className="pointer-events-none absolute left-3.5 top-1/2 -translate-y-1/2 text-white/35" />
+            <input
+              className="input pl-10"
+              type="email"
+              autoComplete="email"
+              required
+              value={email}
+              onChange={(e) => setEmail(e.target.value)}
+            />
+          </div>
+        </label>
+
+        <label className="block">
+          <span className="label">Contraseña</span>
+          <div className="relative">
+            <KeyRound size={16} className="pointer-events-none absolute left-3.5 top-1/2 -translate-y-1/2 text-white/35" />
+            <input
+              className="input pl-10"
+              type="password"
+              autoComplete="current-password"
+              required
+              value={password}
+              onChange={(e) => setPassword(e.target.value)}
+            />
+          </div>
+        </label>
+
+        {msg && <p className={`text-sm ${msg.type === 'error' ? 'text-rose-300' : 'text-emerald-300'}`}>{msg.text}</p>}
+
+        <button type="submit" disabled={busy} className="btn-primary w-full">
+          {busy && <Loader2 size={16} className="animate-spin" />} Ingresar
+        </button>
+
+        <button type="button" onClick={onReset} className="w-full text-center text-xs text-white/45 underline hover:text-white/75">
+          Restablecer contraseña
+        </button>
+      </form>
     </div>
   );
 }
 
 export default function StudioPage() {
   const { user, loading, isAdmin, logout } = useAuth();
-  const { localStudio, setLocalStudio, clearLocalStore, real, local, localActions, firestoreActions } = useData();
-  const [params, setParams] = useSearchParams();
+  const { real, firestoreActions } = useData();
 
-  const tabParam = params.get('tab');
-  const initialPolId = params.get('p') ?? '';
-  const initialAxisId = params.get('axis') ?? '';
-
-  const [tab, setTab] = useState(TAB_IDS.has(tabParam) ? tabParam : 'notebooklm');
+  const [candidateName, setCandidateName] = useState('');
+  const [party, setParty] = useState('');
+  const [youtubeUrls, setYoutubeUrls] = useState('');
+  const [submitting, setSubmitting] = useState(false);
+  const [feedback, setFeedback] = useState(null);
+  const [requests, setRequests] = useState([]);
 
   useEffect(() => {
-    if (tabParam && TAB_IDS.has(tabParam)) setTab(tabParam);
-  }, [tabParam]);
+    if (!db || !user || !isAdmin) return undefined;
+    const q = query(collection(db, 'ingest_requests'), orderBy('createdAt', 'desc'));
+    return onSnapshot(
+      q,
+      (snap) => setRequests(snap.docs.map((d) => ({ id: d.id, ...d.data() }))),
+      () => {},
+    );
+  }, [user, isAdmin]);
 
-  const switchTab = (nextTab) => {
-    setTab(nextTab);
-    const next = new URLSearchParams(params);
-    next.set('tab', nextTab);
-    setParams(next, { replace: true });
+  const handleSubmit = async (e) => {
+    e.preventDefault();
+    const cleanName = candidateName.trim();
+    if (cleanName.length < 2 || !db) return;
+
+    setSubmitting(true);
+    setFeedback(null);
+    try {
+      await addDoc(collection(db, 'ingest_requests'), {
+        candidateName: cleanName,
+        party: party.trim(),
+        youtubeUrls: youtubeUrls.trim(),
+        status: 'pendiente',
+        requestedBy: user?.uid ?? '',
+        createdAt: serverTimestamp(),
+      });
+      setCandidateName('');
+      setParty('');
+      setYoutubeUrls('');
+      setFeedback({
+        type: 'ok',
+        text: `“${cleanName}” quedó en cola. El sistema automático investigará sus fuentes, creará su ficha y generará los videos.`,
+      });
+    } catch (err) {
+      setFeedback({ type: 'error', text: err?.message ?? 'No se pudo enviar la solicitud.' });
+    } finally {
+      setSubmitting(false);
+    }
   };
 
-  const isLocalMode = !isAdmin && localStudio;
-  const canEdit = Boolean((user && isAdmin) || isLocalMode);
-
-  const studioData = isLocalMode ? local : real;
-  const studioActions = isLocalMode ? localActions : firestoreActions;
-  const activeTabMeta = TABS.find((t) => t.id === tab) ?? TABS[0];
-
-  const counts = {
-    clips: studioData.statements?.length ?? 0,
-    perfiles: studioData.politicians?.length ?? 0,
-    atributos: studioData.attributes?.length ?? 0,
-    cola: isLocalMode ? studioData.queue?.length ?? 0 : null,
+  const removeRequest = async (reqId) => {
+    if (!db) return;
+    try {
+      await deleteDoc(doc(db, 'ingest_requests', reqId));
+    } catch {
+      // Silencioso
+    }
   };
+
+  const removePolitician = async (pol) => {
+    if (!window.confirm(`¿Eliminar a ${pol.name} de VotoClaro?`)) return;
+    try {
+      await firestoreActions.deletePolitician(pol.id);
+    } catch (err) {
+      setFeedback({ type: 'error', text: err?.message ?? 'No se pudo eliminar el perfil.' });
+    }
+  };
+
+  const politicians = real?.politicians ?? [];
+  const statements = real?.statements ?? [];
 
   return (
-    <div className="flex h-full w-full flex-col bg-ink-950 md:flex-row">
-      {/* ───────── Sidebar PC (visible en md+) ───────── */}
-      <aside className="hidden md:flex md:w-64 lg:w-72 shrink-0 flex-col border-r border-white/[0.08] bg-[#070b14]">
-        <div className="border-b border-white/[0.06] px-5 py-5">
-          <div className="flex items-center justify-between gap-2">
-            <Logo />
+    <div className="min-h-[100dvh] w-full bg-ink-950 text-white">
+      {/* Cabecera minimalista de Admin */}
+      <header className="sticky top-0 z-20 border-b border-white/[0.07] bg-ink-950/90 backdrop-blur-xl">
+        <div className="mx-auto flex h-16 max-w-5xl items-center justify-between px-4 sm:px-6 lg:px-8">
+          <div className="flex items-center gap-3">
+            <Link to="/">
+              <Logo />
+            </Link>
             <span className="rounded-md border border-brand-400/30 bg-brand-400/10 px-2 py-0.5 text-[10px] font-bold uppercase tracking-wider text-brand-300">
               Admin
             </span>
           </div>
 
-          <div className="mt-4 flex items-center gap-2 rounded-xl border border-white/[0.07] bg-white/[0.03] px-3 py-2 text-xs">
-            <span
-              className={`h-2 w-2 shrink-0 rounded-full ${
-                user && isAdmin ? 'bg-emerald-400' : isLocalMode ? 'bg-brand-400' : 'bg-white/30'
-              }`}
-            />
-            <span className="truncate font-medium text-white/80">
-              {user && isAdmin
-                ? 'Firebase Producción'
-                : isLocalMode
-                  ? 'Modo local (navegador)'
-                  : 'Sin sesión iniciada'}
-            </span>
+          <div className="flex items-center gap-2">
+            <Link to="/" className="btn-ghost py-1.5 text-xs">
+              <Users size={14} /> <span className="hidden sm:inline">Candidatos</span>
+            </Link>
+            <Link to="/videos" className="btn-ghost py-1.5 text-xs">
+              <PlaySquare size={14} /> <span className="hidden sm:inline">Videos</span>
+            </Link>
+            {user && (
+              <button type="button" onClick={logout} className="btn-ghost py-1.5 text-xs">
+                <LogOut size={14} /> <span className="hidden sm:inline">Salir</span>
+              </button>
+            )}
           </div>
         </div>
+      </header>
 
-        <nav className="flex-1 space-y-1 overflow-y-auto p-3">
-          {canEdit && (
-            <>
-              <p className="px-3 pb-1.5 pt-1 text-[10px] font-bold uppercase tracking-wider text-white/35">
-                Panel de gestión
-              </p>
-              {TABS.map((t) => {
-                const Icon = t.icon;
-                const active = tab === t.id;
-                const count = counts[t.id];
-                return (
-                  <button
-                    key={t.id}
-                    type="button"
-                    onClick={() => switchTab(t.id)}
-                    className={`flex w-full items-center gap-3 rounded-xl px-3 py-2.5 text-left text-sm font-semibold transition ${
-                      active
-                        ? 'bg-brand-400/15 text-white ring-1 ring-brand-400/30'
-                        : 'text-white/60 hover:bg-white/[0.04] hover:text-white'
-                    }`}
-                  >
-                    <Icon size={18} className={active ? 'text-brand-300' : 'text-white/45'} />
-                    <span className="flex-1 truncate">{t.label}</span>
-                    {typeof count === 'number' && (
-                      <span
-                        className={`rounded-full px-2 py-0.5 text-[11px] font-bold ${
-                          active ? 'bg-brand-400/25 text-brand-200' : 'bg-white/10 text-white/55'
-                        }`}
-                      >
-                        {count}
-                      </span>
-                    )}
-                  </button>
-                );
-              })}
-            </>
-          )}
-
-          <p className="px-3 pb-1.5 pt-5 text-[10px] font-bold uppercase tracking-wider text-white/35">
-            Vista pública (9:16)
-          </p>
-          <Link
-            to="/"
-            className="flex items-center gap-3 rounded-xl px-3 py-2.5 text-sm font-medium text-white/60 transition hover:bg-white/[0.04] hover:text-white"
-          >
-            <PlaySquare size={18} className="text-white/45" />
-            Feed vertical 9:16
-          </Link>
-          <Link
-            to="/perfiles"
-            className="flex items-center gap-3 rounded-xl px-3 py-2.5 text-sm font-medium text-white/60 transition hover:bg-white/[0.04] hover:text-white"
-          >
-            <Users size={18} className="text-white/45" />
-            Directorio de perfiles
-          </Link>
-        </nav>
-
-        <div className="border-t border-white/[0.06] p-3 space-y-2">
-          {user && (
-            <div className="px-2 text-xs text-white/50">
-              <p className="truncate font-semibold text-white/80">{user.email}</p>
-            </div>
-          )}
-          {isLocalMode && (local.politicians.length > 0 || local.statements.length > 0 || local.attributes.length > 0) && (
-            <button
-              type="button"
-              onClick={() => window.confirm('¿Vaciar todos los datos locales de este navegador?') && clearLocalStore()}
-              className="btn-danger w-full py-2 text-xs"
-            >
-              <Trash2 size={14} /> Vaciar datos locales
-            </button>
-          )}
-          {user ? (
-            <button type="button" onClick={logout} className="btn-ghost w-full py-2 text-xs">
-              <LogOut size={14} /> Cerrar sesión
-            </button>
-          ) : isLocalMode ? (
-            <button type="button" onClick={() => setLocalStudio(false)} className="btn-ghost w-full py-2 text-xs">
-              <LogOut size={14} /> Cambiar a login Firebase
-            </button>
-          ) : null}
-        </div>
-      </aside>
-
-      {/* ───────── Área principal (scroll independiente) ───────── */}
-      <div className="no-scrollbar flex-1 overflow-y-auto pb-24 md:pb-12">
-        {/* Cabecera móvil (< md) */}
-        <header className="sticky top-0 z-20 border-b border-white/5 bg-ink-950/90 px-4 pb-3 pt-[calc(env(safe-area-inset-top)+12px)] backdrop-blur-xl md:hidden">
-          <div className="flex items-center justify-between">
-            <Logo />
-            {user ? (
-              <button type="button" onClick={logout} className="inline-flex items-center gap-1.5 text-xs text-white/55 hover:text-white">
-                <LogOut size={14} /> Salir
-              </button>
-            ) : isLocalMode ? (
-              <button
-                type="button"
-                onClick={() => setLocalStudio(false)}
-                className="inline-flex items-center gap-1.5 text-xs text-brand-300 hover:text-white"
-              >
-                <LogOut size={14} /> Login
-              </button>
-            ) : null}
-          </div>
-          <h1 className="mt-4 text-2xl font-extrabold text-white">Estudio</h1>
-          <p className="text-sm text-white/50">Perfiles, análisis NotebookLM, clips y cola de publicación.</p>
-
-          {canEdit && (
-            <div className="no-scrollbar mt-4 flex gap-1 overflow-x-auto rounded-xl bg-white/5 p-1">
-              {TABS.map((t) => (
-                <button
-                  key={t.id}
-                  type="button"
-                  onClick={() => switchTab(t.id)}
-                  className={`shrink-0 flex-1 whitespace-nowrap rounded-lg px-2.5 py-2 text-xs font-semibold transition ${
-                    tab === t.id ? 'bg-white text-ink-950 shadow' : 'text-white/60 hover:text-white'
-                  }`}
-                >
-                  {t.label}
-                </button>
-              ))}
-            </div>
-          )}
-        </header>
-
-        {/* Cabecera PC (md+) */}
-        <header className="sticky top-0 z-20 hidden border-b border-white/[0.06] bg-ink-950/85 px-8 py-5 backdrop-blur-xl md:flex md:items-center md:justify-between">
-          <div>
-            <h1 className="text-2xl font-extrabold tracking-tight text-white">
-              {canEdit ? activeTabMeta.label : 'Estudio de Administración'}
-            </h1>
-            <p className="mt-0.5 text-sm text-white/50">
-              {canEdit ? activeTabMeta.desc : 'Administrá perfiles verificables, análisis de NotebookLM, clips y YouTube Shorts.'}
-            </p>
-          </div>
-          <div className="flex items-center gap-2.5">
-            <Link to="/perfiles" className="btn-ghost py-2 text-xs">
-              <Users size={14} /> Ver perfiles
-            </Link>
-            <Link to="/" className="btn-ghost py-2 text-xs">
-              <PlaySquare size={14} /> Abrir Feed 9:16
-            </Link>
-          </div>
-        </header>
-
+      <div className="mx-auto w-full max-w-5xl px-4 pb-16 pt-6 sm:px-6 lg:px-8">
         {loading && (
-          <div className="grid place-items-center py-24">
+          <div className="grid py-24 place-items-center">
             <Loader2 className="animate-spin text-white/50" size={28} />
           </div>
         )}
 
-        {!loading && !user && !isLocalMode && <LoginCard onEnterLocal={() => setLocalStudio(true)} />}
+        {!loading && !user && <AdminLoginCard />}
 
-        {!loading && user && !isAdmin && !isLocalMode && (
-          <div className="mx-auto mt-8 max-w-lg px-4">
+        {!loading && user && !isAdmin && (
+          <div className="mx-auto mt-10 max-w-md">
             <div className="card space-y-3 p-6">
               <ShieldAlert className="text-amber-300" />
-              <p className="text-lg font-bold text-white">Tu cuenta no tiene permisos de edición</p>
+              <p className="text-lg font-bold text-white">Acceso restringido</p>
               <p className="text-sm text-white/55">
-                Creá el documento <code className="text-brand-300">admins/{user.uid}</code> en Firestore y recargá la página:
+                Esta cuenta no tiene permisos de administrador en <code className="text-brand-300">admins/{user.uid}</code>.
               </p>
-              <code className="block break-all rounded-lg bg-black/40 p-2.5 text-xs text-white/80">{user.uid}</code>
-              <button type="button" onClick={() => setLocalStudio(true)} className="btn-ghost w-full text-xs">
-                <HardDrive size={14} /> Mientras tanto, usar modo local
-              </button>
+              <Link to="/" className="btn-ghost w-full text-xs">
+                Volver a VotoClaro
+              </Link>
             </div>
           </div>
         )}
 
-        {!loading && canEdit && (
-          <div className="animate-fade-up mx-auto max-w-6xl px-4 pt-4 md:px-8 md:pt-6">
-            {isLocalMode && (
-              <div className="card mb-5 flex items-center justify-between gap-3 border-brand-400/20 bg-brand-400/[0.05] px-4 py-3 md:hidden">
-                <div className="flex min-w-0 items-center gap-2.5">
-                  <HardDrive size={15} className="shrink-0 text-brand-300" />
-                  <p className="text-[11px] text-white/70">
-                    <b className="text-white">Modo local:</b> se guarda sólo en este navegador hasta conectar Firebase Auth.
+        {!loading && user && isAdmin && (
+          <div className="animate-fade-up space-y-6">
+            {/* 1. Medidor de Consumo y Cupos en vivo */}
+            <QuotaStatusCard isAdmin={isAdmin} isLocalMode={false} />
+
+            {/* 2. Campo único automatizado para agregar candidato */}
+            <section className="card p-5 md:p-6">
+              <div className="flex items-center gap-2.5">
+                <div className="grid h-9 w-9 place-items-center rounded-xl bg-brand-400/15 text-brand-300">
+                  <Sparkles size={18} />
+                </div>
+                <div>
+                  <h1 className="text-lg font-extrabold text-white">Agregar candidato</h1>
+                  <p className="text-xs text-white/50">
+                    Ingresá solo el nombre: el sistema investiga fuentes reales, arma el análisis y genera los videos automáticamente.
                   </p>
                 </div>
-                {(local.politicians.length > 0 || local.statements.length > 0 || local.attributes.length > 0) && (
-                  <button
-                    type="button"
-                    onClick={() => window.confirm('¿Vaciar todos los datos locales de este navegador?') && clearLocalStore()}
-                    className="inline-flex shrink-0 items-center gap-1 rounded-lg border border-rose-400/25 bg-rose-500/10 px-2 py-1 text-[11px] font-semibold text-rose-200 hover:bg-rose-500/20"
-                  >
-                    <Trash2 size={12} /> Vaciar
-                  </button>
-                )}
               </div>
+
+              <form onSubmit={handleSubmit} className="mt-5 space-y-3">
+                <div className="flex flex-col gap-3 sm:flex-row">
+                  <input
+                    type="text"
+                    required
+                    minLength={2}
+                    maxLength={100}
+                    value={candidateName}
+                    onChange={(e) => setCandidateName(e.target.value)}
+                    placeholder="Nombre y apellido (ej.: Guillermo Moreno)"
+                    className="input flex-1 text-base"
+                    aria-label="Nombre del candidato"
+                  />
+                  <button type="submit" disabled={submitting || candidateName.trim().length < 2} className="btn-primary shrink-0 px-6">
+                    {submitting ? <Loader2 size={16} className="animate-spin" /> : <Sparkles size={16} />}
+                    Investigar y crear videos
+                  </button>
+                </div>
+
+                <details className="rounded-xl border border-white/[0.06] bg-white/[0.02] px-3.5 py-2.5 text-xs text-white/55">
+                  <summary className="cursor-pointer select-none font-semibold text-white/65 hover:text-white">
+                    Opciones avanzadas (opcional)
+                  </summary>
+                  <div className="mt-3 grid gap-3 sm:grid-cols-2">
+                    <label className="block">
+                      <span className="label">Partido / espacio</span>
+                      <input
+                        type="text"
+                        value={party}
+                        onChange={(e) => setParty(e.target.value)}
+                        placeholder="Ej.: Principios y Valores"
+                        className="input"
+                      />
+                    </label>
+                    <label className="block">
+                      <span className="label">Links de YouTube puntuales (separados por coma)</span>
+                      <input
+                        type="text"
+                        value={youtubeUrls}
+                        onChange={(e) => setYoutubeUrls(e.target.value)}
+                        placeholder="Vacío = búsqueda automática"
+                        className="input"
+                      />
+                    </label>
+                  </div>
+                </details>
+
+                {feedback && (
+                  <p
+                    className={`rounded-xl border px-3.5 py-2.5 text-xs ${
+                      feedback.type === 'ok'
+                        ? 'border-emerald-400/30 bg-emerald-400/10 text-emerald-200'
+                        : 'border-rose-400/30 bg-rose-500/10 text-rose-200'
+                    }`}
+                  >
+                    {feedback.text}
+                  </p>
+                )}
+              </form>
+            </section>
+
+            {/* 3. Cola automática en curso */}
+            {requests.length > 0 && (
+              <section className="card p-5">
+                <h2 className="text-sm font-extrabold text-white">Procesamiento automático ({requests.length})</h2>
+                <ul className="mt-3 space-y-2">
+                  {requests.map((r) => {
+                    const meta = STATUS_META[r.status] ?? STATUS_META.pendiente;
+                    const Icon = meta.icon;
+                    return (
+                      <li
+                        key={r.id}
+                        className="flex flex-wrap items-center justify-between gap-3 rounded-xl border border-white/[0.07] bg-black/25 px-3.5 py-2.5"
+                      >
+                        <div className="min-w-0 flex-1">
+                          <p className="truncate text-sm font-bold text-white">{r.candidateName}</p>
+                          {r.errorMessage && <p className="mt-0.5 text-xs text-rose-300">{r.errorMessage}</p>}
+                          {r.status === 'completado' && r.politicianId && (
+                            <Link
+                              to={`/perfiles/${r.politicianId}`}
+                              className="mt-0.5 inline-flex items-center gap-1 text-xs text-brand-300 hover:underline"
+                            >
+                              Ver ficha publicada <ExternalLink size={11} />
+                            </Link>
+                          )}
+                        </div>
+                        <div className="flex items-center gap-2">
+                          <span className={`inline-flex items-center gap-1.5 rounded-full border px-2.5 py-1 text-[11px] font-bold ${meta.cls}`}>
+                            <Icon size={12} className={meta.spin ? 'animate-spin' : ''} />
+                            {meta.label}
+                          </span>
+                          <button
+                            type="button"
+                            onClick={() => removeRequest(r.id)}
+                            aria-label="Eliminar solicitud"
+                            className="rounded-lg p-1.5 text-white/35 transition hover:bg-white/10 hover:text-rose-300"
+                          >
+                            <Trash2 size={14} />
+                          </button>
+                        </div>
+                      </li>
+                    );
+                  })}
+                </ul>
+              </section>
             )}
 
-            <QuotaStatusCard isAdmin={isAdmin} isLocalMode={isLocalMode} />
-
-            {tab === 'notebooklm' && (
-              <NotebookLMTab data={studioData} actions={studioActions} initialPoliticianId={initialPolId} />
-            )}
-            {tab === 'clips' && (
-              <ClipsTab
-                data={studioData}
-                actions={studioActions}
-                initialPoliticianId={initialPolId}
-                initialAxisId={initialAxisId}
-                onSwitchTab={switchTab}
-              />
-            )}
-            {tab === 'perfiles' && (
-              <ProfilesTab
-                data={studioData}
-                actions={studioActions}
-                initialPoliticianId={initialPolId}
-                onSwitchTab={switchTab}
-              />
-            )}
-            {tab === 'atributos' && <AttributesTab data={studioData} actions={studioActions} />}
-            {tab === 'cola' && (
-              <QueueTab data={studioData} actions={studioActions} isLocalMode={isLocalMode} onSwitchTab={switchTab} />
-            )}
+            {/* 4. Candidatos publicados */}
+            <section className="card p-5">
+              <div className="flex items-center justify-between">
+                <h2 className="text-sm font-extrabold text-white">Candidatos publicados ({politicians.length})</h2>
+              </div>
+              {politicians.length === 0 ? (
+                <p className="mt-3 text-xs text-white/45">Todavía no hay candidatos publicados.</p>
+              ) : (
+                <ul className="mt-3 divide-y divide-white/[0.06]">
+                  {politicians.map((p) => {
+                    const vCount = statements.filter((s) => s.politicianId === p.id).length;
+                    const axes = (p?.analysis?.axes ?? []).filter((a) => a?.clarity && a.clarity !== 'Sin datos').length;
+                    return (
+                      <li key={p.id} className="flex items-center justify-between gap-3 py-3 first:pt-1 last:pb-0">
+                        <Link to={`/perfiles/${p.id}`} className="flex min-w-0 flex-1 items-center gap-3 group">
+                          <Avatar name={p.name} src={p.photoUrl} size={40} />
+                          <div className="min-w-0">
+                            <p className="truncate text-sm font-bold text-white group-hover:text-brand-300 transition">{p.name}</p>
+                            <p className="truncate text-xs text-white/50">
+                              {[p.party, `${axes}/6 ejes`, `${vCount} videos`].filter(Boolean).join(' · ')}
+                            </p>
+                          </div>
+                        </Link>
+                        <button
+                          type="button"
+                          onClick={() => removePolitician(p)}
+                          aria-label={`Eliminar a ${p.name}`}
+                          className="rounded-lg p-2 text-white/35 transition hover:bg-rose-500/15 hover:text-rose-300"
+                        >
+                          <Trash2 size={15} />
+                        </button>
+                      </li>
+                    );
+                  })}
+                </ul>
+              )}
+            </section>
           </div>
         )}
       </div>

@@ -1,6 +1,6 @@
 import { useMemo, useState } from 'react';
 import { Link } from 'react-router-dom';
-import { BookOpen, ChevronRight, Plus, Search, SearchX, UserPlus } from 'lucide-react';
+import { ChevronRight, Film, Search, SearchX, ShieldCheck, Users } from 'lucide-react';
 import { useData, getProfileAttributes } from '../lib/DataContext';
 import Avatar from '../components/Avatar';
 import AttributeChip from '../components/AttributeChip';
@@ -16,11 +16,18 @@ export default function ProfilesPage() {
 
   const enriched = useMemo(
     () =>
-      politicians.map((p) => ({
-        ...p,
-        attrs: getProfileAttributes(p, statements, attributesById),
-        clipCount: statements.filter((s) => s.politicianId === p.id).length,
-      })),
+      politicians.map((p) => {
+        const axes = p?.analysis?.axes ?? [];
+        const definedAxes = axes.filter((a) => a?.clarity && a.clarity !== 'Sin datos' && (a.summary || a.quote)).length;
+        return {
+          ...p,
+          attrs: getProfileAttributes(p, statements, attributesById),
+          clipCount: statements.filter((s) => s.politicianId === p.id).length,
+          definedAxes,
+          totalAxes: axes.length || 6,
+          sourcesCount: Number(p?.analysis?.notebook?.sourcesCount ?? 0),
+        };
+      }),
     [politicians, statements, attributesById],
   );
 
@@ -34,124 +41,123 @@ export default function ProfilesPage() {
   }, [enriched, q, attr]);
 
   return (
-    <div className="no-scrollbar h-full overflow-y-auto pb-24">
-      <header className="sticky top-0 z-20 border-b border-white/5 bg-ink-950/85 px-4 pb-3 pt-[calc(env(safe-area-inset-top)+12px)] backdrop-blur-xl">
-        <div className="flex items-center justify-between">
-          <Logo />
-          <Link
-            to="/estudio?tab=perfiles"
-            className="inline-flex items-center gap-1 rounded-full border border-white/15 bg-white/5 px-3 py-1.5 text-xs font-semibold text-white transition hover:bg-white/10 active:scale-95"
-          >
-            <Plus size={14} /> Nuevo perfil
-          </Link>
+    <div className="mx-auto w-full max-w-6xl px-4 pb-24 pt-[calc(env(safe-area-inset-top)+16px)] sm:px-6 md:pb-16 md:pt-10 lg:px-8">
+      {/* Logo visible solo en móvil (en PC ya está en TopNav) */}
+      <div className="mb-5 md:hidden">
+        <Logo />
+      </div>
+
+      {/* Cabecera minimalista */}
+      <div className="flex flex-col gap-5 md:flex-row md:items-end md:justify-between">
+        <div>
+          <h1 className="text-3xl font-extrabold tracking-tight text-white md:text-4xl">Candidatos</h1>
+          <p className="mt-1.5 text-sm text-white/55 md:text-base">
+            Análisis y declaraciones verificables en video.
+          </p>
         </div>
-        <h1 className="mt-4 text-2xl font-extrabold text-white">Perfiles verificables</h1>
-        <p className="text-sm text-white/50">Cada perfil y atributo se construye a partir de fuentes verificables.</p>
 
         {politicians.length > 0 && (
-          <>
-            <label className="relative mt-4 block">
-              <Search size={18} className="pointer-events-none absolute left-3.5 top-1/2 -translate-y-1/2 text-white/40" />
-              <input
-                type="search"
-                value={q}
-                onChange={(e) => setQ(e.target.value)}
-                placeholder="Buscar por nombre, partido, cargo…"
-                className="input pl-10"
-                aria-label="Buscar perfiles"
-              />
-            </label>
-
-            {attributes.length > 0 && (
-              <div className="no-scrollbar -mx-4 mt-3 flex gap-2 overflow-x-auto px-4">
-                {attributes.map((a) => (
-                  <AttributeChip
-                    key={a.id}
-                    attribute={a}
-                    size="sm"
-                    active={attr === a.id}
-                    onClick={() => setAttr(attr === a.id ? '' : a.id)}
-                  />
-                ))}
-              </div>
-            )}
-          </>
+          <label className="relative block w-full md:w-80">
+            <Search size={17} className="pointer-events-none absolute left-3.5 top-1/2 -translate-y-1/2 text-white/40" />
+            <input
+              type="search"
+              value={q}
+              onChange={(e) => setQ(e.target.value)}
+              placeholder="Buscar candidato o partido…"
+              className="input pl-10"
+              aria-label="Buscar candidatos"
+            />
+          </label>
         )}
-      </header>
+      </div>
 
-      <ul className="space-y-3 px-4 pt-4">
-        {loading &&
-          Array.from({ length: 3 }).map((_, i) => <li key={i} className="card h-28 animate-pulse" />)}
+      {politicians.length > 0 && attributes.length > 0 && (
+        <div className="no-scrollbar mt-5 flex gap-2 overflow-x-auto pb-1">
+          {attributes.map((a) => (
+            <AttributeChip
+              key={a.id}
+              attribute={a}
+              size="sm"
+              active={attr === a.id}
+              onClick={() => setAttr(attr === a.id ? '' : a.id)}
+            />
+          ))}
+        </div>
+      )}
+
+      {/* Grilla responsive PC-first */}
+      <div className="mt-7">
+        {loading && (
+          <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
+            {Array.from({ length: 6 }).map((_, i) => (
+              <div key={i} className="card h-40 animate-pulse" />
+            ))}
+          </div>
+        )}
 
         {!loading && politicians.length === 0 && (
-          <li className="animate-fade-up card mt-6 space-y-4 p-6 text-center">
-            <div className="mx-auto grid h-12 w-12 place-items-center rounded-2xl bg-brand-400/15 text-brand-300">
-              <UserPlus size={22} />
+          <div className="card mx-auto mt-10 max-w-md p-8 text-center">
+            <div className="mx-auto grid h-12 w-12 place-items-center rounded-2xl bg-white/[0.05] text-white/45">
+              <Users size={22} />
             </div>
-            <div>
-              <p className="text-base font-extrabold text-white">Todavía no hay perfiles</p>
-              <p className="mt-1 text-xs leading-relaxed text-white/55">
-                Creá el primer perfil manualmente o importá un análisis completo desde NotebookLM.
-              </p>
-            </div>
-            <div className="flex flex-col gap-2">
-              <Link to="/estudio?tab=notebooklm" className="btn-primary w-full">
-                <BookOpen size={16} /> Importar desde NotebookLM
-              </Link>
-              <Link to="/estudio?tab=perfiles" className="btn-ghost w-full">
-                <Plus size={16} /> Crear perfil manualmente
-              </Link>
-            </div>
-          </li>
+            <p className="mt-4 text-base font-bold text-white">Próximamente</p>
+            <p className="mt-1 text-sm text-white/50">
+              Todavía no hay candidatos publicados.
+            </p>
+          </div>
         )}
 
-        {!loading &&
-          politicians.length > 0 &&
-          results.map((p, i) => (
-            <li key={p.id} className="animate-fade-up" style={{ animationDelay: `${i * 40}ms` }}>
-              <Link to={`/perfiles/${p.id}`} className="card flex gap-3 p-3.5 transition hover:bg-white/[0.06] active:scale-[0.99]">
-                <Avatar name={p.name} src={p.photoUrl} size={56} />
-                <div className="min-w-0 flex-1">
-                  <div className="flex items-start justify-between gap-2">
-                    <div className="min-w-0">
-                      <p className="truncate font-bold text-white">{p.name}</p>
-                      <p className="truncate text-xs text-white/55">
-                        {[p.role, p.party, p.district].filter(Boolean).join(' · ') || 'Sin datos de cargo/partido'}
+        {!loading && politicians.length > 0 && results.length > 0 && (
+          <ul className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
+            {results.map((p, i) => (
+              <li key={p.id} className="animate-fade-up" style={{ animationDelay: `${i * 35}ms` }}>
+                <Link
+                  to={`/perfiles/${p.id}`}
+                  className="card group flex h-full flex-col justify-between gap-4 p-5 transition hover:border-white/20 hover:bg-white/[0.06]"
+                >
+                  <div className="flex items-start gap-3.5">
+                    <Avatar name={p.name} src={p.photoUrl} size={58} />
+                    <div className="min-w-0 flex-1">
+                      <div className="flex items-start justify-between gap-2">
+                        <p className="truncate text-base font-bold text-white group-hover:text-brand-300 transition">
+                          {p.name}
+                        </p>
+                        <ChevronRight size={17} className="mt-0.5 shrink-0 text-white/30 transition group-hover:translate-x-0.5 group-hover:text-white/70" />
+                      </div>
+                      <p className="mt-0.5 truncate text-xs text-white/55">
+                        {[p.role, p.party, p.district].filter(Boolean).join(' · ') || 'Argentina'}
                       </p>
+                      {p.bio && (
+                        <p className="mt-2 line-clamp-2 text-xs leading-relaxed text-white/60">
+                          {p.bio}
+                        </p>
+                      )}
                     </div>
-                    <ChevronRight size={18} className="mt-1 shrink-0 text-white/30" />
                   </div>
-                  {p.attrs.length > 0 && (
-                    <div className="mt-2 flex flex-wrap gap-1.5">
-                      {p.attrs.slice(0, 3).map((a) => (
-                        <AttributeChip key={a.id} attribute={a} size="sm" count={a.count} />
-                      ))}
-                      {p.attrs.length > 3 && <span className="self-center text-[11px] text-white/45">+{p.attrs.length - 3}</span>}
-                    </div>
-                  )}
-                  <p className="mt-2 flex flex-wrap items-center gap-x-2.5 gap-y-1 text-[11px] font-medium text-white/40">
-                    <span>
-                      {p.clipCount} {p.clipCount === 1 ? 'declaración' : 'declaraciones'} en video
+
+                  <div className="flex flex-wrap items-center justify-between gap-2 border-t border-white/[0.06] pt-3 text-[11px] font-medium text-white/50">
+                    <span className="inline-flex items-center gap-1.5">
+                      <ShieldCheck size={13} className="text-brand-400" />
+                      {p.definedAxes}/{p.totalAxes} ejes analizados
                     </span>
-                    {p.analysis?.notebook && (
-                      <span className="inline-flex items-center gap-1 text-brand-300/85">
-                        <BookOpen size={11} />
-                        NotebookLM{p.analysis.notebook.sourcesCount ? ` · ${p.analysis.notebook.sourcesCount} fuentes` : ''}
-                      </span>
-                    )}
-                  </p>
-                </div>
-              </Link>
-            </li>
-          ))}
+                    <span className="inline-flex items-center gap-1.5">
+                      <Film size={13} className="text-white/40" />
+                      {p.clipCount} {p.clipCount === 1 ? 'video' : 'videos'}
+                    </span>
+                  </div>
+                </Link>
+              </li>
+            ))}
+          </ul>
+        )}
 
         {!loading && politicians.length > 0 && results.length === 0 && (
-          <li className="py-16 text-center text-white/50">
+          <div className="py-20 text-center text-white/50">
             <SearchX className="mx-auto mb-3" size={32} />
-            No encontramos perfiles con esos criterios.
-          </li>
+            <p className="text-sm">No encontramos candidatos con esos criterios.</p>
+          </div>
         )}
-      </ul>
+      </div>
     </div>
   );
 }
