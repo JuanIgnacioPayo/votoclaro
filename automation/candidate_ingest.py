@@ -1158,11 +1158,39 @@ def ingest_candidate(
             "temperature": 0.2,
         }
 
-    response = client.models.generate_content(
-        model=config.gemini_model,
-        contents=contents,
-        config=gen_config,
-    )
+    response = None
+    last_exc: Exception | None = None
+    retry_delays = (8, 20, 40)
+    for attempt in range(len(retry_delays) + 1):
+        try:
+            response = client.models.generate_content(
+                model=config.gemini_model,
+                contents=contents,
+                config=gen_config,
+            )
+            break
+        except Exception as exc:
+            last_exc = exc
+            err_txt = str(exc).upper()
+            is_transient = any(
+                tok in err_txt for tok in ("503", "UNAVAILABLE", "429", "RESOURCE_EXHAUSTED", "DEADLINE_EXCEEDED", "OVERLOADED")
+            )
+            if not is_transient or attempt >= len(retry_delays):
+                raise
+            wait_s = retry_delays[attempt]
+            logger.warning(
+                "Gemini devolvió error temporal (%s) en intento %d/%d; reintentando en %ds…",
+                str(exc)[:140],
+                attempt + 1,
+                len(retry_delays) + 1,
+                wait_s,
+            )
+            import time
+
+            time.sleep(wait_s)
+
+    if response is None and last_exc is not None:
+        raise last_exc
 
     usage = getattr(response, "usage_metadata", None)
     total_tokens = getattr(usage, "total_token_count", None)
@@ -1187,6 +1215,17 @@ def ingest_candidate(
         district=district,
         notebook_url=notebook_url,
     )
+
+    # Foto gratuita de perfil (Wikipedia / Wikimedia Commons) si el candidato aún no tiene photoUrl
+    try:
+        if not str((grounded.get("politician") or {}).get("photoUrl") or "").strip():
+            from automation.tactile_assets import fetch_free_candidate_photos
+
+            free_photos = fetch_free_candidate_photos(candidate_name, limit=1)
+            if free_photos:
+                grounded["politician"]["photoUrl"] = free_photos[0]
+    except Exception as photo_exc:
+        logger.debug("No se pudo obtener foto libre de perfil para '%s': %s", candidate_name, photo_exc)
 
     # Guarda copia local JSON para auditoría / Artifact de GitHub Actions
     out_dir = config.output_dir / "ingest"
