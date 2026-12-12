@@ -1,8 +1,10 @@
 import { createContext, useContext, useEffect, useMemo, useState } from 'react';
 import {
+  GoogleAuthProvider,
   onAuthStateChanged,
   sendPasswordResetEmail,
   signInWithEmailAndPassword,
+  signInWithPopup,
   signOut,
 } from 'firebase/auth';
 import { doc, getDoc } from 'firebase/firestore';
@@ -41,6 +43,11 @@ export function AuthProvider({ children }) {
       loading: user === undefined,
       isAdmin,
       login: (email, password) => signInWithEmailAndPassword(auth, email.trim(), password),
+      loginWithGoogle: () => {
+        const provider = new GoogleAuthProvider();
+        provider.setCustomParameters({ prompt: 'select_account' });
+        return signInWithPopup(auth, provider);
+      },
       logout: () => signOut(auth),
       resetPassword: (email) => sendPasswordResetEmail(auth, email.trim()),
     }),

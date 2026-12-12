@@ -9,13 +9,16 @@ import {
   orderBy,
   query,
   serverTimestamp,
+  setDoc,
 } from 'firebase/firestore';
 import {
   AlertCircle,
+  Bot,
   CheckCircle2,
   Clock,
   ExternalLink,
   KeyRound,
+  LayoutDashboard,
   Loader2,
   LogOut,
   Mail,
@@ -24,7 +27,9 @@ import {
   ShieldCheck,
   Sparkles,
   Trash2,
+  UploadCloud,
   Users,
+  Zap,
 } from 'lucide-react';
 import { useAuth } from '../lib/AuthContext';
 import { useData } from '../lib/DataContext';
@@ -32,6 +37,7 @@ import { db } from '../lib/firebase';
 import Logo from '../components/Logo';
 import Avatar from '../components/Avatar';
 import QuotaStatusCard from './studio/QuotaStatusCard';
+import AssistantChatTab from './studio/AssistantChatTab';
 
 const STATUS_META = {
   pendiente: { label: 'En cola', icon: Clock, cls: 'border-amber-400/35 bg-amber-400/15 text-amber-200' },
@@ -42,11 +48,31 @@ const STATUS_META = {
 };
 
 function AdminLoginCard() {
-  const { login, resetPassword } = useAuth();
+  const { login, loginWithGoogle, resetPassword } = useAuth();
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
   const [busy, setBusy] = useState(false);
   const [msg, setMsg] = useState(null);
+
+  const onGoogleLogin = async () => {
+    setBusy(true);
+    setMsg(null);
+    try {
+      await loginWithGoogle();
+    } catch (err) {
+      if (err?.code !== 'auth/popup-closed-by-user') {
+        setMsg({
+          type: 'error',
+          text:
+            err?.code === 'auth/operation-not-allowed'
+              ? 'Activá el proveedor Google en Firebase Console → Authentication → Sign-in method.'
+              : err?.message ?? 'No se pudo iniciar sesión con Google.',
+        });
+      }
+    } finally {
+      setBusy(false);
+    }
+  };
 
   const onSubmit = async (e) => {
     e.preventDefault();
@@ -87,8 +113,45 @@ function AdminLoginCard() {
           </span>
           <h1 className="mt-2.5 text-xl font-extrabold text-white">Panel VotoClaro</h1>
           <p className="mt-1 text-sm text-white/55">
-            Iniciá sesión para agregar candidatos y monitorear los cupos en vivo.
+            Iniciá sesión para chatear con Gemini + NotebookLM, agregar candidatos y ver cupos.
           </p>
+        </div>
+
+        <button
+          type="button"
+          onClick={onGoogleLogin}
+          disabled={busy}
+          className="btn w-full border border-white/15 bg-white text-ink-950 hover:bg-white/90"
+        >
+          {busy ? (
+            <Loader2 size={16} className="animate-spin" />
+          ) : (
+            <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true">
+              <path
+                fill="#4285F4"
+                d="M23.49 12.27c0-.79-.07-1.54-.2-2.27H12v4.51h6.47c-.29 1.48-1.14 2.73-2.4 3.58v3h3.86c2.26-2.09 3.56-5.17 3.56-8.82z"
+              />
+              <path
+                fill="#34A853"
+                d="M12 24c3.24 0 5.95-1.08 7.93-2.91l-3.86-3c-1.08.72-2.45 1.16-4.07 1.16-3.13 0-5.78-2.11-6.73-4.96H1.29v3.09C3.26 21.3 7.31 24 12 24z"
+              />
+              <path
+                fill="#FBBC05"
+                d="M5.27 14.29c-.25-.72-.38-1.49-.38-2.29s.14-1.57.38-2.29V6.62H1.29A11.98 11.98 0 0 0 0 12c0 1.94.46 3.77 1.29 5.38l3.98-3.09z"
+              />
+              <path
+                fill="#EA4335"
+                d="M12 4.75c1.77 0 3.35.61 4.6 1.8l3.42-3.42C17.95 1.19 15.24 0 12 0 7.31 0 3.26 2.7 1.29 6.62l3.98 3.09c.95-2.85 3.6-4.96 6.73-4.96z"
+              />
+            </svg>
+          )}
+          Continuar con Google
+        </button>
+
+        <div className="flex items-center gap-3 text-[11px] font-semibold uppercase tracking-wider text-white/30">
+          <span className="h-px flex-1 bg-white/10" />
+          o con email
+          <span className="h-px flex-1 bg-white/10" />
         </div>
 
         <label className="block">
@@ -145,16 +208,82 @@ export default function StudioPage() {
   const [submitting, setSubmitting] = useState(false);
   const [feedback, setFeedback] = useState(null);
   const [requests, setRequests] = useState([]);
+  const [publishMode, setPublishMode] = useState('confirm');
+  const [savingMode, setSavingMode] = useState(false);
+  const [pendingVideos, setPendingVideos] = useState([]);
+  const [adminTab, setAdminTab] = useState('assistant');
 
   useEffect(() => {
     if (!db || !user || !isAdmin) return undefined;
     const q = query(collection(db, 'ingest_requests'), orderBy('createdAt', 'desc'));
-    return onSnapshot(
+    const unsubReq = onSnapshot(
       q,
       (snap) => setRequests(snap.docs.map((d) => ({ id: d.id, ...d.data() }))),
       () => {},
     );
+    const unsubSettings = onSnapshot(
+      doc(db, 'system_config', 'publish_settings'),
+      (snap) => {
+        const m = snap.exists() ? snap.data()?.mode : 'confirm';
+        setPublishMode(m === 'turbo' ? 'turbo' : 'confirm');
+      },
+      () => {},
+    );
+    const unsubQueue = onSnapshot(
+      collection(db, 'video_jobs'),
+      (snap) => {
+        const list = snap.docs
+          .map((d) => ({ id: d.id, ...d.data() }))
+          .filter((v) => v.pending_youtube_approval && v.status !== 'publicado');
+        setPendingVideos(list);
+      },
+      () => {},
+    );
+    return () => {
+      unsubReq();
+      unsubSettings();
+      unsubQueue();
+    };
   }, [user, isAdmin]);
+
+  const updatePublishMode = async (nextMode) => {
+    if (!db || savingMode) return;
+    setSavingMode(true);
+    try {
+      await setDoc(
+        doc(db, 'system_config', 'publish_settings'),
+        { mode: nextMode, updatedAt: serverTimestamp(), updatedBy: user?.uid ?? '' },
+        { merge: true },
+      );
+    } catch (err) {
+      setFeedback({ type: 'error', text: err?.message ?? 'No se pudo cambiar el modo de publicación.' });
+    } finally {
+      setSavingMode(false);
+    }
+  };
+
+  const approveVideoForYouTube = async (jobId) => {
+    if (!db) return;
+    try {
+      await setDoc(
+        doc(db, 'video_jobs', jobId),
+        { approved_for_youtube: true, pending_youtube_approval: false, approvedAt: serverTimestamp() },
+        { merge: true },
+      );
+    } catch (err) {
+      setFeedback({ type: 'error', text: err?.message ?? 'No se pudo aprobar el video.' });
+    }
+  };
+
+  const discardPendingVideo = async (jobId) => {
+    if (!db) return;
+    if (!window.confirm('¿Descartar este video de la cola de YouTube?')) return;
+    try {
+      await deleteDoc(doc(db, 'video_jobs', jobId));
+    } catch {
+      /* noop */
+    }
+  };
 
   const handleSubmit = async (e) => {
     e.preventDefault();
@@ -263,6 +392,133 @@ export default function StudioPage() {
 
         {!loading && user && isAdmin && (
           <div className="animate-fade-up space-y-6">
+            {/* Selector de pestaña Admin: Chat Gemini + NotebookLM vs Panel rápido */}
+            <div className="flex flex-wrap items-center gap-2">
+              <button
+                type="button"
+                onClick={() => setAdminTab('assistant')}
+                className={`inline-flex items-center gap-2 rounded-xl px-4 py-2 text-xs font-bold transition ${
+                  adminTab === 'assistant'
+                    ? 'bg-brand-400 text-ink-950 shadow-sm'
+                    : 'border border-white/10 bg-white/5 text-white/75 hover:bg-white/10 hover:text-white'
+                }`}
+              >
+                <Bot size={15} /> Asistente Gemini + NotebookLM
+              </button>
+              <button
+                type="button"
+                onClick={() => setAdminTab('panel')}
+                className={`inline-flex items-center gap-2 rounded-xl px-4 py-2 text-xs font-bold transition ${
+                  adminTab === 'panel'
+                    ? 'bg-brand-400 text-ink-950 shadow-sm'
+                    : 'border border-white/10 bg-white/5 text-white/75 hover:bg-white/10 hover:text-white'
+                }`}
+              >
+                <LayoutDashboard size={15} /> Panel y Cupos
+                {pendingVideos.length > 0 && (
+                  <span className="rounded-full bg-amber-400 px-1.5 py-0.5 text-[10px] font-extrabold text-ink-950">
+                    {pendingVideos.length}
+                  </span>
+                )}
+              </button>
+            </div>
+
+            {adminTab === 'assistant' ? (
+              <AssistantChatTab user={user} />
+            ) : (
+              <>
+            {/* 0. Control de publicación en YouTube (Confirmación vs Modo Turbo) */}
+            <section className="card p-5">
+              <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
+                <div className="flex items-start gap-3">
+                  <div
+                    className={`grid h-9 w-9 shrink-0 place-items-center rounded-xl ${
+                      publishMode === 'turbo'
+                        ? 'bg-amber-400/15 text-amber-300'
+                        : 'bg-emerald-400/15 text-emerald-300'
+                    }`}
+                  >
+                    {publishMode === 'turbo' ? <Zap size={18} /> : <UploadCloud size={18} />}
+                  </div>
+                  <div>
+                    <h2 className="text-sm font-extrabold text-white">Publicación en YouTube</h2>
+                    <p className="mt-0.5 text-xs text-white/50">
+                      {publishMode === 'turbo'
+                        ? 'Modo Turbo activo: los Shorts y portadas se suben automáticamente apenas se generan.'
+                        : 'Modo Confirmación activo: los videos y portadas se frenan aquí para que los apruebes antes de subir a YouTube.'}
+                    </p>
+                  </div>
+                </div>
+
+                <div className="inline-flex shrink-0 rounded-xl border border-white/10 bg-black/30 p-1">
+                  <button
+                    type="button"
+                    disabled={savingMode}
+                    onClick={() => updatePublishMode('confirm')}
+                    className={`inline-flex items-center gap-1.5 rounded-lg px-3 py-1.5 text-xs font-bold transition ${
+                      publishMode === 'confirm'
+                        ? 'bg-emerald-400 text-ink-950'
+                        : 'text-white/65 hover:text-white'
+                    }`}
+                  >
+                    <ShieldCheck size={13} /> Confirmar antes
+                  </button>
+                  <button
+                    type="button"
+                    disabled={savingMode}
+                    onClick={() => updatePublishMode('turbo')}
+                    className={`inline-flex items-center gap-1.5 rounded-lg px-3 py-1.5 text-xs font-bold transition ${
+                      publishMode === 'turbo'
+                        ? 'bg-amber-400 text-ink-950'
+                        : 'text-white/65 hover:text-white'
+                    }`}
+                  >
+                    <Zap size={13} /> Modo Turbo
+                  </button>
+                </div>
+              </div>
+
+              {pendingVideos.length > 0 && (
+                <div className="mt-4 space-y-2 border-t border-white/[0.08] pt-4">
+                  <p className="text-xs font-bold text-amber-200">
+                    Esperando tu confirmación para subir a YouTube ({pendingVideos.length}):
+                  </p>
+                  <ul className="space-y-2">
+                    {pendingVideos.map((v) => (
+                      <li
+                        key={v.id}
+                        className="flex flex-wrap items-center justify-between gap-3 rounded-xl border border-amber-400/20 bg-amber-400/[0.05] px-3.5 py-2.5"
+                      >
+                        <div className="min-w-0 flex-1">
+                          <p className="truncate text-sm font-bold text-white">{v.titulo_yt || v.id}</p>
+                          <p className="truncate text-xs text-white/55">
+                            {v.personaje_nombre || 'Candidato'} · {v.has_thumbnail ? 'Portada 1280×720 lista' : 'Video listo'}
+                          </p>
+                        </div>
+                        <div className="flex items-center gap-2">
+                          <button
+                            type="button"
+                            onClick={() => approveVideoForYouTube(v.id)}
+                            className="btn-primary py-1.5 text-xs"
+                          >
+                            <CheckCircle2 size={14} /> Aprobar para YouTube
+                          </button>
+                          <button
+                            type="button"
+                            onClick={() => discardPendingVideo(v.id)}
+                            aria-label="Descartar video"
+                            className="rounded-lg p-1.5 text-white/40 transition hover:bg-rose-500/15 hover:text-rose-300"
+                          >
+                            <Trash2 size={14} />
+                          </button>
+                        </div>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+              )}
+            </section>
+
             {/* 1. Medidor de Consumo y Cupos en vivo */}
             <QuotaStatusCard isAdmin={isAdmin} isLocalMode={false} />
 
@@ -424,6 +680,8 @@ export default function StudioPage() {
                 </ul>
               )}
             </section>
+              </>
+            )}
           </div>
         )}
       </div>

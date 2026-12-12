@@ -324,6 +324,8 @@ def _render_beat_html(
     personaje_subtitulo: str,
     site_label: str,
     prev_bg_url: str,
+    polaroid_url: str = "assets/polaroid_subject.png",
+    has_real_photos: bool = False,
 ) -> str:
     """Genera el markup HTML de un beat respetando márgenes seguros (y: 88..890 en 720x1280)."""
     idx = beat.index
@@ -369,18 +371,24 @@ def _render_beat_html(
           <div class="pol-title" id="hero-{idx}">{hero}</div>
           <div class="polaroid-wrap" id="card-{idx}">
             <div class="push-pin"></div>
-            <div class="polaroid-img"></div>
+            <div class="polaroid-img" style="background-image:url('{polaroid_url}')"></div>
           </div>
           <div class="mono-meta light-meta" id="meta-{idx}">{src}</div>
         </div>"""
 
     elif beat.archetype == "broadsheet_swap":
+        mini_pol = (
+            f'<div class="mini-polaroid mini-pol-right" style="background-image:url(\'{polaroid_url}\')"></div>'
+            if has_real_photos
+            else ""
+        )
         body = f"""
         <div class="bg-oversize swap-bg" id="swap-{idx}-1" style="background-image:url('assets/tex_news_swap_1.jpg')"></div>
         <div class="bg-oversize swap-bg" id="swap-{idx}-2" style="background-image:url('assets/tex_news_swap_2.jpg'); opacity:0"></div>
         <div class="bg-oversize swap-bg" id="swap-{idx}-3" style="background-image:url('assets/tex_news_swap_3.jpg'); opacity:0"></div>
         <div class="bg-oversize swap-bg" id="swap-{idx}-4" style="background-image:url('assets/tex_news_swap_4.jpg'); opacity:0"></div>
         <div class="paper-wash"></div>
+        {mini_pol}
         <div class="stage-safe stage-center">
           <div class="press-strip" id="hero-{idx}">
             <div class="press-strip-tag">{_esc(beat.stamp_text or 'ARCHIVO EN VIDEO')}</div>
@@ -391,6 +399,11 @@ def _render_beat_html(
 
     elif beat.archetype == "dossier_highlight":
         formatted_q = _format_highlighted_quote(beat.quote_text or beat.hero_text, beat.highlight_phrase)
+        mini_pol = (
+            f'<div class="mini-polaroid mini-pol-dossier" style="background-image:url(\'{polaroid_url}\')"></div>'
+            if has_real_photos
+            else ""
+        )
         body = f"""
         <div class="bg-oversize bg-parchment"></div>
         <div class="dossier-lines"></div>
@@ -401,6 +414,7 @@ def _render_beat_html(
           </div>
           <div class="dossier-paper" id="card-{idx}">
             <div class="dossier-tape"></div>
+            {mini_pol}
             <div class="dossier-topic">{hero}</div>
             <div class="dossier-quote" id="quote-{idx}">{formatted_q}</div>
             <div class="dossier-who">— {name_esc}{f' ({sub_esc})' if sub_esc else ''}</div>
@@ -637,18 +651,25 @@ def build_hyperframes_project(
     """Escribe el proyecto HyperFrames completo (`index.html`, `hyperframes.json`, `meta.json` y `assets/`)."""
     project_dir.mkdir(parents=True, exist_ok=True)
     assets_dir = project_dir / "assets"
-    generate_tactile_pack(
+    tactile_pack = generate_tactile_pack(
         assets_dir,
         topic=topic,
         personaje_nombre=personaje_nombre,
         personaje_subtitulo=personaje_subtitulo,
         photo_url=photo_url,
     )
+    polaroid_paths = tactile_pack.get("polaroids") or [tactile_pack["polaroid"]]
+    polaroid_urls = [f"assets/{p.name}" for p in polaroid_paths]
+    has_real_photos = bool(tactile_pack.get("photo_urls"))
 
     sections: list[str] = []
     prev_bg = "assets/tex_paper_light.jpg"
+    pol_cursor = 0
     for b in beats:
         is_outro = "VOTOCLARO" in (b.stamp_text or "").upper() or (b.index == len(beats) - 1)
+        chosen_pol = polaroid_urls[pol_cursor % len(polaroid_urls)]
+        if b.archetype in ("evidence_polaroid", "broadsheet_swap", "dossier_highlight"):
+            pol_cursor += 1
         sections.append(
             _render_beat_html(
                 b,
@@ -656,6 +677,8 @@ def build_hyperframes_project(
                 personaje_subtitulo=personaje_subtitulo,
                 site_label=site_label,
                 prev_bg_url=prev_bg,
+                polaroid_url=chosen_pol,
+                has_real_photos=has_real_photos,
             )
         )
         prev_bg = _bg_asset_for_archetype(b.archetype, is_outro=is_outro)
@@ -893,6 +916,29 @@ def build_hyperframes_project(
         background: radial-gradient(circle at 35% 35%, #e25148, #8c1c16);
         box-shadow: 0 6px 10px rgba(0, 0, 0, 0.55);
         z-index: 8;
+      }}
+      .mini-polaroid {{
+        position: absolute;
+        width: 158px;
+        height: 190px;
+        background-size: contain;
+        background-position: center;
+        background-repeat: no-repeat;
+        filter: drop-shadow(0 12px 18px rgba(0, 0, 0, 0.42));
+        pointer-events: none;
+        z-index: 12;
+      }}
+      .mini-pol-right {{
+        top: 122px;
+        right: 36px;
+        transform: rotate(6deg);
+      }}
+      .mini-pol-dossier {{
+        top: -42px;
+        right: -14px;
+        width: 136px;
+        height: 164px;
+        transform: rotate(5deg);
       }}
       /* ── Broadsheet Swap ── */
       .press-strip {{

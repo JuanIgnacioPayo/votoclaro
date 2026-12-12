@@ -1,0 +1,495 @@
+"""Worker local híbrido para el chat Admin de VotoClaro (Gemini + NotebookLM + Firestore).
+
+Escucha mensajes pendientes en `assistant_messages` (creados desde `/estudio` en PC o celular),
+interpreta las órdenes con Gemini (Function Calling), ejecuta acciones reales en NotebookLM
+(`nlm` CLI) y en Firestore de VotoClaro, y devuelve la respuesta en vivo al chat.
+
+Uso:
+  python -m automation.assistant_worker              # Loop continuo (ideal mientras la PC está prendida)
+  python -m automation.assistant_worker --once       # Procesa mensajes pendientes y sale
+"""
+
+from __future__ import annotations
+
+import argparse
+import json
+import logging
+import shutil
+import socket
+import subprocess
+import sys
+import threading
+import time
+from datetime import datetime, timezone
+from typing import Any
+
+from automation.candidate_ingest import is_safe_http_url, save_analysis_to_firestore
+from automation.config import PipelineConfig
+from automation.firestore_client import init_firestore, list_politicians
+from automation.notebooklm_bridge import run_nlm_workflow
+
+logger = logging.getLogger("votoclaro.assistant_worker")
+
+COLLECTION_MESSAGES = "assistant_messages"
+HEARTBEAT_COLLECTION = "pipeline_state"
+HEARTBEAT_DOC = "assistant_worker"
+
+SYSTEM_INSTRUCTION = """Sos el Asistente Editorial de VotoClaro integrado en el panel Admin.
+Tu trabajo es ayudar al administrador por chat en español rioplatense claro y conciso.
+Podés operar directamente sobre NotebookLM (crear cuadernos, listar cuadernos, agregar fuentes URL/YouTube/texto,
+hacer preguntas a cuadernos, iniciar búsquedas e importar análisis de un cuaderno a VotoClaro) y sobre
+Firestore de VotoClaro (listar candidatos publicados y encolar candidatos para el pipeline automático).
+
+Reglas importantes:
+1. Cuando el usuario te pida algo concreto en NotebookLM o VotoClaro, ejecutá las herramientas necesarias directamente sin pedir confirmación innecesaria.
+2. REGLA EDITORIAL PARA NUEVOS CANDIDATOS: Cuando el usuario pida crear, investigar o sumar un candidato a VotoClaro, SIEMPRE priorizá el análisis completo estándar (`votoclaro_enqueue_candidate`, que busca entrevistas públicas y fuentes nuevas en igualdad de condiciones para todos). Si ya existe un cuaderno previo en NotebookLM sobre esa persona, usalo únicamente como complemento adicional (por ejemplo, para consultar citas o sumar fuentes extra), NUNCA como única fuente exclusiva salvo que el usuario lo pida explícitamente.
+3. Si `nlm` devuelve un error de sesión/login, indicá claramente que debe ejecutar `nlm login` en la PC.
+4. Resumí lo que hiciste con claridad (incluyendo IDs/nombres de cuadernos o candidatos creados).
+5. Nunca inventes resultados que no hayan salido de las herramientas."""
+
+
+def _run_nlm_cmd(args: list[str], timeout: int = 180) -> str:
+    """Ejecuta `nlm` sin shell=True y devuelve stdout recortado."""
+    if not shutil.which("nlm"):
+        raise RuntimeError("No se encontró `nlm` en el PATH de esta PC.")
+    cmd = ["nlm", *args]
+    logger.info("Ejecutando: %s", " ".join(cmd[:4]))
+    proc = subprocess.run(cmd, capture_output=True, text=True, timeout=timeout)
+    out = (proc.stdout or "").strip()
+    err = (proc.stderr or "").strip()
+    if proc.returncode != 0:
+        msg = err or out or f"exit {proc.returncode}"
+        if "login" in msg.lower() or "auth" in msg.lower() or "cookie" in msg.lower():
+            raise RuntimeError("La sesión de NotebookLM caducó. Ejecutá `nlm login` en tu PC y reintentá.")
+        raise RuntimeError(f"Error de NotebookLM ({proc.returncode}): {msg[:500]}")
+    return out[:6000] if out else "OK (sin salida de texto)."
+
+
+def _build_tools(
+    db: Any,
+    actions_log: list[dict[str, str]],
+    on_step: Any | None = None,
+) -> list[Any]:
+    """Construye las funciones-herramienta que Gemini puede invocar en cada turno."""
+
+    def _start(tool: str, detail: str = "") -> None:
+        if callable(on_step):
+            on_step("start", tool, detail[:120])
+
+    def _record(tool: str, detail: str, ok: bool = True) -> None:
+        actions_log.append({"tool": tool, "detail": detail[:160], "ok": "1" if ok else "0"})
+        if callable(on_step):
+            on_step("done" if ok else "error", tool, detail[:120])
+
+    def nlm_list_notebooks() -> str:
+        """Lista todos los cuadernos (notebooks) disponibles en la cuenta de NotebookLM."""
+        _start("NotebookLM: listar cuadernos", "Consultando tus cuadernos")
+        try:
+            out = _run_nlm_cmd(["notebook", "list"])
+            _record("NotebookLM: listar cuadernos", "Cuadernos obtenidos")
+            return out
+        except Exception as exc:
+            _record("NotebookLM: listar cuadernos", str(exc), ok=False)
+            return f"ERROR: {exc}"
+
+    def nlm_create_notebook(title: str) -> str:
+        """Crea un nuevo cuaderno en NotebookLM con el título indicado."""
+        clean = str(title or "").strip()[:120]
+        if not clean:
+            return "ERROR: El título no puede estar vacío."
+        _start("NotebookLM: crear cuaderno", clean)
+        try:
+            out = _run_nlm_cmd(["notebook", "create", clean])
+            _record("NotebookLM: crear cuaderno", clean)
+            return out
+        except Exception as exc:
+            _record("NotebookLM: crear cuaderno", str(exc), ok=False)
+            return f"ERROR: {exc}"
+
+    def nlm_describe_notebook(notebook_id: str) -> str:
+        """Obtiene el resumen y las fuentes cargadas de un cuaderno de NotebookLM."""
+        nb = str(notebook_id or "").strip()
+        if not nb:
+            return "ERROR: Falta notebook_id."
+        _start("NotebookLM: describir cuaderno", nb[:36])
+        try:
+            out = _run_nlm_cmd(["notebook", "describe", nb])
+            _record("NotebookLM: describir cuaderno", nb[:36])
+            return out
+        except Exception as exc:
+            _record("NotebookLM: describir cuaderno", str(exc), ok=False)
+            return f"ERROR: {exc}"
+
+    def nlm_add_url_source(notebook_id: str, url: str) -> str:
+        """Agrega una URL web o de YouTube como fuente en un cuaderno de NotebookLM."""
+        nb = str(notebook_id or "").strip()
+        u = str(url or "").strip()
+        if not nb or not is_safe_http_url(u):
+            return "ERROR: Indicá un notebook_id válido y una URL http/https válida."
+        _start("NotebookLM: agregar URL", u[:80])
+        try:
+            out = _run_nlm_cmd(["source", "add", nb, "--url", u])
+            _record("NotebookLM: agregar URL", u[:80])
+            return out
+        except Exception as exc:
+            _record("NotebookLM: agregar URL", str(exc), ok=False)
+            return f"ERROR: {exc}"
+
+    def nlm_add_text_source(notebook_id: str, title: str, text: str) -> str:
+        """Agrega un texto o transcripción como fuente en un cuaderno de NotebookLM."""
+        nb = str(notebook_id or "").strip()
+        t = str(title or "Nota").strip()[:100]
+        body = str(text or "").strip()
+        if not nb or not body:
+            return "ERROR: Faltan notebook_id o texto."
+        _start("NotebookLM: agregar texto", t)
+        try:
+            out = _run_nlm_cmd(["source", "add", nb, "--title", t, "--text", body])
+            _record("NotebookLM: agregar texto", t)
+            return out
+        except Exception as exc:
+            _record("NotebookLM: agregar texto", str(exc), ok=False)
+            return f"ERROR: {exc}"
+
+    def nlm_query_notebook(notebook_id: str, question: str) -> str:
+        """Hace una pregunta sobre las fuentes cargadas en un cuaderno de NotebookLM."""
+        nb = str(notebook_id or "").strip()
+        q = str(question or "").strip()
+        if not nb or not q:
+            return "ERROR: Faltan notebook_id o pregunta."
+        _start("NotebookLM: consultar cuaderno", q[:80])
+        try:
+            out = _run_nlm_cmd(["notebook", "query", nb, q], timeout=240)
+            _record("NotebookLM: consultar cuaderno", q[:80])
+            return out
+        except Exception as exc:
+            _record("NotebookLM: consultar cuaderno", str(exc), ok=False)
+            return f"ERROR: {exc}"
+
+    def nlm_start_research(notebook_id: str, query: str) -> str:
+        """Inicia una investigación web automática dentro de un cuaderno de NotebookLM."""
+        nb = str(notebook_id or "").strip()
+        q = str(query or "").strip()
+        if not nb or not q:
+            return "ERROR: Faltan notebook_id o consulta de investigación."
+        _start("NotebookLM: iniciar investigación", q[:80])
+        try:
+            out = _run_nlm_cmd(["research", "start", q, "--notebook-id", nb], timeout=180)
+            _record("NotebookLM: iniciar investigación", q[:80])
+            return out
+        except Exception as exc:
+            _record("NotebookLM: iniciar investigación", str(exc), ok=False)
+            return f"ERROR: {exc}"
+
+    def nlm_import_to_votoclaro(name: str, notebook_id: str, party: str = "", role: str = "") -> str:
+        """Analiza un cuaderno existente de NotebookLM con el esquema VotoClaro y lo publica en Firestore."""
+        clean_name = str(name or "").strip()
+        nb = str(notebook_id or "").strip()
+        if len(clean_name) < 2 or not nb:
+            return "ERROR: Indicá nombre del candidato y notebook_id."
+        _start("VotoClaro: importar desde NotebookLM", clean_name)
+        try:
+            parsed, _, nb_url, sources_count = run_nlm_workflow(
+                name=clean_name,
+                party=str(party or "").strip(),
+                role=str(role or "").strip(),
+                notebook_id=nb,
+            )
+            pol_id = save_analysis_to_firestore(db, parsed)
+            _record("VotoClaro: importar desde NotebookLM", f"{clean_name} → /perfiles/{pol_id}")
+            return json.dumps(
+                {
+                    "ok": True,
+                    "politicianId": pol_id,
+                    "name": clean_name,
+                    "notebookUrl": nb_url,
+                    "sourcesCount": sources_count,
+                },
+                ensure_ascii=False,
+            )
+        except Exception as exc:
+            _record("VotoClaro: importar desde NotebookLM", str(exc), ok=False)
+            return f"ERROR: {exc}"
+
+    def votoclaro_list_politicians() -> str:
+        """Lista los candidatos actualmente publicados en Firestore de VotoClaro."""
+        _start("VotoClaro: listar candidatos", "Leyendo Firestore")
+        try:
+            pols = list_politicians(db)
+            summary = []
+            for p in pols:
+                axes = (p.get("analysis") or {}).get("axes") or []
+                defined = sum(1 for a in axes if a.get("clarity") and a.get("clarity") != "Sin datos")
+                summary.append(
+                    {
+                        "id": p.get("id"),
+                        "name": p.get("name"),
+                        "party": p.get("party"),
+                        "definedAxes": defined,
+                        "totalAxes": len(axes) or 6,
+                    }
+                )
+            _record("VotoClaro: listar candidatos", f"{len(summary)} candidatos")
+            return json.dumps(summary, ensure_ascii=False)
+        except Exception as exc:
+            _record("VotoClaro: listar candidatos", str(exc), ok=False)
+            return f"ERROR: {exc}"
+
+    def votoclaro_enqueue_candidate(candidate_name: str, party: str = "", youtube_urls: str = "") -> str:
+        """Encola un candidato en `ingest_requests` para investigación automática y generación de videos."""
+        clean = str(candidate_name or "").strip()
+        if len(clean) < 2:
+            return "ERROR: El nombre del candidato debe tener al menos 2 caracteres."
+        _start("VotoClaro: encolar candidato", clean)
+        try:
+            from firebase_admin import firestore as fb_fs
+
+            ref = db.collection("ingest_requests").document()
+            ref.set(
+                {
+                    "candidateName": clean,
+                    "party": str(party or "").strip(),
+                    "youtubeUrls": str(youtube_urls or "").strip(),
+                    "status": "pendiente",
+                    "requestedBy": "assistant_worker",
+                    "createdAt": fb_fs.SERVER_TIMESTAMP,
+                }
+            )
+            _record("VotoClaro: encolar candidato", clean)
+            return json.dumps({"ok": True, "requestId": ref.id, "candidateName": clean}, ensure_ascii=False)
+        except Exception as exc:
+            _record("VotoClaro: encolar candidato", str(exc), ok=False)
+            return f"ERROR: {exc}"
+
+    return [
+        nlm_list_notebooks,
+        nlm_create_notebook,
+        nlm_describe_notebook,
+        nlm_add_url_source,
+        nlm_add_text_source,
+        nlm_query_notebook,
+        nlm_start_research,
+        nlm_import_to_votoclaro,
+        votoclaro_list_politicians,
+        votoclaro_enqueue_candidate,
+    ]
+
+
+def _update_heartbeat(db: Any, config: PipelineConfig, status: str = "online") -> None:
+    try:
+        db.collection(HEARTBEAT_COLLECTION).document(HEARTBEAT_DOC).set(
+            {
+                "status": status,
+                "lastSeenAt": datetime.now(timezone.utc).isoformat(),
+                "model": config.gemini_model,
+                "notebooklmReady": bool(shutil.which("nlm")),
+                "hostname": socket.gethostname()[:60],
+            },
+            merge=True,
+        )
+    except Exception as exc:
+        logger.warning("No se pudo actualizar heartbeat: %s", exc)
+
+
+def _load_recent_history(db: Any, limit: int = 12) -> list[dict[str, Any]]:
+    docs = []
+    for snap in db.collection(COLLECTION_MESSAGES).stream():
+        d = snap.to_dict() or {}
+        d["id"] = snap.id
+        ts = d.get("createdAt")
+        sort_key = ts.isoformat() if hasattr(ts, "isoformat") else str(ts or "")
+        d["_sort"] = sort_key
+        docs.append(d)
+    docs.sort(key=lambda x: x["_sort"])
+    return docs[-limit:]
+
+
+def _process_pending_messages(db: Any, config: PipelineConfig) -> int:
+    from firebase_admin import firestore as fb_fs
+    from google import genai
+    from google.genai import types
+
+    all_msgs = []
+    for snap in db.collection(COLLECTION_MESSAGES).stream():
+        d = snap.to_dict() or {}
+        d["id"] = snap.id
+        ts = d.get("createdAt")
+        d["_sort"] = ts.isoformat() if hasattr(ts, "isoformat") else str(ts or "")
+        all_msgs.append(d)
+
+    all_msgs.sort(key=lambda x: x["_sort"])
+    pending = [m for m in all_msgs if m.get("role") == "user" and m.get("status") == "pending"]
+    if not pending:
+        return 0
+
+    if not config.gemini_api_key:
+        raise RuntimeError("Falta GEMINI_API_KEY en .env para ejecutar el asistente.")
+
+    client = genai.Client(api_key=config.gemini_api_key)
+    processed = 0
+
+    for msg in pending:
+        msg_id = msg["id"]
+        user_text = str(msg.get("text") or "").strip()
+        logger.info("Procesando mensaje %s: %s", msg_id, user_text[:80])
+
+        steps_state: list[dict[str, str]] = [
+            {"title": "Analizar pedido con Gemini", "detail": user_text[:80], "status": "in_progress"}
+        ]
+
+        def _push_progress(current_label: str) -> None:
+            try:
+                db.collection(COLLECTION_MESSAGES).document(msg_id).set(
+                    {
+                        "status": "processing",
+                        "progress": {
+                            "currentStep": current_label[:120],
+                            "steps": steps_state[-12:],
+                            "updatedAt": datetime.now(timezone.utc).isoformat(),
+                        },
+                    },
+                    merge=True,
+                )
+            except Exception:
+                pass
+
+        def _on_step(event: str, tool_title: str, detail: str) -> None:
+            if event == "start":
+                for st in steps_state:
+                    if st["status"] == "in_progress":
+                        st["status"] = "done"
+                steps_state.append({"title": tool_title, "detail": detail, "status": "in_progress"})
+                _push_progress(f"{tool_title}…")
+            else:
+                for st in reversed(steps_state):
+                    if st["title"] == tool_title and st["status"] == "in_progress":
+                        st["status"] = "done" if event == "done" else "error"
+                        if detail:
+                            st["detail"] = detail
+                        break
+                steps_state.append(
+                    {"title": "Evaluar resultados con Gemini", "detail": "Preparando siguiente paso o respuesta", "status": "in_progress"}
+                )
+                _push_progress("Evaluando resultados con Gemini…")
+
+        _push_progress("Analizando tu pedido con Gemini…")
+
+        actions_log: list[dict[str, str]] = []
+        tools = _build_tools(db, actions_log, on_step=_on_step)
+
+        # Historial reciente previo a este mensaje
+        history = [m for m in all_msgs if m["id"] != msg_id and m.get("status") == "done"][-10:]
+        contents: list[Any] = []
+        for h in history:
+            role = "model" if h.get("role") == "assistant" else "user"
+            txt = str(h.get("text") or "").strip()
+            if txt:
+                contents.append(types.Content(role=role, parts=[types.Part.from_text(text=txt)]))
+        contents.append(types.Content(role="user", parts=[types.Part.from_text(text=user_text)]))
+
+        try:
+            response = client.models.generate_content(
+                model=config.gemini_model,
+                contents=contents,
+                config=types.GenerateContentConfig(
+                    system_instruction=SYSTEM_INSTRUCTION,
+                    tools=tools,
+                    temperature=0.3,
+                ),
+            )
+            reply_text = (response.text or "").strip() or "Listo, completé la acción solicitada."
+            db.collection(COLLECTION_MESSAGES).document().set(
+                {
+                    "role": "assistant",
+                    "text": reply_text[:8000],
+                    "actions": actions_log,
+                    "replyTo": msg_id,
+                    "status": "done",
+                    "createdAt": fb_fs.SERVER_TIMESTAMP,
+                }
+            )
+            for st in steps_state:
+                if st["status"] == "in_progress":
+                    st["status"] = "done"
+            db.collection(COLLECTION_MESSAGES).document(msg_id).set(
+                {
+                    "status": "done",
+                    "progress": {
+                        "currentStep": "Completado",
+                        "steps": steps_state[-12:],
+                        "updatedAt": datetime.now(timezone.utc).isoformat(),
+                    },
+                },
+                merge=True,
+            )
+            processed += 1
+        except Exception as exc:
+            logger.exception("Error procesando mensaje %s", msg_id)
+            err_msg = str(exc)[:600]
+            db.collection(COLLECTION_MESSAGES).document().set(
+                {
+                    "role": "assistant",
+                    "text": f"No pude completar la acción: {err_msg}",
+                    "actions": actions_log,
+                    "replyTo": msg_id,
+                    "status": "error",
+                    "createdAt": fb_fs.SERVER_TIMESTAMP,
+                }
+            )
+            db.collection(COLLECTION_MESSAGES).document(msg_id).set(
+                {"status": "error", "errorMessage": err_msg}, merge=True
+            )
+            processed += 1
+
+    return processed
+
+
+def main() -> int:
+    parser = argparse.ArgumentParser(description="Worker local del Chat Híbrido (Gemini + NotebookLM) de VotoClaro.")
+    parser.add_argument("--once", action="store_true", help="Procesa mensajes pendientes una sola vez y termina.")
+    parser.add_argument("--poll-seconds", type=float, default=2.0, help="Intervalo de sondeo en segundos (default: 2).")
+    args = parser.parse_args()
+
+    logging.basicConfig(level=logging.INFO, format="%(asctime)s [%(levelname)s] %(message)s")
+
+    config = PipelineConfig.from_env()
+    db = init_firestore(config.firebase_service_account)
+
+    logger.info(
+        "Asistente local VotoClaro iniciado (modelo=%s, nlm=%s).",
+        config.gemini_model,
+        "OK" if shutil.which("nlm") else "NO ENCONTRADO",
+    )
+    _update_heartbeat(db, config, status="online")
+
+    if args.once:
+        count = _process_pending_messages(db, config)
+        logger.info("Modo --once finalizado (%d mensajes procesados).", count)
+        return 0
+
+    # Heartbeat en hilo separado para que no se marque "desconectado" durante consultas largas de NotebookLM
+    stop_event = threading.Event()
+
+    def _heartbeat_loop() -> None:
+        while not stop_event.wait(20.0):
+            _update_heartbeat(db, config, status="online")
+
+    hb_thread = threading.Thread(target=_heartbeat_loop, daemon=True)
+    hb_thread.start()
+
+    try:
+        while True:
+            try:
+                _process_pending_messages(db, config)
+            except Exception:
+                logger.exception("Error inesperado en ciclo del worker; reintentando en unos segundos…")
+            time.sleep(max(1.0, args.poll_seconds))
+    except KeyboardInterrupt:
+        logger.info("Deteniendo asistente local…")
+        stop_event.set()
+        _update_heartbeat(db, config, status="offline")
+        return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

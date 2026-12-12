@@ -69,6 +69,7 @@ class YouTubeUploader:
         titulo_yt: str,
         descripcion_yt: str,
         tags: list[str] | None = None,
+        thumbnail_path: Path | None = None,
     ) -> UploadResult:
         """Sube el video `.mp4` con subida resumable y retorna ID + URL de YouTube Shorts."""
         if not video_path.is_file():
@@ -121,6 +122,19 @@ class YouTubeUploader:
 
         url = f"https://youtube.com/shorts/{video_id}"
         logger.info("Short publicado en YouTube (%s): %s", self.config.youtube_privacy_status, url)
+
+        if thumbnail_path is not None and Path(thumbnail_path).is_file():
+            try:
+                thumb_media = MediaFileUpload(str(thumbnail_path), mimetype="image/jpeg")
+                service.thumbnails().set(videoId=video_id, media_body=thumb_media).execute()
+                logger.info("Portada personalizada cargada en YouTube para %s.", video_id)
+            except Exception as exc:
+                logger.warning(
+                    "El video se subió pero YouTube no aceptó la portada personalizada "
+                    "(verificá el canal por teléfono para miniaturas): %s",
+                    exc,
+                )
+
         return UploadResult(
             video_id=video_id,
             url=url,

@@ -444,6 +444,7 @@ class TestPipelineResumeAndQuotaInteraction(unittest.TestCase):
                 output_mp4.write_bytes(b"FAKE_MP4")
                 return output_mp4
 
+            db.collection("system_config").document("publish_settings").set({"mode": "turbo"})
             summary = run_pipeline(
                 config=cfg,
                 dry_run=False,
@@ -507,6 +508,7 @@ class TestPipelineResumeAndQuotaInteraction(unittest.TestCase):
             fake_gemini = FakeGeminiClient()
             fake_yt = FakeYouTubeUploader()
 
+            db.collection("system_config").document("publish_settings").set({"mode": "turbo"})
             summary = run_pipeline(
                 config=cfg,
                 dry_run=False,
@@ -545,6 +547,7 @@ class TestPipelineResumeAndQuotaInteraction(unittest.TestCase):
                 output_mp4.write_bytes(b"FAKE_MP4_DRY_RUN")
                 return output_mp4
 
+            db.collection("system_config").document("publish_settings").set({"mode": "turbo"})
             summary = run_pipeline(
                 config=cfg,
                 dry_run=True,

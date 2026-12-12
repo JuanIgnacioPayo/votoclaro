@@ -138,7 +138,8 @@ Tu tarea es redactar el guion de un YouTube Short vertical (9:16) basado EXCLUSI
 
 REGLAS EDITORIALES ESTRICTAS:
 1. NO inventes ninguna cita, fecha, fuente, cargo ni dato que no esté presente en el JSON de entrada.
-2. Mantené tono neutral, sobrio, periodístico y sin sesgo partidario. Usá español rioplatense neutro (argentino periodístico claro).
+2. BLINDAJE ANTI-FUERA-DE-CONTEXTO (OBLIGATORIO): Nunca recortes una frase de modo que distorsione su sentido original. Antes o inmediatamente después de citar una frase textual, explicá brevemente en `guion_locucion` el contexto real en que la dijo (usando `context` y `summary` del JSON: ante qué pregunta/coyuntura respondió y qué condiciones o matices aclaró). Jamás presentes una ironía, hipótesis o cita de terceros como propuesta literal.
+3. Mantené tono neutral, sobrio, periodístico y sin sesgo partidario. Usá español rioplatense neutro (argentino periodístico claro).
 3. `guion_locucion`:
    - Extensión objetivo: entre 95 y 150 palabras (aproximadamente 35 a 55 segundos de locución ágil y clara para Shorts).
    - Escribilo listo para ser leído en voz alta por TTS: sin marcas escénicas, sin corchetes, sin asteriscos, sin emojis y sin URLs habladas. Usá puntuación clara (puntos y comas) para pausas naturales.

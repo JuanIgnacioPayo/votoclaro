@@ -24,6 +24,7 @@ from automation.queue_manager import QueueManager
 from automation.quota_manager import QuotaManager
 from automation.radar_coyuntura import update_coyuntura_scores
 from automation.script_gen import QuotaExhaustedError, ScriptGenerator
+from automation.tactile_assets import generate_youtube_thumbnail
 from automation.tts_generator import generate_tts_and_subtitles
 from automation.video_renderer import render_vertical_video
 from automation.youtube_uploader import YouTubeUploader
@@ -267,10 +268,66 @@ def run_pipeline(
             summary.rendered_files.append(mp4_path)
             summary.processed_jobs += 1
 
+            # ─── Portada YouTube 1280x720 (mejores prácticas CTR) ───
+            thumb_path = job_dir / f"{safe_name}_thumb.jpg"
+            try:
+                accent_map = {
+                    "archivo_vs_presente": (239, 68, 68),
+                    "archivo": (239, 68, 68),
+                    "promesa": (250, 204, 21),
+                }
+                badge_map = {
+                    "archivo_vs_presente": "ARCHIVO VS PRESENTE",
+                    "archivo": "ARCHIVO VS PRESENTE",
+                    "promesa": "VERIFICÓMETRO",
+                }
+                generate_youtube_thumbnail(
+                    thumb_path,
+                    personaje_nombre=pol_name,
+                    headline=str(script_data.get("titulo_yt") or unit.titulo_contexto),
+                    badge=badge_map.get(unit.kind, "ARCHIVO VERIFICABLE"),
+                    photo_url=pol_photo,
+                    accent_rgb=accent_map.get(unit.kind, (56, 189, 248)),
+                )
+            except Exception as thumb_exc:
+                logger.warning("No se pudo generar portada para %s: %s", analisis_id, thumb_exc)
+                thumb_path = None
+
             # ─── Modo --dry-run: frena antes de YouTube y conserva el .mp4 para previsualizar ───
             if dry_run:
                 logger.info("[DRY-RUN] Video 9:16 listo en %s (se omite subida a YouTube).", mp4_path)
                 _cleanup_job_files(job_dir, config.output_dir, keep_mp4=mp4_path)
+                continue
+
+            # ─── Control de Confirmación vs Modo Turbo (system_config/publish_settings) ───
+            publish_mode = "confirm"
+            try:
+                ps_snap = firestore_db.collection("system_config").document("publish_settings").get()
+                if ps_snap.exists:
+                    raw_mode = str((ps_snap.to_dict() or {}).get("mode") or "confirm").strip().lower()
+                    if raw_mode in ("confirm", "turbo"):
+                        publish_mode = raw_mode
+            except Exception:
+                publish_mode = "confirm"
+
+            if publish_mode != "turbo" and not bool(job.get("approved_for_youtube")):
+                logger.info(
+                    "Modo confirmación activo: %s queda listo esperando aprobación en /estudio antes de subir a YouTube.",
+                    analisis_id,
+                )
+                try:
+                    firestore_db.collection("video_jobs").document(_safe_doc_id(analisis_id)).set(
+                        {
+                            "pending_youtube_approval": True,
+                            "personaje_nombre": pol_name,
+                            "titulo_yt": str(script_data.get("titulo_yt") or unit.titulo_contexto)[:100],
+                            "descripcion_yt": str(script_data.get("descripcion_yt") or "")[:400],
+                            "has_thumbnail": bool(thumb_path and thumb_path.is_file()),
+                        },
+                        merge=True,
+                    )
+                except Exception as pend_exc:
+                    logger.warning("No se pudo marcar pendiente de aprobación %s: %s", analisis_id, pend_exc)
                 continue
 
             # ─── Paso 4: video_renderizado → publicado (YouTube Data API v3) ───
@@ -286,12 +343,19 @@ def run_pipeline(
                 )
                 break
 
-            upload_res = yt.upload_short(
-                video_path=mp4_path,
-                titulo_yt=script_data["titulo_yt"],
-                descripcion_yt=script_data["descripcion_yt"],
-                tags=script_data.get("tags") or [],
-            )
+            upload_kwargs: dict[str, Any] = {
+                "video_path": mp4_path,
+                "titulo_yt": script_data["titulo_yt"],
+                "descripcion_yt": script_data["descripcion_yt"],
+                "tags": script_data.get("tags") or [],
+            }
+            if thumb_path is not None and thumb_path.is_file():
+                import inspect
+
+                if "thumbnail_path" in inspect.signature(yt.upload_short).parameters:
+                    upload_kwargs["thumbnail_path"] = thumb_path
+
+            upload_res = yt.upload_short(**upload_kwargs)
             qm.record_youtube_upload()
             queue.advance_job_state(
                 analisis_id,
@@ -299,6 +363,7 @@ def run_pipeline(
                 {
                     "youtube_video_id": upload_res.video_id,
                     "youtube_url": upload_res.url,
+                    "pending_youtube_approval": False,
                 },
             )
             # Registra también el Short en la colección pública `statements` para que aparezca en /videos y /perfiles/:id

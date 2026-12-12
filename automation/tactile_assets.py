@@ -10,13 +10,14 @@ Adaptado del estándar Documentary Collage Motion (v2.0) con fuentes multiplataf
 
 from __future__ import annotations
 
+import json
 import logging
 import math
 import os
 import tempfile
 from pathlib import Path
 from typing import Any
-from urllib.parse import urlparse
+from urllib.parse import quote_plus, urlparse
 from urllib.request import Request, urlopen
 
 logger = logging.getLogger(__name__)
@@ -283,6 +284,128 @@ def generate_subject_polaroid(
     return out_path
 
 
+_BAD_IMAGE_KEYWORDS = (
+    "flag",
+    "bandera",
+    "logo",
+    "escudo",
+    "coat_of_arms",
+    "signature",
+    "firma",
+    "mapa",
+    "map_",
+    "icon",
+    "symbol",
+    "emblem",
+    "seal",
+    "svg",
+    "chart",
+    "graph",
+)
+
+
+def _is_usable_photo_title(title: str) -> bool:
+    low = str(title or "").lower()
+    if any(bad in low for bad in _BAD_IMAGE_KEYWORDS):
+        return False
+    return low.endswith((".jpg", ".jpeg", ".png", ".webp"))
+
+
+def _fetch_json_safely(url: str, timeout: int = 8) -> dict[str, Any]:
+    try:
+        req = Request(
+            url,
+            headers={
+                "User-Agent": "VotoClaro-Studio/2.0 (https://votoclaro-app.web.app; journalism archive)",
+                "Accept": "application/json",
+            },
+        )
+        with urlopen(req, timeout=timeout) as resp:
+            raw = resp.read(512 * 1024)
+        data = json.loads(raw.decode("utf-8", errors="replace"))
+        return data if isinstance(data, dict) else {}
+    except Exception as exc:
+        logger.debug("No se pudo consultar API de fotos libres (%s): %s", url[:80], exc)
+        return {}
+
+
+def fetch_free_candidate_photos(
+    personaje_nombre: str,
+    *,
+    primary_photo_url: str = "",
+    limit: int = 4,
+) -> list[str]:
+    """Busca fotos gratuitas con licencia libre (Wikipedia ES + Wikimedia Commons) de un candidato."""
+    urls: list[str] = []
+    seen: set[str] = set()
+
+    def _add(u: str) -> None:
+        clean = str(u or "").strip()
+        if not clean:
+            return
+        parsed = urlparse(clean)
+        if parsed.scheme != "https" or not parsed.netloc:
+            return
+        dedup_key = f"{parsed.netloc}{parsed.path}"
+        if dedup_key in seen:
+            return
+        seen.add(dedup_key)
+        urls.append(clean)
+
+    _add(primary_photo_url)
+
+    clean_name = str(personaje_nombre or "").strip()
+    if len(clean_name) < 3 or len(urls) >= limit:
+        return urls[:limit]
+
+    q = quote_plus(clean_name)
+
+    # 1. Retrato principal desde Wikipedia en español (CC / Dominio Público)
+    wiki_url = (
+        "https://es.wikipedia.org/w/api.php?action=query&format=json"
+        f"&generator=search&gsrsearch={q}&gsrlimit=2&prop=pageimages&piprop=thumbnail&pithumbsize=900"
+    )
+    wiki_data = _fetch_json_safely(wiki_url)
+    for page in (wiki_data.get("query") or {}).get("pages", {}).values():
+        thumb = str((page.get("thumbnail") or {}).get("source") or "")
+        if thumb and not any(bad in thumb.lower() for bad in _BAD_IMAGE_KEYWORDS):
+            _add(thumb)
+        if len(urls) >= limit:
+            return urls[:limit]
+
+    # 2. Galería adicional desde Wikimedia Commons (namespace 6 = File)
+    commons_url = (
+        "https://commons.wikimedia.org/w/api.php?action=query&format=json"
+        f"&generator=search&gsrnamespace=6&gsrsearch={q}&gsrlimit=14"
+        "&prop=imageinfo&iiprop=url|mime|size&iiurlwidth=900"
+    )
+    commons_data = _fetch_json_safely(commons_url)
+    pages = list((commons_data.get("query") or {}).get("pages", {}).values())
+    # Ordenar por relevancia del índice de búsqueda si existe
+    pages.sort(key=lambda p: int(p.get("index") or 999))
+    for page in pages:
+        title = str(page.get("title") or "")
+        if not _is_usable_photo_title(title):
+            continue
+        infos = page.get("imageinfo") or []
+        if not infos:
+            continue
+        info = infos[0]
+        mime = str(info.get("mime") or "").lower()
+        if mime not in ("image/jpeg", "image/png", "image/webp"):
+            continue
+        w = int(info.get("width") or 0)
+        h = int(info.get("height") or 0)
+        if w < 280 or h < 280:
+            continue
+        _add(info.get("thumburl") or info.get("url") or "")
+        if len(urls) >= limit:
+            break
+
+    logger.info("Fotos libres encontradas para '%s': %d", clean_name, len(urls))
+    return urls[:limit]
+
+
 def generate_tactile_pack(
     assets_dir: Path,
     *,
@@ -290,8 +413,10 @@ def generate_tactile_pack(
     personaje_nombre: str = "VotoClaro",
     personaje_subtitulo: str = "",
     photo_url: str = "",
-) -> dict[str, Path]:
-    """Genera todo el set de texturas táctiles + 4 hojas swap + Polaroid en `assets_dir`."""
+    extra_photo_urls: list[str] | None = None,
+    auto_fetch_free_photos: bool = True,
+) -> dict[str, Any]:
+    """Genera todo el set de texturas táctiles + 4 hojas swap + galería Polaroid en `assets_dir`."""
     assets_dir.mkdir(parents=True, exist_ok=True)
 
     # Superficies sobredimensionadas (960x1600) para rotaciones Z-Sweep sin exponer esquinas negras
@@ -309,21 +434,197 @@ def generate_tactile_pack(
     _make_paper_base(W, H, (14, 17, 24), grain_amp=6.0, warmth_grad=True, striations=True, seed=44).save(dark_path, quality=90)
 
     swaps = generate_broadsheet_swaps(assets_dir, topic=topic, personaje_nombre=personaje_nombre)
-    polaroid_path = generate_subject_polaroid(
-        assets_dir / "polaroid_subject.png",
-        personaje_nombre=personaje_nombre,
-        personaje_subtitulo=personaje_subtitulo,
-        photo_url=photo_url,
+
+    # Pool de fotos: explícitas + búsqueda gratuita en Wikipedia/Wikimedia Commons
+    photo_pool: list[str] = []
+    for u in [photo_url, *(extra_photo_urls or [])]:
+        clean = str(u or "").strip()
+        if clean and clean not in photo_pool:
+            photo_pool.append(clean)
+    if auto_fetch_free_photos and len(photo_pool) < 4:
+        for u in fetch_free_candidate_photos(personaje_nombre, primary_photo_url=photo_url, limit=4):
+            if u not in photo_pool:
+                photo_pool.append(u)
+
+    tags = (
+        "EXPEDIENTE · VOTOCLARO",
+        "ARCHIVO FOTOGRÁFICO",
+        "REGISTRO PÚBLICO",
+        "COBERTURA DE PRENSA",
     )
+    polaroids: list[Path] = []
+    if photo_pool:
+        for i, p_url in enumerate(photo_pool[:4]):
+            fname = "polaroid_subject.png" if i == 0 else f"polaroid_subject_{i + 1}.png"
+            pol_path = generate_subject_polaroid(
+                assets_dir / fname,
+                personaje_nombre=personaje_nombre,
+                personaje_subtitulo=personaje_subtitulo,
+                photo_url=p_url,
+                tag=tags[i % len(tags)],
+                seed=42 + i * 13,
+            )
+            polaroids.append(pol_path)
+    else:
+        polaroids.append(
+            generate_subject_polaroid(
+                assets_dir / "polaroid_subject.png",
+                personaje_nombre=personaje_nombre,
+                personaje_subtitulo=personaje_subtitulo,
+                photo_url="",
+            )
+        )
 
     return {
         "paper_light": light_path,
         "paper_parchment": parchment_path,
         "paper_kraft": kraft_path,
         "paper_dark": dark_path,
-        "polaroid": polaroid_path,
+        "polaroid": polaroids[0],
+        "polaroids": polaroids,
+        "photo_urls": photo_pool[:4],
         "swap_1": swaps[0],
         "swap_2": swaps[1],
         "swap_3": swaps[2],
         "swap_4": swaps[3],
     }
+
+
+SANS_BOLD_CANDIDATES = (
+    "/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf",
+    "/usr/share/fonts/truetype/liberation/LiberationSans-Bold.ttf",
+    "C:/Windows/Fonts/impact.ttf",
+    "C:/Windows/Fonts/arialbd.ttf",
+    "C:/Windows/Fonts/segoeuib.ttf",
+)
+
+
+def _wrap_thumbnail_headline(text: str, max_words: int = 6, max_chars_per_line: int = 13) -> list[str]:
+    """Recorta a 3–6 palabras de alto impacto y envuelve en máximo 3 líneas para lectura móvil."""
+    clean = " ".join(str(text or "").replace("#Shorts", "").replace("#shorts", "").split()).strip()
+    words = clean.split()[:max_words]
+    if not words:
+        return ["ARCHIVO", "VERIFICABLE"]
+    lines: list[str] = []
+    cur: list[str] = []
+    for w in words:
+        cand = " ".join([*cur, w])
+        if cur and len(cand) > max_chars_per_line and len(lines) < 2:
+            lines.append(" ".join(cur).upper())
+            cur = [w]
+        else:
+            cur.append(w)
+    if cur:
+        lines.append(" ".join(cur).upper())
+    return lines[:3]
+
+
+def generate_youtube_thumbnail(
+    out_path: Path,
+    *,
+    personaje_nombre: str,
+    headline: str,
+    badge: str = "ARCHIVO VERIFICABLE",
+    photo_url: str = "",
+    accent_rgb: tuple[int, int, int] = (250, 204, 21),
+) -> Path:
+    """Genera una portada YouTube 1280x720 siguiendo mejores prácticas de alto CTR:
+    - Regla de tercios: rostro/foto grande a la derecha + titular gigante (3-6 palabras) a la izquierda.
+    - Alto contraste, borde de texto legible en pantallas chicas y esquina inferior derecha libre (timestamp).
+    """
+    import numpy as np
+    from PIL import Image, ImageDraw, ImageEnhance
+
+    W, H = 1280, 720
+    canvas = Image.new("RGB", (W, H), (10, 14, 24))
+
+    # Fondo con gradiente direccional + brillo sutil detrás del candidato
+    yy, xx = np.mgrid[0:H, 0:W]
+    arr = np.zeros((H, W, 3), dtype=np.float32)
+    arr[:, :] = (11, 15, 26)
+    glow = np.exp(-(((xx - W * 0.74) / 380.0) ** 2 + ((yy - H * 0.45) / 320.0) ** 2))
+    for c in range(3):
+        arr[:, :, c] += glow * (accent_rgb[c] * 0.24)
+    canvas = Image.fromarray(np.clip(arr, 0, 255).astype(np.uint8), mode="RGB").convert("RGBA")
+
+    # Foto del candidato (explícita o buscada gratis en Wikipedia/Wikimedia Commons)
+    chosen_url = str(photo_url or "").strip()
+    if not chosen_url:
+        found = fetch_free_candidate_photos(personaje_nombre, limit=1)
+        chosen_url = found[0] if found else ""
+
+    photo_tmp = _download_photo_safely(chosen_url) if chosen_url else None
+    if photo_tmp is not None:
+        try:
+            photo = Image.open(photo_tmp).convert("RGB")
+            pw, ph = photo.size
+            target_w, target_h = 680, H
+            scale = max(target_w / max(1, pw), target_h / max(1, ph))
+            photo = photo.resize((max(1, int(pw * scale)), max(1, int(ph * scale))), Image.LANCZOS)
+            # Encuadre priorizando el tercio superior (rostro)
+            cx = max(0, (photo.width - target_w) // 2)
+            cy = max(0, min(photo.height - target_h, int((photo.height - target_h) * 0.18)))
+            photo = photo.crop((cx, cy, cx + target_w, cy + target_h))
+            photo = ImageEnhance.Contrast(photo).enhance(1.18)
+            photo = ImageEnhance.Sharpness(photo).enhance(1.15)
+
+            # Máscara de fundido suave hacia el lado izquierdo para integrar con el texto
+            mask_x = np.linspace(0.0, 1.0, target_w, dtype=np.float32)
+            alpha_1d = np.clip((mask_x - 0.04) / 0.34, 0.0, 1.0) ** 1.35
+            alpha = np.tile((alpha_1d * 255.0).astype(np.uint8), (target_h, 1))
+            photo_rgba = photo.convert("RGBA")
+            photo_rgba.putalpha(Image.fromarray(alpha, mode="L"))
+            canvas.alpha_composite(photo_rgba, (W - target_w, 0))
+        except Exception as exc:
+            logger.debug("No se pudo procesar foto para portada YouTube: %s", exc)
+        finally:
+            photo_tmp.unlink(missing_ok=True)
+
+    draw = ImageDraw.Draw(canvas)
+
+    # Franja lateral de acento (identidad visual)
+    draw.rectangle((0, 0, 16, H), fill=(*accent_rgb, 255))
+
+    # Pill superior izquierda: VOTOCLARO + categoría
+    badge_font = _find_font(MONO_BOLD_CANDIDATES, 22)
+    badge_text = f"VOTOCLARO · {badge[:22].upper()}"
+    bbox = draw.textbbox((0, 0), badge_text, font=badge_font)
+    bw, bh = bbox[2] - bbox[0], bbox[3] - bbox[1]
+    draw.rounded_rectangle((56, 52, 56 + bw + 34, 52 + bh + 20), radius=12, fill=(*accent_rgb, 255))
+    draw.text((73, 61), badge_text, font=badge_font, fill=(12, 16, 26, 255))
+
+    # Titular gigante de alto impacto (3–6 palabras, máximo 3 líneas)
+    lines = _wrap_thumbnail_headline(headline)
+    font_size = 94 if len(lines) <= 2 else 78
+    head_font = _find_font(SANS_BOLD_CANDIDATES, font_size)
+    y_cursor = 165 if len(lines) <= 2 else 148
+    line_step = int(font_size * 1.16)
+    for idx, line in enumerate(lines):
+        fill_col = (*accent_rgb, 255) if idx == len(lines) - 1 and len(lines) >= 2 else (255, 255, 255, 255)
+        draw.text(
+            (56, y_cursor),
+            line,
+            font=head_font,
+            fill=fill_col,
+            stroke_width=6,
+            stroke_fill=(8, 11, 18, 255),
+        )
+        y_cursor += line_step
+
+    # Etiqueta inferior izquierda con nombre del candidato (esquina derecha libre para duración YouTube)
+    name_font = _find_font(SANS_BOLD_CANDIDATES, 34)
+    name_txt = (personaje_nombre or "VotoClaro").upper()[:28]
+    nb = draw.textbbox((0, 0), name_txt, font=name_font)
+    nw, nh = nb[2] - nb[0], nb[3] - nb[1]
+    draw.rounded_rectangle(
+        (56, H - 108, 56 + nw + 40, H - 108 + nh + 24),
+        radius=14,
+        fill=(18, 24, 38, 235),
+        outline=(255, 255, 255, 55),
+        width=2,
+    )
+    draw.text((76, H - 96), name_txt, font=name_font, fill=(242, 245, 250, 255))
+
+    out_path.parent.mkdir(parents=True, exist_ok=True)
+    canvas.convert("RGB").save(out_path, format="JPEG", quality=92, optimize=True)
+    return out_path

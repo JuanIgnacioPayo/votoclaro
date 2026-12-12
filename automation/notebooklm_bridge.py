@@ -59,9 +59,10 @@ def build_notebooklm_master_prompt(
 REGLAS ESTRICTAS:
 1. Basate EXCLUSIVAMENTE en las fuentes cargadas. No inventes fechas, cargos, citas ni URLs. Si un eje no aparece en las fuentes, indicá clarity: "Sin datos" y dejá summary/quote vacíos ("").
 2. Tono neutral, descriptivo y verificable (sin adjetivos partidarios).
-3. Incluí los 6 ejes temáticos obligatorios:
+3. BLINDAJE ANTI-FUERA-DE-CONTEXTO: Para cada cita en `axes`, `promises` y `suggestedClips`, completá `context` explicando brevemente ante qué pregunta/coyuntura lo dijo, si fue propuesta literal vs hipótesis/ironía, y qué condiciones o matices aclaró en la misma fuente.
+4. Incluí los 6 ejes temáticos obligatorios:
 {axes_block}
-4. Devolvé ÚNICAMENTE un bloque JSON válido con este esquema exacto:
+5. Devolvé ÚNICAMENTE un bloque JSON válido con este esquema exacto:
 
 ```json
 {{
@@ -70,12 +71,12 @@ REGLAS ESTRICTAS:
   "notebook": {{"notebookUrl": "{notebook_url}", "sourcesCount": 0, "sourcesSummary": "", "analyzedAt": "{today}"}},
   "executiveSummary": "",
   "trajectory": [],
-  "axes": [{{"axisId": "economia", "clarity": "Clara | Ambigua | En evolución | Sin datos", "summary": "", "quote": "", "date": "YYYY-MM-DD", "sourceName": "", "sourceUrl": "", "startTime": ""}}],
+  "axes": [{{"axisId": "economia", "clarity": "Clara | Ambigua | En evolución | Sin datos", "summary": "", "quote": "", "context": "", "date": "YYYY-MM-DD", "sourceName": "", "sourceUrl": "", "startTime": ""}}],
   "archiveComparisons": [{{"axisId": "economia", "topic": "", "verdict": "Consistente | Matizó postura | Cambio de postura", "note": "", "before": {{"quote": "", "date": "YYYY-MM-DD", "sourceName": "", "sourceUrl": "", "startTime": "", "endTime": ""}}, "after": {{"quote": "", "date": "YYYY-MM-DD", "sourceName": "", "sourceUrl": "", "startTime": "", "endTime": ""}}}}],
-  "promises": [{{"axisId": "educacion", "title": "", "quote": "", "specificity": "Medible | Intención", "status": "Vigente | En curso | Cumplida | Incumplida | Contradicha", "date": "YYYY-MM-DD", "sourceName": "", "sourceUrl": "", "startTime": ""}}],
+  "promises": [{{"axisId": "educacion", "title": "", "quote": "", "context": "", "specificity": "Medible | Intención", "status": "Vigente | En curso | Cumplida | Incumplida | Contradicha", "date": "YYYY-MM-DD", "sourceName": "", "sourceUrl": "", "startTime": ""}}],
   "discourseProfile": {{"proposalsPct": 0, "critiquePct": 0, "diagnosisPct": 0, "topTopics": [], "toneSummary": "", "evidenceStyle": ""}},
   "attributeIds": [],
-  "suggestedClips": [{{"quote": "", "hook": "", "angle": "Definición clave | Archivo vs Presente | Promesa | Dato verificable", "axisId": "economia", "attributeIds": [], "date": "YYYY-MM-DD", "sourceName": "", "sourceUrl": "", "startTime": "", "endTime": ""}}]
+  "suggestedClips": [{{"quote": "", "context": "", "hook": "", "angle": "Definición clave | Archivo vs Presente | Promesa | Dato verificable", "axisId": "economia", "attributeIds": [], "date": "YYYY-MM-DD", "sourceName": "", "sourceUrl": "", "startTime": "", "endTime": ""}}]
 }}
 ```"""
 
@@ -130,6 +131,7 @@ def normalize_notebooklm_json(
                     "clarity": "Sin datos",
                     "summary": "",
                     "quote": "",
+                    "context": "",
                     "date": "",
                     "sourceName": "",
                     "sourceUrl": "",
@@ -144,6 +146,7 @@ def normalize_notebooklm_json(
                 "clarity": _pick_enum(src.clarity, VALID_CLARITY, "Clara"),
                 "summary": src.summary.strip()[:420],
                 "quote": src.quote.strip()[:600],
+                "context": src.context.strip()[:360],
                 "date": _normalize_yyyymmdd(src.date),
                 "sourceName": src.sourceName.strip()[:140],
                 "sourceUrl": src.sourceUrl.strip() if is_safe_http_url(src.sourceUrl) else "",
@@ -195,6 +198,7 @@ def normalize_notebooklm_json(
                 "axisId": _slugify(p.axisId) if _slugify(p.axisId) in STANDARD_AXIS_BY_ID else "economia",
                 "title": (p.title.strip() or p.quote.strip())[:110],
                 "quote": p.quote.strip()[:600],
+                "context": p.context.strip()[:360],
                 "specificity": _pick_enum(p.specificity, VALID_SPECIFICITY, "Intención"),
                 "status": _pick_enum(p.status, VALID_PROMISE_STATUS, "Vigente"),
                 "date": _normalize_yyyymmdd(p.date),
@@ -222,6 +226,7 @@ def normalize_notebooklm_json(
             {
                 "id": f"clip-{idx}",
                 "quote": clip.quote.strip()[:1000],
+                "context": clip.context.strip()[:360],
                 "hook": clip.hook.strip()[:95],
                 "angle": _pick_enum(clip.angle, VALID_ANGLES, "Definición clave"),
                 "axisId": _slugify(clip.axisId) if _slugify(clip.axisId) in STANDARD_AXIS_BY_ID else "economia",

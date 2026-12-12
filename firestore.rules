@@ -98,9 +98,41 @@ service cloud.firestore {
       allow write: if false;
     }
 
+    // Preferencia de publicación en YouTube (confirm | turbo): configurable solo por admins.
+    match /system_config/publish_settings {
+      allow read: if isAdmin();
+      allow create, update: if isAdmin()
+        && request.resource.data.mode in ['confirm', 'turbo'];
+      allow delete: if false;
+    }
+
+    // Cola automática de videos (para aprobar o descartar antes de subir a YouTube): solo admins.
+    match /video_jobs/{id} {
+      allow read, update, delete: if isAdmin();
+      allow create: if false;
+    }
+
     match /pipeline_state/current_lock {
       allow read: if isAdmin();
       allow write: if false;
+    }
+
+    // Estado en vivo del agente local (Gemini + NotebookLM): lectura solo-admin, escritura exclusiva Admin SDK.
+    match /pipeline_state/assistant_worker {
+      allow read: if isAdmin();
+      allow write: if false;
+    }
+
+    // Chat híbrido Admin (Gemini + NotebookLM): el admin crea mensajes `user` en cola; el worker local responde.
+    match /assistant_messages/{id} {
+      allow read, delete: if isAdmin();
+      allow create: if isAdmin()
+        && request.resource.data.role == 'user'
+        && request.resource.data.text is string
+        && request.resource.data.text.size() >= 1
+        && request.resource.data.text.size() <= 4000
+        && request.resource.data.status == 'pending';
+      allow update: if false;
     }
 
     match /{document=**} {

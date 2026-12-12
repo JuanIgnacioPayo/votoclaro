@@ -106,6 +106,12 @@ export function AxesPanel({ axes = [], statementsById = {}, onPlayStatement }) {
                       “{ax.quote}”
                     </blockquote>
                   )}
+                  {ax.context && (
+                    <div className="mt-2.5 rounded-xl border border-brand-400/20 bg-brand-400/[0.06] px-3 py-2 text-[11px] leading-relaxed text-brand-100/85">
+                      <span className="font-bold text-brand-300">Contexto: </span>
+                      {ax.context}
+                    </div>
+                  )}
                 </>
               ) : (
                 <p className="mt-2.5 text-xs text-white/40">Sin declaraciones registradas en este eje.</p>

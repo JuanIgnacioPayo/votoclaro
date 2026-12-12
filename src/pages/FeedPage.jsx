@@ -86,7 +86,9 @@ export default function FeedPage() {
       <div className="relative h-[100dvh] w-full bg-black md:hidden">
         <header className="absolute inset-x-0 top-0 z-30 pt-[env(safe-area-inset-top)]">
           <div className="flex items-center justify-between px-4 pt-3">
-            <Logo />
+            <Link to="/estudio" aria-label="Ir al panel de estudio" title="Panel de estudio">
+              <Logo />
+            </Link>
           </div>
           {activePoliticians.length > 0 && (
             <div className="no-scrollbar mt-3 flex gap-2 overflow-x-auto px-4">

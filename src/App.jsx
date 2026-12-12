@@ -5,9 +5,11 @@ import { AuthProvider } from './lib/AuthContext';
 import { DataProvider } from './lib/DataContext';
 import TopNav from './components/TopNav';
 import BottomNav from './components/BottomNav';
+import HomePage from './pages/HomePage';
 import FeedPage from './pages/FeedPage';
 import ProfilesPage from './pages/ProfilesPage';
 import ProfileDetailPage from './pages/ProfileDetailPage';
+import MethodologyPage from './pages/MethodologyPage';
 
 const StudioPage = lazy(() => import('./pages/StudioPage'));
 
@@ -49,11 +51,12 @@ function AppShell() {
       {!isStudio && <TopNav />}
       <main className={isVideos ? 'relative flex-1' : 'flex-1'}>
         <Routes>
-          <Route path="/" element={<ProfilesPage />} />
+          <Route path="/" element={<HomePage />} />
           <Route path="/perfiles" element={<ProfilesPage />} />
           <Route path="/perfiles/:id" element={<ProfileDetailPage />} />
           <Route path="/videos" element={<FeedPage />} />
           <Route path="/feed" element={<Navigate to="/videos" replace />} />
+          <Route path="/metodologia" element={<MethodologyPage />} />
           <Route
             path="/estudio"
             element={

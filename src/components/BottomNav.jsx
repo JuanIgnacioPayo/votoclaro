@@ -1,13 +1,15 @@
 import { NavLink } from 'react-router-dom';
-import { PlaySquare, ShieldCheck, Users } from 'lucide-react';
+import { Compass, Home, PlaySquare, ShieldCheck, Users } from 'lucide-react';
 import { useAuth } from '../lib/AuthContext';
 
 export default function BottomNav({ overlay = false, className = '' }) {
   const { isAdmin } = useAuth();
 
   const items = [
-    { to: '/', label: 'Candidatos', icon: Users, end: true },
+    { to: '/', label: 'Inicio', icon: Home, end: true },
     { to: '/videos', label: 'Videos', icon: PlaySquare, end: false },
+    { to: '/perfiles', label: 'Candidatos', icon: Users, end: false },
+    { to: '/metodologia', label: 'Método', icon: Compass, end: false },
     ...(isAdmin ? [{ to: '/estudio', label: 'Admin', icon: ShieldCheck, end: false }] : []),
   ];
 

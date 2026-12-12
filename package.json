@@ -12,7 +12,8 @@
     "youtube:token": "node scripts/get-youtube-refresh-token.mjs",
     "youtube:publish": "node scripts/youtube-publisher.mjs",
     "nlm:prompt": "node scripts/notebooklm-import.mjs --print-prompt",
-    "nlm:import": "node scripts/notebooklm-import.mjs"
+    "nlm:import": "node scripts/notebooklm-import.mjs",
+    "assistant": "python -m automation.assistant_worker"
   },
   "dependencies": {
     "firebase": "^13.5.0",

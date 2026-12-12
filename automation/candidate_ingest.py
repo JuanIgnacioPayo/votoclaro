@@ -125,6 +125,7 @@ class AxisStanceModel(BaseModel):
     clarity: str = "Sin datos"
     summary: str = ""
     quote: str = ""
+    context: str = ""
     date: str = ""
     sourceName: str = ""
     sourceUrl: str = ""
@@ -153,6 +154,7 @@ class PromiseModel(BaseModel):
     axisId: str = "economia"
     title: str
     quote: str = ""
+    context: str = ""
     specificity: str = "Intención"
     status: str = "Vigente"
     date: str = ""
@@ -172,6 +174,7 @@ class DiscourseProfileModel(BaseModel):
 
 class SuggestedClipModel(BaseModel):
     quote: str
+    context: str = ""
     hook: str = ""
     angle: str = "Definición clave"
     axisId: str = "economia"
@@ -732,9 +735,10 @@ REGLAS ANTI-ALUCINACIÓN OBLIGATORIAS:
 2. DESAMBIGUACIÓN DE PERSONA: Si un video incluye a otros entrevistados o menciona a familiares/homónimos con el mismo apellido, atribuí a {candidate_name} ÚNICAMENTE lo dicho o atribuido explícitamente a {candidate_name} (nunca declaraciones ni biografía de otra persona).
 3. Si un eje temático NO está abordado en estas fuentes, poné `clarity: "Sin datos"` y dejá `summary`, `quote`, `date`, `sourceName`, `sourceUrl` vacíos (`""`).
 4. Toda `quote` debe ser una cita literal (o transcripción fiel limpia de muletillas) de lo dicho en las fuentes adjuntas, acompañada de su `sourceUrl` EXACTA copiada de `URL exacta` y el `startTime` (`mm:ss`) aproximado del video.
-5. En `archiveComparisons`, sólo incluí pares si las fuentes adjuntas realmente muestran dos declaraciones contrastables en distintos momentos; si no hay contraste real en las fuentes, devolvé lista vacía `[]`.
-6. Mantené tono 100% descriptivo y neutral, sin adjetivos partidarios.
-7. Incluí los 6 ejes obligatorios:
+5. BLINDAJE ANTI-FUERA-DE-CONTEXTO (OBLIGATORIO): Para cada cita en `axes`, `promises` y `suggestedClips`, completá el campo `context` explicando en 1 o 2 oraciones breves (máx. 320 caracteres): ante qué pregunta o coyuntura lo dijo, si fue una propuesta literal o una hipótesis/ejemplo/ironía, y qué matices o condiciones aclaró en la misma respuesta. PROHIBIDO presentar una ironía, una hipótesis o una cita de un tercero como postura literal del candidato.
+6. En `archiveComparisons`, sólo incluí pares si las fuentes adjuntas realmente muestran dos declaraciones contrastables en distintos momentos; si no hay contraste real en las fuentes, devolvé lista vacía `[]`.
+7. Mantené tono 100% descriptivo y neutral, sin adjetivos partidarios.
+8. Incluí los 6 ejes obligatorios:
 {axes_block}
 
 En `discourseProfile`, estimá `proposalsPct + critiquePct + diagnosisPct = 100` sólo a partir de las fuentes adjuntas.
@@ -823,6 +827,7 @@ def ground_and_normalize_analysis(
                     "clarity": "Sin datos",
                     "summary": "",
                     "quote": "",
+                    "context": "",
                     "date": "",
                     "sourceName": "",
                     "sourceUrl": "",
@@ -838,6 +843,7 @@ def ground_and_normalize_analysis(
                 "clarity": clarity,
                 "summary": src_ax.summary.strip()[:420],
                 "quote": src_ax.quote.strip()[:600],
+                "context": src_ax.context.strip()[:360],
                 "date": _normalize_yyyymmdd(src_ax.date),
                 "sourceName": src_ax.sourceName.strip()[:140],
                 "sourceUrl": _ground_url(src_ax.sourceUrl, src_ax.startTime, allowed_by_vid),
@@ -891,6 +897,7 @@ def ground_and_normalize_analysis(
                 "axisId": _slugify(p.axisId) if _slugify(p.axisId) in STANDARD_AXIS_BY_ID else "economia",
                 "title": (p.title.strip() or p.quote.strip())[:110],
                 "quote": p.quote.strip()[:600],
+                "context": p.context.strip()[:360],
                 "specificity": _pick_enum(p.specificity, VALID_SPECIFICITY, "Intención"),
                 "status": _pick_enum(p.status, VALID_PROMISE_STATUS, "Vigente"),
                 "date": _normalize_yyyymmdd(p.date),

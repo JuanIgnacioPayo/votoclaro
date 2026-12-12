@@ -44,7 +44,9 @@ export default function ProfilesPage() {
     <div className="mx-auto w-full max-w-6xl px-4 pb-24 pt-[calc(env(safe-area-inset-top)+16px)] sm:px-6 md:pb-16 md:pt-10 lg:px-8">
       {/* Logo visible solo en móvil (en PC ya está en TopNav) */}
       <div className="mb-5 md:hidden">
-        <Logo />
+        <Link to="/estudio" aria-label="Ir al panel de estudio" title="Panel de estudio" className="inline-block">
+          <Logo />
+        </Link>
       </div>
 
       {/* Cabecera minimalista */}

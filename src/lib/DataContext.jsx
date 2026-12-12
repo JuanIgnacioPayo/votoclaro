@@ -383,7 +383,9 @@ export function DataProvider({ children }) {
   const value = useMemo(() => {
     const loading = politicians === null || attributes === null || statements === null;
     const hasFirestoreData = !loading && ((politicians?.length ?? 0) > 0 || (statements?.length ?? 0) > 0);
-    const useLocal = !loading && (localStudio || (!hasFirestoreData && localStore.politicians.length > 0));
+    // Si Firebase está configurado, la vidriera pública siempre muestra Firestore en vivo
+    // (evita que un flag viejo de localStorage oculte candidatos/videos reales).
+    const useLocal = !loading && !isFirebaseConfigured && (localStudio || localStore.politicians.length > 0);
 
     const pols = (useLocal ? localStore.politicians : politicians ?? [])
       .slice()

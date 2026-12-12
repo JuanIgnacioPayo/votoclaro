@@ -1,5 +1,5 @@
 import { NavLink } from 'react-router-dom';
-import { PlaySquare, ShieldCheck, Users } from 'lucide-react';
+import { Compass, Home, PlaySquare, ShieldCheck, Users } from 'lucide-react';
 import { useAuth } from '../lib/AuthContext';
 import Logo from './Logo';
 
@@ -13,17 +13,23 @@ export default function TopNav() {
 
   return (
     <header className="sticky top-0 z-30 hidden border-b border-white/[0.07] bg-ink-950/85 backdrop-blur-xl md:block">
-      <div className="mx-auto flex h-16 max-w-6xl items-center justify-between px-6 lg:px-8">
-        <NavLink to="/" className="shrink-0">
+      <div className="mx-auto flex h-16 max-w-7xl items-center justify-between px-6 lg:px-8">
+        <NavLink to="/estudio" className="shrink-0" aria-label="Ir al panel de estudio" title="Panel de estudio">
           <Logo />
         </NavLink>
 
         <nav className="flex items-center gap-1.5" aria-label="Navegación principal">
           <NavLink to="/" end className={linkCls}>
-            <Users size={16} /> Candidatos
+            <Home size={16} /> Inicio
           </NavLink>
           <NavLink to="/videos" className={linkCls}>
             <PlaySquare size={16} /> Videos
+          </NavLink>
+          <NavLink to="/perfiles" className={linkCls}>
+            <Users size={16} /> Candidatos
+          </NavLink>
+          <NavLink to="/metodologia" className={linkCls}>
+            <Compass size={16} /> Cómo funciona
           </NavLink>
           {isAdmin && (
             <NavLink
