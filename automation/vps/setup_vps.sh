@@ -1,0 +1,65 @@
+#!/usr/bin/env bash
+# Instalador automático 24/7 de VotoClaro (Asistente Gemini + NotebookLM + Investigación Diaria)
+# Diseñado para Ubuntu 22.04 / 24.04 en Oracle Cloud Free Tier (Always Free) u otro VPS Linux.
+set -euo pipefail
+
+REPO_URL="${REPO_URL:-https://github.com/JuanIgnacioPayo/votoclaro.git}"
+APP_DIR="${APP_DIR:-$HOME/votoclaro}"
+CURRENT_USER="$(whoami)"
+
+echo "==> 1/5 Instalando dependencias del sistema (Python, pip, venv, ffmpeg, git)..."
+sudo apt-get update -y
+sudo apt-get install -y python3 python3-pip python3-venv git ffmpeg curl
+
+echo "==> 2/5 Clonando o actualizando VotoClaro en $APP_DIR..."
+if [ -d "$APP_DIR/.git" ]; then
+  git -C "$APP_DIR" pull --ff-only
+else
+  git clone "$REPO_URL" "$APP_DIR"
+fi
+
+echo "==> 3/5 Creando entorno virtual e instalando dependencias Python + nlm CLI..."
+python3 -m venv "$APP_DIR/.venv"
+"$APP_DIR/.venv/bin/pip" install --upgrade pip
+"$APP_DIR/.venv/bin/pip" install -r "$APP_DIR/automation/requirements.txt" notebooklm-mcp-cli
+
+echo "==> 4/5 Configurando servicio systemd 24/7 (votoclaro-assistant)..."
+SERVICE_FILE="/etc/systemd/system/votoclaro-assistant.service"
+sudo tee "$SERVICE_FILE" >/dev/null <<EOF
+[Unit]
+Description=VotoClaro Asistente Gemini + NotebookLM (24/7)
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=$CURRENT_USER
+WorkingDirectory=$APP_DIR
+Environment=PATH=$APP_DIR/.venv/bin:/usr/local/bin:/usr/bin:/bin
+ExecStart=$APP_DIR/.venv/bin/python -m automation.assistant_worker
+Restart=always
+RestartSec=10
+
+[Install]
+WantedBy=multi-user.target
+EOF
+
+sudo systemctl daemon-reload
+sudo systemctl enable votoclaro-assistant
+
+echo "==> 5/5 Programando investigación diaria incremental (06:00 ART / 09:00 UTC)..."
+CRON_LINE="0 9 * * * cd $APP_DIR && PATH=$APP_DIR/.venv/bin:/usr/local/bin:/usr/bin:/bin $APP_DIR/.venv/bin/python -m automation.daily_research >> $APP_DIR/daily_research.log 2>&1"
+(crontab -l 2>/dev/null | grep -v "automation.daily_research" || true; echo "$CRON_LINE") | crontab -
+
+echo ""
+echo "================================================================="
+echo "  Instalación lista en $APP_DIR"
+echo "================================================================="
+echo "Siguientes pasos (1 sola vez):"
+echo "  1. Subí tu archivo .env y service-account.json a $APP_DIR"
+echo "     (recordá ajustar FIREBASE_SERVICE_ACCOUNT=$APP_DIR/service-account.json en .env)"
+echo "  2. Copiá tu sesión de NotebookLM (~/.notebooklm-mcp-cli) desde tu PC"
+echo "  3. Iniciá el agente 24/7:"
+echo "       sudo systemctl start votoclaro-assistant"
+echo "       sudo systemctl status votoclaro-assistant"
+echo "================================================================="
