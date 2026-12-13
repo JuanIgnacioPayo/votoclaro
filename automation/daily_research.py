@@ -253,19 +253,17 @@ def discover_google_news_sources(candidate_name: str, days: int = 3, max_items: 
 
 
 def discover_youtube_sources(candidate_name: str, max_items: int = 4) -> list[CandidateSourceItem]:
-    """Busca entrevistas recientes en YouTube usando yt-dlp desde tu PC (sin API key)."""
-    if not shutil.which("yt-dlp"):
-        return []
+    """Busca entrevistas recientes en YouTube usando `python -m yt_dlp` desde tu PC (sin API key)."""
     query = f"ytsearch{max_items}:{candidate_name} entrevista declaraciones Argentina"
     items: list[CandidateSourceItem] = []
     try:
         proc = subprocess.run(
-            ["yt-dlp", "--dump-json", "--flat-playlist", "--no-warnings", query],
+            [sys.executable, "-m", "yt_dlp", "--dump-json", "--flat-playlist", "--no-warnings", query],
             capture_output=True,
             text=True,
             encoding="utf-8",
             errors="replace",
-            timeout=35,
+            timeout=40,
         )
         if proc.returncode != 0:
             return []
@@ -322,9 +320,12 @@ def _ensure_notebook(db: Any, politician: dict[str, Any]) -> str:
 
 
 def _add_sources_to_notebook(notebook_id: str, sources: list[CandidateSourceItem]) -> list[str]:
-    """Agrega únicamente las fuentes nuevas a NotebookLM y devuelve sus source_ids."""
+    """Agrega únicamente las fuentes nuevas accesibles (YouTube / URLs directas) a NotebookLM."""
     added_ids: list[str] = []
     for src in sources:
+        # NotebookLM no puede resolver redirects opacos de news.google.com/rss/articles/
+        if "news.google.com/rss/articles/" in src.url:
+            continue
         try:
             out = _run_nlm(["source", "add", notebook_id, "--url", src.url, "--json"], timeout=90)
             data = extract_json_object(out)
@@ -553,7 +554,7 @@ HALLAZGOS NUEVOS DE HOY:
 {delta.model_dump_json()}
 """
         qm = QuotaManager(db, config)
-        check = qm.check_gemini_budget(estimated_input_tokens=max(400, len(prompt) // 4))
+        check = qm.can_consume_gemini(estimated_input_tokens=max(400, len(prompt) // 4))
         if not check.allowed:
             logger.info("Cupo Gemini justo (%s); aplicando merge determinístico sin cruce IA.", check.reason)
             return None
@@ -632,6 +633,9 @@ def run_daily_research_for_candidate(
     # 3. Cargar SOLO las fuentes nuevas en NotebookLM y extraer SOLO el delta
     nb_id = _ensure_notebook(db, politician)
     new_source_ids = _add_sources_to_notebook(nb_id, fresh)
+    if not new_source_ids:
+        logger.info("%s: ninguna fuente nueva pudo cargarse en NotebookLM; se omite reanálisis.", pol_name)
+        return {"politicianId": pol_id, "discovered": len(discovered), "fresh": len(fresh), "addedToNotebook": 0}
     delta = _extract_delta_from_notebook(nb_id, pol_name, new_source_ids)
 
     # 4. Cruzar delta contra ficha vigente (State-Delta Merge)
