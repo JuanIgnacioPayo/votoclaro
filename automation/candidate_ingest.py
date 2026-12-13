@@ -1058,7 +1058,7 @@ def save_analysis_to_firestore(
         "party": pol_data["party"] or existing_doc.get("party", ""),
         "role": pol_data["role"] or existing_doc.get("role", ""),
         "district": pol_data["district"] or existing_doc.get("district", ""),
-        "photoUrl": existing_doc.get("photoUrl", ""),
+        "photoUrl": existing_doc.get("photoUrl") or pol_data.get("photoUrl", ""),
         "bio": pol_data["bio"] or existing_doc.get("bio", ""),
         "attributeIds": list(dict.fromkeys([*(existing_doc.get("attributeIds") or []), *(pol_data.get("attributeIds") or [])])),
         "analysis": grounded["analysis"],

@@ -39,6 +39,29 @@ def find_pending_requests(db: Any) -> list[dict[str, Any]]:
     return pending
 
 
+def find_pending_video_requests(db: Any) -> list[dict[str, Any]]:
+    """Devuelve solicitudes explícitas de `video_requests` en estado `pendiente`."""
+    pending: list[dict[str, Any]] = []
+    for snap in db.collection("video_requests").stream():
+        data = snap.to_dict() or {}
+        if str(data.get("status") or "").strip().lower() == "pendiente":
+            pending.append({"id": snap.id, **data})
+    pending.sort(key=lambda x: str(x.get("createdAt") or ""))
+    return pending
+
+
+def _get_publish_mode(db: Any) -> str:
+    try:
+        snap = db.collection("system_config").document("publish_settings").get()
+        if snap.exists:
+            raw = str((snap.to_dict() or {}).get("mode") or "confirm").strip().lower()
+            if raw in ("confirm", "turbo"):
+                return raw
+    except Exception:
+        pass
+    return "confirm"
+
+
 def process_next_request(
     config: PipelineConfig,
     *,
@@ -78,18 +101,18 @@ def process_next_request(
             db=firestore_db,
         )
 
-        req_ref.set(
-            {
-                "status": "generando_videos",
-                "politicianId": ingest_res.politician_id,
-                "definedAxes": ingest_res.defined_axes,
-                "sourcesUsed": ingest_res.sources_used,
-            },
-            merge=True,
-        )
-
         published = 0
-        if not dry_run and max_videos > 0:
+        publish_mode = _get_publish_mode(firestore_db)
+        if not dry_run and max_videos > 0 and publish_mode == "turbo":
+            req_ref.set(
+                {
+                    "status": "generando_videos",
+                    "politicianId": ingest_res.politician_id,
+                    "definedAxes": ingest_res.defined_axes,
+                    "sourcesUsed": ingest_res.sources_used,
+                },
+                merge=True,
+            )
             summary = run_pipeline(config, dry_run=False, max_videos=max_videos, db=firestore_db)
             published = summary.published_jobs
 
@@ -100,6 +123,7 @@ def process_next_request(
                 "definedAxes": ingest_res.defined_axes,
                 "sourcesUsed": ingest_res.sources_used,
                 "publishedVideos": published,
+                "awaitingVideoTrigger": publish_mode != "turbo",
                 "finishedAt": datetime.now(timezone.utc).isoformat(),
             },
             merge=True,
@@ -114,6 +138,62 @@ def process_next_request(
         return True
     except Exception as exc:
         logger.exception("Error procesando solicitud %s (%s): %s", req_id, candidate_name, exc)
+        req_ref.set(
+            {
+                "status": "error",
+                "errorMessage": str(exc)[:300],
+                "finishedAt": datetime.now(timezone.utc).isoformat(),
+            },
+            merge=True,
+        )
+        return False
+
+
+def process_next_video_request(
+    config: PipelineConfig,
+    *,
+    db: Any | None = None,
+    dry_run: bool = False,
+) -> bool:
+    """Procesa una solicitud explícita de `video_requests` (disparada por el admin en /estudio)."""
+    from automation.main import run_pipeline
+
+    firestore_db = db if db is not None else init_firestore(config.firebase_service_account)
+    pending = find_pending_video_requests(firestore_db)
+    if not pending:
+        return False
+
+    req = pending[0]
+    req_id = req["id"]
+    req_ref = firestore_db.collection("video_requests").document(req_id)
+    pol_id = str(req.get("politicianId") or "").strip()
+    pol_name = str(req.get("politicianName") or pol_id).strip()
+
+    req_ref.set(
+        {"status": "generando", "startedAt": datetime.now(timezone.utc).isoformat(), "errorMessage": ""},
+        merge=True,
+    )
+    try:
+        # Si el admin pidió un candidato puntual, le damos manual_boost alto temporalmente para priorizarlo
+        if pol_id:
+            firestore_db.collection(config.politicians_collection).document(pol_id).set(
+                {"manual_boost": 500}, merge=True
+            )
+        summary = run_pipeline(config, dry_run=dry_run, max_videos=1, db=firestore_db)
+        next_status = "publicado" if summary.published_jobs > 0 else "listo_para_aprobar"
+        req_ref.set(
+            {
+                "status": next_status,
+                "processedJobs": summary.processed_jobs,
+                "publishedJobs": summary.published_jobs,
+                "finishedAt": datetime.now(timezone.utc).isoformat(),
+            },
+            merge=True,
+        )
+        logger.info("Solicitud de video %s (%s) finalizada → %s", req_id, pol_name, next_status)
+        return True
+    except Exception as exc:
+        logger.exception("Error procesando video_request %s (%s): %s", req_id, pol_name, exc)
         req_ref.set(
             {
                 "status": "error",
@@ -142,14 +222,19 @@ def main(argv: list[str] | None = None) -> int:
 
     if args.check_only:
         db = init_firestore(config.firebase_service_account)
-        pending = find_pending_requests(db)
-        has_pending = "true" if pending else "false"
-        print(f"has_pending={has_pending} count={len(pending)}")
+        pending_ing = find_pending_requests(db)
+        pending_vid = find_pending_video_requests(db)
+        total = len(pending_ing) + len(pending_vid)
+        has_pending = "true" if total > 0 else "false"
+        print(f"has_pending={has_pending} ingest={len(pending_ing)} video={len(pending_vid)}")
         _write_github_output("has_pending", has_pending)
         return 0
 
     if args.run:
-        process_next_request(config, max_videos=args.max_videos, dry_run=args.dry_run)
+        db = init_firestore(config.firebase_service_account)
+        did_ingest = process_next_request(config, db=db, max_videos=args.max_videos, dry_run=args.dry_run)
+        if not did_ingest:
+            process_next_video_request(config, db=db, dry_run=args.dry_run)
         return 0
 
     parser.print_help()

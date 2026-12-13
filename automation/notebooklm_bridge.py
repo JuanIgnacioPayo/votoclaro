@@ -297,7 +297,7 @@ def _run_nlm(args: list[str], timeout: int = 240) -> str:
     """Ejecuta `nlm` de forma segura (lista de argumentos, sin shell=True)."""
     cmd = ["nlm", *args]
     logger.info("Ejecutando: %s", " ".join(cmd[:4]))
-    proc = subprocess.run(cmd, capture_output=True, text=True, timeout=timeout)
+    proc = subprocess.run(cmd, capture_output=True, text=True, encoding="utf-8", errors="replace", timeout=timeout)
     if proc.returncode != 0:
         err = (proc.stderr or proc.stdout or "").strip()
         if "login" in err.lower() or "auth" in err.lower():
@@ -365,7 +365,8 @@ def run_nlm_workflow(
         timeout=210,
     )
     wrapper = extract_json_object(query_out)
-    answer_text = str(wrapper.get("answer") or wrapper.get("response") or wrapper.get("text") or query_out)
+    inner = wrapper.get("value") if isinstance(wrapper.get("value"), dict) else wrapper
+    answer_text = str(inner.get("answer") or inner.get("response") or inner.get("text") or query_out)
     raw_analysis = extract_json_object(answer_text)
     return raw_analysis, nb_id, nb_url, added_count
 

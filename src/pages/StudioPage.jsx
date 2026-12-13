@@ -17,6 +17,7 @@ import {
   CheckCircle2,
   Clock,
   ExternalLink,
+  Film,
   KeyRound,
   LayoutDashboard,
   Loader2,
@@ -211,6 +212,7 @@ export default function StudioPage() {
   const [publishMode, setPublishMode] = useState('confirm');
   const [savingMode, setSavingMode] = useState(false);
   const [pendingVideos, setPendingVideos] = useState([]);
+  const [videoRequests, setVideoRequests] = useState([]);
   const [adminTab, setAdminTab] = useState('assistant');
 
   useEffect(() => {
@@ -219,6 +221,12 @@ export default function StudioPage() {
     const unsubReq = onSnapshot(
       q,
       (snap) => setRequests(snap.docs.map((d) => ({ id: d.id, ...d.data() }))),
+      () => {},
+    );
+    const qVidReq = query(collection(db, 'video_requests'), orderBy('createdAt', 'desc'));
+    const unsubVidReq = onSnapshot(
+      qVidReq,
+      (snap) => setVideoRequests(snap.docs.map((d) => ({ id: d.id, ...d.data() }))),
       () => {},
     );
     const unsubSettings = onSnapshot(
@@ -241,10 +249,44 @@ export default function StudioPage() {
     );
     return () => {
       unsubReq();
+      unsubVidReq();
       unsubSettings();
       unsubQueue();
     };
   }, [user, isAdmin]);
+
+  const requestVideoForPolitician = async (pol) => {
+    if (!db || !pol?.id) return;
+    const msg =
+      publishMode === 'turbo'
+        ? `¿Mandar a generar un Short 9:16 + portada para ${pol.name}? (En Modo Turbo se subirá directo a YouTube).`
+        : `¿Mandar a generar un Short 9:16 + portada 1280×720 para ${pol.name}? Cuando termine quedará esperando tu aprobación antes de subir a YouTube.`;
+    if (!window.confirm(msg)) return;
+    try {
+      await addDoc(collection(db, 'video_requests'), {
+        politicianId: pol.id,
+        politicianName: pol.name ?? pol.id,
+        status: 'pendiente',
+        requestedBy: user?.uid ?? '',
+        createdAt: serverTimestamp(),
+      });
+      setFeedback({
+        type: 'ok',
+        text: `Solicitud de video creada para ${pol.name}. El sistema lo producirá y te avisará aquí antes de subirlo a YouTube.`,
+      });
+    } catch (err) {
+      setFeedback({ type: 'error', text: err?.message ?? 'No se pudo solicitar el video.' });
+    }
+  };
+
+  const removeVideoRequest = async (reqId) => {
+    if (!db) return;
+    try {
+      await deleteDoc(doc(db, 'video_requests', reqId));
+    } catch {
+      /* noop */
+    }
+  };
 
   const updatePublishMode = async (nextMode) => {
     if (!db || savingMode) return;
@@ -478,10 +520,52 @@ export default function StudioPage() {
                 </div>
               </div>
 
+              {videoRequests.length > 0 && (
+                <div className="mt-4 space-y-2 border-t border-white/[0.08] pt-4">
+                  <p className="text-xs font-bold text-sky-200">
+                    Paso 1 · Producción de videos solicitados ({videoRequests.length}):
+                  </p>
+                  <ul className="space-y-2">
+                    {videoRequests.map((vr) => (
+                      <li
+                        key={vr.id}
+                        className="flex flex-wrap items-center justify-between gap-3 rounded-xl border border-white/[0.08] bg-black/25 px-3.5 py-2.5"
+                      >
+                        <div className="min-w-0 flex-1">
+                          <p className="truncate text-sm font-bold text-white">{vr.politicianName || vr.politicianId}</p>
+                          {vr.errorMessage && <p className="mt-0.5 text-xs text-rose-300">{vr.errorMessage}</p>}
+                        </div>
+                        <div className="flex items-center gap-2">
+                          <span className="rounded-full border border-sky-400/30 bg-sky-400/15 px-2.5 py-0.5 text-[11px] font-bold text-sky-200">
+                            {vr.status === 'pendiente'
+                              ? 'En cola de producción'
+                              : vr.status === 'generando'
+                                ? 'Generando video y portada…'
+                                : vr.status === 'listo_para_aprobar'
+                                  ? 'Listo para aprobar abajo'
+                                  : vr.status === 'publicado'
+                                    ? 'Publicado'
+                                    : vr.status}
+                          </span>
+                          <button
+                            type="button"
+                            onClick={() => removeVideoRequest(vr.id)}
+                            aria-label="Eliminar solicitud de video"
+                            className="rounded-lg p-1.5 text-white/35 transition hover:bg-white/10 hover:text-rose-300"
+                          >
+                            <Trash2 size={14} />
+                          </button>
+                        </div>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+              )}
+
               {pendingVideos.length > 0 && (
                 <div className="mt-4 space-y-2 border-t border-white/[0.08] pt-4">
                   <p className="text-xs font-bold text-amber-200">
-                    Esperando tu confirmación para subir a YouTube ({pendingVideos.length}):
+                    Paso 2 · Esperando tu confirmación para subir a YouTube ({pendingVideos.length}):
                   </p>
                   <ul className="space-y-2">
                     {pendingVideos.map((v) => (
@@ -666,14 +750,23 @@ export default function StudioPage() {
                             </p>
                           </div>
                         </Link>
-                        <button
-                          type="button"
-                          onClick={() => removePolitician(p)}
-                          aria-label={`Eliminar a ${p.name}`}
-                          className="rounded-lg p-2 text-white/35 transition hover:bg-rose-500/15 hover:text-rose-300"
-                        >
-                          <Trash2 size={15} />
-                        </button>
+                        <div className="flex shrink-0 items-center gap-1.5">
+                          <button
+                            type="button"
+                            onClick={() => requestVideoForPolitician(p)}
+                            className="inline-flex items-center gap-1.5 rounded-xl border border-brand-400/35 bg-brand-400/15 px-3 py-1.5 text-xs font-bold text-brand-200 transition hover:bg-brand-400/25"
+                          >
+                            <Film size={13} /> Generar video
+                          </button>
+                          <button
+                            type="button"
+                            onClick={() => removePolitician(p)}
+                            aria-label={`Eliminar a ${p.name}`}
+                            className="rounded-lg p-2 text-white/35 transition hover:bg-rose-500/15 hover:text-rose-300"
+                          >
+                            <Trash2 size={15} />
+                          </button>
+                        </div>
                       </li>
                     );
                   })}
