@@ -84,6 +84,14 @@ REGLAS ESTRICTAS:
 def extract_json_object(raw_text: str) -> dict[str, Any]:
     """Extrae un objeto JSON desde texto libre o bloque markdown ```json ... ```."""
     text = str(raw_text or "").strip()
+    # 1. Intentar parseo directo primero (evita que regex capture ```json escapado dentro de un wrapper JSON)
+    try:
+        direct = json.loads(text)
+        if isinstance(direct, dict):
+            return direct
+    except json.JSONDecodeError:
+        pass
+
     fenced = re.search(r"```(?:json)?\s*([\s\S]*?)```", text, re.IGNORECASE)
     if fenced:
         text = fenced.group(1).strip()
@@ -110,6 +118,18 @@ def normalize_notebooklm_json(
     sources_count_hint: int = 0,
 ) -> dict[str, Any]:
     """Valida y normaliza un JSON de NotebookLM al esquema exacto `politicians/{id}`."""
+    # Normaliza `trajectory` si NotebookLM devolvió objetos `{period, role/description}` en vez de strings
+    if isinstance(raw_obj, dict) and isinstance(raw_obj.get("trajectory"), list):
+        flat_traj: list[str] = []
+        for item in raw_obj["trajectory"]:
+            if isinstance(item, dict):
+                parts = [str(v).strip() for v in item.values() if str(v or "").strip()]
+                if parts:
+                    flat_traj.append(" — ".join(parts))
+            elif str(item or "").strip():
+                flat_traj.append(str(item).strip())
+        raw_obj = {**raw_obj, "trajectory": flat_traj}
+
     model = CandidateAnalysisModel.model_validate(raw_obj)
     nb_in = raw_obj.get("notebook") if isinstance(raw_obj.get("notebook"), dict) else {}
     today = datetime.now(timezone.utc).strftime("%Y-%m-%d")
