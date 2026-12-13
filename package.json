@@ -13,7 +13,8 @@
     "youtube:publish": "node scripts/youtube-publisher.mjs",
     "nlm:prompt": "node scripts/notebooklm-import.mjs --print-prompt",
     "nlm:import": "node scripts/notebooklm-import.mjs",
-    "assistant": "python -m automation.assistant_worker"
+    "assistant": "python -m automation.assistant_worker",
+    "research:daily": "python -m automation.daily_research"
   },
   "dependencies": {
     "firebase": "^13.5.0",

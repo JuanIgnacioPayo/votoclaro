@@ -118,6 +118,10 @@ def normalize_notebooklm_json(
     sources_count_hint: int = 0,
 ) -> dict[str, Any]:
     """Valida y normaliza un JSON de NotebookLM al esquema exacto `politicians/{id}`."""
+    # Si el archivo ya fue normalizado antes (`{"politician": ..., "analysis": {...}}`), aplanarlo antes de validar
+    if isinstance(raw_obj, dict) and isinstance(raw_obj.get("analysis"), dict) and "axes" not in raw_obj:
+        raw_obj = {**raw_obj, **raw_obj["analysis"]}
+
     # Normaliza `trajectory` si NotebookLM devolvió objetos `{period, role/description}` en vez de strings
     if isinstance(raw_obj, dict) and isinstance(raw_obj.get("trajectory"), list):
         flat_traj: list[str] = []
