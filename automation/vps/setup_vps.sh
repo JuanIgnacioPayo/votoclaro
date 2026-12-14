@@ -7,6 +7,17 @@ REPO_URL="${REPO_URL:-https://github.com/JuanIgnacioPayo/votoclaro.git}"
 APP_DIR="${APP_DIR:-$HOME/votoclaro}"
 CURRENT_USER="$(whoami)"
 
+echo "==> 0/5 Verificando memoria RAM (crea 2 GB de swap automático en VMs de 1 GB como e2-micro)..."
+MEM_MB=$(awk '/MemTotal/ {print int($2/1024)}' /proc/meminfo)
+if [ "$MEM_MB" -lt 2048 ] && [ ! -f /swapfile ]; then
+  sudo fallocate -l 2G /swapfile
+  sudo chmod 600 /swapfile
+  sudo mkswap /swapfile
+  sudo swapon /swapfile
+  grep -q '/swapfile' /etc/fstab || echo '/swapfile none swap sw 0 0' | sudo tee -a /etc/fstab >/dev/null
+  echo "    Swap de 2 GB activado."
+fi
+
 echo "==> 1/5 Instalando dependencias del sistema (Python, pip, venv, ffmpeg, git)..."
 sudo apt-get update -y
 sudo apt-get install -y python3 python3-pip python3-venv git ffmpeg curl
