@@ -273,26 +273,26 @@ export default function HomePage() {
     [politicians, statements, attributesById],
   );
 
-  // Pequeña sección de novedades del último día (24–36h, con fallback a las más recientes)
+  // Pequeña sección estricta de novedades de las últimas 24 horas (sin mostrar cambios viejos)
   const recentUpdates = useMemo(() => {
-    const cutoff = Date.now() - 36 * 60 * 60 * 1000;
+    const cutoff = Date.now() - 24 * 60 * 60 * 1000;
     const items = [];
     for (const p of enrichedPoliticians) {
-      if (p.updatedMs > 0) {
+      const ts = toTimestampMs(p?.updatedAt) || toTimestampMs(p?.analysis?.notebook?.analyzedAt);
+      if (ts >= cutoff) {
         items.push({
           id: `pol-${p.id}`,
           kind: 'perfil',
           label: p.name,
           detail: `${p.definedAxes}/${p.totalAxes} ejes · ${p.sourcesCount} fuentes`,
           to: `/perfiles/${p.id}`,
-          ts: p.updatedMs,
-          isRecent: p.updatedMs >= cutoff,
+          ts,
         });
       }
     }
     for (const s of statements) {
-      const ts = Math.max(toTimestampMs(s?.updatedAt), toTimestampMs(s?.createdAt), toTimestampMs(s?.date));
-      if (ts > 0) {
+      const ts = toTimestampMs(s?.updatedAt) || toTimestampMs(s?.createdAt) || toTimestampMs(s?.date);
+      if (ts >= cutoff) {
         const pol = politiciansById[s.politicianId];
         items.push({
           id: `vid-${s.id}`,
@@ -301,16 +301,11 @@ export default function HomePage() {
           detail: s.date ? formatDateEs(s.date) : 'Nuevo video',
           to: `/videos?p=${s.politicianId}`,
           ts,
-          isRecent: ts >= cutoff,
         });
       }
     }
     items.sort((a, b) => b.ts - a.ts);
-    const lastDay = items.filter((i) => i.isRecent);
-    return {
-      isLastDay: lastDay.length > 0,
-      items: (lastDay.length > 0 ? lastDay : items).slice(0, 3),
-    };
+    return items.slice(0, 4);
   }, [enrichedPoliticians, statements, politiciansById]);
 
   const topicChips = useMemo(() => {
@@ -415,18 +410,18 @@ export default function HomePage() {
         </Link>
       </div>
 
-      {/* ───────── Franja compacta: Qué se actualizó el último día ───────── */}
-      {!loading && recentUpdates.items.length > 0 && (
+      {/* ───────── Franja compacta: Qué se actualizó en las últimas 24 hs ───────── */}
+      {!loading && recentUpdates.length > 0 && (
         <section
-          aria-label="Actualizaciones recientes"
+          aria-label="Actualizaciones de las últimas 24 horas"
           className="mb-5 flex flex-wrap items-center gap-2 rounded-2xl border border-white/[0.08] bg-white/[0.025] px-3.5 py-2.5 text-xs"
         >
           <span className="inline-flex shrink-0 items-center gap-1.5 font-bold text-brand-300">
             <Clock size={13} />
-            {recentUpdates.isLastDay ? 'Actualizado último día:' : 'Últimas actualizaciones:'}
+            Actualizado últimas 24 hs:
           </span>
           <div className="flex flex-wrap items-center gap-1.5">
-            {recentUpdates.items.map((u) => (
+            {recentUpdates.map((u) => (
               <Link
                 key={u.id}
                 to={u.to}
