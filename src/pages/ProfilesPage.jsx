@@ -1,6 +1,6 @@
 import { useMemo, useState } from 'react';
 import { Link } from 'react-router-dom';
-import { ChevronRight, Film, Search, SearchX, ShieldCheck, Users } from 'lucide-react';
+import { BookOpen, ChevronRight, Film, Search, SearchX, ShieldCheck, Users } from 'lucide-react';
 import { useData, getProfileAttributes } from '../lib/DataContext';
 import Avatar from '../components/Avatar';
 import AttributeChip from '../components/AttributeChip';
@@ -140,7 +140,11 @@ export default function ProfilesPage() {
                   <div className="flex flex-wrap items-center justify-between gap-2 border-t border-white/[0.06] pt-3 text-[11px] font-medium text-white/50">
                     <span className="inline-flex items-center gap-1.5">
                       <ShieldCheck size={13} className="text-brand-400" />
-                      {p.definedAxes}/{p.totalAxes} ejes analizados
+                      {p.definedAxes}/{p.totalAxes} ejes
+                    </span>
+                    <span className="inline-flex items-center gap-1.5">
+                      <BookOpen size={13} className="text-emerald-400" />
+                      {p.sourcesCount} {p.sourcesCount === 1 ? 'fuente' : 'fuentes'}
                     </span>
                     <span className="inline-flex items-center gap-1.5">
                       <Film size={13} className="text-white/40" />

@@ -58,9 +58,19 @@ EOF
 sudo systemctl daemon-reload
 sudo systemctl enable votoclaro-assistant
 
-echo "==> 5/5 Programando investigación diaria incremental (06:00 ART / 09:00 UTC)..."
-CRON_LINE="0 9 * * * cd $APP_DIR && PATH=$APP_DIR/.venv/bin:/usr/local/bin:/usr/bin:/bin $APP_DIR/.venv/bin/python -m automation.daily_research >> $APP_DIR/daily_research.log 2>&1"
-(crontab -l 2>/dev/null | grep -v "automation.daily_research" || true; echo "$CRON_LINE") | crontab -
+echo "==> 5/5 Programando investigación diaria (06:00 ART) y auto-actualización desde GitHub (cada 15 min)..."
+chmod +x "$APP_DIR/automation/vps/auto_update.sh"
+# Permitir reinicio de votoclaro-assistant sin contraseña para el auto-actualizador cron
+echo "$CURRENT_USER ALL=(ALL) NOPASSWD: /bin/systemctl restart votoclaro-assistant" | sudo tee /etc/sudoers.d/votoclaro-restart >/dev/null
+sudo chmod 440 /etc/sudoers.d/votoclaro-restart
+
+CRON_RESEARCH="0 9 * * * cd $APP_DIR && PATH=$APP_DIR/.venv/bin:/usr/local/bin:/usr/bin:/bin $APP_DIR/.venv/bin/python -m automation.daily_research >> $APP_DIR/daily_research.log 2>&1"
+CRON_UPDATE="*/15 * * * * bash $APP_DIR/automation/vps/auto_update.sh >> $APP_DIR/auto_update.log 2>&1"
+(
+  crontab -l 2>/dev/null | grep -v "automation.daily_research" | grep -v "auto_update.sh" || true
+  echo "$CRON_RESEARCH"
+  echo "$CRON_UPDATE"
+) | crontab -
 
 echo ""
 echo "================================================================="
