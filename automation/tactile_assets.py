@@ -499,8 +499,8 @@ SANS_BOLD_CANDIDATES = (
 )
 
 
-def _wrap_thumbnail_headline(text: str, max_words: int = 6, max_chars_per_line: int = 13) -> list[str]:
-    """Recorta a 3–6 palabras de alto impacto y envuelve en máximo 3 líneas para lectura móvil."""
+def _wrap_thumbnail_headline(text: str, max_words: int = 9, max_chars_per_line: int = 14) -> list[str]:
+    """Envuelve el titular completo (hasta 9 palabras, máx. 4 líneas) sin cortar palabras clave."""
     clean = " ".join(str(text or "").replace("#Shorts", "").replace("#shorts", "").split()).strip()
     words = clean.split()[:max_words]
     if not words:
@@ -509,14 +509,14 @@ def _wrap_thumbnail_headline(text: str, max_words: int = 6, max_chars_per_line: 
     cur: list[str] = []
     for w in words:
         cand = " ".join([*cur, w])
-        if cur and len(cand) > max_chars_per_line and len(lines) < 2:
+        if cur and len(cand) > max_chars_per_line and len(lines) < 3:
             lines.append(" ".join(cur).upper())
             cur = [w]
         else:
             cur.append(w)
     if cur:
         lines.append(" ".join(cur).upper())
-    return lines[:3]
+    return lines[:4]
 
 
 def generate_youtube_thumbnail(
@@ -593,11 +593,11 @@ def generate_youtube_thumbnail(
     draw.rounded_rectangle((56, 52, 56 + bw + 34, 52 + bh + 20), radius=12, fill=(*accent_rgb, 255))
     draw.text((73, 61), badge_text, font=badge_font, fill=(12, 16, 26, 255))
 
-    # Titular gigante de alto impacto (3–6 palabras, máximo 3 líneas)
+    # Titular gigante de alto impacto (sin cortar palabras, tamaño adaptativo a 2-4 líneas)
     lines = _wrap_thumbnail_headline(headline)
-    font_size = 94 if len(lines) <= 2 else 78
+    font_size = 92 if len(lines) <= 2 else (76 if len(lines) == 3 else 64)
     head_font = _find_font(SANS_BOLD_CANDIDATES, font_size)
-    y_cursor = 165 if len(lines) <= 2 else 148
+    y_cursor = 165 if len(lines) <= 2 else (148 if len(lines) == 3 else 138)
     line_step = int(font_size * 1.16)
     for idx, line in enumerate(lines):
         fill_col = (*accent_rgb, 255) if idx == len(lines) - 1 and len(lines) >= 2 else (255, 255, 255, 255)
