@@ -152,15 +152,22 @@ def group_words_into_blocks(
     return normalized
 
 
-def _fallback_timings_from_text(text: str, total_duration: float) -> list[WordTiming]:
-    """Fallback proporcional si una voz no emitiera eventos WordBoundary."""
+def _fallback_timings_from_text(text: str, total_duration: float, offset_sec: float = 0.0) -> list[WordTiming]:
+    """Fallback proporcional ponderado por sílabas y signos de puntuación."""
     tokens = [t for t in str(text or "").split() if t]
     if not tokens:
         return []
-    duration = max(total_duration, len(tokens) * 0.35)
-    weights = [max(2, len(t)) for t in tokens]
+    duration = max(total_duration, 0.4)
+    weights: list[float] = []
+    for t in tokens:
+        base = max(2.2, float(len(re.sub(r"[^a-zA-ZáéíóúñÁÉÍÓÚÑ0-9]", "", t))))
+        if t.endswith((".", "?", "!")):
+            base += 5.5
+        elif t.endswith((",", ";", ":")):
+            base += 2.6
+        weights.append(base)
     total_weight = sum(weights)
-    cursor = 0.0
+    cursor = float(offset_sec)
     timings: list[WordTiming] = []
     for token, weight in zip(tokens, weights):
         slot = duration * (weight / total_weight)
@@ -287,12 +294,169 @@ async def _synthesize_async(
     )
 
 
+def _split_into_tts_chunks(text: str, target_words: int = 75) -> list[str]:
+    """Divide un guion largo en bloques narrativos coherentes respetando fin de oración."""
+    sentences = [s.strip() for s in re.split(r"(?<=[.?!])\s+", str(text or "").strip()) if s.strip()]
+    if not sentences:
+        return [str(text or "").strip()] if str(text or "").strip() else []
+    chunks: list[str] = []
+    buf: list[str] = []
+    wc = 0
+    for sent in sentences:
+        sw = len(sent.split())
+        if buf and wc + sw > target_words:
+            chunks.append(" ".join(buf))
+            buf = [sent]
+            wc = sw
+        else:
+            buf.append(sent)
+            wc += sw
+    if buf:
+        chunks.append(" ".join(buf))
+    return chunks
+
+
+def _trim_pcm_silence(pcm_bytes: bytes, sample_rate: int = 24000, threshold: int = 320, pad_sec: float = 0.06) -> bytes:
+    """Recorta silencios muertos al inicio y final de un bloque PCM 16-bit mono."""
+    import numpy as np
+
+    if not pcm_bytes:
+        return pcm_bytes
+    samples = np.frombuffer(pcm_bytes, dtype=np.int16)
+    active = np.flatnonzero(np.abs(samples) > threshold)
+    if len(active) == 0:
+        return pcm_bytes
+    pad = int(sample_rate * pad_sec)
+    i0 = max(0, int(active[0]) - pad)
+    i1 = min(len(samples), int(active[-1]) + pad)
+    return samples[i0:i1].tobytes()
+
+
+def generate_gemini_tts_and_subtitles(
+    text: str,
+    audio_path: Path,
+    ass_path: Path,
+    *,
+    api_key: str | None = None,
+    model: str = "gemini-2.5-flash-preview-tts",
+    voice_name: str = "Charon",
+    style_prompt: str = (
+        "Lee el siguiente guion en español rioplatense neutro de Argentina, con tono de locutor "
+        "de documental periodístico serio, cálido, claro, con buen ritmo y énfasis natural en las cifras "
+        "(sin sonar publicitario ni sobreactuado):"
+    ),
+    chapters: list[str] | None = None,
+    pause_between_chapters_sec: float = 0.28,
+) -> TTSResult:
+    """Genera locución documental de alta expresividad con Gemini TTS (`v1beta`) y subtítulos `.ass` sincronizados."""
+    import os
+    import time
+    import wave
+
+    from google import genai
+    from google.genai import types
+
+    key = api_key or os.getenv("GEMINI_API_KEY")
+    if not key:
+        raise RuntimeError("Falta GEMINI_API_KEY para usar Gemini TTS.")
+
+    audio_path.parent.mkdir(parents=True, exist_ok=True)
+    ass_path.parent.mkdir(parents=True, exist_ok=True)
+
+    chunks = [c.strip() for c in (chapters or _split_into_tts_chunks(text)) if c.strip()]
+    client = genai.Client(api_key=key, http_options=types.HttpOptions(api_version="v1beta"))
+
+    sample_rate = 24000
+    pause_bytes = b"\x00\x00" * int(sample_rate * max(0.0, pause_between_chapters_sec))
+    combined_pcm = bytearray()
+    all_words: list[WordTiming] = []
+    cursor_sec = 0.0
+
+    for idx, chunk_text in enumerate(chunks):
+        prompt = f"{style_prompt}\n\n{chunk_text}"
+        pcm_data = b""
+        last_err: Exception | None = None
+        for attempt in range(3):
+            try:
+                resp = client.models.generate_content(
+                    model=model,
+                    contents=prompt,
+                    config=types.GenerateContentConfig(
+                        response_modalities=["AUDIO"],
+                        speech_config=types.SpeechConfig(
+                            voice_config=types.VoiceConfig(
+                                prebuilt_voice_config=types.PrebuiltVoiceConfig(voice_name=voice_name)
+                            )
+                        ),
+                    ),
+                )
+                pcm_data = resp.candidates[0].content.parts[0].inline_data.data
+                if pcm_data:
+                    break
+            except Exception as exc:
+                last_err = exc
+                wait_s = 4 * (attempt + 1)
+                logger.warning("Gemini TTS bloque %d intento %d falló (%s); reintentando en %ds...", idx + 1, attempt + 1, exc, wait_s)
+                time.sleep(wait_s)
+        if not pcm_data:
+            raise RuntimeError(f"Gemini TTS no devolvió audio en bloque {idx + 1}: {last_err}")
+
+        pcm_data = _trim_pcm_silence(pcm_data, sample_rate=sample_rate)
+        chunk_dur = len(pcm_data) / (2.0 * sample_rate)
+        all_words.extend(_fallback_timings_from_text(chunk_text, chunk_dur, offset_sec=cursor_sec))
+        combined_pcm.extend(pcm_data)
+        cursor_sec += chunk_dur
+
+        if idx + 1 < len(chunks) and pause_bytes:
+            combined_pcm.extend(pause_bytes)
+            cursor_sec += pause_between_chapters_sec
+
+    # Guardamos siempre como WAV limpio (ffmpeg acepta .wav o .mp3 indistintamente)
+    wav_out = audio_path if audio_path.suffix.lower() == ".wav" else audio_path.with_suffix(".wav")
+    with wave.open(str(wav_out), "wb") as wf:
+        wf.setnchannels(1)
+        wf.setsampwidth(2)
+        wf.setframerate(sample_rate)
+        wf.writeframes(bytes(combined_pcm))
+
+    blocks = group_words_into_blocks(all_words)
+    ass_path.write_text(build_ass_content(blocks), encoding="utf-8")
+
+    logger.info(
+        "Gemini TTS generado (%s / %s): %.1fs, %d bloques narrativos, %d palabras → %s",
+        model,
+        voice_name,
+        cursor_sec,
+        len(chunks),
+        len(all_words),
+        wav_out.name,
+    )
+    return TTSResult(
+        audio_path=wav_out,
+        ass_path=ass_path,
+        duration_sec=cursor_sec,
+        word_count=len(all_words),
+    )
+
+
 def generate_tts_and_subtitles(
     text: str,
     audio_path: Path,
     ass_path: Path,
     voice: str = "es-AR-TomasNeural",
     rate: str = "+0%",
+    provider: str = "edge",
+    chapters: list[str] | None = None,
 ) -> TTSResult:
-    """Punto de entrada sincrónico para generar `.mp3` y `.ass` con `edge-tts`."""
+    """Punto de entrada sincrónico para generar locución + `.ass` (`edge` o `gemini` con fallback a `edge`)."""
+    if provider == "gemini":
+        try:
+            return generate_gemini_tts_and_subtitles(
+                text=text,
+                audio_path=audio_path,
+                ass_path=ass_path,
+                chapters=chapters,
+            )
+        except Exception as exc:
+            logger.warning("Gemini TTS falló (%s); usando fallback edge-tts (%s).", exc, voice)
     return asyncio.run(_synthesize_async(text=text, audio_path=audio_path, ass_path=ass_path, voice=voice, rate=rate))

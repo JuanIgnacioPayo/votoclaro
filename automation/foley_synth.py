@@ -230,18 +230,32 @@ def mix_voice_and_foley(
     *,
     target_duration: float,
     foley_volume: float = 0.24,
+    radial_mastering: bool = True,
 ) -> Path:
-    """Mezcla locución + Foley con sidechain ducking y normalización broadcast `-14 LUFS`."""
+    """Mezcla locución (con masterización radial documental) + Foley con sidechain ducking y `-14 LUFS`."""
     out_m4a.parent.mkdir(parents=True, exist_ok=True)
+    # Cadena radial/documental sobre la voz: limpia subgraves, suma calidez grave, quita encajonamiento,
+    # realza presencia vocal, suaviza sibilancias y comprime con pegada broadcast.
+    voice_chain = (
+        "highpass=f=75,"
+        "equalizer=f=135:t=q:w=1.1:g=2.8,"
+        "equalizer=f=320:t=q:w=1.3:g=-2.0,"
+        "equalizer=f=3200:t=q:w=1.2:g=2.6,"
+        "equalizer=f=6800:t=q:w=2.0:g=-1.8,"
+        "acompressor=threshold=-18dB:ratio=3.2:attack=10:release=140:makeup=2.2,"
+        if radial_mastering
+        else ""
+    )
     # Voz siempre protagonista; Foley + cama bajan suavemente cuando hay voz (`sidechaincompress`)
     fc = (
         f"[0:a]aformat=sample_fmts=fltp:sample_rates=44100:channel_layouts=stereo,"
+        f"{voice_chain}"
         f"apad=whole_dur={target_duration:.3f},asplit=2[vo_mix][vo_sc];"
         f"[1:a]aformat=sample_fmts=fltp:sample_rates=44100:channel_layouts=stereo,"
         f"volume={foley_volume:.3f},apad=whole_dur={target_duration:.3f}[bed];"
         f"[bed][vo_sc]sidechaincompress=threshold=0.03:ratio=4.5:attack=15:release=220[bed_duck];"
         f"[vo_mix][bed_duck]amix=inputs=2:duration=first:normalize=0,"
-        f"loudnorm=I=-14:TP=-1.5:LRA=11[outa]"
+        f"loudnorm=I=-14:TP=-1.5:LRA=9[outa]"
     )
     cmd = [
         "ffmpeg",
