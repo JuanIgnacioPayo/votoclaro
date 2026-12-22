@@ -340,6 +340,8 @@ def generate_gemini_tts_and_subtitles(
     api_key: str | None = None,
     model: str = "gemini-2.5-flash-preview-tts",
     voice_name: str = "Charon",
+    voices: list[str] | None = None,
+    alternate_gender: bool = True,
     style_prompt: str = (
         "Lee el siguiente guion en español rioplatense neutro de Argentina, con tono de locutor "
         "de documental periodístico serio, cálido, claro, con buen ritmo y énfasis natural en las cifras "
@@ -348,7 +350,12 @@ def generate_gemini_tts_and_subtitles(
     chapters: list[str] | None = None,
     pause_between_chapters_sec: float = 0.28,
 ) -> TTSResult:
-    """Genera locución documental de alta expresividad con Gemini TTS (`v1beta`) y subtítulos `.ass` sincronizados."""
+    """Genera locución documental de alta expresividad con Gemini TTS (`v1beta`) y subtítulos `.ass` sincronizados.
+
+    Si `alternate_gender=True` (default) y hay múltiples bloques/capítulos, alterna automáticamente
+    entre voz masculina (`Charon`) y voz femenina (`Kore`) — o la lista provista en `voices` —
+    para dar ritmo de documental a dos voces.
+    """
     import os
     import time
     import wave
@@ -364,6 +371,11 @@ def generate_gemini_tts_and_subtitles(
     ass_path.parent.mkdir(parents=True, exist_ok=True)
 
     chunks = [c.strip() for c in (chapters or _split_into_tts_chunks(text)) if c.strip()]
+    voice_cycle = (
+        [v.strip() for v in voices if v and v.strip()]
+        if voices
+        else ([voice_name, "Kore"] if alternate_gender and len(chunks) > 1 else [voice_name])
+    )
     client = genai.Client(api_key=key, http_options=types.HttpOptions(api_version="v1beta"))
 
     sample_rate = 24000
@@ -373,6 +385,7 @@ def generate_gemini_tts_and_subtitles(
     cursor_sec = 0.0
 
     for idx, chunk_text in enumerate(chunks):
+        active_voice = voice_cycle[idx % len(voice_cycle)]
         prompt = f"{style_prompt}\n\n{chunk_text}"
         pcm_data = b""
         last_err: Exception | None = None
@@ -385,7 +398,7 @@ def generate_gemini_tts_and_subtitles(
                         response_modalities=["AUDIO"],
                         speech_config=types.SpeechConfig(
                             voice_config=types.VoiceConfig(
-                                prebuilt_voice_config=types.PrebuiltVoiceConfig(voice_name=voice_name)
+                                prebuilt_voice_config=types.PrebuiltVoiceConfig(voice_name=active_voice)
                             )
                         ),
                     ),
@@ -396,7 +409,7 @@ def generate_gemini_tts_and_subtitles(
             except Exception as exc:
                 last_err = exc
                 wait_s = 4 * (attempt + 1)
-                logger.warning("Gemini TTS bloque %d intento %d falló (%s); reintentando en %ds...", idx + 1, attempt + 1, exc, wait_s)
+                logger.warning("Gemini TTS bloque %d (%s) intento %d falló (%s); reintentando en %ds...", idx + 1, active_voice, attempt + 1, exc, wait_s)
                 time.sleep(wait_s)
         if not pcm_data:
             raise RuntimeError(f"Gemini TTS no devolvió audio en bloque {idx + 1}: {last_err}")
@@ -425,7 +438,7 @@ def generate_gemini_tts_and_subtitles(
     logger.info(
         "Gemini TTS generado (%s / %s): %.1fs, %d bloques narrativos, %d palabras → %s",
         model,
-        voice_name,
+        ",".join(voice_cycle),
         cursor_sec,
         len(chunks),
         len(all_words),
@@ -447,6 +460,7 @@ def generate_tts_and_subtitles(
     rate: str = "+0%",
     provider: str = "edge",
     chapters: list[str] | None = None,
+    alternate_gender: bool = True,
 ) -> TTSResult:
     """Punto de entrada sincrónico para generar locución + `.ass` (`edge` o `gemini` con fallback a `edge`)."""
     if provider == "gemini":
@@ -456,6 +470,7 @@ def generate_tts_and_subtitles(
                 audio_path=audio_path,
                 ass_path=ass_path,
                 chapters=chapters,
+                alternate_gender=alternate_gender,
             )
         except Exception as exc:
             logger.warning("Gemini TTS falló (%s); usando fallback edge-tts (%s).", exc, voice)
