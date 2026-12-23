@@ -13,16 +13,19 @@ import {
 } from 'firebase/firestore';
 import {
   BarChart3,
+  Bot,
   Check,
   CheckCircle2,
   ChevronDown,
   ChevronUp,
   Circle,
   Copy,
+  Download,
   Edit3,
   ExternalLink,
   Eye,
   Heart,
+  Image as ImageIcon,
   Loader2,
   MessageCircle,
   Plus,
@@ -37,6 +40,11 @@ import {
   X,
 } from 'lucide-react';
 import { db } from '../../lib/firebase';
+import {
+  downloadProfileAvatarPng,
+  downloadXBannerPng,
+  downloadYouTubeBannerPng,
+} from './brandAssets';
 
 const RECOMMENDED_BIO =
   'Periodismo político verificable en Argentina. El dato oficial vs. la película completa. Todas las fuentes 👇 https://votoclaro-app.web.app';
@@ -65,9 +73,15 @@ const PLATFORMS = [
       {
         id: 'yt_branding',
         title: 'Configurar foto de perfil, banner y bio con link a la app',
-        detail: 'En YouTube Studio → Personalización, pegá la bio recomendada y el enlace votoclaro-app.web.app.',
+        detail: 'En YouTube Studio → Personalización, subí el avatar 1080×1080, el banner 2560×1440 y pegá la descripción oficial.',
         linkLabel: 'Ir a Personalización',
         linkUrl: 'https://studio.youtube.com/channel/UC/editing/details',
+        copyLabel: 'Copiar descripción YouTube',
+        copyText:
+          'VotoClaro · Periodismo político verificable en Argentina.\n\nAnalizamos el dato oficial vs. la película completa usando exclusivamente fuentes públicas (INDEC, SIPA, BCRA, OPC, Congreso y archivo verificado).\n\n🔎 Consultá todas las fuentes y perfiles en: https://votoclaro-app.web.app',
+        assetAction: 'yt_pack',
+        geminiPrompt:
+          'Estoy configurando el paso 2 de YouTube (foto de perfil, banner, descripción y palabras clave del canal de VotoClaro). Guíame paso a paso dónde hacer clic en YouTube Studio y dame 3 variantes de descripción + las mejores palabras clave del canal.',
       },
       {
         id: 'yt_verify_phone',
@@ -108,9 +122,14 @@ const PLATFORMS = [
       {
         id: 'tt_creator',
         title: 'Cambiar a Cuenta de Creador / Empresa y completar perfil',
-        detail: 'Subí el logo de VotoClaro, pegá la bio recomendada y activá las estadísticas.',
+        detail: 'Subí el logo de VotoClaro (1080×1080), pegá la bio corta (máx. 80 caracteres) y activá las estadísticas.',
         linkLabel: 'Abrir TikTok Studio',
         linkUrl: 'https://www.tiktok.com/tiktokstudio',
+        copyLabel: 'Copiar bio TikTok (74 chars)',
+        copyText: 'Datos oficiales vs. discurso político 🇦🇷 Fuentes 👇 votoclaro-app.web.app',
+        assetAction: 'avatar',
+        geminiPrompt:
+          'Estoy en el paso 2 de TikTok para VotoClaro: cambiar a cuenta profesional/creador, elegir categoría y poner la bio (máximo 80 caracteres). Guíame paso a paso y dame 3 opciones de bio corta con gancho.',
       },
       {
         id: 'tt_upload_pc',
@@ -164,10 +183,16 @@ const PLATFORMS = [
       },
       {
         id: 'ig_bio',
-        title: 'Agregar el enlace de VotoClaro en la bio',
-        detail: 'Poné https://votoclaro-app.web.app en el campo Sitio web del perfil.',
+        title: 'Subir foto de perfil, bio y enlace de VotoClaro',
+        detail: 'Subí el avatar 1080×1080, elegí categoría "Medios de comunicación / Noticias" y pegá la bio (máx. 150 chars).',
         linkLabel: 'Editar perfil IG',
         linkUrl: 'https://www.instagram.com/accounts/edit/',
+        copyLabel: 'Copiar bio Instagram (128 chars)',
+        copyText:
+          'Periodismo político verificable 🇦🇷\nEl dato oficial vs. la película completa.\n📊 INDEC · SIPA · BCRA · Archivo\n👇 Todas las fuentes:',
+        assetAction: 'avatar',
+        geminiPrompt:
+          'Estoy en Instagram configurando el perfil profesional de VotoClaro (foto, categoría, bio de hasta 150 caracteres y link). Guíame paso a paso y sugerime 3 bios claras y atractivas.',
       },
     ],
   },
@@ -194,9 +219,15 @@ const PLATFORMS = [
       {
         id: 'x_profile',
         title: 'Cargar logo, portada editorial y bio con link a VotoClaro',
-        detail: 'Usá la misma bio recomendada para transmitir consistencia periodística.',
+        detail: 'Subí el avatar 1080×1080, la portada 1500×500 y pegá la bio optimizada para X (máx. 160 caracteres).',
         linkLabel: 'Abrir perfil en X',
         linkUrl: 'https://x.com/settings/profile',
+        copyLabel: 'Copiar bio X (142 chars)',
+        copyText:
+          'Periodismo político verificable en Argentina 🇦🇷 El dato oficial vs. la película completa (INDEC, SIPA, BCRA, OPC). Fuentes: votoclaro-app.web.app',
+        assetAction: 'x_pack',
+        geminiPrompt:
+          'Estoy configurando la cuenta de X (Twitter) de VotoClaro (foto, portada, bio de 160 caracteres y primer post fijado). Dame el paso a paso y un texto de bienvenida listo para fijar en el perfil.',
       },
       {
         id: 'x_post_format',
@@ -233,7 +264,7 @@ function formatDate(ts) {
   }
 }
 
-export default function SocialHubTab({ user, politicians = [] }) {
+export default function SocialHubTab({ user, politicians = [], onAskAssistant }) {
   const [accounts, setAccounts] = useState({});
   const [posts, setPosts] = useState([]);
   const [syncRequests, setSyncRequests] = useState([]);
@@ -621,21 +652,62 @@ export default function SocialHubTab({ user, politicians = [] }) {
         )}
       </section>
 
-      {/* 2. Banner de bienvenida si aún no hay redes configuradas */}
-      {connectedCount === 0 && (
-        <section className="rounded-2xl border border-brand-400/25 bg-brand-400/[0.06] p-4">
+      {/* 2. Kit de Marca listo para descargar + ayuda directa con Gemini */}
+      <section className="card border-brand-400/20 bg-gradient-to-br from-brand-400/[0.06] to-transparent p-5">
+        <div className="flex flex-col gap-4 md:flex-row md:items-center md:justify-between">
           <div className="flex items-start gap-3">
-            <Sparkles size={18} className="mt-0.5 shrink-0 text-brand-300" />
-            <div className="text-xs leading-relaxed text-white/80">
-              <p className="font-bold text-white">¿Recién arrancás con las redes de VotoClaro?</p>
-              <p className="mt-0.5 text-white/65">
-                Tocá <strong>“Guía de alta”</strong> en cada tarjeta de abajo: vas a encontrar los links directos para
-                crear cada cuenta, pasarla a modo profesional y marcar cada paso como completado hasta dejar todas en verde.
+            <div className="grid h-9 w-9 shrink-0 place-items-center rounded-xl bg-brand-400/15 text-brand-300">
+              <ImageIcon size={18} />
+            </div>
+            <div>
+              <h3 className="text-sm font-extrabold text-white">Kit de Marca listo para subir (1 clic)</h3>
+              <p className="mt-0.5 text-xs text-white/60">
+                Descargá las imágenes oficiales en la medida exacta de cada red para completar los pasos de foto y portada sin diseñar nada.
               </p>
             </div>
           </div>
-        </section>
-      )}
+
+          <div className="flex flex-wrap items-center gap-2">
+            <button
+              type="button"
+              onClick={downloadProfileAvatarPng}
+              className="btn-ghost py-2 text-xs"
+              title="Foto de perfil cuadrada 1080×1080 para YouTube, TikTok, Instagram y X"
+            >
+              <Download size={14} className="text-brand-300" /> Foto Perfil (1080×1080)
+            </button>
+            <button
+              type="button"
+              onClick={downloadYouTubeBannerPng}
+              className="btn-ghost py-2 text-xs"
+              title="Banner YouTube 2560×1440 con zona segura centrada"
+            >
+              <Download size={14} className="text-rose-300" /> Banner YouTube
+            </button>
+            <button
+              type="button"
+              onClick={downloadXBannerPng}
+              className="btn-ghost py-2 text-xs"
+              title="Portada X / Twitter 1500×500"
+            >
+              <Download size={14} className="text-sky-300" /> Portada X
+            </button>
+            {onAskAssistant && (
+              <button
+                type="button"
+                onClick={() =>
+                  onAskAssistant(
+                    'Ayudame a configurar desde cero las cuentas de YouTube, TikTok, Instagram y X de VotoClaro. Dame una lista rápida de handles disponibles sugeridos, categorías recomendadas para cada red y un primer post fijado de presentación.',
+                  )
+                }
+                className="btn-primary py-2 text-xs"
+              >
+                <Bot size={14} /> Pedir guía personalizada a Gemini
+              </button>
+            )}
+          </div>
+        </div>
+      </section>
 
       {/* 3. Tarjetas de las 4 redes con guía paso a paso integrada */}
       <section className="grid gap-4 md:grid-cols-2">
@@ -762,16 +834,92 @@ export default function SocialHubTab({ user, politicians = [] }) {
                                 {idx + 1}. {step.title}
                               </p>
                               <p className="mt-0.5 text-[11px] leading-relaxed text-white/55">{step.detail}</p>
-                              {step.linkUrl && (
-                                <a
-                                  href={step.linkUrl}
-                                  target="_blank"
-                                  rel="noreferrer"
-                                  className={`mt-1.5 inline-flex items-center gap-1 text-[11px] font-bold hover:underline ${plat.accentText}`}
-                                >
-                                  {step.linkLabel} <ExternalLink size={11} />
-                                </a>
-                              )}
+                              <div className="mt-2 flex flex-wrap items-center gap-2">
+                                {step.linkUrl && (
+                                  <a
+                                    href={step.linkUrl}
+                                    target="_blank"
+                                    rel="noreferrer"
+                                    className={`inline-flex items-center gap-1 rounded-lg border border-white/10 bg-white/5 px-2 py-1 text-[11px] font-bold hover:bg-white/10 ${plat.accentText}`}
+                                  >
+                                    {step.linkLabel} <ExternalLink size={11} />
+                                  </a>
+                                )}
+                                {step.copyText && (
+                                  <button
+                                    type="button"
+                                    onClick={() => copyText(`step-${step.id}`, step.copyText)}
+                                    className="inline-flex items-center gap-1 rounded-lg border border-white/10 bg-white/5 px-2 py-1 text-[11px] font-semibold text-white/80 hover:bg-white/10"
+                                  >
+                                    {copiedId === `step-${step.id}` ? (
+                                      <Check size={11} className="text-emerald-300" />
+                                    ) : (
+                                      <Copy size={11} />
+                                    )}
+                                    {copiedId === `step-${step.id}` ? '¡Copiado!' : step.copyLabel || 'Copiar texto'}
+                                  </button>
+                                )}
+                                {step.assetAction === 'avatar' && (
+                                  <button
+                                    type="button"
+                                    onClick={downloadProfileAvatarPng}
+                                    className="inline-flex items-center gap-1 rounded-lg border border-brand-400/25 bg-brand-400/10 px-2 py-1 text-[11px] font-semibold text-brand-200 hover:bg-brand-400/20"
+                                  >
+                                    <Download size={11} /> Bajar foto
+                                  </button>
+                                )}
+                                {step.assetAction === 'yt_pack' && (
+                                  <>
+                                    <button
+                                      type="button"
+                                      onClick={downloadProfileAvatarPng}
+                                      className="inline-flex items-center gap-1 rounded-lg border border-brand-400/25 bg-brand-400/10 px-2 py-1 text-[11px] font-semibold text-brand-200 hover:bg-brand-400/20"
+                                    >
+                                      <Download size={11} /> Foto
+                                    </button>
+                                    <button
+                                      type="button"
+                                      onClick={downloadYouTubeBannerPng}
+                                      className="inline-flex items-center gap-1 rounded-lg border border-rose-400/25 bg-rose-400/10 px-2 py-1 text-[11px] font-semibold text-rose-200 hover:bg-rose-400/20"
+                                    >
+                                      <Download size={11} /> Banner YT
+                                    </button>
+                                  </>
+                                )}
+                                {step.assetAction === 'x_pack' && (
+                                  <>
+                                    <button
+                                      type="button"
+                                      onClick={downloadProfileAvatarPng}
+                                      className="inline-flex items-center gap-1 rounded-lg border border-brand-400/25 bg-brand-400/10 px-2 py-1 text-[11px] font-semibold text-brand-200 hover:bg-brand-400/20"
+                                    >
+                                      <Download size={11} /> Foto
+                                    </button>
+                                    <button
+                                      type="button"
+                                      onClick={downloadXBannerPng}
+                                      className="inline-flex items-center gap-1 rounded-lg border border-sky-400/25 bg-sky-400/10 px-2 py-1 text-[11px] font-semibold text-sky-200 hover:bg-sky-400/20"
+                                    >
+                                      <Download size={11} /> Portada X
+                                    </button>
+                                  </>
+                                )}
+                                {onAskAssistant && (
+                                  <button
+                                    type="button"
+                                    onClick={() =>
+                                      onAskAssistant(
+                                        step.geminiPrompt ||
+                                          `Estoy configurando ${plat.name} para VotoClaro y necesito ayuda con el paso "${step.title}". Explicame exactamente dónde hacer clic paso a paso y qué completar.`,
+                                      )
+                                    }
+                                    className="inline-flex items-center gap-1 rounded-lg border border-violet-400/25 bg-violet-500/10 px-2 py-1 text-[11px] font-semibold text-violet-200 hover:bg-violet-500/20"
+                                    title="Enviar este paso a Gemini para que te guíe"
+                                  >
+                                    <Bot size={11} /> Ayuda con Gemini
+                                  </button>
+                                )}
+                              </div>
                             </div>
                           </div>
                         </div>

@@ -368,6 +368,22 @@ export default function StudioPage() {
     }
   };
 
+  const askAssistantFromHub = async (promptText) => {
+    if (!db || !promptText?.trim()) return;
+    try {
+      await addDoc(collection(db, 'assistant_messages'), {
+        role: 'user',
+        text: promptText.trim(),
+        status: 'pending',
+        createdBy: user?.uid ?? '',
+        createdAt: serverTimestamp(),
+      });
+      setAdminTab('assistant');
+    } catch (err) {
+      setFeedback({ type: 'error', text: err?.message ?? 'No se pudo enviar la consulta a Gemini.' });
+    }
+  };
+
   const removePolitician = async (pol) => {
     if (!window.confirm(`¿Eliminar a ${pol.name} de VotoClaro?`)) return;
     try {
@@ -481,7 +497,7 @@ export default function StudioPage() {
             {adminTab === 'assistant' ? (
               <AssistantChatTab user={user} />
             ) : adminTab === 'social' ? (
-              <SocialHubTab user={user} politicians={politicians} />
+              <SocialHubTab user={user} politicians={politicians} onAskAssistant={askAssistantFromHub} />
             ) : (
               <>
             {/* 0. Control de publicación en YouTube (Confirmación vs Modo Turbo) */}
