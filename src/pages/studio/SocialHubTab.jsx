@@ -276,7 +276,9 @@ export default function SocialHubTab({ user, politicians = [] }) {
         });
         setAccounts(map);
       },
-      () => {},
+      (err) => {
+        setFeedback({ type: 'error', text: `No se pudieron leer las cuentas: ${err?.message ?? 'permiso denegado'}` });
+      },
     );
 
     const unsubPosts = onSnapshot(
@@ -355,6 +357,16 @@ export default function SocialHubTab({ user, politicians = [] }) {
           : nextSteps.length >= totalSteps
             ? 'connected'
             : 'in_progress';
+    // Actualización optimista inmediata para respuesta instantánea al clic
+    setAccounts((prev) => ({
+      ...prev,
+      [platformId]: {
+        ...(prev[platformId] ?? {}),
+        platform: platformId,
+        completedSteps: nextSteps,
+        status: autoStatus,
+      },
+    }));
     try {
       await setDoc(
         doc(db, 'social_accounts', platformId),

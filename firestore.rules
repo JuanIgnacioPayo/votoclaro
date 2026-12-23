@@ -142,7 +142,8 @@ service cloud.firestore {
 
     // Hub de Redes Sociales (estado de cuentas, checklist de alta, publicaciones y métricas): solo admins.
     match /social_accounts/{platform} {
-      allow read, create, update, delete: if isAdmin()
+      allow read: if isAdmin();
+      allow create, update, delete: if isAdmin()
         && platform in ['youtube', 'tiktok', 'instagram', 'x'];
     }
 
