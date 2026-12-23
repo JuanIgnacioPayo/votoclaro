@@ -24,6 +24,7 @@ import {
   LogOut,
   Mail,
   PlaySquare,
+  Share2,
   ShieldAlert,
   ShieldCheck,
   Sparkles,
@@ -39,6 +40,7 @@ import Logo from '../components/Logo';
 import Avatar from '../components/Avatar';
 import QuotaStatusCard from './studio/QuotaStatusCard';
 import AssistantChatTab from './studio/AssistantChatTab';
+import SocialHubTab from './studio/SocialHubTab';
 
 const STATUS_META = {
   pendiente: { label: 'En cola', icon: Clock, cls: 'border-amber-400/35 bg-amber-400/15 text-amber-200' },
@@ -449,6 +451,17 @@ export default function StudioPage() {
               </button>
               <button
                 type="button"
+                onClick={() => setAdminTab('social')}
+                className={`inline-flex items-center gap-2 rounded-xl px-4 py-2 text-xs font-bold transition ${
+                  adminTab === 'social'
+                    ? 'bg-brand-400 text-ink-950 shadow-sm'
+                    : 'border border-white/10 bg-white/5 text-white/75 hover:bg-white/10 hover:text-white'
+                }`}
+              >
+                <Share2 size={15} /> Redes y Métricas
+              </button>
+              <button
+                type="button"
                 onClick={() => setAdminTab('panel')}
                 className={`inline-flex items-center gap-2 rounded-xl px-4 py-2 text-xs font-bold transition ${
                   adminTab === 'panel'
@@ -467,6 +480,8 @@ export default function StudioPage() {
 
             {adminTab === 'assistant' ? (
               <AssistantChatTab user={user} />
+            ) : adminTab === 'social' ? (
+              <SocialHubTab user={user} politicians={politicians} />
             ) : (
               <>
             {/* 0. Control de publicación en YouTube (Confirmación vs Modo Turbo) */}
