@@ -1,4 +1,4 @@
-name: VotoClaro — Pipeline Audio + Video (9:16)
+name: VotoClaro — Pipeline Audio + Video (16:9 + Short 9:16)
 
 on:
   # Cron pausado temporalmente mientras migramos y validamos el nuevo motor Documentary Collage Motion.
@@ -8,15 +8,24 @@ on:
   workflow_dispatch:
     inputs:
       dry_run:
-        description: 'Modo dry-run (genera .mp4 9:16 como Artifact sin subir a YouTube)'
+        description: 'Modo dry-run (genera .mp4 locales como Artifact sin subir a YouTube)'
         required: false
         default: false
         type: boolean
       max_videos:
-        description: 'Límite opcional de videos en esta corrida (vacío = automático según cupo)'
+        description: 'Límite opcional de análisis en esta corrida (vacío = automático según cupo)'
         required: false
         default: ''
         type: string
+      video_formats:
+        description: 'Formatos a generar y subir: both (Video 16:9 + Short 9:16) | 16:9 | 9:16'
+        required: false
+        default: 'both'
+        type: choice
+        options:
+          - both
+          - '16:9'
+          - '9:16'
       video_look:
         description: 'Look analógico: auto (B en archivo, A en resto) | A (CRT 10fps) | B (Archivo 12fps)'
         required: false
@@ -83,7 +92,7 @@ jobs:
         if: ${{ inputs.video_engine != 'legacy' }}
         run: npx --yes hyperframes@0.10.34 browser ensure
 
-      - name: Ejecutar pipeline VotoClaro 9:16
+      - name: Ejecutar pipeline VotoClaro (16:9 + Short 9:16)
         env:
           FIREBASE_SERVICE_ACCOUNT: ${{ secrets.FIREBASE_SERVICE_ACCOUNT }}
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
@@ -99,9 +108,10 @@ jobs:
           DAILY_RPD_LIMIT: ${{ vars.DAILY_RPD_LIMIT || '20' }}
           YOUTUBE_DAILY_LIMIT: ${{ vars.YOUTUBE_DAILY_LIMIT || '5' }}
           SAFETY_MARGIN: ${{ vars.SAFETY_MARGIN || '0.85' }}
-          PUBLIC_SITE_URL: ${{ vars.PUBLIC_SITE_URL || 'https://votoclaro-app.web.app/' }}
+          PUBLIC_SITE_URL: ${{ vars.PUBLIC_SITE_URL || 'https://aquienvoto.com.ar/' }}
           VIDEO_ENGINE: ${{ inputs.video_engine || vars.VIDEO_ENGINE || 'collage' }}
           VIDEO_LOOK: ${{ inputs.video_look || vars.VIDEO_LOOK || 'auto' }}
+          VIDEO_FORMATS: ${{ inputs.video_formats || vars.VIDEO_FORMATS || 'both' }}
           FOLEY_ENABLED: ${{ vars.FOLEY_ENABLED || 'true' }}
           INPUT_DRY_RUN: ${{ inputs.dry_run }}
           INPUT_MAX_VIDEOS: ${{ inputs.max_videos }}
@@ -119,11 +129,11 @@ jobs:
           fi
           python -m automation.main "${ARGS[@]}"
 
-      - name: Subir video .mp4 como Artifact (solo en dry-run)
+      - name: Subir videos .mp4 como Artifact (solo en dry-run)
         if: ${{ inputs.dry_run == true }}
         uses: actions/upload-artifact@v4
         with:
-          name: votoclaro-short-preview-${{ github.run_number }}
+          name: votoclaro-video-preview-${{ github.run_number }}
           path: automation/output/**/*.mp4
           if-no-files-found: warn
           retention-days: 7

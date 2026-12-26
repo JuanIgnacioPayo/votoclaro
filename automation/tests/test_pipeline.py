@@ -231,6 +231,7 @@ def _make_config(tmp_dir: Path, **overrides: Any) -> PipelineConfig:
         youtube_daily_limit=5,
         safety_margin=0.85,
         output_token_buffer=1200,
+        video_formats="16:9",
         output_dir=tmp_dir,
     )
     base.update(overrides)
@@ -565,6 +566,96 @@ class TestPipelineResumeAndQuotaInteraction(unittest.TestCase):
             self.assertEqual(len(summary.rendered_files), 1)
             self.assertTrue(summary.rendered_files[0].is_file(), "Dry-run debe conservar el .mp4 para previsualización")
             self.assertEqual(fake_gemini.models.generate_calls, 1)
+
+    def test_dual_format_renders_and_uploads_video_and_short(self) -> None:
+        """En modo `both` (default de producción) renderiza 16:9 + Short 9:16 y sube ambos a YouTube."""
+        with tempfile.TemporaryDirectory() as tmp:
+            db = FakeFirestore()
+            cfg = _make_config(Path(tmp), video_formats="both", youtube_daily_limit=5)
+            db.collection("politicians").document("pol-a").set(_sample_politician("pol-a", "Ana Gómez", with_two_items=False))
+
+            fake_gemini = FakeGeminiClient(input_tokens=400, actual_total_tokens=1100)
+
+            class DualYouTubeUploader:
+                def __init__(self) -> None:
+                    self.video_calls: list[dict[str, Any]] = []
+                    self.short_calls: list[dict[str, Any]] = []
+
+                def upload_video(
+                    self,
+                    video_path: Path,
+                    titulo_yt: str,
+                    descripcion_yt: str,
+                    tags: list[str] | None = None,
+                    thumbnail_path: Path | None = None,
+                ) -> UploadResult:
+                    self.video_calls.append({"video_path": video_path, "titulo_yt": titulo_yt, "tags": tags})
+                    return UploadResult(video_id="vid_16x9", url="https://www.youtube.com/watch?v=vid_16x9", privacy_status="private")
+
+                def upload_short(
+                    self,
+                    video_path: Path,
+                    titulo_yt: str,
+                    descripcion_yt: str,
+                    tags: list[str] | None = None,
+                ) -> UploadResult:
+                    self.short_calls.append({"video_path": video_path, "titulo_yt": titulo_yt, "tags": tags})
+                    return UploadResult(video_id="shr_9x16", url="https://youtube.com/shorts/shr_9x16", privacy_status="private")
+
+            dual_yt = DualYouTubeUploader()
+            rendered_aspects: list[tuple[str, str]] = []
+
+            def fake_tts(text: str, audio_path: Path, ass_path: Path, voice: str, rate: str, aspect: str = "16:9") -> TTSResult:
+                audio_path.parent.mkdir(parents=True, exist_ok=True)
+                audio_path.write_bytes(b"FAKE_MP3")
+                ass_path.write_text(
+                    "[Script Info]\nPlayResX: 1920\nPlayResY: 1080\n[Events]\nDialogue: 0,0:00:00.00,0:00:02.00,Default,,0,0,0,,Hola mundo\n",
+                    encoding="utf-8",
+                )
+                return TTSResult(audio_path=audio_path, ass_path=ass_path, duration_sec=50.0, word_count=12)
+
+            def fake_render(audio_path: Path, ass_path: Path, output_mp4: Path, **kwargs: Any) -> Path:
+                aspect = str(kwargs.get("aspect") or "")
+                ass_text = ass_path.read_text(encoding="utf-8") if ass_path.is_file() else ""
+                rendered_aspects.append((aspect, ass_text))
+                output_mp4.parent.mkdir(parents=True, exist_ok=True)
+                output_mp4.write_bytes(f"FAKE_MP4_{aspect}".encode("utf-8"))
+                return output_mp4
+
+            db.collection("system_config").document("publish_settings").set({"mode": "turbo"})
+            qm = QuotaManager(db, cfg)
+            summary = run_pipeline(
+                config=cfg,
+                dry_run=False,
+                db=db,
+                quota_manager=qm,
+                script_generator=ScriptGenerator(cfg, qm, genai_client=fake_gemini),
+                tts_fn=fake_tts,
+                render_fn=fake_render,
+                uploader=dual_yt,
+                radar_fn=lambda: {"pol-a": 7},
+            )
+
+            self.assertEqual(summary.processed_jobs, 1)
+            self.assertEqual(summary.published_jobs, 1)
+            self.assertEqual(len(summary.rendered_files), 2)
+            self.assertEqual([a for a, _ in rendered_aspects], ["16:9", "9:16"])
+            self.assertIn("PlayResX: 1080", rendered_aspects[1][1])
+            self.assertIn("PlayResY: 1920", rendered_aspects[1][1])
+            self.assertIn("Dialogue: 0,0:00:00.00,0:00:02.00", rendered_aspects[1][1])
+            self.assertEqual(len(dual_yt.video_calls), 1)
+            self.assertEqual(len(dual_yt.short_calls), 1)
+            self.assertEqual(qm.get_state()["youtube_uploads_today"], 2)
+
+            job = db.collection("video_jobs").document("pol-a__eje__economia").get().to_dict()
+            self.assertEqual(job["youtube_video_id"], "vid_16x9")
+            self.assertEqual(job["youtube_short_id"], "shr_9x16")
+            self.assertEqual(job["youtube_short_url"], "https://youtube.com/shorts/shr_9x16")
+
+            stmt = db.collection("statements").document("pol-a__eje__economia").get().to_dict()
+            self.assertEqual(stmt["videoUrl"], "https://www.youtube.com/watch?v=vid_16x9")
+            self.assertEqual(stmt["shortUrl"], "https://youtube.com/shorts/shr_9x16")
+            self.assertEqual(stmt["shortYoutubeId"], "shr_9x16")
 
 
 class TestRadarAndSubtitles(unittest.TestCase):

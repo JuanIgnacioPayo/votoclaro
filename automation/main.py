@@ -1,31 +1,32 @@
-"""Orquestador principal del pipeline autogestionado Audio + Video (9:16) de VotoClaro.
+"""Orquestador principal del pipeline autogestionado Audio + Video (16:9 + Short 9:16) de VotoClaro.
 
 Uso:
-  python -m automation.main                  # Producción: radar/lock → guion → TTS → render 9:16 → YouTube
-  python -m automation.main --dry-run        # Prueba completa hasta .mp4 local sin subir a YouTube
-  python -m automation.main --dry-run --max-videos 2
+  python -m automation.main                          # Producción: radar/lock → guion → TTS → render 16:9 + Short 9:16 → YouTube
+  python -m automation.main --dry-run                # Prueba completa hasta .mp4 locales sin subir a YouTube
+  python -m automation.main --formats both --dry-run --max-videos 1
 """
 
 from __future__ import annotations
 
 import argparse
+import inspect
 import logging
 import shutil
 import sys
-from dataclasses import dataclass, field
+from dataclasses import dataclass, field, replace
 from pathlib import Path
 from typing import Any, Callable
 from urllib.parse import urlparse
 
 from automation.collage_renderer import render_collage_video
-from automation.config import PipelineConfig
+from automation.config import PipelineConfig, parse_video_formats
 from automation.firestore_client import AnalysisUnit, _safe_doc_id, init_firestore
 from automation.queue_manager import QueueManager
 from automation.quota_manager import QuotaManager
 from automation.radar_coyuntura import update_coyuntura_scores
 from automation.script_gen import QuotaExhaustedError, ScriptGenerator
 from automation.tactile_assets import generate_youtube_thumbnail
-from automation.tts_generator import generate_tts_and_subtitles
+from automation.tts_generator import adapt_ass_for_aspect, generate_tts_and_subtitles
 from automation.video_renderer import render_vertical_video
 from automation.youtube_uploader import YouTubeUploader
 
@@ -55,7 +56,11 @@ def _resolve_safe_job_dir(output_dir: Path, analisis_id: str) -> tuple[Path, str
     return job_dir, safe_name
 
 
-def _cleanup_job_files(job_dir: Path, output_dir: Path, keep_mp4: Path | None = None) -> None:
+def _cleanup_job_files(
+    job_dir: Path,
+    output_dir: Path,
+    keep_mp4: Path | list[Path] | None = None,
+) -> None:
     """Limpia archivos temporales locales tras publicar (verificando confinamiento en `output_dir`)."""
     base_dir = output_dir.resolve()
     resolved_job = job_dir.resolve()
@@ -66,8 +71,13 @@ def _cleanup_job_files(job_dir: Path, output_dir: Path, keep_mp4: Path | None = 
     if keep_mp4 is None:
         shutil.rmtree(resolved_job, ignore_errors=True)
         return
+    keep_list = [keep_mp4] if isinstance(keep_mp4, Path) else list(keep_mp4)
+    keep_resolved = {p.resolve() for p in keep_list if p is not None}
+    if not keep_resolved:
+        shutil.rmtree(resolved_job, ignore_errors=True)
+        return
     for item in resolved_job.iterdir():
-        if item.resolve() == keep_mp4.resolve():
+        if item.resolve() in keep_resolved:
             continue
         if item.is_dir():
             shutil.rmtree(item, ignore_errors=True)
@@ -80,7 +90,7 @@ def _cleanup_job_files(job_dir: Path, output_dir: Path, keep_mp4: Path | None = 
 
 def _site_host_label(url: str) -> str:
     parsed = urlparse(url)
-    return parsed.netloc or "votoclaro.com.ar"
+    return parsed.netloc or "aquienvoto.com.ar"
 
 
 def run_pipeline(
@@ -204,99 +214,148 @@ def run_pipeline(
                     )
                     break
 
+            # Formatos activos para este job (`both` → ["16:9", "9:16"], o único)
+            active_formats = parse_video_formats(config.video_formats)
+            if config.video_engine == "legacy" and render_fn is None:
+                active_formats = ["9:16"]
+            primary_aspect = active_formats[0]
+            dual_mode = len(active_formats) > 1
+
+            format_mp4_paths: dict[str, Path] = {}
+            format_ass_paths: dict[str, Path] = {}
+            for fmt in active_formats:
+                if fmt == "9:16" and dual_mode:
+                    format_mp4_paths[fmt] = job_dir / f"{safe_name}_short.mp4"
+                    format_ass_paths[fmt] = job_dir / f"{safe_name}_short.ass"
+                else:
+                    format_mp4_paths[fmt] = mp4_path
+                    format_ass_paths[fmt] = ass_path
+
             # ─── Paso 2: guion_generado → audio_generado (0 tokens Gemini) ───
             # También regenera audio/subs si un runner efímero retoma un job en estado posterior sin archivos locales.
             need_tts = status == "guion_generado" or (
                 status in ("audio_generado", "video_renderizado") and not (audio_path.is_file() and ass_path.is_file())
             )
             if need_tts:
-                tts_res = tts_runner(
-                    text=script_data["guion_locucion"],
-                    audio_path=audio_path,
-                    ass_path=ass_path,
-                    voice=config.tts_voice,
-                    rate=config.tts_rate,
-                )
+                tts_kwargs: dict[str, Any] = {
+                    "text": script_data["guion_locucion"],
+                    "audio_path": audio_path,
+                    "ass_path": ass_path,
+                    "voice": config.tts_voice,
+                    "rate": config.tts_rate,
+                }
+                tts_sig = inspect.signature(tts_runner).parameters
+                if "aspect" in tts_sig or any(p.kind == inspect.Parameter.VAR_KEYWORD for p in tts_sig.values()):
+                    tts_kwargs["aspect"] = primary_aspect
+                tts_res = tts_runner(**tts_kwargs)
                 duration_hint = float(getattr(tts_res, "duration_sec", 60.0) or 60.0)
                 if status == "guion_generado":
                     if not dry_run:
                         job = queue.advance_job_state(analisis_id, "audio_generado")
                     status = "audio_generado"
 
+            # Si generamos ambos formatos, adaptamos el .ass principal para el Short 9:16 sin re-ejecutar TTS
+            if dual_mode and "9:16" in format_ass_paths:
+                short_ass = format_ass_paths["9:16"]
+                if ass_path.is_file() and (not short_ass.is_file() or need_tts):
+                    adapt_ass_for_aspect(ass_path, short_ass, aspect="9:16")
+
             # ─── Paso 3: audio_generado → video_renderizado (0 tokens Gemini) ───
-            need_render = status == "audio_generado" or (status == "video_renderizado" and not mp4_path.is_file())
+            missing_any_mp4 = any(not p.is_file() for p in format_mp4_paths.values())
+            need_render = status == "audio_generado" or (status == "video_renderizado" and missing_any_mp4)
             if need_render:
-                if render_fn is not None or config.video_engine == "legacy":
-                    rendered_mp4 = renderer(
-                        audio_path=audio_path,
-                        ass_path=ass_path,
-                        output_mp4=mp4_path,
-                        personaje_nombre=pol_name,
-                        personaje_subtitulo=pol_subtitle,
-                        citas_verificables=script_data.get("citas_verificables") or [],
-                        duration_hint_sec=duration_hint,
-                        site_label=site_label,
-                        work_dir=job_dir / "slides",
-                    )
-                else:
-                    chosen_look = config.video_look.upper()
-                    if chosen_look not in ("A", "B"):
-                        chosen_look = "B" if unit.kind == "archivo" else "A"
-                    rendered_mp4 = render_collage_video(
-                        audio_path=audio_path,
-                        ass_path=ass_path,
-                        output_mp4=mp4_path,
-                        personaje_nombre=pol_name,
-                        personaje_subtitulo=pol_subtitle,
-                        citas_verificables=script_data.get("citas_verificables") or [],
-                        visual_beats=script_data.get("visual_beats") or [],
-                        guion_locucion=str(script_data.get("guion_locucion") or ""),
-                        titulo_contexto=unit.titulo_contexto,
-                        photo_url=pol_photo,
-                        duration_hint_sec=duration_hint,
-                        site_label=site_label,
-                        look=chosen_look,
-                        foley_enabled=config.foley_enabled,
-                        work_dir=job_dir / "collage",
-                    )
-                mp4_path = Path(rendered_mp4)
+                chosen_look = config.video_look.upper()
+                if chosen_look not in ("A", "B"):
+                    chosen_look = "B" if unit.kind == "archivo" else "A"
+
+                for fmt in active_formats:
+                    target_mp4 = format_mp4_paths[fmt]
+                    target_ass = format_ass_paths[fmt]
+                    if status == "video_renderizado" and target_mp4.is_file():
+                        continue
+                    if render_fn is not None or config.video_engine == "legacy":
+                        render_kwargs: dict[str, Any] = {
+                            "audio_path": audio_path,
+                            "ass_path": target_ass,
+                            "output_mp4": target_mp4,
+                            "personaje_nombre": pol_name,
+                            "personaje_subtitulo": pol_subtitle,
+                            "citas_verificables": script_data.get("citas_verificables") or [],
+                            "duration_hint_sec": duration_hint,
+                            "site_label": site_label,
+                            "work_dir": job_dir / f"slides_{fmt.replace(':', 'x')}",
+                        }
+                        render_sig = inspect.signature(renderer).parameters
+                        if "aspect" in render_sig or any(
+                            p.kind == inspect.Parameter.VAR_KEYWORD for p in render_sig.values()
+                        ):
+                            render_kwargs["aspect"] = fmt
+                        rendered_mp4 = renderer(**render_kwargs)
+                    else:
+                        rendered_mp4 = render_collage_video(
+                            audio_path=audio_path,
+                            ass_path=target_ass,
+                            output_mp4=target_mp4,
+                            personaje_nombre=pol_name,
+                            personaje_subtitulo=pol_subtitle,
+                            citas_verificables=script_data.get("citas_verificables") or [],
+                            visual_beats=script_data.get("visual_beats") or [],
+                            guion_locucion=str(script_data.get("guion_locucion") or ""),
+                            titulo_contexto=unit.titulo_contexto,
+                            photo_url=pol_photo,
+                            duration_hint_sec=duration_hint,
+                            site_label=site_label,
+                            look=chosen_look,
+                            foley_enabled=config.foley_enabled,
+                            work_dir=job_dir / f"collage_{fmt.replace(':', 'x')}",
+                            aspect=fmt,
+                        )
+                    format_mp4_paths[fmt] = Path(rendered_mp4)
+
                 if status == "audio_generado":
                     if not dry_run:
                         job = queue.advance_job_state(analisis_id, "video_renderizado")
                     status = "video_renderizado"
 
-            summary.rendered_files.append(mp4_path)
+            rendered_for_job = [format_mp4_paths[fmt] for fmt in active_formats]
+            summary.rendered_files.extend(rendered_for_job)
             summary.processed_jobs += 1
 
             # ─── Portada YouTube 1280x720 (mejores prácticas CTR) ───
-            thumb_path = job_dir / f"{safe_name}_thumb.jpg"
-            try:
-                accent_map = {
-                    "archivo_vs_presente": (239, 68, 68),
-                    "archivo": (239, 68, 68),
-                    "promesa": (250, 204, 21),
-                }
-                badge_map = {
-                    "archivo_vs_presente": "ARCHIVO VS PRESENTE",
-                    "archivo": "ARCHIVO VS PRESENTE",
-                    "promesa": "VERIFICÓMETRO",
-                }
-                generate_youtube_thumbnail(
-                    thumb_path,
-                    personaje_nombre=pol_name,
-                    headline=str(script_data.get("titulo_yt") or unit.titulo_contexto),
-                    badge=badge_map.get(unit.kind, "ARCHIVO VERIFICABLE"),
-                    photo_url=pol_photo,
-                    accent_rgb=accent_map.get(unit.kind, (56, 189, 248)),
-                )
-            except Exception as thumb_exc:
-                logger.warning("No se pudo generar portada para %s: %s", analisis_id, thumb_exc)
-                thumb_path = None
+            thumb_path: Path | None = None
+            if "16:9" in active_formats:
+                thumb_path = job_dir / f"{safe_name}_thumb.jpg"
+                try:
+                    accent_map = {
+                        "archivo_vs_presente": (239, 68, 68),
+                        "archivo": (239, 68, 68),
+                        "promesa": (250, 204, 21),
+                    }
+                    badge_map = {
+                        "archivo_vs_presente": "ARCHIVO VS PRESENTE",
+                        "archivo": "ARCHIVO VS PRESENTE",
+                        "promesa": "VERIFICÓMETRO",
+                    }
+                    generate_youtube_thumbnail(
+                        thumb_path,
+                        personaje_nombre=pol_name,
+                        headline=str(script_data.get("titulo_yt") or unit.titulo_contexto),
+                        badge=badge_map.get(unit.kind, "ARCHIVO VERIFICABLE"),
+                        photo_url=pol_photo,
+                        accent_rgb=accent_map.get(unit.kind, (56, 189, 248)),
+                    )
+                except Exception as thumb_exc:
+                    logger.warning("No se pudo generar portada para %s: %s", analisis_id, thumb_exc)
+                    thumb_path = None
 
-            # ─── Modo --dry-run: frena antes de YouTube y conserva el .mp4 para previsualizar ───
+            # ─── Modo --dry-run: frena antes de YouTube y conserva los .mp4 para previsualizar ───
             if dry_run:
-                logger.info("[DRY-RUN] Video 9:16 listo en %s (se omite subida a YouTube).", mp4_path)
-                _cleanup_job_files(job_dir, config.output_dir, keep_mp4=mp4_path)
+                logger.info(
+                    "[DRY-RUN] Videos (%s) listos en %s (se omite subida a YouTube).",
+                    ", ".join(active_formats),
+                    ", ".join(str(p) for p in rendered_for_job),
+                )
+                _cleanup_job_files(job_dir, config.output_dir, keep_mp4=rendered_for_job)
                 continue
 
             # ─── Control de Confirmación vs Modo Turbo (system_config/publish_settings) ───
@@ -322,6 +381,7 @@ def run_pipeline(
                             "personaje_nombre": pol_name,
                             "titulo_yt": str(script_data.get("titulo_yt") or unit.titulo_contexto)[:100],
                             "descripcion_yt": str(script_data.get("descripcion_yt") or "")[:400],
+                            "video_formats": active_formats,
                             "has_thumbnail": bool(thumb_path and thumb_path.is_file()),
                         },
                         merge=True,
@@ -343,31 +403,62 @@ def run_pipeline(
                 )
                 break
 
-            upload_fn = getattr(yt, "upload_video", None) or yt.upload_short
-            upload_kwargs: dict[str, Any] = {
-                "video_path": mp4_path,
-                "titulo_yt": script_data["titulo_yt"],
-                "descripcion_yt": script_data["descripcion_yt"],
-                "tags": script_data.get("tags") or [],
+            video_res = None
+            short_res = None
+
+            # 4a) Subida del video horizontal 16:9 (YouTube estándar)
+            if "16:9" in active_formats:
+                upload_fn = getattr(yt, "upload_video", None) or yt.upload_short
+                upload_kwargs: dict[str, Any] = {
+                    "video_path": format_mp4_paths["16:9"],
+                    "titulo_yt": script_data["titulo_yt"],
+                    "descripcion_yt": script_data["descripcion_yt"],
+                    "tags": script_data.get("tags") or [],
+                }
+                if thumb_path is not None and thumb_path.is_file():
+                    if "thumbnail_path" in inspect.signature(upload_fn).parameters:
+                        upload_kwargs["thumbnail_path"] = thumb_path
+                video_res = upload_fn(**upload_kwargs)
+                qm.record_youtube_upload()
+
+            # 4b) Subida del YouTube Short vertical 9:16 (ideal para Shorts + republicación a TikTok/Reels)
+            if "9:16" in active_formats:
+                short_ok, short_yt_state = qm.can_upload_youtube()
+                if short_ok:
+                    short_res = yt.upload_short(
+                        video_path=format_mp4_paths["9:16"],
+                        titulo_yt=script_data["titulo_yt"],
+                        descripcion_yt=script_data["descripcion_yt"],
+                        tags=script_data.get("tags") or [],
+                    )
+                    qm.record_youtube_upload()
+                else:
+                    youtube_exhausted = True
+                    summary.paused_youtube_quota = True
+                    logger.warning(
+                        "Cupo diario de YouTube alcanzado (%d/%d) antes de subir el Short 9:16 de %s.",
+                        short_yt_state["youtube_uploads_today"],
+                        short_yt_state["youtube_daily_limit"],
+                        analisis_id,
+                    )
+
+            primary_res = video_res or short_res
+            if primary_res is None:
+                break
+
+            job_publish_extra: dict[str, Any] = {
+                "youtube_video_id": primary_res.video_id,
+                "youtube_url": primary_res.url,
+                "video_formats": active_formats,
+                "pending_youtube_approval": False,
             }
-            if thumb_path is not None and thumb_path.is_file():
-                import inspect
+            if short_res is not None:
+                job_publish_extra["youtube_short_id"] = short_res.video_id
+                job_publish_extra["youtube_short_url"] = short_res.url
 
-                if "thumbnail_path" in inspect.signature(upload_fn).parameters:
-                    upload_kwargs["thumbnail_path"] = thumb_path
+            queue.advance_job_state(analisis_id, "publicado", job_publish_extra)
 
-            upload_res = upload_fn(**upload_kwargs)
-            qm.record_youtube_upload()
-            queue.advance_job_state(
-                analisis_id,
-                "publicado",
-                {
-                    "youtube_video_id": upload_res.video_id,
-                    "youtube_url": upload_res.url,
-                    "pending_youtube_approval": False,
-                },
-            )
-            # Registra también el Short en la colección pública `statements` para que aparezca en /videos y /perfiles/:id
+            # Registra también el video en la colección pública `statements` para que aparezca en el home y /perfiles/:id
             try:
                 from datetime import datetime, timezone
 
@@ -383,21 +474,25 @@ def run_pipeline(
                     unit.payload.get("sourceName") or first_cita.get("fuente") or ""
                 ).strip()[:120]
                 stmt_source_url = str(unit.payload.get("sourceUrl") or "").strip()[:480]
+                stmt_doc: dict[str, Any] = {
+                    "politicianId": pol_id,
+                    "quote": stmt_quote or unit.titulo_contexto,
+                    "videoUrl": primary_res.url,
+                    "youtubeId": primary_res.video_id,
+                    "videoType": "youtube",
+                    "sourceName": stmt_source,
+                    "sourceUrl": stmt_source_url if stmt_source_url.startswith(("http://", "https://")) else "",
+                    "date": str(unit.payload.get("date") or datetime.now(timezone.utc).strftime("%Y-%m-%d")),
+                    "axisId": str(unit.payload.get("axisId") or ""),
+                    "angle": unit.titulo_contexto[:80],
+                    "attributeIds": [],
+                    "createdAt": datetime.now(timezone.utc).isoformat(),
+                }
+                if short_res is not None:
+                    stmt_doc["shortUrl"] = short_res.url
+                    stmt_doc["shortYoutubeId"] = short_res.video_id
                 firestore_db.collection("statements").document(_safe_doc_id(analisis_id)).set(
-                    {
-                        "politicianId": pol_id,
-                        "quote": stmt_quote or unit.titulo_contexto,
-                        "videoUrl": upload_res.url,
-                        "youtubeId": upload_res.video_id,
-                        "videoType": "youtube",
-                        "sourceName": stmt_source,
-                        "sourceUrl": stmt_source_url if stmt_source_url.startswith(("http://", "https://")) else "",
-                        "date": str(unit.payload.get("date") or datetime.now(timezone.utc).strftime("%Y-%m-%d")),
-                        "axisId": str(unit.payload.get("axisId") or ""),
-                        "angle": unit.titulo_contexto[:80],
-                        "attributeIds": [],
-                        "createdAt": datetime.now(timezone.utc).isoformat(),
-                    },
+                    stmt_doc,
                     merge=True,
                 )
             except Exception as sync_exc:
@@ -435,7 +530,7 @@ def run_pipeline(
 
 def parse_args(argv: list[str] | None = None) -> argparse.Namespace:
     parser = argparse.ArgumentParser(
-        description="VotoClaro: pipeline autogestionado de Audio + Video 9:16 para YouTube Shorts."
+        description="VotoClaro: pipeline autogestionado de Audio + Video 16:9 y YouTube Short 9:16."
     )
     parser.add_argument(
         "--dry-run",
@@ -446,7 +541,13 @@ def parse_args(argv: list[str] | None = None) -> argparse.Namespace:
         "--max-videos",
         type=int,
         default=None,
-        help="Máximo de videos a procesar en esta corrida (en --dry-run por defecto es 1).",
+        help="Máximo de análisis a procesar en esta corrida (en --dry-run por defecto es 1).",
+    )
+    parser.add_argument(
+        "--formats",
+        choices=("both", "16:9", "9:16"),
+        default=None,
+        help="Formatos a renderizar y publicar: both (16:9 + Short 9:16), 16:9 o 9:16.",
     )
     parser.add_argument(
         "--keep-artifacts",
@@ -463,6 +564,8 @@ def main(argv: list[str] | None = None) -> int:
     )
     args = parse_args(argv)
     config = PipelineConfig.from_env()
+    if args.formats:
+        config = replace(config, video_formats=args.formats)
 
     if not config.firebase_service_account:
         logger.warning(

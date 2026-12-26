@@ -179,13 +179,12 @@ def _fallback_timings_from_text(text: str, total_duration: float, offset_sec: fl
 LANDSCAPE_BOTTOM_SAFE_MARGIN_V = 64
 
 
-def build_ass_content(
-    blocks: list[CaptionBlock],
+def _build_ass_header(
     font_name: str = "DejaVu Sans",
     margin_v: int | None = None,
     aspect: str = "9:16",
 ) -> str:
-    """Construye el archivo ASS completo para 1920x1080 (16:9) o 1080x1920 (9:16)."""
+    """Construye el encabezado ASS (resolución y estilos) para 1920x1080 (16:9) o 1080x1920 (9:16)."""
     is_landscape = str(aspect or "9:16").strip() == "16:9"
     play_x = 1920 if is_landscape else 1080
     play_y = 1080 if is_landscape else 1920
@@ -196,7 +195,7 @@ def build_ass_content(
         if margin_v is not None
         else (LANDSCAPE_BOTTOM_SAFE_MARGIN_V if is_landscape else SHORTS_BOTTOM_SAFE_MARGIN_V)
     )
-    header = "\n".join(
+    return "\n".join(
         [
             "[Script Info]",
             "Title: VotoClaro Subtitles",
@@ -219,11 +218,37 @@ def build_ass_content(
         ]
     )
 
+
+def build_ass_content(
+    blocks: list[CaptionBlock],
+    font_name: str = "DejaVu Sans",
+    margin_v: int | None = None,
+    aspect: str = "9:16",
+) -> str:
+    """Construye el archivo ASS completo para 1920x1080 (16:9) o 1080x1920 (9:16)."""
+    header = _build_ass_header(font_name=font_name, margin_v=margin_v, aspect=aspect)
     events = [
         f"Dialogue: 0,{format_ass_time(b.start_sec)},{format_ass_time(b.end_sec)},Default,,0,0,0,,{escape_ass_text(b.text)}"
         for b in blocks
     ]
     return f"{header}\n" + "\n".join(events) + "\n"
+
+
+def adapt_ass_for_aspect(
+    source_ass_path: Path,
+    target_ass_path: Path,
+    aspect: str = "9:16",
+    font_name: str = "DejaVu Sans",
+    margin_v: int | None = None,
+) -> Path:
+    """Reescribe un `.ass` existente para otra relación de aspecto (16:9 ↔ 9:16) conservando los tiempos."""
+    raw = source_ass_path.read_text(encoding="utf-8") if source_ass_path.is_file() else ""
+    dialogues = [line for line in raw.splitlines() if line.startswith("Dialogue:")]
+    header = _build_ass_header(font_name=font_name, margin_v=margin_v, aspect=aspect)
+    body = "\n".join(dialogues)
+    target_ass_path.parent.mkdir(parents=True, exist_ok=True)
+    target_ass_path.write_text(f"{header}\n{body}\n" if body else f"{header}\n", encoding="utf-8")
+    return target_ass_path
 
 
 async def _synthesize_async(

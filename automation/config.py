@@ -49,6 +49,18 @@ def _env_float(name: str, default: float) -> float:
         return default
 
 
+def parse_video_formats(raw: str | None) -> list[str]:
+    """Normaliza `VIDEO_FORMATS` (`both` | `16:9` | `9:16`) en una lista ordenada de aspectos."""
+    val = str(raw or "both").strip().lower()
+    if val in ("both", "all", "ambos", "16:9,9:16", "9:16,16:9"):
+        return ["16:9", "9:16"]
+    if val in ("16:9", "landscape", "video", "horizontal"):
+        return ["16:9"]
+    if val in ("9:16", "short", "shorts", "vertical"):
+        return ["9:16"]
+    return ["16:9", "9:16"]
+
+
 @dataclass(frozen=True)
 class PipelineConfig:
     """Parámetros de ejecución y límites gratuitos del pipeline."""
@@ -80,6 +92,7 @@ class PipelineConfig:
     # Motor visual Documentary Collage Motion (HyperFrames + GSAP + Foley + Grading)
     video_engine: str = "collage"  # "collage" (HyperFrames + GSAP) | "legacy" (Pillow)
     video_look: str = "auto"       # "auto" (B para archivo, A para resto) | "A" (CRT 10fps) | "B" (Pergamino 12fps)
+    video_formats: str = "both"    # "both" (16:9 + 9:16 Short) | "16:9" | "9:16"
     foley_enabled: bool = True
 
     # YouTube Data API v3
@@ -90,7 +103,7 @@ class PipelineConfig:
     youtube_category_id: str = "25"  # News & Politics
 
     # Sitio y salida local
-    public_site_url: str = "https://votoclaro-app.web.app/"
+    public_site_url: str = "https://aquienvoto.com.ar/"
     output_dir: Path = AUTOMATION_DIR / "output"
     max_retries: int = 3
 
@@ -116,14 +129,15 @@ class PipelineConfig:
             tts_rate=os.getenv("TTS_RATE", "+0%").strip() or "+0%",
             video_engine=os.getenv("VIDEO_ENGINE", "collage").strip().lower() or "collage",
             video_look=os.getenv("VIDEO_LOOK", "auto").strip() or "auto",
+            video_formats=os.getenv("VIDEO_FORMATS", "both").strip().lower() or "both",
             foley_enabled=os.getenv("FOLEY_ENABLED", "true").strip().lower() not in ("0", "false", "no"),
             youtube_client_id=os.getenv("YOUTUBE_CLIENT_ID", "").strip(),
             youtube_client_secret=os.getenv("YOUTUBE_CLIENT_SECRET", "").strip(),
             youtube_refresh_token=os.getenv("YOUTUBE_REFRESH_TOKEN", "").strip(),
             youtube_privacy_status=os.getenv("YOUTUBE_PRIVACY_STATUS", "private").strip() or "private",
             youtube_category_id=os.getenv("YOUTUBE_CATEGORY_ID", "25").strip() or "25",
-            public_site_url=os.getenv("PUBLIC_SITE_URL", "https://votoclaro-app.web.app/").strip()
-            or "https://votoclaro-app.web.app/",
+            public_site_url=os.getenv("PUBLIC_SITE_URL", "https://aquienvoto.com.ar/").strip()
+            or "https://aquienvoto.com.ar/",
             output_dir=output_dir,
             max_retries=_env_int("MAX_JOB_RETRIES", 3),
         )

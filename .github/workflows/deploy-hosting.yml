@@ -1,0 +1,76 @@
+name: Deploy automático a Firebase Hosting
+
+on:
+  push:
+    branches:
+      - main
+    paths:
+      - 'index.html'
+      - 'package.json'
+      - 'package-lock.json'
+      - 'vite.config.js'
+      - 'firebase.json'
+      - '.firebaserc'
+      - 'src/**'
+      - 'public/**'
+      - 'shared/**'
+      - '.github/workflows/deploy-hosting.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: deploy-firebase-hosting
+  cancel-in-progress: true
+
+jobs:
+  build_and_deploy:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+
+    steps:
+      - name: Checkout repositorio
+        uses: actions/checkout@v4
+
+      - name: Verificar credenciales de deploy
+        env:
+          HAS_SA: ${{ secrets.FIREBASE_SERVICE_ACCOUNT != '' }}
+          HAS_API_KEY: ${{ secrets.VITE_FIREBASE_API_KEY != '' || vars.VITE_FIREBASE_API_KEY != '' }}
+        run: |
+          if [ "$HAS_SA" != "true" ]; then
+            echo "::error::Falta el secret FIREBASE_SERVICE_ACCOUNT en GitHub → Settings → Secrets and variables → Actions."
+            exit 1
+          fi
+          if [ "$HAS_API_KEY" != "true" ]; then
+            echo "::error::Falta VITE_FIREBASE_API_KEY en GitHub → Settings → Secrets and variables → Actions. Se detiene el deploy para no publicar la web sin Firebase."
+            exit 1
+          fi
+
+      - name: Configurar Node.js 22
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: 'npm'
+
+      - name: Instalar dependencias
+        run: npm ci
+
+      - name: Compilar aplicación (Vite)
+        env:
+          VITE_FIREBASE_API_KEY: ${{ secrets.VITE_FIREBASE_API_KEY || vars.VITE_FIREBASE_API_KEY }}
+          VITE_FIREBASE_AUTH_DOMAIN: ${{ vars.VITE_FIREBASE_AUTH_DOMAIN || 'votoclaro-app.firebaseapp.com' }}
+          VITE_FIREBASE_PROJECT_ID: ${{ vars.VITE_FIREBASE_PROJECT_ID || 'votoclaro-app' }}
+          VITE_FIREBASE_STORAGE_BUCKET: ${{ vars.VITE_FIREBASE_STORAGE_BUCKET || 'votoclaro-app.firebasestorage.app' }}
+          VITE_FIREBASE_MESSAGING_SENDER_ID: ${{ vars.VITE_FIREBASE_MESSAGING_SENDER_ID || '567507815144' }}
+          VITE_FIREBASE_APP_ID: ${{ vars.VITE_FIREBASE_APP_ID || '1:567507815144:web:f65ce8ab25faec8fdfd75d' }}
+          VITE_PUBLIC_SITE_URL: ${{ vars.VITE_PUBLIC_SITE_URL || 'https://aquienvoto.com.ar' }}
+        run: npm run build
+
+      - name: Publicar en Firebase Hosting (live)
+        uses: FirebaseExtended/action-hosting-deploy@v0
+        with:
+          repoToken: ${{ secrets.GITHUB_TOKEN }}
+          firebaseServiceAccount: ${{ secrets.FIREBASE_SERVICE_ACCOUNT }}
+          channelId: live
+          projectId: votoclaro-app
