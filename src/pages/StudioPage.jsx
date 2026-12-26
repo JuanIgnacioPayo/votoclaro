@@ -213,6 +213,7 @@ export default function StudioPage() {
   const [requests, setRequests] = useState([]);
   const [publishMode, setPublishMode] = useState('confirm');
   const [savingMode, setSavingMode] = useState(false);
+  const [seedingMilei, setSeedingMilei] = useState(false);
   const [pendingVideos, setPendingVideos] = useState([]);
   const [videoRequests, setVideoRequests] = useState([]);
   const [adminTab, setAdminTab] = useState('assistant');
@@ -368,6 +369,38 @@ export default function StudioPage() {
     }
   };
 
+  const publishJavierMileiSeed = async () => {
+    if (!db || seedingMilei) return;
+    setSeedingMilei(true);
+    setFeedback(null);
+    try {
+      const resp = await fetch('/seed/javier-milei.json', { cache: 'no-store' });
+      if (!resp.ok) throw new Error('No se encontró /seed/javier-milei.json');
+      const payload = await resp.json();
+      const pol = payload.politician;
+      await setDoc(
+        doc(db, 'politicians', pol.id),
+        { ...pol, updatedAt: serverTimestamp(), createdAt: serverTimestamp() },
+        { merge: true },
+      );
+      for (const st of payload.statements || []) {
+        await setDoc(
+          doc(db, 'statements', st.id),
+          { ...st, createdAt: serverTimestamp(), updatedAt: serverTimestamp() },
+          { merge: true },
+        );
+      }
+      setFeedback({
+        type: 'ok',
+        text: '¡Javier Milei publicado en VotoClaro con 50 fuentes, 6 ejes, 5 Archivo vs Presente, 7 promesas, 5 Shorts y 7 audios broadcast!',
+      });
+    } catch (err) {
+      setFeedback({ type: 'error', text: err?.message ?? 'No se pudo publicar el perfil de Javier Milei.' });
+    } finally {
+      setSeedingMilei(false);
+    }
+  };
+
   const askAssistantFromHub = async (promptText) => {
     if (!db || !promptText?.trim()) return;
     try {
@@ -501,6 +534,31 @@ export default function StudioPage() {
             ) : (
               <>
             {/* 0. Control de publicación en YouTube (Confirmación vs Modo Turbo) */}
+            <section className="card border-brand-400/25 bg-brand-400/[0.05] p-5">
+              <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
+                <div>
+                  <p className="text-sm font-extrabold text-white">Perfil completo listo: Javier Milei (50 fuentes · 2023–2026)</p>
+                  <p className="mt-0.5 text-xs text-white/60">
+                    Incluye los 6 ejes, 5 contrastes Archivo vs. Presente, 7 promesas chequeadas, los 5 Shorts de hoy y 7 resúmenes de audio broadcast.
+                  </p>
+                </div>
+                <button
+                  type="button"
+                  disabled={seedingMilei}
+                  onClick={publishJavierMileiSeed}
+                  className="btn-primary shrink-0 py-2 text-xs"
+                >
+                  {seedingMilei ? <Loader2 size={14} className="animate-spin" /> : <Sparkles size={14} />}
+                  {seedingMilei ? 'Publicando…' : 'Publicar Javier Milei en la web'}
+                </button>
+              </div>
+              {feedback && (
+                <p className={`mt-3 text-xs font-semibold ${feedback.type === 'error' ? 'text-rose-300' : 'text-emerald-300'}`}>
+                  {feedback.text}
+                </p>
+              )}
+            </section>
+
             <section className="card p-5">
               <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
                 <div className="flex items-start gap-3">
