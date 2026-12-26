@@ -257,7 +257,53 @@
           "analyzedAt": "2026-12-26"
         },
         "summaryAudioUrl": "/audio/javier-milei/global.mp3",
-        "summaryAudioDurationSec": 77.09
+        "summaryAudioDurationSec": 77.09,
+        "crossAccusations": [
+          {
+            "topic": "Recorte de fondos provinciales, FOFOFI y deuda con PBA",
+            "fromId": "axel-kicillof",
+            "fromName": "Axel Kicillof",
+            "accusation": "Acusa al Gobierno nacional de asfixiar financieramente a la Provincia, eliminar el Fondo de Fortalecimiento Fiscal (FOFOFI), paralizar 16.000 viviendas y acumular una deuda de entre $13 billones y $20,7 billones.",
+            "accusationSource": "AXEL KICILLOF SOBRE MILEI con JULIA MENGOLINI | SEGUROLA; Quita de fondos: El reclamo de Axel Kicillof contra Javier Milei se encamina hacia la Corte Suprema | Infocielo; Menos cemento, más asistencia social | Infocielo",
+            "response": "Desde el oficialismo nacional y análisis liberales se destaca que la Nación alcanzó superávit primario y financiero para bajar la inflación, mientras se señala que las transferencias automáticas cayeron apenas 0,4% real interanual a septiembre de 2026 y que el retroceso se concentró en la recaudación propia bonaerense (-3,5% real).",
+            "responseSource": "Por la caída de la economía, Kicillof cerrará el año con 502 mil millones menos de recaudación - La Política Online; Kicillof gestión bonaerense crítica política: los datos que el relato esconde - Rumbo Liberal",
+            "factCheck": "La Procuración nacional dictaminó la competencia originaria de la Corte Suprema ante la demanda bonaerense por el FOFOFI ($89.000 millones iniciales). En 2024 las transferencias automáticas a PBA cayeron 11% real; a septiembre de 2026, PBA recibió $13,27 billones en transferencias automáticas (-0,4% real) y recaudó $12,94 billones propios (-3,5% real).",
+            "factSource": "Infocielo (21-MAR-2024); Axel Kicillof - Wikipedia; La Política Online (2026)"
+          },
+          {
+            "topic": "Cierre de empresas, caída salarial y recesión",
+            "fromId": "axel-kicillof",
+            "fromName": "Axel Kicillof",
+            "accusation": "Califica la política económica nacional como una 'carnicería de empresas' y afirmó en marzo de 2025 que desde la llegada de Milei el salario mínimo cayó un 30% y el Índice Salarial del INDEC un 14%.",
+            "accusationSource": "KICILLOF EXPLOTÓ CONTRA MILEI CARA A CARA CON PAGNI *ES UNA CARNICERÍA DE EMPRESAS*; Apertura de sesiones bonaerenses 2025: todos los chequeos al discurso de Axel Kicillof - Chequeado",
+            "response": "Desde análisis liberales y periodísticos se remarca que la estabilización tuvo costos pero redujo la inflación del 211,4% interanual (diciembre de 2023) al 31,9% (noviembre de 2026), y se señala que Kicillof omite los datos oficiales del INDEC sobre baja de inflación y pobreza.",
+            "responseSource": "Axel Kicillof vs. Javier Milei; otra vez críticas del gobernador de PBA (LA NACION); Kicillof gestión bonaerense crítica política: los datos que el relato esconde - Rumbo Liberal",
+            "factCheck": "Chequeado calificó la afirmación salarial de Kicillof como engañosa: el salario mínimo acumuló una caída real del 30,3% a diciembre de 2024, pero la caída del Índice Salarial del INDEC fue del 2% y no del 14%. Respecto a empresas, entre noviembre de 2023 y septiembre de 2026 PBA perdió 9.452 empleadores registrados (de un total de 32.862 en todo el país) según CEPA con datos de la SRT.",
+            "factSource": "Chequeado (7-MAR-2025); CEPA / SRT citado en Rumbo Liberal (19-DIC-2026)"
+          },
+          {
+            "topic": "Superávit fiscal vs. intereses capitalizados (LECAPs) y deuda flotante",
+            "fromId": "guillermo-moreno",
+            "fromName": "Guillermo Moreno",
+            "accusation": "Sostiene que la gestión libertaria no tuvo, no tiene ni tendrá superávit fiscal porque no honra los intereses de la deuda del Tesoro Nacional sino que los capitaliza al vencimiento, y sostiene el superávit primario aumentando la deuda flotante mientras cae la recaudación real (en marzo de 2026 a $16,07 billones, -5,16% interanual).",
+            "accusationSource": "BAE NEGOCIOS - Guillermo Moreno - No hay superavit fiscal (23/02/26) y Parte II (20/04/26)",
+            "response": "Afirma que 'no podés gastar lo que no tenés', que heredó 15 puntos de déficit fiscal (5 en el Tesoro y 10 en el BCRA), que el país lleva 'más de 2 años con superávit fiscal' y que sin ese ajuste habría caído en default, emisión e hiperinflación (1,5% diario) con 80% a 90% de pobreza.",
+            "responseSource": "Javier MILEI con Pedro ROSEMBLAT en GELATINA; Discurso del Día de la Independencia (citado en Chequeado, 10/07/26)",
+            "factCheck": "Chequeado califica como verdadero el superávit oficial base caja en 2024 (1,8% PBI primario; 0,3% financiero) y 2025 (1,4% primario; 0,2% financiero). Sin embargo, la OPC (base devengado, diciembre 2025) registró un déficit financiero de $1,6 billones en 2025 (+312,6% i.a.) y computó $11,7 billones ($11.696.460 millones) en intereses capitalizados de LECAPs entre abril y noviembre de 2024, revirtiendo el resultado de +0,6% a -1,6% del PBI. El FMI (mayo 2026) estimó que, sumando el componente real de los intereses capitalizados, 2025 pasaba de +0,2% a un déficit de ~0,8% del PIB.",
+            "factSource": "Chequeado (10/07/26), OPC (diciembre 2025), InfoBaires24 (datos OPC) y FMI (citado en ¿El superávit fiscal incluye todos los intereses de la deuda?)"
+          },
+          {
+            "topic": "Desendeudamiento, sector externo e inflación vs. salarios reales",
+            "fromId": "guillermo-moreno",
+            "fromName": "Guillermo Moreno",
+            "accusation": "Denuncia que el stock de deuda crece al capitalizar intereses, que persiste el déficit de cuenta corriente cambiaria (USD 1.122,2 millones en el primer trimestre de 2026) cubierto con endeudamiento privado y público, que la inflación sigue en torno al 2% mensual medida con canasta 2004/05 y que los jubilados perdieron 34% de poder adquisitivo desde 2023.",
+            "accusationSource": "BAE NEGOCIOS - Guillermo Moreno - Déficit del Sector Externo (04/05/26), Inflación: Otro Fracaso Libertario (26/10/26) y EL PERONISMO VUELVE",
+            "response": "Sostiene que la deuda consolidada cayó de 100% a 39% del PIB (y unos USD 30.000 millones hasta USD 520.000 millones pese al efecto del ajuste por inflación), que la inflación core lleva meses debajo de 1,5% mensual (bienes 0,8%, alimentos 0,1% y canasta básica alimentaria -1%) y que la pobreza bajó al 27%-28%.",
+            "responseSource": "Javier MILEI con Pedro ROSEMBLAT en GELATINA; Chequeado (10/07/26)",
+            "factCheck": "Chequeado califica 'estamos desendeudando el país' como 'Verdadero, pero...': la deuda cae en 3 de 4 metodologías, pero la deuda externa subió 7% hasta marzo de 2026 (InfoBaires24 registra +USD 93.584 millones de deuda pública bruta entre dic-23 y nov-24). CSIRA confirma déficit de cuenta corriente cambiaria en enero 2026 (-USD 919 millones) financiado con deuda (+USD 3.147 millones en cuenta financiera), inflación de 2,9% en enero 2026 (11,1% mayor con la canasta ENGHo 2017/18) y caída de 16,5% en salarios registrados entre nov-23 y dic-25; Chequeado verifica pobreza INDEC de 28,2% en el 2° sem. de 2025.",
+            "factSource": "Chequeado (10/07/26), Informe Mensual CSIRA (INDEC/CEPA/BCRA) e InfoBaires24"
+          }
+        ]
       },
       "displayOrder": 1
     },
@@ -500,7 +546,53 @@
           "analyzedAt": "2026-12-26"
         },
         "summaryAudioUrl": "/audio/axel-kicillof/global.mp3",
-        "summaryAudioDurationSec": 106.84
+        "summaryAudioDurationSec": 106.84,
+        "crossAccusations": [
+          {
+            "topic": "Déficit fiscal, presión impositiva y gasto público en PBA",
+            "fromId": "javier-milei",
+            "fromName": "Javier Milei / espacio liberal",
+            "accusation": "Cuestionan que la Provincia mantenga déficit fiscal y pedidos de endeudamiento mientras Nación tiene superávit, y critican la presión tributaria (topes de hasta 200% en el Inmobiliario en 2024 y alícuotas de Ingresos Brutos sin rebaja de fondo).",
+            "accusationSource": "Kicillof gestión bonaerense crítica política: los datos que el relato esconde - Rumbo Liberal; Axel Kicillof - Wikipedia",
+            "response": "Kicillof defiende la progresividad tributaria y atribuye las restricciones a la baja coparticipación histórica y al recorte nacional; para 2027 propuso actualizar el Inmobiliario Urbano un 30,4% y reducir nominalmente la Patente al 88,6% de los vehículos.",
+            "responseSource": "Axel Kicillof - Wikipedia; Patentes más baratas y suba del 30% en el Inmobiliario: qué propone Kicillof",
+            "factCheck": "Chequeado verificó que PBA tuvo déficit financiero todos los años entre 2012 y 2024, y en el 1er semestre de 2026 registró un déficit financiero de $917.000 millones. Sin embargo, en el 3er trimestre de 2026 alcanzó superávit primario (6,8%) y financiero (1,4%) recortando gastos operativos (-8% real) e inversión de capital (-30,8% a -34% real). Además, su planta estatal es la segunda más baja del país por habitante (37,6 cargos cada 1.000 hab.).",
+            "factSource": "Chequeado; Facimex / El Economista (2-DIC-2026); Rumbo Liberal (19-DIC-2026)"
+          },
+          {
+            "topic": "Expropiación de YPF y litigio en Nueva York",
+            "fromId": "javier-milei",
+            "fromName": "Javier Milei / críticos",
+            "accusation": "Se responsabiliza a Axel Kicillof por las consecuencias judiciales de la expropiación de YPF en Nueva York a raíz de sus dichos de 2012 rechazando el estatuto interno de la compañía.",
+            "accusationSource": "¿Cómo es el juicio por la expropiación de YPF y cómo podría afectar a la Argentina? - Chequeado",
+            "response": "Kicillof sostiene que nacionalizar YPF fue una decisión estratégica para recuperar la balanza comercial energética y afirma que la demanda en Nueva York busca castigar al país por un acuerdo previo entre Repsol y el Grupo Petersen.",
+            "responseSource": "KICILLOF EXPLOTÓ CONTRA MILEI CARA A CARA CON PAGNI *ES UNA CARNICERÍA DE EMPRESAS*; ¿Cómo es el juicio por la expropiación de YPF y cómo podría afectar a la Argentina? - Chequeado; Axel Kicillof - Wikipedia",
+            "factCheck": "Chequeado documentó que el fondo Burford Capital utilizó la intervención de Kicillof del 17 de abril de 2012 en el Senado como argumento en el Tribunal del Distrito Sur de Nueva York (jueza Loretta Preska), mientras que el entorno de Kicillof señala que el litigio deriva de la quiebra de dos empresas del Grupo Petersen.",
+            "factSource": "Chequeado (29-JUL-2019)"
+          },
+          {
+            "topic": "Cruces entre Javier Milei y Axel Kicillof",
+            "fromId": "javier-milei",
+            "fromName": "Javier Milei",
+            "accusation": "No disponible en las fuentes cargadas de este cuaderno (este cuaderno no incluye las fuentes específicas de los cuadernos Javier Milei y Axel Kicillof sobre la gestión bonaerense).",
+            "accusationSource": "No disponible en este cuaderno",
+            "response": "No disponible en las fuentes cargadas de este cuaderno.",
+            "responseSource": "No disponible en este cuaderno",
+            "factCheck": "No hay datos oficiales de la Provincia de Buenos Aires (PBA) cargados en las fuentes de este cuaderno.",
+            "factSource": "No disponible en este cuaderno"
+          },
+          {
+            "topic": "Devaluación de 2014, hostigamiento al INDEC y modelo socialdemócrata / prochino",
+            "fromId": "guillermo-moreno",
+            "fromName": "Guillermo Moreno",
+            "accusation": "Acusa a Kicillof de haber iniciado el 'hostigamiento al INDEC en términos académicos' con el índice siete provincias, de haber aplicado en 2014 una 'devaluación sin compensar' que 'hizo pedazos los ingresos de los trabajadores', y de encabezar un esquema socialdemócrata y 'prochino' ajeno a la doctrina peronista (afirmando además que 'todo el equipo político y técnico de Kicillof acompaña a Milei').",
+            "accusationSource": "GUILERMO MORENO CONTRA KICILLOF: 'LOS PROGRES SON GORILAS'; Moreno: 'Nos sacamos el lastre del progresismo de encima'; Guillermo Moreno con Mariana Brey (8/4/26)",
+            "response": "No disponible en las fuentes cargadas de este cuaderno (no hay declaraciones o entrevistas directas de Axel Kicillof en este archivo).",
+            "responseSource": "No disponible en este cuaderno",
+            "factCheck": "En las fuentes de este cuaderno no constan series oficiales del INDEC de 2014 ni estadísticas fiscales o sociales de la Provincia de Buenos Aires (PBA) para contrastar este cruce.",
+            "factSource": "No disponible en este cuaderno"
+          }
+        ]
       }
     },
     {
@@ -596,7 +688,20 @@
         "salud",
         "institucionalidad"
       ],
-      "preserveExistingAnalysis": true
+      "preserveExistingAnalysis": true,
+      "crossAccusationsPatch": [
+        {
+          "topic": "Señales de precios sagradas vs. administración de precios y controversia por el INDEC",
+          "fromId": "javier-milei",
+          "fromName": "Javier Milei / espacio libertario",
+          "accusation": "Milei sostiene que 'las señales de precios son sagradas', rechaza las retenciones y los controles porque 'lo que rige a la economía son los precios y ahí todos los agentes se coordinan', y señala al déficit fiscal como 'el cáncer de este país'. Desde el debate público y libertario también se le cuestiona haber 'copado el INDEC' durante su gestión.",
+          "accusationSource": "Guillermo Moreno - Javier Milei. El debate en A24 (3/12/16); Moreno: 'Nos sacamos el lastre del progresismo de encima'",
+          "response": "Moreno replica que entre 2003 y 2013 gobernó con 'superávits gemelos' (fiscal y comercial), que 'la economía se conversa, no se regula', que sus inspectores miraban 'el universo' de panaderías y no la muestra del INDEC, y que en 2006, al cumplir la meta de inflación con Néstor Kirchner, la directora del IPC era Graciela Bevacqua (despedida luego por Macri a los 6 meses).",
+          "responseSource": "Guillermo Moreno - Javier Milei. El debate en A24 (3/12/16); Guillermo Moreno con Iván Schargrodsky en #OnTheRecord",
+          "factCheck": "Las fuentes de este cuaderno señalan que el IPC del INDEC mantuvo una canasta anclada en 2004/2005 (CSIRA), pero no incluyen informes oficiales del INDEC del período 2007-2015 ni el texto completo de sentencias judiciales sobre el organismo.",
+          "factSource": "Informe Mensual CSIRA"
+        }
+      ]
     },
     {
       "id": "juan-grabois",

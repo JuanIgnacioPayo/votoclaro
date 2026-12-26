@@ -378,14 +378,17 @@ export default function StudioPage() {
       if (!resp.ok) throw new Error('No se encontró /seed/top9-candidates.json');
       const payload = await resp.json();
       for (const rawPol of payload.politicians || []) {
-        const { preserveExistingAnalysis, ...pol } = rawPol;
+        const { preserveExistingAnalysis, crossAccusationsPatch, ...pol } = rawPol;
         if (preserveExistingAnalysis) {
-          // Solo actualiza orden/foto/rol sin pisar el análisis existente de Guillermo Moreno
+          // Solo actualiza orden/foto y suma cruces sin pisar los 6 ejes existentes de Guillermo Moreno
           await setDoc(
             doc(db, 'politicians', pol.id),
             {
               displayOrder: pol.displayOrder,
               ...(pol.photoUrl ? { photoUrl: pol.photoUrl } : {}),
+              ...(Array.isArray(crossAccusationsPatch) && crossAccusationsPatch.length > 0
+                ? { analysis: { crossAccusations: crossAccusationsPatch } }
+                : {}),
               updatedAt: serverTimestamp(),
             },
             { merge: true },

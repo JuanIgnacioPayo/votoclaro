@@ -303,6 +303,7 @@ export default function ProfileDetailPage() {
           <ArchivePromisesPanel
             archiveComparisons={analysis?.archiveComparisons ?? []}
             promises={analysis?.promises ?? []}
+            crossAccusations={analysis?.crossAccusations ?? []}
             statementsById={ownById}
             onPlayStatement={openStatementById}
           />

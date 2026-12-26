@@ -1,3 +1,4 @@
+import { Link } from 'react-router-dom';
 import {
   ArrowRight,
   CalendarDays,
@@ -6,6 +7,7 @@ import {
   GitCompareArrows,
   MessageSquareQuote,
   Play,
+  Scale,
   ShieldCheck,
   Sparkles,
   Target,
@@ -161,23 +163,92 @@ export function AxesPanel({ axes = [], statementsById = {}, onPlayStatement, aud
   );
 }
 
-/** Pestaña: Archivo vs Presente + Verificómetro de Promesas */
+/** Pestaña: Archivo vs Presente + Verificómetro de Promesas + Cruces con otros dirigentes */
 export function ArchivePromisesPanel({
   archiveComparisons = [],
   promises = [],
+  crossAccusations = [],
   statementsById = {},
   onPlayStatement,
 }) {
-  if (archiveComparisons.length === 0 && promises.length === 0) {
+  if (archiveComparisons.length === 0 && promises.length === 0 && crossAccusations.length === 0) {
     return (
       <section className="animate-fade-up card p-8 text-center text-sm text-white/50">
-        Todavía no hay contrastes de archivo ni promesas registradas para este candidato.
+        Todavía no hay contrastes de archivo, cruces ni promesas registradas para este candidato.
       </section>
     );
   }
 
   return (
     <section className="animate-fade-up space-y-8">
+      {crossAccusations.length > 0 && (
+        <div className="space-y-3">
+          <div className="flex items-center gap-2">
+            <Scale size={17} className="text-brand-400" />
+            <h2 className="text-base font-bold text-white">Cruces con otros dirigentes</h2>
+          </div>
+
+          <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
+            {crossAccusations.map((item, idx) => (
+              <article key={item.id || idx} className="card space-y-3 p-4">
+                <div className="flex items-start justify-between gap-2">
+                  <h3 className="text-sm font-bold text-white">{item.topic}</h3>
+                  {item.fromId ? (
+                    <Link
+                      to={`/perfiles/${item.fromId}`}
+                      className="shrink-0 rounded-full border border-brand-400/35 bg-brand-400/10 px-2.5 py-0.5 text-[10px] font-bold text-brand-200 transition hover:bg-brand-400/20"
+                    >
+                      Cruce: {item.fromName}
+                    </Link>
+                  ) : (
+                    item.fromName && (
+                      <span className="shrink-0 rounded-full border border-white/15 bg-white/5 px-2.5 py-0.5 text-[10px] font-bold text-white/75">
+                        {item.fromName}
+                      </span>
+                    )
+                  )}
+                </div>
+
+                {item.accusation && (
+                  <div className="rounded-xl border border-rose-500/20 bg-rose-500/[0.05] p-3 text-xs">
+                    <p className="text-[10px] font-bold uppercase tracking-wider text-rose-300">
+                      Qué señala {item.fromName || 'el otro dirigente'}
+                    </p>
+                    <p className="mt-1 leading-relaxed text-white/85">{item.accusation}</p>
+                    {item.accusationSource && (
+                      <p className="mt-1 text-[10px] text-white/45">{item.accusationSource}</p>
+                    )}
+                  </div>
+                )}
+
+                {item.response && (
+                  <div className="rounded-xl border border-white/10 bg-black/25 p-3 text-xs">
+                    <p className="text-[10px] font-bold uppercase tracking-wider text-white/55">
+                      Qué responde / sostiene
+                    </p>
+                    <p className="mt-1 leading-relaxed text-white/80">{item.response}</p>
+                    {item.responseSource && (
+                      <p className="mt-1 text-[10px] text-white/45">{item.responseSource}</p>
+                    )}
+                  </div>
+                )}
+
+                {item.factCheck && (
+                  <div className="rounded-xl border border-emerald-400/20 bg-emerald-400/[0.06] p-3 text-xs">
+                    <p className="text-[10px] font-bold uppercase tracking-wider text-emerald-300">
+                      Dato oficial verificable
+                    </p>
+                    <p className="mt-1 leading-relaxed text-emerald-100/90">{item.factCheck}</p>
+                    {item.factSource && (
+                      <p className="mt-1 text-[10px] text-emerald-200/55">{item.factSource}</p>
+                    )}
+                  </div>
+                )}
+              </article>
+            ))}
+          </div>
+        </div>
+      )}
       {archiveComparisons.length > 0 && (
         <div className="space-y-3">
           <div className="flex items-center gap-2">
