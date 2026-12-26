@@ -15,7 +15,7 @@ export default function TopNav() {
           <Logo />
         </NavLink>
         <span className="hidden text-[11px] font-medium tracking-wide text-white/40 sm:inline">
-          Periodismo político verificable
+          Análisis político independiente
         </span>
       </div>
     </header>
