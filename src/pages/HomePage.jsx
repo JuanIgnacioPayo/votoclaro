@@ -169,8 +169,8 @@ export default function HomePage() {
     }
   };
 
-  // Combinar Firestore con BASE_TOP9 y BASE_SECONDARY
-  const { ordered, secondary } = useMemo(() => {
+  // Combinar Firestore con todos los dirigentes base en una única lista ordenada
+  const ordered = useMemo(() => {
     const byId = new Map();
     for (const b of ALL_BASE) {
       byId.set(b.id, { ...b, _placeholder: true });
@@ -180,15 +180,11 @@ export default function HomePage() {
       const base = byId.get(p.id) ?? {};
       byId.set(p.id, { ...base, ...p, _placeholder: false });
     }
-    const sorted = [...byId.values()].sort((a, b) => {
+    return [...byId.values()].sort((a, b) => {
       const diff = getOrder(a) - getOrder(b);
       if (diff !== 0) return diff;
       return String(a?.name ?? '').localeCompare(String(b?.name ?? ''), 'es');
     });
-    return {
-      ordered: sorted.slice(0, 9),
-      secondary: sorted.slice(9, 18),
-    };
   }, [politicians]);
 
   // Videos: primero los ya públicos/estrenados, luego los programados del día (scrolleables)
@@ -244,6 +240,165 @@ export default function HomePage() {
     return () => window.removeEventListener('keydown', onKey);
   }, [player]);
 
+  const renderPoliticianCard = (pol) => {
+    const definedAxes = (pol?.analysis?.axes ?? []).filter(
+      (a) => a.clarity && a.clarity !== 'Sin datos',
+    ).length;
+    const hasFullMaterial = definedAxes >= 3;
+    const imgSrc = `/avatars/${pol.id}.jpg`;
+    const globalAudioUrl = pol?.analysis?.summaryAudioUrl || audioIndex?.[pol.id]?.global?.url || '';
+    const globalDurationSec =
+      Number(pol?.analysis?.summaryAudioDurationSec) ||
+      Number(audioIndex?.[pol.id]?.global?.durationSec) ||
+      0;
+    const isPlaying = playingId === pol.id;
+    const isActiveAudio = activeAudioId === pol.id;
+    const effDuration = isActiveAudio && audioProgress.duration > 0 ? audioProgress.duration : globalDurationSec;
+    const effCurrent = isActiveAudio ? audioProgress.current : 0;
+    const pct = effDuration > 0 ? Math.min(1, Math.max(0, effCurrent / effDuration)) : 0;
+    const ringRadius = 15;
+    const ringCirc = 2 * Math.PI * ringRadius;
+    const ringOffset = ringCirc * (1 - pct);
+
+    const cardInner = (
+      <>
+        <img
+          src={imgSrc}
+          alt={pol.name}
+          loading="lazy"
+          onError={(e) => {
+            const el = e.currentTarget;
+            if (el.dataset.fallbackDone) {
+              el.style.display = 'none';
+              return;
+            }
+            el.dataset.fallbackDone = '1';
+            if (pol.photoUrl && !pol.photoUrl.endsWith(imgSrc)) {
+              el.src = pol.photoUrl;
+            } else {
+              el.style.display = 'none';
+            }
+          }}
+          className={`h-full w-full object-cover object-top transition duration-300 group-hover:scale-[1.03] ${
+            hasFullMaterial ? '' : 'opacity-75 grayscale-[25%]'
+          }`}
+        />
+        <div className="pointer-events-none absolute inset-0 -z-10 grid place-items-center bg-gradient-to-br from-ink-800 to-ink-950 text-xl font-black text-white/30 sm:text-3xl">
+          {getInitials(pol.name)}
+        </div>
+
+        <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-black/92 via-black/25 to-transparent" />
+
+        {/* Estado arriba a la derecha */}
+        {hasFullMaterial ? (
+          <span
+            className="absolute right-2 top-2 h-2 w-2 rounded-full bg-emerald-400 shadow-[0_0_8px_rgba(52,211,153,0.9)]"
+            title="Análisis verificado completo"
+          />
+        ) : (
+          <span className="absolute right-1.5 top-1.5 rounded-full border border-white/15 bg-black/65 px-2 py-0.5 text-[9px] font-bold tracking-wide text-white/75 backdrop-blur-md sm:right-2.5 sm:top-2.5 sm:text-[10px]">
+            En análisis
+          </span>
+        )}
+
+        {/* Nombre + rol (dejando espacio a la derecha si hay botón de audio) */}
+        <div
+          className={`absolute bottom-2 left-2 sm:bottom-3.5 sm:left-3.5 ${
+            globalAudioUrl ? 'right-10 sm:right-12' : 'right-2 sm:right-3.5'
+          }`}
+        >
+          <p className="line-clamp-2 text-[11px] font-extrabold leading-tight text-white drop-shadow sm:text-sm">
+            {pol.name}
+          </p>
+          {pol.role && (
+            <p className="mt-0.5 hidden truncate text-[11px] font-medium text-white/65 sm:block">
+              {pol.role}
+            </p>
+          )}
+        </div>
+
+        {/* Botón Play de resumen de audio en esquina inferior derecha con anillo de progreso circular */}
+        {globalAudioUrl && (
+          <div className="absolute bottom-2 right-2 z-10 flex items-center gap-1.5 sm:bottom-3 sm:right-3">
+            {isActiveAudio && effDuration > 0 && (
+              <span className="hidden rounded-full border border-brand-400/35 bg-black/80 px-2 py-0.5 text-[10px] font-bold tabular-nums text-brand-200 backdrop-blur-md sm:inline-block">
+                {formatMmSs(effCurrent)} / {formatMmSs(effDuration)}
+              </span>
+            )}
+            <button
+              type="button"
+              onClick={(e) => toggleCandidateAudio(e, pol.id, globalAudioUrl, globalDurationSec)}
+              aria-label={isPlaying ? `Pausar resumen de ${pol.name}` : `Escuchar resumen de ${pol.name}`}
+              title={
+                effDuration > 0
+                  ? `${isPlaying ? 'Pausar' : 'Escuchar'} resumen (${formatMmSs(effCurrent)} / ${formatMmSs(effDuration)})`
+                  : isPlaying
+                    ? 'Pausar resumen'
+                    : 'Escuchar resumen de audio'
+              }
+              className={`relative grid h-8 w-8 place-items-center rounded-full shadow-lg backdrop-blur-md transition active:scale-95 sm:h-9 sm:w-9 ${
+                isPlaying
+                  ? 'bg-brand-400/20 text-white'
+                  : 'bg-black/70 text-white hover:bg-brand-400/25'
+              }`}
+            >
+              <svg
+                viewBox="0 0 36 36"
+                className="pointer-events-none absolute inset-0 h-full w-full -rotate-90"
+                aria-hidden="true"
+              >
+                <circle
+                  cx="18"
+                  cy="18"
+                  r={ringRadius}
+                  fill="none"
+                  stroke={isPlaying ? 'rgba(255,255,255,0.22)' : 'rgba(255,255,255,0.28)'}
+                  strokeWidth="2.5"
+                />
+                {pct > 0 && (
+                  <circle
+                    cx="18"
+                    cy="18"
+                    r={ringRadius}
+                    fill="none"
+                    stroke="#38bdf8"
+                    strokeWidth="2.8"
+                    strokeLinecap="round"
+                    strokeDasharray={ringCirc}
+                    strokeDashoffset={ringOffset}
+                    className="transition-[stroke-dashoffset] duration-200"
+                  />
+                )}
+              </svg>
+              {isPlaying ? (
+                <Pause size={12} className="relative z-10 fill-current text-brand-200 sm:h-3.5 sm:w-3.5" />
+              ) : (
+                <Play size={12} className="relative z-10 ml-0.5 fill-current sm:h-3.5 sm:w-3.5" />
+              )}
+            </button>
+          </div>
+        )}
+      </>
+    );
+
+    return pol._placeholder ? (
+      <div
+        key={pol.id}
+        className="group relative aspect-[3/4] overflow-hidden rounded-2xl border border-white/[0.08] bg-ink-900"
+      >
+        {cardInner}
+      </div>
+    ) : (
+      <Link
+        key={pol.id}
+        to={`/perfiles/${pol.id}`}
+        className="group relative aspect-[3/4] overflow-hidden rounded-2xl border border-white/[0.08] bg-ink-900 transition duration-200 hover:-translate-y-0.5 hover:border-brand-400/50 focus:outline-none focus-visible:ring-2 focus-visible:ring-brand-400"
+      >
+        {cardInner}
+      </Link>
+    );
+  };
+
   return (
     <div className="mx-auto w-full max-w-4xl px-3 pb-16 pt-6 sm:px-6 sm:pt-10">
       {/* 1. Grilla 3×3 de dirigentes */}
@@ -267,160 +422,7 @@ export default function HomePage() {
         </div>
       ) : (
         <section aria-label="Grilla de dirigentes" className="grid grid-cols-3 gap-2.5 sm:gap-5">
-          {ordered.map((pol) => {
-            const definedAxes = (pol?.analysis?.axes ?? []).filter(
-              (a) => a.clarity && a.clarity !== 'Sin datos',
-            ).length;
-            const hasFullMaterial = definedAxes >= 3;
-            const imgSrc = `/avatars/${pol.id}.jpg`;
-            const globalAudioUrl = pol?.analysis?.summaryAudioUrl || audioIndex?.[pol.id]?.global?.url || '';
-            const globalDurationSec =
-              Number(pol?.analysis?.summaryAudioDurationSec) ||
-              Number(audioIndex?.[pol.id]?.global?.durationSec) ||
-              0;
-            const isPlaying = playingId === pol.id;
-            const isActiveAudio = activeAudioId === pol.id;
-            const effDuration = isActiveAudio && audioProgress.duration > 0 ? audioProgress.duration : globalDurationSec;
-            const effCurrent = isActiveAudio ? audioProgress.current : 0;
-            const pct = effDuration > 0 ? Math.min(1, Math.max(0, effCurrent / effDuration)) : 0;
-            const ringRadius = 15;
-            const ringCirc = 2 * Math.PI * ringRadius;
-            const ringOffset = ringCirc * (1 - pct);
-
-            const cardInner = (
-              <>
-                <img
-                  src={imgSrc}
-                  alt={pol.name}
-                  loading="lazy"
-                  onError={(e) => {
-                    const el = e.currentTarget;
-                    if (el.dataset.fallbackDone) {
-                      el.style.display = 'none';
-                      return;
-                    }
-                    el.dataset.fallbackDone = '1';
-                    if (pol.photoUrl && !pol.photoUrl.endsWith(imgSrc)) {
-                      el.src = pol.photoUrl;
-                    } else {
-                      el.style.display = 'none';
-                    }
-                  }}
-                  className={`h-full w-full object-cover object-top transition duration-300 group-hover:scale-[1.03] ${
-                    hasFullMaterial ? '' : 'opacity-75 grayscale-[25%]'
-                  }`}
-                />
-                <div className="pointer-events-none absolute inset-0 -z-10 grid place-items-center bg-gradient-to-br from-ink-800 to-ink-950 text-xl font-black text-white/30 sm:text-3xl">
-                  {getInitials(pol.name)}
-                </div>
-
-                <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-black/92 via-black/25 to-transparent" />
-
-                {/* Estado arriba a la derecha */}
-                {hasFullMaterial ? (
-                  <span
-                    className="absolute right-2 top-2 h-2 w-2 rounded-full bg-emerald-400 shadow-[0_0_8px_rgba(52,211,153,0.9)]"
-                    title="Análisis verificado completo"
-                  />
-                ) : (
-                  <span className="absolute right-1.5 top-1.5 rounded-full border border-white/15 bg-black/65 px-2 py-0.5 text-[9px] font-bold tracking-wide text-white/75 backdrop-blur-md sm:right-2.5 sm:top-2.5 sm:text-[10px]">
-                    En análisis
-                  </span>
-                )}
-
-                {/* Nombre + rol (dejando espacio a la derecha para el botón de audio) */}
-                <div className="absolute bottom-2 left-2 right-10 sm:bottom-3.5 sm:left-3.5 sm:right-12">
-                  <p className="line-clamp-2 text-[11px] font-extrabold leading-tight text-white drop-shadow sm:text-sm">
-                    {pol.name}
-                  </p>
-                  {pol.role && (
-                    <p className="mt-0.5 hidden truncate text-[11px] font-medium text-white/65 sm:block">
-                      {pol.role}
-                    </p>
-                  )}
-                </div>
-
-                {/* Botón Play de resumen de audio en esquina inferior derecha con anillo de progreso circular */}
-                {globalAudioUrl && (
-                  <div className="absolute bottom-2 right-2 z-10 flex items-center gap-1.5 sm:bottom-3 sm:right-3">
-                    {isActiveAudio && effDuration > 0 && (
-                      <span className="hidden rounded-full border border-brand-400/35 bg-black/80 px-2 py-0.5 text-[10px] font-bold tabular-nums text-brand-200 backdrop-blur-md sm:inline-block">
-                        {formatMmSs(effCurrent)} / {formatMmSs(effDuration)}
-                      </span>
-                    )}
-                    <button
-                      type="button"
-                      onClick={(e) => toggleCandidateAudio(e, pol.id, globalAudioUrl, globalDurationSec)}
-                      aria-label={isPlaying ? `Pausar resumen de ${pol.name}` : `Escuchar resumen de ${pol.name}`}
-                      title={
-                        effDuration > 0
-                          ? `${isPlaying ? 'Pausar' : 'Escuchar'} resumen (${formatMmSs(effCurrent)} / ${formatMmSs(effDuration)})`
-                          : isPlaying
-                            ? 'Pausar resumen'
-                            : 'Escuchar resumen de audio'
-                      }
-                      className={`relative grid h-8 w-8 place-items-center rounded-full shadow-lg backdrop-blur-md transition active:scale-95 sm:h-9 sm:w-9 ${
-                        isPlaying
-                          ? 'bg-brand-400/20 text-white'
-                          : 'bg-black/70 text-white hover:bg-brand-400/25'
-                      }`}
-                    >
-                      <svg
-                        viewBox="0 0 36 36"
-                        className="pointer-events-none absolute inset-0 h-full w-full -rotate-90"
-                        aria-hidden="true"
-                      >
-                        <circle
-                          cx="18"
-                          cy="18"
-                          r={ringRadius}
-                          fill="none"
-                          stroke={isPlaying ? 'rgba(255,255,255,0.22)' : 'rgba(255,255,255,0.28)'}
-                          strokeWidth="2.5"
-                        />
-                        {pct > 0 && (
-                          <circle
-                            cx="18"
-                            cy="18"
-                            r={ringRadius}
-                            fill="none"
-                            stroke="#38bdf8"
-                            strokeWidth="2.8"
-                            strokeLinecap="round"
-                            strokeDasharray={ringCirc}
-                            strokeDashoffset={ringOffset}
-                            className="transition-[stroke-dashoffset] duration-200"
-                          />
-                        )}
-                      </svg>
-                      {isPlaying ? (
-                        <Pause size={12} className="relative z-10 fill-current text-brand-200 sm:h-3.5 sm:w-3.5" />
-                      ) : (
-                        <Play size={12} className="relative z-10 ml-0.5 fill-current sm:h-3.5 sm:w-3.5" />
-                      )}
-                    </button>
-                  </div>
-                )}
-              </>
-            );
-
-            return pol._placeholder ? (
-              <div
-                key={pol.id}
-                className="group relative aspect-[3/4] overflow-hidden rounded-2xl border border-white/[0.08] bg-ink-900"
-              >
-                {cardInner}
-              </div>
-            ) : (
-              <Link
-                key={pol.id}
-                to={`/perfiles/${pol.id}`}
-                className="group relative aspect-[3/4] overflow-hidden rounded-2xl border border-white/[0.08] bg-ink-900 transition duration-200 hover:-translate-y-0.5 hover:border-brand-400/50 focus:outline-none focus-visible:ring-2 focus-visible:ring-brand-400"
-              >
-                {cardInner}
-              </Link>
-            );
-          })}
+          {ordered.map(renderPoliticianCard)}
         </section>
       )}
 
@@ -447,97 +449,6 @@ export default function HomePage() {
             </button>
           </div>
         </div>
-      )}
-
-      {/* 1b. Segunda línea: grilla 3×3 más compacta (análisis escrito verificable) */}
-      {!loading && secondary.length > 0 && (
-        <section aria-label="Otros dirigentes analizados" className="mx-auto mt-8 max-w-2xl sm:mt-10">
-          <div className="mb-3 flex items-center justify-between px-1">
-            <h2 className="text-xs font-extrabold uppercase tracking-wider text-white/55 sm:text-sm">
-              Otros dirigentes
-            </h2>
-            <span className="text-[10px] font-medium text-white/35 sm:text-[11px]">
-              Análisis escrito verificable
-            </span>
-          </div>
-
-          <div className="grid grid-cols-3 gap-2.5 sm:gap-4">
-            {secondary.map((pol) => {
-              const definedAxes = (pol?.analysis?.axes ?? []).filter(
-                (a) => a.clarity && a.clarity !== 'Sin datos',
-              ).length;
-              const hasFullMaterial = definedAxes >= 3;
-              const imgSrc = `/avatars/${pol.id}.jpg`;
-
-              const inner = (
-                <>
-                  <img
-                    src={imgSrc}
-                    alt={pol.name}
-                    loading="lazy"
-                    onError={(e) => {
-                      const el = e.currentTarget;
-                      if (el.dataset.fallbackDone) {
-                        el.style.display = 'none';
-                        return;
-                      }
-                      el.dataset.fallbackDone = '1';
-                      if (pol.photoUrl && !pol.photoUrl.endsWith(imgSrc)) {
-                        el.src = pol.photoUrl;
-                      } else {
-                        el.style.display = 'none';
-                      }
-                    }}
-                    className={`h-full w-full object-cover object-top transition duration-300 group-hover:scale-[1.04] ${
-                      hasFullMaterial ? '' : 'opacity-70 grayscale-[30%]'
-                    }`}
-                  />
-                  <div className="pointer-events-none absolute inset-0 -z-10 grid place-items-center bg-gradient-to-br from-ink-800 to-ink-950 text-base font-black text-white/30 sm:text-xl">
-                    {getInitials(pol.name)}
-                  </div>
-                  <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-black/92 via-black/25 to-transparent" />
-                  {hasFullMaterial ? (
-                    <span
-                      className="absolute right-1.5 top-1.5 h-1.5 w-1.5 rounded-full bg-emerald-400 shadow-[0_0_6px_rgba(52,211,153,0.9)]"
-                      title="Análisis escrito completo"
-                    />
-                  ) : (
-                    <span className="absolute right-1 top-1 rounded-full border border-white/15 bg-black/70 px-1.5 py-0.5 text-[8px] font-bold text-white/75 backdrop-blur-md sm:right-2 sm:top-2 sm:text-[9px]">
-                      En análisis
-                    </span>
-                  )}
-                  <div className="absolute inset-x-1.5 bottom-1.5 sm:inset-x-2.5 sm:bottom-2.5">
-                    <p className="line-clamp-2 text-[10px] font-extrabold leading-tight text-white drop-shadow sm:text-xs">
-                      {pol.name}
-                    </p>
-                    {pol.role && (
-                      <p className="mt-0.5 hidden truncate text-[10px] font-medium text-white/60 sm:block">
-                        {pol.role}
-                      </p>
-                    )}
-                  </div>
-                </>
-              );
-
-              return pol._placeholder ? (
-                <div
-                  key={pol.id}
-                  className="group relative aspect-[3/4] overflow-hidden rounded-xl border border-white/[0.08] bg-ink-900"
-                >
-                  {inner}
-                </div>
-              ) : (
-                <Link
-                  key={pol.id}
-                  to={`/perfiles/${pol.id}`}
-                  className="group relative aspect-[3/4] overflow-hidden rounded-xl border border-white/[0.08] bg-ink-900 transition duration-200 hover:-translate-y-0.5 hover:border-brand-400/50 focus:outline-none focus-visible:ring-2 focus-visible:ring-brand-400"
-                >
-                  {inner}
-                </Link>
-              );
-            })}
-          </div>
-        </section>
       )}
 
       {/* 2. Fila scrolleable horizontal de últimos videos (3 columnas visibles) */}
