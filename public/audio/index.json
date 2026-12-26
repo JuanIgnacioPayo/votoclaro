@@ -1,0 +1,92 @@
+{
+  "guillermo-moreno": {
+    "global": {
+      "url": "/audio/guillermo-moreno/global.mp3",
+      "durationSec": 67.01,
+      "hash": "1c4341d53cf71f1a"
+    },
+    "axes": {
+      "economia": {
+        "url": "/audio/guillermo-moreno/axis_economia.mp3",
+        "durationSec": 29.48,
+        "hash": "024ec8948128093e",
+        "voice": "Charon"
+      },
+      "trabajo": {
+        "url": "/audio/guillermo-moreno/axis_trabajo.mp3",
+        "durationSec": 28.17,
+        "hash": "40b6df1de9f7290e",
+        "voice": "Kore"
+      },
+      "seguridad": {
+        "url": "/audio/guillermo-moreno/axis_seguridad.mp3",
+        "durationSec": 21.68,
+        "hash": "a58025489bedfa09",
+        "voice": "Charon"
+      },
+      "educacion": {
+        "url": "/audio/guillermo-moreno/axis_educacion.mp3",
+        "durationSec": 22.51,
+        "hash": "70c3a7ef17831c91",
+        "voice": "Kore"
+      },
+      "salud": {
+        "url": "/audio/guillermo-moreno/axis_salud.mp3",
+        "durationSec": 21.23,
+        "hash": "41c0b65c9c6696db",
+        "voice": "Charon"
+      },
+      "institucionalidad": {
+        "url": "/audio/guillermo-moreno/axis_institucionalidad.mp3",
+        "durationSec": 22.53,
+        "hash": "58db2653f4dc1de5",
+        "voice": "Kore"
+      }
+    }
+  },
+  "javier-milei": {
+    "global": {
+      "url": "/audio/javier-milei/global.mp3",
+      "durationSec": 77.09,
+      "hash": "c855bbc0f239466f"
+    },
+    "axes": {
+      "economia": {
+        "url": "/audio/javier-milei/axis_economia.mp3",
+        "durationSec": 29.22,
+        "hash": "69072b4e84cffdd8",
+        "voice": "Charon"
+      },
+      "trabajo": {
+        "url": "/audio/javier-milei/axis_trabajo.mp3",
+        "durationSec": 35.59,
+        "hash": "5d3bf016801a223d",
+        "voice": "Kore"
+      },
+      "seguridad": {
+        "url": "/audio/javier-milei/axis_seguridad.mp3",
+        "durationSec": 29.35,
+        "hash": "ea42287ef38c1eb1",
+        "voice": "Charon"
+      },
+      "educacion": {
+        "url": "/audio/javier-milei/axis_educacion.mp3",
+        "durationSec": 27.57,
+        "hash": "7bf251709888fcc8",
+        "voice": "Kore"
+      },
+      "salud": {
+        "url": "/audio/javier-milei/axis_salud.mp3",
+        "durationSec": 20.6,
+        "hash": "6b986265a21a5a6d",
+        "voice": "Charon"
+      },
+      "institucionalidad": {
+        "url": "/audio/javier-milei/axis_institucionalidad.mp3",
+        "durationSec": 19.54,
+        "hash": "7c824c6c675f885a",
+        "voice": "Kore"
+      }
+    }
+  }
+}

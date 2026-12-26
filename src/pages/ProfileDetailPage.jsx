@@ -5,6 +5,7 @@ import { useData, getProfileAttributes } from '../lib/DataContext';
 import Avatar from '../components/Avatar';
 import AttributeChip from '../components/AttributeChip';
 import VerticalFeed from '../components/VerticalFeed';
+import AudioSummaryPlayer from '../components/AudioSummaryPlayer';
 import { ArchivePromisesPanel, AxesPanel, DiscoursePanel, SourcesSummaryBadge } from '../components/ProfileAnalysis';
 import { formatDateEs } from '../../shared/publishMeta';
 import { isSafeHttpUrl, youTubeThumb, detectVideo } from '../lib/video';
@@ -40,6 +41,22 @@ export default function ProfileDetailPage() {
   const [section, setSection] = useState('posturas');
   const [selected, setSelected] = useState('');
   const [player, setPlayer] = useState(null);
+  const [audioEntry, setAudioEntry] = useState(null);
+
+  useEffect(() => {
+    let active = true;
+    fetch('/audio/index.json')
+      .then((r) => (r.ok ? r.json() : null))
+      .then((data) => {
+        if (active && data && id) {
+          setAudioEntry(data[id] ?? null);
+        }
+      })
+      .catch(() => {});
+    return () => {
+      active = false;
+    };
+  }, [id]);
 
   const own = useMemo(() => statements.filter((s) => s.politicianId === id), [statements, id]);
   const ownById = useMemo(() => Object.fromEntries(own.map((s) => [s.id, s])), [own]);
@@ -136,6 +153,17 @@ export default function ProfileDetailPage() {
                 {analysis.executiveSummary}
               </p>
             )}
+            {(analysis?.summaryAudioUrl || audioEntry?.global?.url) && (
+              <div className="max-w-2xl">
+                <AudioSummaryPlayer
+                  src={analysis?.summaryAudioUrl || audioEntry?.global?.url}
+                  durationHint={analysis?.summaryAudioDurationSec || audioEntry?.global?.durationSec || 0}
+                  title={`Escuchar resumen completo de ${politician.name}`}
+                  subtitle="Resumen global a dos voces · Calidad broadcast VotoClaro"
+                  variant="hero"
+                />
+              </div>
+            )}
             <SourcesSummaryBadge notebook={analysis?.notebook} />
           </div>
 
@@ -177,6 +205,7 @@ export default function ProfileDetailPage() {
             axes={analysis?.axes ?? []}
             statementsById={ownById}
             onPlayStatement={openStatementById}
+            audioByAxis={audioEntry?.axes ?? {}}
           />
         )}
 

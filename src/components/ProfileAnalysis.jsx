@@ -13,6 +13,7 @@ import {
 import { STANDARD_AXES } from '../../shared/analysisSchema';
 import { formatDateEs } from '../../shared/publishMeta';
 import { isSafeHttpUrl } from '../lib/video';
+import AudioSummaryPlayer from './AudioSummaryPlayer';
 
 const AXIS_META = Object.fromEntries(STANDARD_AXES.map((a) => [a.id, a]));
 
@@ -77,7 +78,7 @@ function PlayClipButton({ statementId, onPlayStatement, label = 'Ver video' }) {
 }
 
 /** Pestaña: Mapa de posturas por los 6 ejes temáticos */
-export function AxesPanel({ axes = [], statementsById = {}, onPlayStatement }) {
+export function AxesPanel({ axes = [], statementsById = {}, onPlayStatement, audioByAxis = {} }) {
   const list = axes.length ? axes : STANDARD_AXES.map((a) => ({ axisId: a.id, label: a.label, clarity: 'Sin datos' }));
   return (
     <section className="animate-fade-up grid grid-cols-1 gap-4 md:grid-cols-2">
@@ -85,6 +86,9 @@ export function AxesPanel({ axes = [], statementsById = {}, onPlayStatement }) {
         const meta = AXIS_META[ax.axisId] ?? { label: ax.label || ax.axisId, color: '#38bdf8' };
         const hasData = ax.clarity !== 'Sin datos' && (ax.summary || ax.quote);
         const linkedStmt = ax.statementId && statementsById[ax.statementId] ? ax.statementId : null;
+        const axisAudio = audioByAxis[ax.axisId];
+        const axisAudioSrc = ax.audioUrl || axisAudio?.url || '';
+        const axisAudioDur = ax.audioDurationSec || axisAudio?.durationSec || 0;
         return (
           <article key={ax.axisId} className={`card flex flex-col justify-between p-4 ${hasData ? '' : 'opacity-65'}`}>
             <div>
@@ -111,6 +115,14 @@ export function AxesPanel({ axes = [], statementsById = {}, onPlayStatement }) {
                       <span className="font-bold text-brand-300">Contexto: </span>
                       {ax.context}
                     </div>
+                  )}
+                  {axisAudioSrc && (
+                    <AudioSummaryPlayer
+                      src={axisAudioSrc}
+                      durationHint={axisAudioDur}
+                      title={`Escuchar eje: ${ax.label || meta.label}`}
+                      variant="compact"
+                    />
                   )}
                 </>
               ) : (
