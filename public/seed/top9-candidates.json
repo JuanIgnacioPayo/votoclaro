@@ -3772,7 +3772,380 @@
       "photoUrl": "https://votoclaro-app.web.app/avatars/karina-milei.jpg",
       "attributeIds": [],
       "preserveExistingAnalysis": false,
-      "analysis": {}
+      "analysis": {
+        "executiveSummary": "Karina Milei transitó desde la actividad empresarial privada —donde presidió Campo La Ponderosa (2015) y Dusho SA (2015-2017), y gerenció la firma familiar Alkary Investments LLC en Miami hasta su liquidación en 2019— hacia el centro del poder político como jefa de campaña en 2023, Secretaria General de la Presidencia desde el 10 de diciembre de 2023 y presidenta nacional de La Libertad Avanza desde septiembre de 2024. Sus defensores y los resultados electorales muestran que logró dotar al oficialismo de personería partidaria propia en los 24 distritos del país y consolidar triunfos clave como el de la Ciudad de Buenos Aires en 2025, además de contener crisis diplomáticas como la desatada con Francia por declaraciones de Victoria Villarruel. Sin embargo, sectores opositores y de izquierda le cuestionan la derogación del decreto antinepotismo 93/2018 para permitir su designación, un incremento real de su patrimonio del 1.827,1% entre diciembre de 2023 y fines de 2025 según cifras ajustadas por inflación del INDEC, y su presunta mención en esquemas de retornos en la causa ANDIS y en el caso de la criptomoneda $LIBRA. En el plano judicial, fue sobreseída en primera instancia en la causa $LIBRA en octubre de 2026 —resolución con pedido de reapertura pendiente— y no registra procesamiento formal en el expediente ANDIS, donde ya hay 38 procesados y una auditoría oficial confirmó sobreprecios en al menos 21 licitaciones.",
+        "axes": [
+          {
+            "id": "economia",
+            "label": "Economía",
+            "clarity": "Parcial",
+            "specificity": "Media",
+            "stance": "Aunque no dirige el Ministerio de Economía, Karina Milei centralizó bajo su órbita áreas estratégicas para la promoción económica como la Agencia Argentina de Inversiones y la Marca País, elevando en un 219% el presupuesto de la Secretaría General durante sus primeros ocho meses. Su perfil económico quedó además bajo escrutinio por la causa de la criptomoneda $LIBRA —en la que fue sobreseída en octubre de 2026— y por un crecimiento patrimonial del 209,73% nominal solo en 2025 ante la Oficina Anticorrupción.",
+            "deepAnalysis": "La injerencia económica de Karina Milei se expresa en dos planos: la reestructuración administrativa de áreas de promoción comercial y las controversias sobre su propio patrimonio y presuntas intermediaciones financieras. En 2024, absorbió desde Cancillería la Agencia Argentina de Inversiones y la Marca País —designando al frente a Diego Sucalesca, un actor sin experiencia previa en la función pública— mientras el presupuesto de su Secretaría General crecía un 219% a contramano del ajuste fiscal general del Ejecutivo.\n\nRespecto a sus declaraciones juradas ante la Oficina Anticorrupción, informes periodísticos y análisis ajustados por la inflación acumulada del INDEC muestran que su patrimonio neto pasó de $622.246,60 al asumir en diciembre de 2023 ($3.548.270,42 brutos al inicio de 2024) a $11,40 millones en 2024 y a $35,31 millones brutos ($34,34 millones netos) al cierre de 2025, lo que representa un salto real del 1.827,1%. Según los registros oficiales, este incremento no respondió a la compra de nuevos activos, sino casi exclusivamente a la revaluación fiscal del 605,33% de su departamento heredado de 150 m² en Vicente López, cuyo valor declarado subió de $3,99 millones a $28,16 millones en un año.\n\nEn el plano financiero privado, sectores opositores la denunciaron penalmente tras el desplome de la criptomoneda $LIBRA —que generó pérdidas a unos 40.000 inversores— a raíz de chats filtrados del empresario Hayden Davis que aludían a sobornos en el entorno presidencial. El 23 de octubre de 2026, el juez federal Marcelo Martínez de Giorgi dictó su sobreseimiento y el de Javier Milei (con acuerdo del fiscal Eduardo Taiano) al concluir que no se probó engaño penalmente relevante ni cobros por reuniones, aunque en diciembre de 2026 la querella de Gregorio Dalbón pidió reabrir el expediente.",
+            "evidence": [
+              "Presupuesto de la Secretaría General de la Presidencia incrementado en un 219% en sus primeros ocho meses de gestión.",
+              "Patrimonio declarado ante la OA creció 1.827,1% en términos reales (ajustado por INDEC) entre diciembre de 2023 y fines de 2025.",
+              "Valuación fiscal de su inmueble en Vicente López subió 605,33% en 2025, pasando de $3.992.825,14 a $28.162.492,74.",
+              "Sobreseimiento judicial en primera instancia en la causa $LIBRA dictado el 23 de octubre de 2026 por el juez Marcelo Martínez de Giorgi."
+            ]
+          },
+          {
+            "id": "trabajo",
+            "label": "Trabajo",
+            "clarity": "Ambigua",
+            "specificity": "Media",
+            "stance": "En materia laboral y de empleo público, Karina Milei exhibe una marcada contradicción entre el discurso oficial de recorte estatal y su propia gestión: mientras el Gobierno aplicaba la motosierra sobre la planta pública, su Secretaría incorporó 269 trabajadores en los primeros ocho meses. Asimismo, la tregua interna con Santiago Caputo para aprobar una reforma laboral en sesiones extraordinarias de 2026 no prosperó, sancionándose únicamente el Presupuesto.",
+            "deepAnalysis": "Las fuentes disponibles no registran propuestas programáticas directas de Karina Milei sobre legislación laboral privada, paritarias o empleo registrado del SIPA, por lo que su huella en este eje se concentra en la administración del empleo público bajo su órbita y en la conducción de acuerdos parlamentarios. Medios nacionales documentaron que, pese a la bandera oficial de achicar el Estado y combatir los privilegios, la Secretaría General incorporó 269 empleados en menos de un año y designó a familiares y allegados de dirigentes libertarios, como dos primos de su colaboradora María Belén Agudiez y la esposa de un exfuncionario macrista.\n\nEsta práctica fue duramente criticada por medios opositores como Página/12, que la calificaron de nepotismo tras la modificación del decreto 93/2018, y también generó fuertes fricciones dentro del propio espacio libertario. El operador bonaerense de Karina, Sebastián Pareja —quien cobró sueldo como asesor en el Senado de manera ininterrumpida entre 2005 y 2023—, fue acusado por el sector de Santiago Caputo de utilizar delegaciones del PAMI y la ANSES para exigir retornos salariales, lo que derivó en la apertura de una investigación interna por parte del titular nacional del PAMI, Esteban Leguízamo.\n\nEn el plano legislativo, tras las elecciones de octubre de 2025, el oficialismo proyectó impulsar en sesiones extraordinarias de 2026 una reforma laboral junto con la reforma impositiva y la ley de Presupuesto. No obstante, según crónicas parlamentarias, las tensiones internas entre el karinismo y el entorno de Caputo debilitaron la negociación con los gobernadores y solo se logró sancionar el Presupuesto.",
+            "evidence": [
+              "Contratación de 269 trabajadores en la Secretaría General de la Presidencia durante los primeros ocho meses de gestión.",
+              "Designación de allegados y familiares de militantes en su cartera tras la reforma del decreto 93/2018 mediante el decreto 12/2023.",
+              "Investigación interna anunciada por el titular nacional del PAMI en abril de 2025 por presunto uso indebido de recursos y pedidos de retornos salariales en delegaciones ligadas a Sebastián Pareja.",
+              "Fracaso en la sanción de la reforma laboral proyectada para sesiones extraordinarias de 2026, aprobándose únicamente el Presupuesto."
+            ]
+          },
+          {
+            "id": "salud",
+            "label": "Salud",
+            "clarity": "Ambigua",
+            "specificity": "Alta",
+            "stance": "Karina Milei no presenta definiciones públicas sobre política sanitaria ni gestión hospitalaria en las fuentes, pero su nombre quedó en el centro del mayor escándalo del área: las presuntas coimas en la Agencia Nacional de Discapacidad (ANDIS), organismo dependiente del Ministerio de Salud. Una auditoría interna del propio Gobierno confirmó irregularidades y sobreprecios en al menos 21 licitaciones de medicamentos que superan los $30.000 millones.",
+            "deepAnalysis": "La vinculación de Karina Milei con el eje de salud y discapacidad surge exclusivamente a partir de la causa judicial por presunta corrupción en la ANDIS, iniciada en agosto de 2025 tras la filtración de audios del entonces director del organismo y abogado personal del Presidente, Diego Spagnuolo. En dichas grabaciones —peritadas por la firma BlackVOX para Chequeado y analizadas por Gendarmería sin hallar anomalías de voz sintética—, Spagnuolo describía un sistema de retornos de entre el 8% y el 20% en la compra de medicamentos a través de la Droguería Suizo Argentina, afirmando que un 3% tenía como destinataria a la Secretaria General de la Presidencia.\n\nDesde la oposición y organizaciones políticas se denunció que el esquema defraudaba recursos destinados a personas con discapacidad en paralelo al veto presidencial a la Ley de Emergencia en Discapacidad, rechazado por Diputados en agosto de 2025. El Poder Ejecutivo respondió removiendo a Spagnuolo mediante el decreto 599/25 y atribuyendo la difusión de los audios a una operación política y de inteligencia.\n\nEn el expediente federal que instruyen el juez Sebastián Casanello y el fiscal Franco Picardi, los datos objetivos incluyen el secuestro de US$266.000 y $7 millones en sobres al directivo Emmanuel Kovalivker durante 14 allanamientos, y una auditoría oficial que validó el direccionamiento de al menos 21 licitaciones por más de $30.000 millones. Aunque la Justicia procesó a Spagnuolo, a Daniel Garbellini y a otros acusados hasta alcanzar 38 procesados por asociación ilícita y fraude al Estado, no avanzó hasta el momento en imputaciones formales contra Karina Milei.",
+            "evidence": [
+              "Auditoría interna ordenada por el Gobierno confirmó irregularidades y sobreprecios en al menos 21 licitaciones de la ANDIS por más de $30.000 millones.",
+              "Secuestro de US$266.000 y $7 millones distribuidos en sobres al dueño de Droguería Suizo Argentina, Emmanuel Kovalivker, en los allanamientos de agosto de 2025.",
+              "Peritajes de BlackVOX para Chequeado y de Gendarmería Nacional respaldaron la autenticidad de la voz de Diego Spagnuolo frente a la hipótesis oficial de audios falsos con IA.",
+              "El Juzgado Federal N.º 11 dictó el procesamiento de 38 personas incluyendo a Spagnuolo, sin imputación formal contra Karina Milei hasta la fecha."
+            ]
+          },
+          {
+            "id": "educacion",
+            "label": "Educación",
+            "clarity": "Ambigua",
+            "specificity": "Baja",
+            "stance": "Las fuentes no registran posicionamientos de Karina Milei sobre financiamiento universitario, salarios docentes o indicadores educativos, limitándose su intervención documentada al lanzamiento en 2025 de la agrupación estudiantil secundaria Bases. La iniciativa fue presentada con el objetivo explícito de combatir el supuesto adoctrinamiento en las escuelas medias.",
+            "deepAnalysis": "El archivo disponible sobre Karina Milei carece de definiciones técnicas, metas presupuestarias o proyectos legislativos propios en materia educativa, reflejando que su rol dentro del Gobierno se concentró en la conducción política, protocolar y partidaria más que en el diseño de políticas sectoriales. Su única incursión pública directa en el ámbito escolar registrada en las fuentes ocurrió en 2025 con la creación de Bases, una rama juvenil orientada a estudiantes de nivel secundario y bautizada en homenaje al texto constitucional de Juan Bautista Alberdi.\n\nSegún la reseña biográfica documentada, la agrupación fue lanzada bajo la consigna de dar la batalla cultural entre adolescentes y frenar lo que el oficialismo denomina adoctrinamiento en las aulas. En paralelo, en el plano de la gestión cultural vinculada a áreas educativas y formativas, su Secretaría General avanzó en la absorción de la Secretaría de Cultura que dependía del Ministerio de Capital Humano encabezado por Sandra Pettovello.\n\nNo existen en el cuaderno datos sobre ejecución presupuestaria educativa, estadísticas de deserción escolar o respuestas de Karina Milei frente a reclamos gremiales u opositores en el sector, lo que impide evaluar una postura programática integral más allá de la organización militante juvenil.",
+            "evidence": [
+              "Lanzamiento en 2025 de la agrupación estudiantil Bases para escuelas medias, orientada a 'combatir el adoctrinamiento'.",
+              "Absorción de la Secretaría de Cultura desde el Ministerio de Capital Humano hacia la Secretaría General de la Presidencia.",
+              "Ausencia en las fuentes de propuestas presupuestarias, estadísticas educativas o declaraciones de Karina Milei sobre universidades o paritarias docentes."
+            ]
+          },
+          {
+            "id": "seguridad",
+            "label": "Seguridad",
+            "clarity": "Ambigua",
+            "specificity": "Baja",
+            "stance": "Karina Milei no registra declaraciones ni planes propios sobre seguridad ciudadana, fuerzas federales o política criminal en las fuentes consultadas. Su incidencia en el área fue estrictamente de distribución de poder interno: desplazó a Victoria Villarruel de la conducción prometida sobre Seguridad y Defensa en 2023 y promovió en 2026 a Sebastián Pareja al frente de la Comisión Bicameral de Inteligencia para auditar a la SIDE.",
+            "deepAnalysis": "El cuaderno no contiene indicadores de criminalidad, presupuestos de fuerzas de seguridad ni lineamientos de doctrina policial formulados por Karina Milei, dado que esas carteras quedaron bajo la conducción ministerial de Patricia Bullrich y Luis Petri tras el Pacto de Acassuso con Mauricio Macri a fines de 2023. Según crónicas políticas de La Capital, ese acuerdo selló el primer gran quiebre con la vicepresidenta Victoria Villarruel, a quien durante la campaña se le había prometido el control exclusivo de Seguridad y Defensa y que fue desplazada por la mesa chica que integran Karina Milei y Santiago Caputo.\n\nLa única intervención directa del karinismo sobre el aparato de seguridad e inteligencia nacional documentada en 2026 se produjo en el Congreso. En mayo de ese año, el diputado nacional Sebastián Pareja —principal operador territorial de Karina Milei— fue designado presidente de la Comisión Bicameral Permanente de Fiscalización de los Organismos y Actividades de Inteligencia.\n\nDesde ese órgano de control parlamentario, el sector de Karina Milei pasó a supervisar el Plan de Inteligencia Nacional y los gastos reservados de la SIDE, conducida por Cristian Auguadra bajo la órbita de su rival interno Santiago Caputo, llegando a cuestionarse en la comisión el uso de agentes secretos como custodios personales del asesor presidencial.",
+            "evidence": [
+              "Desplazamiento de Victoria Villarruel del control prometido sobre los ministerios de Seguridad y Defensa tras el acuerdo electoral con el PRO en 2023.",
+              "Designación de Sebastián Pareja, hombre de confianza de Karina Milei, como presidente de la Comisión Bicameral de Inteligencia en mayo de 2026.",
+              "Convocatoria en agosto de 2026 al titular de la SIDE, Cristian Auguadra, ante la Bicameral para rendir cuentas sobre gastos reservados y custodia a Santiago Caputo.",
+              "Ausencia en las fuentes de propuestas de política criminal, cifras de delito o gestión operativa de fuerzas de seguridad atribuidas a Karina Milei."
+            ]
+          },
+          {
+            "id": "institucionalidad",
+            "label": "Institucionalidad",
+            "clarity": "Definida",
+            "specificity": "Alta",
+            "stance": "Karina Milei ejerce una conducción altamente centralizada sobre el Poder Ejecutivo y la estructura partidaria de La Libertad Avanza, habiendo logrado el reconocimiento nacional del partido en los 24 distritos en noviembre de 2024. Sin embargo, su trayectoria institucional acumula fuertes cuestionamientos por la reforma del decreto antinepotismo para asumir su cargo, denuncias por irregularidades en afiliaciones partidarias, medidas cautelares contra la difusión de audios en el caso ANDIS y el impacto de las causas judiciales que rodean al entorno presidencial.",
+            "deepAnalysis": "La estrategia institucional de Karina Milei se caracteriza por la concentración vertical de decisiones en la Secretaría General de la Presidencia —elevada a rango ministerial— y en la presidencia del partido La Libertad Avanza. Su principal logro organizativo fue obtener la personería jurídica nacional ante el juzgado de María Servini en noviembre de 2024 y consolidar el sello en las 24 provincias, evitando repetir la dependencia de partidos prestados de 2023. No obstante, esa construcción enfrenta impugnaciones internas: el concejal Maximiliano Corio, de Las Fuerzas del Cielo, denunció ante el juez electoral Alejo Ramos Padilla que más del 50% de los legisladores bonaerenses de LLA no figuraban válidamente afiliados y que no se convocaron elecciones internas en plazo.\n\nEn materia de transparencia y ética pública, la oposición cuestionó desde el primer día el decreto 12/2023, mediante el cual Javier Milei limitó el decreto 93/2018 de Mauricio Macri que prohibía designar familiares directos en el gabinete, contradiciendo el anuncio de transición de que ella sería solo una asesora sin cargo. A su vez, el escándalo de la ANDIS derivó en septiembre de 2025 en una medida cautelar del juez civil Patricio Maraniello que prohibió difundir audios que mencionaban a Karina Milei por supuesta violación a la privacidad institucional, decisión repudiada por la oposición como un acto de censura.\n\nPor otro lado, organismos de verificación como Chequeado también desmintieron noticias falsas en su contra durante la campaña de 2025, como el video manipulado que aseguraba que las cámaras la habían enfocado cuando el Presidente aludió a tres corruptos ineficientes. En el plano judicial penal, el sobreseimiento en la causa $LIBRA y la ausencia de imputación directa en ANDIS contrastan con el costo político que atribuyen analistas al deterioro de la bandera anticorrupción.",
+            "evidence": [
+              "Decreto 12/2023 modificó la prohibición de designar familiares directos establecida por el decreto 93/2018 para nombrarla Secretaria General de la Presidencia.",
+              "Reconocimiento nacional de La Libertad Avanza como partido político por la jueza María Servini en noviembre de 2024 y armado en los 24 distritos.",
+              "Denuncia ante el juez Alejo Ramos Padilla por presuntas irregularidades en más del 50% de las fichas de afiliación de legisladores de LLA en Buenos Aires.",
+              "Medida cautelar del juez Patricio Maraniello en septiembre de 2025 ordenando el cese de difusión de audios sobre Karina Milei, criticada por la oposición como censura."
+            ]
+          }
+        ],
+        "fallacies": [
+          {
+            "title": "Promesa de asesora sin cargo vs. reforma del decreto antinepotismo",
+            "fallacyType": "Contradicción",
+            "claim": "Durante la transición presidencial de 2023 se anunció que Karina Milei colaboraría como asesora sin cargo formal, bajo un discurso de rechazo a los privilegios familiares en el Estado.",
+            "shortDebunk": "El 10 de diciembre de 2023, Javier Milei modificó el decreto 93/2018 que prohibía designar familiares directos en el gabinete para nombrar a su hermana Secretaria General de la Presidencia. Con ello pasó a ocupar un cargo con rango equivalente a ministerio desde el primer día de gestión.",
+            "deepAnalysis": "La contradicción entre el anuncio de campaña y la primera medida administrativa de gobierno quedó registrada en el Boletín Oficial de la madrugada del 10 de diciembre de 2023. El decreto 93/2018, firmado durante la presidencia de Mauricio Macri, impedía explícitamente la designación de cónyuges y familiares directos en cargos jerárquicos del Poder Ejecutivo Nacional. Para sortear esa restricción, el Presidente dictó el decreto 12/2023 invocando el principio constitucional de idoneidad, habilitando así a Karina Milei —quien no registraba antecedentes previos en la función pública— como Secretaria General de la Presidencia. Lejos de limitarse a una asistencia informal o protocolar, desde esa cartera absorbió áreas estratégicas como la Agencia Argentina de Inversiones y la Marca País (antes en Cancillería) y la Secretaría de Cultura (antes en Capital Humano).",
+            "dataPoints": [
+              "Decreto 93/2018 (norma antinepotismo de 2018) limitado el 10 de diciembre de 2023 mediante el decreto 12/2023.",
+              "Primera mujer en ocupar la Secretaría General de la Presidencia, con rango ministerial.",
+              "Absorción de al menos tres áreas de otros ministerios (Agencia de Inversiones, Marca País y Cultura) durante 2024."
+            ],
+            "source": "Boletín Oficial (citado por Clarín y Página/12); Wikipedia"
+          },
+          {
+            "title": "Plan motosierra estatal vs. expansión de su Secretaría General",
+            "fallacyType": "Contradicción",
+            "claim": "El oficialismo sostiene que aplica un ajuste estricto sobre el gasto político y la planta del Estado ('plan motosierra'), eliminando acomodos de familiares y militantes.",
+            "shortDebunk": "En sus primeros ocho meses de gestión, la Secretaría General de la Presidencia aumentó su presupuesto en un 219% e incorporó 269 trabajadores. Además, designó en la cartera a familiares de militantes cercanos y a allegados de exfuncionarios aliados.",
+            "deepAnalysis": "Mientras el Poder Ejecutivo reducía ministerios de 18 a 9 y recortaba la planta pública general, la evolución presupuestaria y de personal de la Secretaría General mostró la tendencia opuesta. Según relevamientos periodísticos sobre los primeros ocho meses de gobierno, la cartera conducida por Karina Milei incrementó sus partidas en un 219% y sumó 269 empleados. En paralelo, investigaciones de prensa documentaron nombramientos de familiares y allegados políticos bajo su órbita: el ingreso de dos primos de su colaboradora cercana María Belén Agudiez (Javier Sosa y Agustín Expósito) y la designación de Liliana Haydée Clement, esposa de un exdirector del Enacom durante la gestión de Mauricio Macri, como directora de Evaluación.",
+            "dataPoints": [
+              "Incremento del 219% en el presupuesto de la Secretaría General de la Presidencia en los primeros ocho meses de gestión.",
+              "Incorporación de 269 trabajadores en dicha cartera en paralelo al recorte general del empleo público.",
+              "Designación de dos primos de María Belén Agudiez y de Liliana Haydée Clement en dependencias de la Secretaría."
+            ],
+            "source": "Perfil; Página/12"
+          },
+          {
+            "title": "Versión de 'audios falsos con IA' en el escándalo de la ANDIS",
+            "fallacyType": "Afirmación falsa",
+            "claim": "El Presidente, la Vocería Presidencial y defensas ligadas al oficialismo afirmaron que los audios atribuidos a Diego Spagnuolo —que mencionan retornos del 3% para Karina Milei— tenían contenido falso o habían sido manipulados con inteligencia artificial.",
+            "shortDebunk": "Un peritaje técnico encargado por Chequeado a la consultora BlackVOX concluyó que existe fuerte evidencia de correspondencia con la voz real de Spagnuolo. Además, una auditoría interna del propio Gobierno confirmó irregularidades y sobreprecios en al menos 21 licitaciones de medicamentos.",
+            "deepAnalysis": "Tras la difusión de las grabaciones en agosto de 2025, la estrategia discursiva oficial osciló entre atribuir los audios a una operación de inteligencia extranjera y calificar su contenido de falso o adulterado con inteligencia artificial. Sin embargo, los peritajes técnicos y el avance del expediente en el Juzgado Federal N.º 11 (juez Sebastián Casanello y fiscal Franco Picardi) refutaron la hipótesis de una invención total: la firma BlackVOX, mediante el software Forensia, cotejó las grabaciones con registros públicos de Spagnuolo en YouTube y determinó que corresponden a la misma persona. En paralelo, la propia auditoría ordenada por el Ejecutivo tras desplazar a Spagnuolo mediante el decreto 599/25 acreditó el direccionamiento de al menos 21 licitaciones por más de $30.000 millones, mientras en los allanamientos se secuestraron US$266.000 y $7 millones en sobres al directivo de Droguería Suizo Argentina, Emmanuel Kovalivker.",
+            "dataPoints": [
+              "Peritaje de BlackVOX (software Forensia) para Chequeado halló 'fuerte evidencia' de que la voz pertenece a Diego Spagnuolo.",
+              "Auditoría interna del propio Gobierno confirmó irregularidades y sobreprecios en al menos 21 licitaciones de ANDIS por más de $30.000 millones.",
+              "Secuestro de US$266.000 y $7 millones distribuidos en sobres a Emmanuel Kovalivker en los 14 allanamientos de agosto de 2025.",
+              "Registro oficial de 38 ingresos de Spagnuolo a la Quinta de Olivos entre enero de 2024 y marzo de 2025."
+            ],
+            "source": "Chequeado; Juzgado Federal N.º 11; A24; Página/12; Wikipedia"
+          },
+          {
+            "title": "El contrato de $LIBRA 'era público en la red' vs. admisión posterior",
+            "fallacyType": "Contradicción",
+            "claim": "Tras el desplome de la criptomoneda $LIBRA en febrero de 2025, el oficialismo sostuvo que la difusión presidencial había sido espontánea con un código de contrato público encontrado en internet, sin compromisos previos ni gestiones desde Casa Rosada.",
+            "shortDebunk": "El 23 de diciembre de 2026, Javier Milei admitió en una entrevista haberse comprometido a realizar el posteo tras hablar con Hayden Davis y Mauricio Novelli. Asimismo, registros oficiales y planteos de la PIA documentaron autorizaciones de Karina Milei para el ingreso de los promotores a Casa Rosada.",
+            "deepAnalysis": "Durante casi dos años, la defensa pública frente al colapso de $LIBRA —que provocó pérdidas a unos 40.000 inversores— se apoyó en que el Presidente solo había difundido información pública de acceso abierto y en que no existían acuerdos previos con sus creadores. Si bien el juez federal Marcelo Martínez de Giorgi dictó el sobreseimiento de Javier Milei, Karina Milei y otros nueve imputados el 23 de octubre de 2026 (ratificado por la Cámara Federal el 18 de diciembre de 2026 al declarar inadmisibles los recursos de queja de la PIA y querellantes), cinco días después el propio Presidente contradijo el relato inicial en una entrevista con Pedro Rosemblat al reconocer: 'Yo me comprometía a hacer un posteo y lo hice... cuando yo hablé con esta gente, digamos con Davis, con Novelli'. Esa admisión motivó un nuevo pedido de reapertura judicial por 'hechos nuevos' presentado por el abogado Gregorio Dalbón.",
+            "dataPoints": [
+              "Pérdidas estimadas para unos 40.000 inversores tras la publicación presidencial del 14 de febrero de 2025; 24 damnificados reclaman US$4,5 millones en mediación civil.",
+              "Sobreseimiento en primera instancia dictado el 23 de octubre de 2026 y ratificado por la Cámara Federal el 18 de diciembre de 2026.",
+              "Admisión pública del Presidente el 23 de diciembre de 2026 de haberse comprometido a publicar el tuit tras hablar con Hayden Davis y Mauricio Novelli."
+            ],
+            "source": "elDiarioAR; Palabras del Derecho; Diario Popular; El Patagónico; Perfil"
+          },
+          {
+            "title": "Salto patrimonial real del 1.827,1%: ¿nuevos activos o revaluación fiscal?",
+            "fallacyType": "Contexto omitido",
+            "claim": "El contraste entre la lectura opositora de un enriquecimiento extraordinario del 1.827,1% en términos reales y la minimización oficial omite el mecanismo contable que explica la suba declarada ante la Oficina Anticorrupción.",
+            "shortDebunk": "El patrimonio neto declarado de Karina Milei creció efectivamente un 1.827,1% real entre diciembre de 2023 y fines de 2025 (y un 209,73% nominal solo en 2025). Sin embargo, el incremento no respondió a la compra de nuevos bienes, sino casi exclusivamente a la revaluación fiscal del 605,33% de su departamento heredado en Vicente López.",
+            "deepAnalysis": "Las declaraciones juradas ante la Oficina Anticorrupción (OA) muestran que Karina Milei pasó de un patrimonio neto de $622.246,60 al asumir en diciembre de 2023 ($3.548.270,42 brutos al inicio de 2024) a $11,40 millones en 2024 y a $35,31 millones brutos ($34,34 millones netos) al cierre de 2025. Ajustado por la inflación acumulada del INDEC, ese salto equivale al 1.827,1% real, convirtiéndola en la funcionaria del Gabinete con mayor suba porcentual. No obstante, el detalle de bienes revela que su único inmueble —un departamento de 150 m² con cochera en Vicente López declarado desde 2011— saltó de $3.992.825,14 a $28.162.492,74 en un año (+605,33%), sin registrar vehículos, acciones ni inversiones en el exterior. Como advierte Chequeado, las valuaciones fiscales ante la OA suelen diferir de los valores de mercado y generar saltos abruptos cuando se actualizan las tasaciones.",
+            "dataPoints": [
+              "Crecimiento patrimonial neto real del 1.827,1% (ajustado por inflación del INDEC) entre diciembre de 2023 y fines de 2025.",
+              "Suba nominal del 209,73% en 2025 (de $11,40 millones a $35,31 millones brutos) y del 895,21% nominal desde el inicio de 2024.",
+              "Revaluación del 605,33% en 2025 de su departamento de 150 m² en Vicente López, de $3,99 millones a $28,16 millones."
+            ],
+            "source": "Oficina Anticorrupción (citada por Agencia Hoy, Clarín, LM Neuquén y Chequeado); INDEC"
+          },
+          {
+            "title": "Armado 'anti-casta' bonaerense vs. denuncias de cajas negras y retornos",
+            "fallacyType": "Contradicción",
+            "claim": "Karina Milei y su operador Sebastián Pareja presentaron el armado de La Libertad Avanza en la provincia de Buenos Aires como una renovación moral destinada a erradicar las prácticas de la vieja política.",
+            "shortDebunk": "La construcción territorial encabezada por Pareja acumuló denuncias internas por presuntos pedidos de retornos salariales y desvío de fondos en delegaciones bonaerenses del PAMI y la ANSES. Las acusaciones derivaron en una investigación oficial abierta por el propio titular nacional del PAMI.",
+            "deepAnalysis": "Aunque el discurso oficial del karinismo bonaerense enfatizó la lucha contra la casta y el populismo, la estructura armada por Sebastián Pareja —quien había sido asesor en el Senado entre 2005 y 2023— fue denunciada desde dentro del propio espacio libertario por el sector de Santiago Caputo. La extitular local del PAMI Viviana Aguirre denunció públicamente que Pareja y su mano derecha, Juan Osaba, le exigían $1 millón de cada sueldo como 'retorno' político, mientras en Junín otra dirigente acusó al parejismo de desplazarla por responder al caputismo. El 30 de abril, el director nacional del PAMI, Esteban Leguízamo, anunció formalmente una investigación por presunto 'uso indebido de recursos públicos' derivados a 'cajas negras de la política' en las delegaciones bonaerenses.",
+            "dataPoints": [
+              "Investigación interna anunciada el 30 de abril por el director nacional del PAMI, Esteban Leguízamo, sobre delegaciones bonaerenses.",
+              "Denuncia pública de la exfuncionaria Viviana Aguirre por presunto pedido de retornos de $1 millón por sueldo atribuido al entorno de Pareja y Juan Osaba.",
+              "Expulsión de Alberto Pascual de su puesto en el PAMI de Junín tras denuncias internas de persecución política."
+            ],
+            "source": "Noticias (Perfil); Letra P"
+          },
+          {
+            "title": "Normalización partidaria ejemplar vs. falta de internas y afiliaciones impugnadas",
+            "fallacyType": "Dato incompleto",
+            "claim": "La conducción nacional de La Libertad Avanza reivindica haber consolidado un partido orgánico y transparente en los 24 distritos del país en tiempo récord.",
+            "shortDebunk": "Si bien el partido obtuvo el reconocimiento nacional ante la jueza María Servini en noviembre de 2024 y la personería en los 24 distritos en julio de 2025, su principal distrito enfrenta impugnaciones judiciales. Una denuncia admitida por el juez Alejo Ramos Padilla advierte que más del 50% de los legisladores bonaerenses de LLA no están válidamente afiliados y que no se convocaron elecciones internas en plazo.",
+            "deepAnalysis": "El despliegue organizativo liderado por Karina Milei permitió que La Libertad Avanza dejara de depender de sellos prestados de 2023 y alcanzara 83.909 afiliados en julio de 2025 frente a los 1.175 de diciembre de 2022. Sin embargo, ese relato de formalización institucional omite las objeciones planteadas ante el Juzgado Federal con competencia electoral de La Plata. El concejal campanenese Maximiliano Corio, de la agrupación oficialista Las Fuerzas del Cielo, denunció ante el juez Alejo Ramos Padilla que más del 50% de los legisladores provinciales del bloque (incluidos diputados y senadores como Francisco Adorni, Nahuel Sotelo, Florencia Arietto y Diego Valenzuela) presentaron fichas sin estar efectivamente afiliados, y que el partido incumplió la obligación legal de realizar elecciones internas dentro del plazo fijado por la Justicia Electoral.",
+            "dataPoints": [
+              "Reconocimiento nacional otorgado por la jueza María Servini el 21 de noviembre de 2024 y personería en los 24 distritos en julio de 2025.",
+              "Denuncia judicial ante el juez Alejo Ramos Padilla señalando que más del 50% de los legisladores bonaerenses de LLA no figuran afiliados.",
+              "Incumplimiento denunciado de la convocatoria a elecciones internas dentro del plazo establecido para sostener la personería."
+            ],
+            "source": "Revista Quórum; Wikipedia; Página/12"
+          },
+          {
+            "title": "Crisis con Francia atribuida solo a Villarruel y relato sobre su salida de la 'mesa chica'",
+            "fallacyType": "Contexto omitido",
+            "claim": "El entorno presidencial atribuyó la crisis diplomática con Francia de julio de 2024 a una salida de libreto individual de Victoria Villarruel y explicó la ruptura política asegurando que la vicepresidenta se acercó a 'la casta'.",
+            "shortDebunk": "Las crónicas periodísticas muestran que Javier Milei había compartido en redes posturas similares a las de Villarruel antes de que Karina Milei acudiera a la embajada francesa a desautorizarla. Además, el desplazamiento de la vicepresidenta comenzó en 2023 cuando fue excluida del control prometido sobre Seguridad y Defensa.",
+            "deepAnalysis": "El relato oficial que presenta a Karina Milei como mera reparadora institucional de un exabrupto aislado de Victoria Villarruel omite dos elementos documentados en las fuentes. Primero, que antes de la visita de más de una hora de la Secretaria General a la embajada de Francia el 18 de julio de 2024 —realizada sin aviso ni participación de la entonces canciller Diana Mondino—, el propio Presidente había avalado mensajes en la misma línea que la vicepresidenta hasta que el conflicto amenazó su viaje a París. Segundo, que la fractura interna no se originó por diferencias ideológicas posteriores, sino por la decisión de la mesa chica integrada por Karina Milei y Santiago Caputo de entregar Seguridad y Defensa a Patricia Bullrich y Luis Petri tras el Pacto de Acassuso, incumpliendo el acuerdo electoral de 2023 con Villarruel.",
+            "dataPoints": [
+              "Reunión de más de una hora de Karina Milei con el embajador Romain Nadal el 18 de julio de 2024 para hacer 'reducción de daños' sin presencia de Cancillería.",
+              "Desplazamiento de Victoria Villarruel del control prometido sobre los ministerios de Seguridad y Defensa a fines de 2023.",
+              "Exclusión de Villarruel de despacho en Casa Rosada y de la estructura partidaria de La Libertad Avanza."
+            ],
+            "source": "Tiempo Argentino; La Capital; Clarín (Vía País)"
+          },
+          {
+            "title": "Video viral de la Fundación Libertad: 'la cámara enfocó a Karina al hablar de 3 corruptos'",
+            "fallacyType": "Afirmación falsa",
+            "claim": "Publicaciones virales en redes sociales y comentarios radiales aseguraron que la transmisión oficial de la cena de la Fundación Libertad enfocó a Karina Milei y Manuel Adorni en el instante en que Javier Milei preguntó por qué debía beneficiar a '3 corruptos ineficientes'.",
+            "shortDebunk": "Es falso: el análisis de las transmisiones completas de la Oficina del Presidente, la Fundación Libertad y LN+ demostró que ese plano no ocurre en ese tramo del discurso. La toma de Karina Milei y Adorni aparece recién en el minuto 50:34, durante otra frase sin relación con esa acusación.",
+            "deepAnalysis": "El recorte viralizado en abril de 2026 utilizó una técnica clásica de descontextualización audiovisual: yuxtaponer el audio de una frase polémica del Presidente ('¿Por qué yo debería beneficiar a 3 corruptos ineficientes en contra de 48 millones de argentinos?') con un plano real de Karina Milei y Manuel Adorni perteneciente a otro momento del evento. La verificación cuadro por cuadro realizada por Chequeado sobre los tres registros oficiales íntegros de la cena confirmó que en el momento exacto de esa pregunta las cámaras no mostraron a la Secretaria General ni al jefe de Gabinete. El plano utilizado en el montaje viral corresponde en realidad al minuto 50:34 de la transmisión de la Fundación Libertad, inmediatamente después de que Milei dijera: 'Voy a demostrar que las ideas de la libertad funcionan'.",
+            "dataPoints": [
+              "Verificación realizada por Chequeado el 28 de abril de 2026 sobre los videos íntegros de Oficina del Presidente, Fundación Libertad y LN+.",
+              "El plano viral de Karina Milei y Manuel Adorni figura en el minuto 50:34, tras la frase 'Voy a demostrar que las ideas de la libertad funcionan'.",
+              "Inexistencia de ese encuadre en el tramo en que el Presidente alude a '3 corruptos ineficientes'."
+            ],
+            "source": "Chequeado"
+          },
+          {
+            "title": "Desinformación viral sobre un supuesto reloj Rolex de US$ 35 mil",
+            "fallacyType": "Afirmación falsa",
+            "claim": "Posteos virales durante la campaña legislativa de 2025 aseguraron que Karina Milei lucía en actos oficiales un reloj Rolex Datejust 36 valuado en US$ 35.000, contrastándolo con su discurso de austeridad.",
+            "shortDebunk": "La verificación fotográfica de Chequeado y la alianza Reverso (coordinada junto a AFP) comprobó que el reloj no es un Rolex. Se trata de un reloj marca Grovana cuyo valor es inferior a US$ 1.000.",
+            "deepAnalysis": "En el marco de la campaña electoral de 2025 circularon imágenes ampliadas de actos públicos atribuyendo a la Secretaria General de la Presidencia el uso de un reloj de lujo de US$ 35.000, lo que buscaba exhibir una presunta inconsistencia frente a su declaración jurada inicial de $622.246,60 netos ($3,5 millones brutos). Sin embargo, el cotejo visual de la esfera, el bisel y la malla con fotografías de alta resolución de distintos actos públicos permitió a Chequeado y AFP establecer que la pieza correspondía a la marca Grovana, un reloj de gama media-baja valuado por debajo de los US$ 1.000 y adquirido antes de la candidatura presidencial de su hermano.",
+            "dataPoints": [
+              "Verificación de Chequeado y alianza Reverso/AFP publicada el 21 de agosto de 2025.",
+              "Identificación del reloj como marca Grovana con un precio inferior a US$ 1.000, y no un Rolex Datejust 36 de US$ 35.000.",
+              "Compra anterior a la candidatura presidencial de Javier Milei."
+            ],
+            "source": "Chequeado (alianza Reverso / AFP)"
+          }
+        ],
+        "archiveComparisons": [
+          {
+            "topic": "Cargo formal y norma antinepotismo",
+            "pastDate": "2023",
+            "pastQuote": "Durante la transición presidencial se anunció que Karina Milei cumpliría funciones como asesora sin cargo formal, mientras regía el decreto 93/2018 que prohibía designar familiares directos en el gabinete.",
+            "presentDate": "Diciembre 2023 - 2026",
+            "presentQuote": "El 10 de diciembre de 2023 se modificó la restricción antinepotismo para nombrarla Secretaria General de la Presidencia con rango equivalente a ministerio, cargo desde el cual absorbió áreas como Marca País, Agencia de Inversiones y Cultura.",
+            "verdict": "Contradicción",
+            "source": "Clarín; Página/12; Wikipedia"
+          },
+          {
+            "topic": "Discurso anti-privilegios y recorte del gasto estatal",
+            "pastDate": "Diciembre 2023",
+            "pastQuote": "El oficialismo asumió bajo la promesa de aplicar un ajuste estricto sobre el empleo público ('plan motosierra'), reducir ministerios y terminar con las designaciones de familiares y allegados en el Estado.",
+            "presentDate": "2024 - 2026",
+            "presentQuote": "En los primeros ocho meses de gestión, el presupuesto de la Secretaría General creció un 219%, se incorporaron 269 trabajadores a su planta y se designó a familiares de militantes cercanos y exfuncionarios aliados.",
+            "verdict": "Contradicción",
+            "source": "Perfil; Página/12"
+          },
+          {
+            "topic": "Relación con Victoria Villarruel y áreas de Seguridad y Defensa",
+            "pastDate": "2023",
+            "pastQuote": "Al oficializarse la fórmula presidencial de La Libertad Avanza, se presentó públicamente a Victoria Villarruel como la encargada exclusiva de definir las políticas y conducciones de Seguridad y Defensa.",
+            "presentDate": "2024 - 2026",
+            "presentQuote": "Tras el Pacto de Acassuso con el PRO, la mesa chica integrada por Karina Milei desplazó a Villarruel de esas carteras; en julio de 2024 Karina debió acudir a la embajada de Francia para desautorizar los dichos de la vicepresidenta, profundizando la ruptura.",
+            "verdict": "Contradicción",
+            "source": "La Capital; Tiempo Argentino; Clarín (Vía País)"
+          },
+          {
+            "topic": "Autonomía partidaria de La Libertad Avanza",
+            "pastDate": "2023",
+            "pastQuote": "En las elecciones presidenciales de 2023, el espacio carecía de partido nacional propio y dependió de sellos prestados como el Partido Demócrata, MID, Fe y Fuerza Republicana para presentar candidaturas.",
+            "presentDate": "2024 - 2025",
+            "presentQuote": "Bajo la presidencia partidaria de Karina Milei desde septiembre de 2024, La Libertad Avanza obtuvo reconocimiento como partido nacional ante la jueza María Servini en noviembre de 2024 y alcanzó la personería definitiva en los 24 distritos en julio de 2025.",
+            "verdict": "Consistente",
+            "source": "Página/12; Revista Quórum; Radio Nacional; Wikipedia"
+          },
+          {
+            "topic": "Versión oficial y situación judicial por la criptomoneda $LIBRA",
+            "pastDate": "Febrero 2025 - Octubre 2026",
+            "pastQuote": "Tras el lanzamiento de $LIBRA en febrero de 2025 se sostuvo que su difusión fue un acto espontáneo con un contrato de acceso público; en octubre de 2026 el juez Martínez de Giorgi sobreseyó a Javier y Karina Milei al descartar delito.",
+            "presentDate": "Diciembre 2026",
+            "presentQuote": "La Cámara Federal ratificó los sobreseimientos el 18 de diciembre de 2026, pero el 23 de diciembre el Presidente admitió en una entrevista haberse comprometido a realizar el posteo tras hablar con Davis y Novelli, motivando un pedido de reapertura.",
+            "verdict": "Matizó",
+            "source": "Palabras del Derecho; Diario Popular; El Patagónico; elDiarioAR"
+          }
+        ],
+        "promises": [
+          {
+            "title": "Construir a La Libertad Avanza como partido nacional propio en todo el país",
+            "status": "Cumplida",
+            "detail": "Consiguió el reconocimiento jurídico nacional ante el Juzgado Federal N.º 1 en noviembre de 2024 y completó la personería definitiva en los 24 distritos en julio de 2025, pasando de 1.175 afiliados en diciembre de 2022 a 83.909 en julio de 2025.",
+            "source": "Revista Quórum; Wikipedia; Radio Nacional"
+          },
+          {
+            "title": "Respetar la prohibición de designar familiares directos en el gabinete nacional",
+            "status": "Incumplida",
+            "detail": "Pese a haberse anunciado durante la transición que sería asesora sin cargo, Javier Milei limitó el alcance del decreto 93/2018 desde el inicio de su mandato para nombrarla Secretaria General de la Presidencia.",
+            "source": "Clarín; Página/12; Wikipedia"
+          },
+          {
+            "title": "Aplicar la austeridad fiscal y el recorte de personal estatal en su cartera",
+            "status": "Incumplida",
+            "detail": "Durante los primeros ocho meses de gestión, la Secretaría General de la Presidencia incrementó su presupuesto en un 219% e incorporó 269 empleados en paralelo al recorte general sobre la administración pública.",
+            "source": "Perfil; Página/12"
+          },
+          {
+            "title": "Convocar a elecciones internas partidarias en el plazo judicial de seis meses",
+            "status": "Incumplida",
+            "detail": "El fallo de la jueza María Servini de noviembre de 2024 ordenó convocar a elecciones internas válidas en seis meses; sin embargo, una denuncia ante el juez Alejo Ramos Padilla advirtió que LLA bonaerense no realizó dichos comicios ni validó más del 50% de las afiliaciones de sus legisladores.",
+            "source": "Revista Quórum; Wikipedia"
+          },
+          {
+            "title": "Sostener la transparencia pública y el combate frontal contra la corrupción",
+            "status": "Parcial",
+            "detail": "Presentó sus declaraciones juradas ante la OA (con un alza nominal del 209,73% en 2025 por revaluación fiscal de su vivienda) y el Gobierno echó a Diego Spagnuolo tras los audios de ANDIS con una auditoría que confirmó sobreprecios en 21 licitaciones por más de $30.000 millones; no obstante, audios y chats la mencionaron en presuntos retornos, siendo sobreseída en $LIBRA (octubre 2026) y sin imputación en ANDIS.",
+            "source": "Chequeado; Clarín; Palabras del Derecho; elDiarioAR; YouTube (A24)"
+          },
+          {
+            "title": "Desarrollar la agrupación estudiantil Bases en escuelas secundarias",
+            "status": "En curso",
+            "detail": "Lanzada en 2025 bajo la consigna de combatir el supuesto adoctrinamiento en escuelas medias, la rama juvenil del espacio mantuvo actividad territorial y culminó el año con el Congreso Nacional de la Juventud de LLA en Rosario en diciembre de 2026.",
+            "source": "Wikipedia; YouTube (Cadena 3)"
+          }
+        ],
+        "notebook": {
+          "id": "19b353f8-39be-4361-81ed-7985f77a3ab8",
+          "title": "VotoClaro · Karina Milei (Archivo Completo 2023–2026)",
+          "sourceCount": 49
+        },
+        "crossAccusations": [
+          {
+            "topic": "Presuntas coimas en la ANDIS y responsabilidad jerárquica ('doctrina Vialidad')",
+            "fromId": "cristina-fernandez-de-kirchner",
+            "fromName": "Cristina Fernández de Kirchner",
+            "accusation": "El 22 de agosto de 2025, tras difundirse los audios atribuidos al extitular de la ANDIS Diego Spagnuolo que aludían a retornos del 3% para Karina Milei en la compra de medicamentos, la expresidenta cuestionó a Javier Milei recordándole la 'doctrina Vialidad' por la que ella fue condenada ('una presidenta no podía no saber lo que pasaba'). En paralelo, su abogado Gregorio Dalbón denunció penalmente a ambos hermanos señalando a Karina Milei como 'la principal responsable' y 'principal recaudadora' en hechos de corrupción del Gobierno.",
+            "accusationSource": "Página/12; Chequeado",
+            "response": "Javier Milei calificó las acusaciones como 'burdas difamaciones' basadas en 'audios falsos', el vocero Manuel Adorni ratificó la confianza presidencial en Karina Milei sosteniendo que 'el contenido de los audios es falso' y el Ejecutivo desplazó a Spagnuolo mediante el Decreto 599/25 ordenando una auditoría interna.",
+            "responseSource": "Wikipedia; elDiarioAR; Chequeado",
+            "factCheck": "Se confirma mediante la auditoría interna oficial y el procesamiento dictado por el juez Sebastián Casanello el direccionamiento y sobreprecios en al menos 21 licitaciones de medicamentos por más de $30.000 millones, junto al secuestro de US$266.000 y $7 millones en allanamientos; además, peritajes de BlackVOX para Chequeado y de Gendarmería Nacional respaldaron la autenticidad de la voz de Spagnuolo sin hallar rasgos de voz sintética. No obstante, aunque ya hay 38 procesados en el expediente ANDIS, Karina Milei no registra imputación ni procesamiento formal hasta la fecha.",
+            "factSource": "Juzgado Federal N.º 11; Chequeado; El Cohete a la Luna; A24"
+          },
+          {
+            "topic": "Aislamiento institucional, desplazamiento de áreas y conflicto diplomático con Francia",
+            "fromId": "victoria-villarruel",
+            "fromName": "Victoria Villarruel",
+            "accusation": "Desde el inicio de la gestión, la vicepresidenta denunció haber sido desplazada del control prometido sobre Seguridad y Defensa y excluida de Casa Rosada por la mesa chica que integran Karina Milei y Santiago Caputo; definió a Karina como 'brava' ('pobre jamoncito', dijo respecto de Javier Milei en el medio), rechazó su desautorización tras su tuit sobre Francia en julio de 2024 y en 2026 criticó los gastos en vuelos privados y las 'persecuciones imaginarias' replicadas desde el entorno presidencial.",
+            "accusationSource": "Tiempo Argentino; Clarín (Vía País); La Capital; elDiarioAR",
+            "response": "Karina Milei acudió personalmente el 18 de julio de 2024 a la embajada de Francia ante Romain Nadal para pedir disculpas y aclarar que los dichos de Villarruel 'no representan la posición del Gobierno'; Javier Milei respaldó la gestión ('lo arregló Kari'), reprochó a su vice generar un 'quilombo institucional' y la acusó de estar 'más cerca del círculo rojo y de la casta'.",
+            "responseSource": "Tiempo Argentino; Clarín (Vía País); La Capital",
+            "factCheck": "Se confirma que tras el Pacto de Acassuso las carteras de Seguridad y Defensa quedaron bajo Patricia Bullrich y Luis Petri, que Villarruel carece de despacho en Balcarce 50 y no integra el partido La Libertad Avanza, y que Karina Milei mantuvo una reunión de más de una hora con el embajador francés sin participación ni aviso a la canciller Diana Mondino. También se verifica que el propio Presidente había expresado en redes posturas similares a las de Villarruel antes de la intervención diplomática de su hermana.",
+            "factSource": "Tiempo Argentino; La Capital; Clarín (Vía País)"
+          },
+          {
+            "topic": "Manejo personalista, exclusión del PRO en el Gabinete y reforma del decreto antinepotismo",
+            "fromId": "mauricio-macri",
+            "fromName": "Mauricio Macri",
+            "accusation": "Tras consolidar su conducción en el PRO, Mauricio Macri confrontó con Karina Milei y el Presidente por el manejo personalista de la Secretaria General y la negativa a otorgarle espacios de poder en el Gabinete nacional, instruyendo a sus legisladores a acercarse a libertarios críticos de Karina y evaluando una alianza táctica con Villarruel. Asimismo, el contraste con su mandato quedó expuesto cuando Milei limitó el decreto 93/2018 —firmado por Macri en 2018 para prohibir la designación de familiares directos— con el fin de nombrar a su hermana.",
+            "accusationSource": "Clarín (Vía País); Parlamentario; Clarín",
+            "response": "Javier Milei justificó la reforma del decreto 93/2018 mediante el decreto 12/2023 (y 13/2023) invocando el principio constitucional de 'idoneidad' para los nombramientos presidenciales; en el plano electoral, Karina Milei impuso acuerdos en los que dirigentes bonaerenses del PRO como Cristian Ritondo y Diego Santilli se integraron a boletas encabezadas por LLA bajo la consigna de 'no hay lugar para tibios'.",
+            "responseSource": "Clarín; Parlamentario",
+            "factCheck": "Se confirma en el Boletín Oficial que la norma antinepotismo de 2018 fue modificada el 10 de diciembre de 2023 para habilitar a Karina Milei pese a haberse anunciado en la transición que sería asesora sin cargo. En el plano político, el PRO bonaerense terminó subordinado a la estructura de LLA en 2025 sin obtener los cargos de Gabinete reclamados por Macri, aunque la coalición sufrió luego una derrota por más de 13 puntos en la provincia de Buenos Aires en septiembre de 2025.",
+            "factSource": "Boletín Oficial (Clarín); Parlamentario; Letra P"
+          },
+          {
+            "topic": "Ofensiva territorial en Buenos Aires, impacto del caso ANDIS y disputa electoral",
+            "fromId": "axel-kicillof",
+            "fromName": "Axel Kicillof",
+            "accusation": "El oficialismo bonaerense encabezado por Axel Kicillof enfrentó directamente el armado territorial de Karina Milei y Sebastián Pareja —quienes lanzaron la alianza LLA-PRO con el objetivo declarado de 'desterrar al populismo' en la provincia—, capitalizando el desgaste por el escándalo de las presuntas coimas en la ANDIS y el ajuste económico para cuestionar la credibilidad anticorrupción y la gestión estatal del karinismo.",
+            "accusationSource": "Letra P; Parlamentario; Cronos Noticias",
+            "response": "Karina Milei y Sebastián Pareja sostuvieron que 'la era K terminó' y plantearon los comicios bonaerenses de 2025 como una elección entre 'kirchnerismo o libertad', defendiendo el armado de listas en los 135 municipios y proyectando a Pareja para disputar la gobernación en 2027.",
+            "responseSource": "Parlamentario; Letra P",
+            "factCheck": "Los resultados electorales confirman que la estrategia bonaerense conducida por Karina Milei y Pareja sufrió una derrota por más de 13 puntos frente al peronismo liderado por Kicillof el 7 de septiembre de 2025, perdiendo en seis de las ocho secciones electorales (incluida una diferencia de 25 puntos en la Tercera Sección), aunque LLA logró revertir parcialmente el escenario en las elecciones legislativas nacionales del 26 de octubre de 2025.",
+            "factSource": "Letra P; Parlamentario"
+          },
+          {
+            "topic": "Presunto tráfico de influencias y sobornos en el caso de la criptomoneda $LIBRA",
+            "fromId": "monica-frade-y-maximiliano-ferraro",
+            "fromName": "Mónica Frade y Maximiliano Ferraro",
+            "accusation": "Los diputados nacionales de la Coalición Cívica denunciaron penalmente a Karina Milei tras la difusión en CoinDesk de chats atribuidos al creador de $LIBRA, Hayden Davis, en los que este afirmaba 'controlar' a Javier Milei mediante pagos a miembros de su entorno, mencionando a la Secretaria General de la Presidencia, quien además participó de reuniones en Casa Rosada con los promotores del token.",
+            "accusationSource": "Wikipedia; Palabras del Derecho; Perfil",
+            "response": "El Gobierno negó cualquier cobro o intermediación ilícita, sostuvo inicialmente que la publicación presidencial del 14 de febrero de 2025 respondía a información pública, y destacó el sobreseimiento dictado por la Justicia federal afirmando 'estamos sobreseídos, porque estamos limpios'.",
+            "responseSource": "elDiarioAR; Palabras del Derecho",
+            "factCheck": "Se confirma que el desplome de $LIBRA provocó pérdidas a unos 40.000 inversores y que el fiscal dispuso verificar cruces de llamadas con Hayden Davis; sin embargo, el 23 de octubre de 2026 el juez federal Marcelo Martínez de Giorgi sobreseyó a Javier y Karina Milei (con acuerdo del fiscal Eduardo Taiano) por no probarse delito ni cobros por reuniones, fallo ratificado por la Cámara Federal el 18 de diciembre de 2026. No obstante, el 23 de diciembre el Presidente admitió en una entrevista haberse comprometido a realizar el posteo tras hablar con Davis y Novelli, motivando un nuevo pedido de reapertura judicial.",
+            "factSource": "Juzgado Federal N.º 8; Cámara Federal; elDiarioAR; El Patagónico"
+          }
+        ],
+        "crossPerspective": {
+          "oppositionPositive": "Analistas políticos y crónicas de medios críticos del oficialismo le reconocen una notable eficacia organizativa y ejecutiva para transformar a La Libertad Avanza, en menos de dos años, de una alianza dependiente de sellos prestados a un partido nacional formalizado en los 24 distritos. También destacan su disciplina estratégica en la negociación del balotaje de 2023, su capacidad para impulsar victorias electorales relevantes como la porteña en 2025 y su rol pragmático de control de daños institucionales, como su gestión personal ante la embajada de Francia en julio de 2024.",
+          "alliesNegative": "Dentro del propio oficialismo y sus aliados, el sector digital de Las Fuerzas del Cielo y el asesor presidencial Santiago Caputo la enfrentan abiertamente por el monopolio de la lapicera electoral, el desplazamiento de referentes libertarios puros como Ramiro Marra y Eugenio Casielles, y la alianza en Buenos Aires con operadores provenientes del peronismo como Sebastián Pareja, a quien militantes caputistas abuchearon en el Derecha Fest. A esto se suman la ruptura con la vicepresidenta Victoria Villarruel, los roces con Mauricio Macri por espacios de gestión y denuncias internas ante la Justicia Electoral por presuntas irregularidades en más del 50% de las afiliaciones de legisladores bonaerenses de LLA."
+        },
+        "summaryAudioUrl": "",
+        "summaryAudioDurationSec": 0
+      }
     },
     {
       "id": "nicolas-del-cano",
