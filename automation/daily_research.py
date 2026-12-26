@@ -65,7 +65,17 @@ from automation.quota_manager import QuotaManager
 logger = logging.getLogger("votoclaro.daily_research")
 
 INGESTED_SUBCOL = "ingested_sources"
-FOCUS_CANDIDATES = {"guillermo-moreno", "javier-milei"}
+FOCUS_CANDIDATES = {
+    "javier-milei",
+    "axel-kicillof",
+    "cristina-fernandez-de-kirchner",
+    "mauricio-macri",
+    "victoria-villarruel",
+    "patricia-bullrich",
+    "guillermo-moreno",
+    "juan-grabois",
+    "myriam-bregman",
+}
 DEDUP_INDEX_DIR = Path("automation/output/dedup_index")
 TRACKING_PARAMS = {
     "utm_source",

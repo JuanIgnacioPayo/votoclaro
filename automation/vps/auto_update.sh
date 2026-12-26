@@ -28,6 +28,11 @@ if [ -n "$REQ_CHANGED" ] && [ -x "$APP_DIR/.venv/bin/pip" ]; then
   "$APP_DIR/.venv/bin/pip" install -q -r "$APP_DIR/automation/requirements.txt"
 fi
 
+# Sincroniza automáticamente nuevos candidatos/cruces/videos hacia Firestore si cambió el seed
+if [ -x "$APP_DIR/.venv/bin/python" ] && [ -f "$APP_DIR/automation/scripts/sync_seed_to_firestore.py" ]; then
+  "$APP_DIR/.venv/bin/python" -m automation.scripts.sync_seed_to_firestore || true
+fi
+
 if systemctl list-unit-files | grep -q "votoclaro-assistant.service"; then
   sudo -n systemctl restart votoclaro-assistant 2>/dev/null || sudo systemctl restart votoclaro-assistant || true
   echo "[$(date -u '+%Y-%m-%dT%H:%M:%SZ')] Servicio votoclaro-assistant reiniciado."
