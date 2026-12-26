@@ -831,18 +831,20 @@
       ],
       "preserveExistingAnalysis": false,
       "analysis": {
-        "executiveSummary": "Cristina Fernández de Kirchner ejerció dos mandatos presidenciales (2007-2015), la vicepresidencia de la Nación (2019-2023) y la presidencia del Partido Justicialista nacional desde 2024, consolidándose como la principal referencia opositora frente a Javier Milei pese a la fractura interna con el gobernador Axel Kicillof. Reivindica haber reducido la pobreza, el desempleo y la deuda pública respecto del PBI, alcanzando en 2015 el pico histórico de participación asalariada en el ingreso nacional (53,2%) y el salario mínimo más alto de América Latina. Sus opositores libertarios, conservadores y analistas independientes le cuestionan la manipulación de estadísticas del INDEC entre 2007 y 2015, la instauración del cepo cambiario con pérdida de reservas y déficit fiscal primario (-3,8% del PBI en 2015), y la condena firme por corrupción en la causa Vialidad. Los datos oficiales y fallos judiciales verificados confirman tanto las mejoras distributivas de su primer período como el deterioro macroeconómico del segundo (PBI per cápita -2,9% y reservas -44%) y la ratificación unánime de su condena a 6 años de prisión e inhabilitación perpetua por la Corte Suprema en junio de 2025.",
+        "executiveSummary": "Cristina Fernández de Kirchner ejerció dos presidencias consecutivas (2007-2015), la vicepresidencia de la Nación (2019-2023) y la presidencia del Partido Justicialista nacional desde 2024, sosteniendo la principal oposición discursiva a Javier Milei en medio de una ruptura interna con Axel Kicillof. Reivindica haber reducido la pobreza de 34,8% a 26,9%, la indigencia de 9,6% a 4,7%, el desempleo de 8,1% a 5,9% y la deuda pública bruta de 62,1% a 52,6% del PBI entre 2007 y 2015, además de alcanzar en 2015 el pico histórico de participación asalariada en el PBI (53,2%). Sus opositores liberales, macristas y libertarios le imputan la intervención y manipulación estadística del INDEC (2007-2015), la instauración del cepo cambiario en 2011 con caída de reservas y déficit fiscal primario, y hechos de corrupción en la obra pública. Los registros oficiales y fallos firmes verifican ambos extremos: las mejoras distributivas de su ciclo conviven con el deterioro macroeconómico de su segundo mandato (resultado primario de -3,8% del PBI y reservas -44%), el fraude estadístico documentado en el INDEC y la condena firme a 6 años de prisión e inhabilitación perpetua en la causa Vialidad ratificada por la Corte Suprema en junio de 2025.",
         "axes": [
           {
             "id": "economia",
             "label": "Economía",
             "clarity": "Definida",
             "specificity": "Alta",
-            "stance": "Sostiene que la inflación argentina responde a la escasez estructural de dólares de una economía bimonetaria y no solo al déficit fiscal, por lo que rechaza la dolarización y el endeudamiento externo de Milei mientras impulsa un plan de desarrollo de 400 páginas elaborado por economistas del PJ. Sus opositores liberales y ortodoxos le critican que el financiamiento monetario, el cepo cambiario impuesto en 2011 y la intervención del INDEC destruyeron reservas, generaron brecha cambiaria y dejaron estanflación. Los datos oficiales verifican que entre 2007 y 2015 la pobreza bajó de 34,8% a 26,9% y la deuda pública de 62,1% a 52,6% del PBI, pero en su segundo mandato (2011-2015) el resultado fiscal primario cayó de 0,2% a -3,8% del PBI, las reservas brutas descendieron 44% y el PBI per cápita retrocedió 2,9%.",
+            "stance": "Sostiene que la inflación argentina responde a la escasez estructural de dólares de una economía bimonetaria y no solo al déficit fiscal, por lo que rechaza la dolarización y el endeudamiento externo de Javier Milei mientras impulsa un plan de desarrollo de 400 páginas elaborado por economistas del PJ. Los datos oficiales verifican que entre 2007 y 2015 la pobreza bajó de 34,8% a 26,9% y la deuda pública de 62,1% a 52,6% del PBI, pero en su segundo mandato (2011-2015) el resultado fiscal primario cayó de 0,2% a -3,8% del PBI y las reservas brutas descendieron 44%.",
+            "deepAnalysis": "El ciclo económico de Cristina Fernández de Kirchner presentó dos etapas netamente diferenciadas. En el plano metodológico, la evaluación de sus presidencias exige recurrir a series empalmadas por institutos provinciales (IPC San Luis e IPCBA) y reconstrucciones académicas, debido a que la intervención del INDEC entre 2007 y 2015 subestimó la inflación y sobreestimó el crecimiento del PBI (informó +0,05% en 2009 cuando las series revisadas arrojan -5,9%).\n\nMientras el oficialismo kirchnerista reivindica el desendeudamiento y la expansión del consumo interno entre 2007 y 2015, las auditorías y estudios macroeconómicos muestran que desde 2010 se perdieron los superávits gemelos. La reintroducción del cepo cambiario en noviembre de 2011 ante una fuga de divisas de USD 18.650 millones generó una brecha cambiaria superior al 50%, contrajo la inversión extranjera directa y llevó el crecimiento acumulado 2012-2015 a apenas 1%, con un PBI per cápita final inferior al de 2011.\n\nEn el presente, su documento de 33 páginas de febrero de 2024 matizó la consigna del 'Estado presente' al proponer revisar la eficiencia estatal y admitir capital privado y cotización bursátil en empresas públicas, manteniendo intacto su rechazo a la apertura financiera libertaria.",
             "evidence": [
-              "Resultado fiscal primario pasó de 2,9% del PBI (2007) a -3,8% del PBI (2015), y reservas brutas del BCRA cayeron de USD 43.900 millones a USD 26.200 millones (-40%), según Mandatos con datos oficiales.",
-              "En el segundo mandato (2011-2015), la inflación acumulada alcanzó 188% (30% promedio anual), la balanza comercial pasó de USD 9.000 millones a -USD 3.400 millones y el PBI per cápita cayó 2,9%, según Universidad Austral, INDEC y Chequeado.",
-              "Entre 2007 y 2015 la pobreza bajó de 34,8% a 26,9% (-7,9 pp), la indigencia de 9,6% a 4,7% (-4,9 pp) y la deuda pública bruta de 62,1% a 52,6% del PBI, según Mandatos."
+              "Entre 2007 y 2015 la pobreza bajó de 34,8% a 26,9% y la deuda pública bruta de 62,1% a 52,6% del PBI, según Mandatos con datos oficiales.",
+              "En su segundo mandato (2011-2015), el resultado fiscal primario pasó de 0,2% a -3,8% del PBI, las reservas brutas del BCRA cayeron de USD 46.500 millones a USD 26.200 millones (-44%) y la balanza comercial cerró en -USD 3.400 millones.",
+              "Según Universidad Austral e INDEC, en 2012-2015 el PBI creció solo 1% acumulado y el PBI per cápita terminó por debajo de 2011, con una inflación acumulada del 188% en el período.",
+              "En noviembre de 2025 recibió de nueve economistas del PJ un plan de desarrollo productivo de más de 400 páginas como alternativa al programa de Milei."
             ],
             "audioUrl": "/audio/cristina-fernandez-de-kirchner/axis_economia.mp3",
             "audioDurationSec": 118.41
@@ -852,11 +854,13 @@
             "label": "Trabajo",
             "clarity": "Definida",
             "specificity": "Alta",
-            "stance": "Reivindica la negociación paritaria libre, la expansión del empleo registrado y la recuperación del salario real, y en diciembre de 2025 avaló la contrarreforma laboral del PJ-CGT-CTA que propone equiparar el Salario Mínimo, Vital y Móvil a la Canasta Básica Total, reducir la jornada semanal de 48 a 42 horas (con meta de 40) y regular aplicaciones digitales. El oficialismo libertario y sectores empresarios cuestionan que la rigidez de los convenios colectivos y las indemnizaciones frenan la creación de empleo formal, impulsando la flexibilización y el Fondo de Asistencia Laboral (FAL). Las cifras verificadas confirman que en 2015 la participación salarial en el PBI alcanzó su máximo histórico (53,2%) y el desempleo cayó a 5,9%, mientras en diciembre de 2025 el salario mínimo oficial de $338.400 cubría poco más de un cuarto de una canasta básica superior a $1.257.000.",
+            "stance": "Defiende las paritarias libres y la protección salarial, avalando en diciembre de 2025 la contrarreforma laboral del PJ-CGT-CTA que propone equiparar el salario mínimo a la Canasta Básica Total y reducir la jornada semanal a 42 horas (con meta en 40). Las cifras verificadas confirman que en 2015 la participación salarial en el PBI llegó a su pico histórico del 53,2% y el desempleo cayó a 5,9%, aunque sus críticos objetan la rigidez de los convenios y distorsiones en la medición oficial de la desocupación.",
+            "deepAnalysis": "La trayectoria laboral del kirchnerismo se apoya en dos indicadores centrales: la recuperación del poder adquisitivo y la expansión del empleo registrado. Debido a que el INDEC discontinuó entre 2008 y 2015 la serie oficial de Cuenta de Generación del Ingreso, Chequeado y el centro Fundar reconstruyeron la distribución funcional combinando datos de CEPED-UBA e INDEC, confirmando que en 2015 la masa salarial alcanzó el 53,2% del PBI, el registro más alto de la historia argentina frente al 44,1% medido en el primer año de Javier Milei.\n\nNo obstante, el análisis metodológico también expone limitaciones severas. Verificaciones independientes señalaron que la Encuesta Permanente de Hogares (EPH) durante la intervención del INDEC tendía a clasificar como inactivos a trabajadores desalentados, atenuando la tasa de desocupación abierta, y que el crecimiento del empleo privado registrado se desaceleró en el segundo mandato (+181.000 puestos entre 2011 y 2015 frente a +740.000 en el total 2007-2015).\n\nEn el debate actual, el proyecto de contrarreforma impulsado por el PJ con aval de CFK confronta directamente con el Fondo de Asistencia Laboral y la flexibilización de Milei, aunque plantea metas de difícil financiamiento dado que en diciembre de 2025 el salario mínimo ($338.400) apenas cubría el 27% de la Canasta Básica Total ($1.257.000).",
             "evidence": [
-              "La participación de los trabajadores en el PBI alcanzó su pico histórico del 53,2% en 2015, frente a 44,1% en el primer año de Milei, según datos de Fundar verificados por Chequeado.",
-              "El desempleo bajó de 8,1% (3T 2007) a 5,9% (3T 2015) y el empleo privado registrado sumó 181.000 puestos en el segundo mandato (de 6,073 a 6,254 millones), según Mandatos e INDEC/SIPA.",
-              "En 2015 Argentina tuvo el salario mínimo más alto de América Latina en dólar oficial, blue y PPA (Chequeado); en diciembre de 2025 el salario mínimo era de $338.400 frente a una Canasta Básica Total mayor a $1.257.000 (Infobae)."
+              "La participación de los trabajadores en el PBI alcanzó su máximo histórico de 53,2% en 2015 (serie CEPED-UBA/Fundar verificada por Chequeado), frente a 44,1% en el primer año de Milei.",
+              "Entre 2007 y 2015 el desempleo bajó de 8,1% a 5,9%, el empleo asalariado privado registrado subió de 5,514 millones a 6,254 millones (+13%) y el salario real creció 30% (Mandatos / SIPA).",
+              "En 2015 Argentina registró el salario mínimo más alto de América Latina tanto al dólar oficial como al paralelo y en paridad de poder adquisitivo (Chequeado).",
+              "La contrarreforma laboral de diciembre de 2025 propone reducir la jornada de 48 a 42 horas semanales, ampliar la licencia por paternidad de 2 a 90 días y equiparar el salario mínimo ($338.400) a la Canasta Básica Total (superior a $1.257.000)."
             ],
             "audioUrl": "/audio/cristina-fernandez-de-kirchner/axis_trabajo.mp3",
             "audioDurationSec": 105.8
@@ -866,11 +870,13 @@
             "label": "Salud",
             "clarity": "Parcial",
             "specificity": "Media",
-            "stance": "Durante sus gobiernos impulsó transferencias federales para Centros de Atención Primaria (CAPS), ampliación de vacunación, el Plan Nacer, el Plan Materno-Infantil y el Programa Remediar, y desde 2024 propone replantear integralmente el sistema público denunciando recortes de Milei en vacunas y medicamentos gratuitos del PAMI. Críticos opositores objetan la ineficiencia del gasto y el clientelismo en obras sociales, mientras estudios académicos como el de la UNLu (SEDICI) señalan que las medidas fueron paliativas y no revirtieron la fragmentación entre subsistemas ni el desabastecimiento local de insumos en programas como PRODIABA y Remediar. Los datos empíricos muestran un fuerte incremento de transferencias municipales y cobertura nominal superior a 445.000 beneficiarios en el Plan Nacer, pero con una demanda efectiva que siguió recargando al hospital público por encima del 45% en distritos como Luján.",
+            "stance": "Durante sus gestiones impulsó transferencias federales para atención primaria, el Plan Nacer (más de 445.000 beneficiarios) y el Programa Remediar, mientras que desde 2024 propone replantear el sistema público por su fragmentación e inequidad y denuncia recortes de Milei en vacunas y medicamentos del PAMI. Estudios académicos y auditorías territoriales advierten, sin embargo, que sus políticas fueron paliativas, registraron faltantes en botiquines y no resolvieron la sobrecarga de los hospitales públicos.",
+            "deepAnalysis": "El diagnóstico sanitario de Cristina Fernández de Kirchner reconoce hoy una falla estructural que sus propias gestiones no lograron resolver: la superposición y fragmentación entre los subsistemas público, de obras sociales y de medicina prepaga. Entre 2003 y 2015, la estrategia oficial se concentró en ampliar la cobertura nominal mediante programas verticales financiados por Nación y ejecutados en Centros de Atención Primaria de la Salud (CAPS), como el Plan Materno-Infantil, el Plan Nacer y el Programa Remediar.\n\nLas investigaciones académicas sobre la interacción entre Nación y municipios (como el relevamiento de la UNLu en el Partido de Luján) muestran un contraste claro entre el esfuerzo presupuestario y el impacto real. Aunque las transferencias nacionales y provinciales a ese distrito crecieron de $12,29 millones en 2003 a $49,07 millones en 2009 para sostener 20 programas sanitarios, los informantes locales reportaron faltantes de medicamentos en los botiquines de Remediar y PRODIABA y el abandono de la iniciativa de producción pública estatal de medicamentos.\n\nComo resultado, pese a que el 60% de la población contaba con obra social y el 7% con prepaga, más del 45% terminaba atendiéndose en el hospital público municipal por demoras en los turnos y altos coseguros, un cuello de botella que CFK volvió a señalar como insostenible en su documento de 2024.",
             "evidence": [
-              "El Plan Nacer superó los 445.000 beneficiarios sin cobertura de obra social ni prepaga para control prenatal y seguimiento infantil hasta los 6 años, según relevamiento de la UNLu (SEDICI).",
-              "En el Partido de Luján, las transferencias nacionales y provinciales crecieron de $12,29 millones en 2003 a $49,07 millones en 2009, permitiendo sostener 20 programas sanitarios locales (Ministerio de Economía PBA / SEDICI).",
-              "Pese a que el 60% de la población de Luján figuraba con obra social y el 7% con prepaga, más del 45% terminó atendiéndose en el hospital público y los CAPS por demoras y coseguros (DEIS / Dirección de Medicina Preventiva)."
+              "El Plan Nacer superó los 445.000 beneficiarios sin cobertura de obra social ni prepaga para control prenatal y seguimiento infantil hasta los 6 años (SEDICI-UNLu).",
+              "En el Partido de Luján, las transferencias monetarias nacionales y provinciales crecieron de $12,29 millones en 2003 a $49,07 millones en 2009, sosteniendo 20 programas sanitarios y 20 CAPS.",
+              "Aunque el 67% de la población de Luján tenía cobertura formal (60% obra social y 7% prepaga), más del 45% demandó atención en el hospital público y los CAPS (DEIS / Dirección de Medicina Preventiva).",
+              "Informes técnicos locales documentaron falencias de provisión en los botiquines del Programa Remediar y el abandono del proyecto de producción pública de medicamentos tras la salida de Graciela Ocaña."
             ],
             "audioUrl": "/audio/cristina-fernandez-de-kirchner/axis_salud.mp3",
             "audioDurationSec": 88.24
@@ -880,11 +886,13 @@
             "label": "Educación",
             "clarity": "Definida",
             "specificity": "Media",
-            "stance": "Defiende el financiamiento estatal de la educación pública y las universidades nacionales frente al ajuste presupuestario, y en 2024 propuso escuelas de jornada completa con alimentación garantizada en barrios vulnerables junto con una revisión del ausentismo que empuja a familias hacia la gestión privada. Sus opositores cuestionaron el uso exagerado de cifras en campañas oficiales y criticaron la falta de evaluaciones de calidad, el deterioro de la terminalidad y la conflictividad gremial. Los datos oficiales confirman que el presupuesto educativo consolidado superó la meta legal del 6% del PBI en 2009 al llegar al 6,4% (aunque partiendo de 4% en 2003 y no de 2% como afirmó en un spot), pero estudios sobre la política universitaria kirchnerista advierten un amesetamiento de la matrícula y un abandono en primer año cercano al 60%.",
+            "stance": "Reivindica haber superado la meta del 6% del PBI en inversión educativa consolidada, creado 19 universidades nacionales, entregado más de 5 millones de computadoras de Conectar Igualdad y 57 millones de libros, y propone hoy escuelas de jornada completa en barrios vulnerables. Sus críticos objetan exageraciones en sus spots de campaña y el amesetamiento de la matrícula universitaria con una deserción cercana al 60% en primer año.",
+            "deepAnalysis": "La política educativa constituye uno de los pilares reivindicados por Cristina Fernández de Kirchner, apoyada en un marco normativo sancionado con amplio consenso legislativo entre 2005 y 2006 (Ley de Educación Técnico Profesional 26.058, Ley de Financiamiento Educativo 26.075 y Ley de Educación Nacional 26.206). Según datos del Ministerio de Educación y CIPPEC verificados por Chequeado, el gasto consolidado en educación, ciencia y tecnología de Nación y provincias escaló de 4% del PBI en 2003 a 6,4% en 2009, superando efectivamente la meta legal del 6%.\n\nNo obstante, el contraste documental expone tanto exageraciones comunicacionales como déficits de resultados. Chequeado calificó como exagerado el spot presidencial que afirmaba haber partido de apenas 2% del PBI en 2003 (cuando la base real era 4%) frente a un 5% destinado a deuda. En el nivel superior, pese a la creación de 19 universidades nacionales y a más de 1,4 millones de becas Progresar, estudios de la Universidad Nacional de San Luis advierten dificultades para medir la evolución real del presupuesto universitario por la inflación subestimada del INDEC y señalan una 'triste paradoja': el amesetamiento de la matrícula estatal frente al crecimiento privado y un abandono cercano al 60% en primer año.\n\nEn su plataforma de 2024, CFK incorporó una autocrítica implícita al preguntar por qué sectores medios y bajos optan por escuelas privadas para garantizar clases todos los días.",
             "evidence": [
-              "El gasto consolidado en educación, ciencia y tecnología (Nación y provincias) subió de 4% del PBI en 2003 a 6,4% en 2009, superando el 6% fijado por la Ley de Financiamiento Educativo de 2005, según Ministerio de Educación/CIPPEC y Chequeado.",
-              "Chequeado calificó como exagerado su spot que atribuía un salto de 2% a 6,47% del PBI y una caída de pagos de deuda de 5% a 2%, precisando que la base real educativa en 2003 era 4%.",
-              "Estudios académicos de la Universidad Nacional de San Luis sobre la gestión universitaria Kirchner registraron un amesetamiento en la expansión de la matrícula y una tasa de abandono en primer año cercana al 60%."
+              "El gasto consolidado en educación, ciencia y tecnología pasó de 4% del PBI en 2003 a 6,4% en 2009, superando la meta del 6% de la Ley 26.075 (Ministerio de Educación / CIPPEC / Chequeado).",
+              "Chequeado calificó como exagerado su spot que afirmaba un salto desde 2% a 6,47% del PBI en educación, precisando que la base de 2003 era 4% y los intereses de deuda pasaron de 5,1% (2001) a 2,15% (2012).",
+              "Durante el ciclo kirchnerista se crearon 19 universidades nacionales, se entregaron más de 5 millones de netbooks de Conectar Igualdad, 57 millones de libros y 1,4 millones de becas Progresar.",
+              "Estudios académicos de la Universidad Nacional de San Luis registraron un amesetamiento de la matrícula universitaria estatal y una tasa de abandono de primer año cercana al 60%."
             ],
             "audioUrl": "/audio/cristina-fernandez-de-kirchner/axis_educacion.mp3",
             "audioDurationSec": 90.01
@@ -894,11 +902,13 @@
             "label": "Seguridad",
             "clarity": "Parcial",
             "specificity": "Media",
-            "stance": "Creó en 2010 el Ministerio de Seguridad de la Nación y desplegó operativos federales (Plan Centinela, Cinturón Sur y Escudo Norte) junto al Cuerpo de Prevención Barrial; en 2024 propuso combinar inteligencia criminal, policía de proximidad, drones y videovigilancia con IA, rechazando tanto el 'gatillo fácil' como la desigualdad social. La oposición de derecha y libertaria la acusa de haber promovido un enfoque garantista permisivo con el delito, mientras análisis criminológicos de la Fundación DHI señalan un 'hibridismo' que coexistió con el endurecimiento penal de las leyes Blumberg de 2004 y con conflictos sobre el autogobierno policial. Los registros oficiales muestran que el ministerio nació tras los episodios de violencia en el Parque Indoamericano y el crimen de Mariano Ferreyra en 2010, y que en la actualidad nacional (2025) los robos totales bajaron 22,4% interanual pero los robos agravados por lesiones o muerte subieron 72% desde 2023.",
+            "stance": "En 2010 creó el Ministerio de Seguridad de la Nación e implementó operativos federales (Plan Centinela, Cinturón Sur y Escudo Norte) junto al Cuerpo de Prevención Barrial; en 2024 propuso inteligencia criminal, policía de proximidad, drones y videovigilancia con IA, rechazando el 'gatillo fácil' y la desigualdad social. La oposición la acusa de garantismo permisivo, mientras análisis criminológicos de la Fundación DHI describen un híbrido entre no represión de la protesta y endurecimiento penal.",
+            "deepAnalysis": "La política de seguridad de Cristina Fernández de Kirchner estuvo marcada por el pragmatismo reactivo más que por un programa doctrinario uniforme. Hasta diciembre de 2010, el área dependió del Ministerio de Justicia, Seguridad y Derechos Humanos, y solo tras la crisis habitacional del Parque Indoamericano (2 muertos y 5 heridos graves) y el asesinato de Mariano Ferreyra se creó el Ministerio de Seguridad de la Nación bajo conducción de Nilda Garré, desplegando Gendarmería y Prefectura en tareas de seguridad ciudadana en el conurbano y el sur porteño.\n\nInformes de la Fundación DHI muestran que, lejos de responder al estereotipo puramente garantista que le atribuye el macrismo y el mileísmo, el ciclo kirchnerista exhibió un marcado 'hibridismo': combinó la no represión de la protesta social con la vigencia de las Leyes Blumberg de 2004 (endurecimiento penal y restricción de salidas anticipadas) y una moderación jurisprudencial que provino de la Corte Suprema más que del Congreso, sin resolver el autogobierno ni las cajas policiales.\n\nFrente a la estadística actual del Ministerio de Seguridad Nacional (que registra en 2025 una caída del 22,4% interanual en robos totales pero un salto acumulado del 72% desde 2023 en robos agravados por lesiones o muerte), CFK propuso en 2024 abandonar el consignismo y combinar videovigilancia con inteligencia artificial, anillos digitales e inteligencia criminal bajo control civil estricto.",
             "evidence": [
-              "En diciembre de 2010 creó el Ministerio de Seguridad de la Nación tras la represión en el Parque Indoamericano (2 muertos y 5 heridos graves) y el asesinato de Mariano Ferreyra, implementando Plan Centinela, Cinturón Sur y Escudo Norte (Fundación DHI).",
-              "Durante el primer ciclo kirchnerista coexistió la no represión de la protesta social con la sanción de las Leyes Blumberg (2004) que endurecieron penas por secuestros y armas y restringieron salidas anticipadas (Fundación DHI).",
-              "Según el Ministerio de Seguridad Nacional (2026), en 2025 la tasa nacional de robos cayó 22,4% interanual, pero los robos agravados por resultado de lesiones o muerte crecieron 72% acumulado desde 2023."
+              "En diciembre de 2010 creó el Ministerio de Seguridad de la Nación tras la represión en el Parque Indoamericano (2 muertos) y el crimen de Mariano Ferreyra (Fundación DHI).",
+              "Desplegó el Plan Centinela en el conurbano, el Operativo Cinturón Sur en CABA, el Escudo Norte en fronteras y el Cuerpo de Prevención Barrial bajo conducción civil.",
+              "Durante el ciclo kirchnerista coexistió la no represión de la protesta con el endurecimiento de penas de las Leyes Blumberg (2004) para secuestros y portación de armas (Fundación DHI).",
+              "Según el Ministerio de Seguridad Nacional (2026), en 2025 la tasa nacional de robos cayó 22,4% interanual, pero los robos agravados por lesiones o muerte aumentaron 72% desde 2023."
             ],
             "audioUrl": "/audio/cristina-fernandez-de-kirchner/axis_seguridad.mp3",
             "audioDurationSec": 89.55
@@ -908,59 +918,219 @@
             "label": "Institucionalidad",
             "clarity": "Definida",
             "specificity": "Alta",
-            "stance": "Tras dejar la vicepresidencia y asumir la conducción del PJ en 2024, planteó revisar la eficiencia del Estado más allá del 'Estado presente' y denunció una proscripción política del 'Partido Judicial' ante la causa Vialidad, recurriendo al Comité de Derechos Humanos de la ONU. Sus opositores y la Justicia federal la señalan por corrupción estructural en la adjudicación de 51 obras viales en Santa Cruz, por la intervención y manipulación estadística del INDEC entre 2007 y 2015, y por embestir contra la Corte Suprema. Los fallos judiciales firmes confirman su condena a 6 años de prisión domiciliaria e inhabilitación perpetua ratificada por la Corte Suprema en junio de 2025 y el decomiso de 111 bienes avalado por Casación en mayo de 2026, aunque en diciembre de 2026 Casación revocó el uso de tobillera electrónica y las restricciones de visitas.",
+            "stance": "Denuncia proscripción política y persecución del 'Partido Judicial' tras la confirmación de su condena en la causa Vialidad, recurriendo al Comité de Derechos Humanos de la ONU y obteniendo en diciembre de 2026 la revocación de la tobillera electrónica por Casación. Sin embargo, los fallos firmes confirman su condena a 6 años de prisión e inhabilitación perpetua y el decomiso de 111 bienes por más de $684 mil millones, sumados a la probada intervención del INDEC durante sus gobiernos.",
+            "deepAnalysis": "El frente institucional concentra las mayores objeciones verificables contra Cristina Fernández de Kirchner en dos planos: la calidad estadística e institucional de sus gobiernos y las condenas judiciales por corrupción. Entre 2007 y 2015, la intervención del INDEC destruyó la credibilidad del sistema estadístico nacional al manipular el IPC, alterar el coeficiente CER de la deuda pública, sobrestimar el PBI y discontinuar en 2013 la medición oficial de la pobreza, obligando a las gestiones posteriores y a la OIT a declarar que todas las series del período debían tomarse con reservas.\n\nEn el plano judicial, aunque fue sobreseída antes del juicio oral en tres de las cinco causas elevadas (decisiones bajo revisión), el 10 de junio de 2025 la Corte Suprema confirmó por unanimidad su condena a 6 años de prisión e inhabilitación perpetua para ejercer cargos públicos en la causa Vialidad por administración fraudulenta en 51 obras viales de Santa Cruz (2003-2015), descartando violaciones a garantías constitucionales. En mayo de 2026, Casación dejó firme el avance del decomiso de 111 bienes de CFK, sus hijos y Lázaro Báez por más de $684 mil millones.\n\nEn la ejecución de su prisión domiciliaria en San José 1111, la Sala IV de Casación revocó en diciembre de 2026 el uso de tobillera electrónica y los límites de visitas por deficiente fundamentación y cumplimiento regular de las reglas de conducta, mientras la interna con Axel Kicillof fracturó la conducción del PJ de cara a 2027.",
             "evidence": [
-              "El 10 de junio de 2025 la Corte Suprema confirmó por unanimidad su condena en la causa Vialidad a 6 años de prisión e inhabilitación perpetua para ejercer cargos públicos por irregularidades en 51 obras viales (2003-2015), según Chequeado.",
-              "El 28 de mayo de 2026 la Sala IV de la Cámara Federal de Casación Penal dejó firme el avance del decomiso de 111 bienes de CFK, sus hijos y Lázaro Báez por más de $684 mil millones (Perfil / TOF 2); en diciembre de 2026 Casación revocó la tobillera electrónica y límites de visitas.",
-              "Durante su gestión el INDEC fue intervenido, subestimando el IPC, sobreestimando el PBI (informó +0,05% en 2009 cuando cayó -5,9%) y discontinuando la medición de pobreza desde 2013, según Chequeado y datos oficiales posteriores."
+              "El 10 de junio de 2025 la Corte Suprema ratificó por unanimidad su condena en la causa Vialidad a 6 años de prisión e inhabilitación perpetua por irregularidades en 51 obras viales en Santa Cruz (Chequeado).",
+              "El 28 de mayo de 2026 la Sala IV de la Cámara Federal de Casación Penal avaló el decomiso de 111 bienes de CFK, sus hijos y Lázaro Báez por más de $684 mil millones (Perfil / TOF 2).",
+              "En diciembre de 2026 la Sala IV de Casación (CFP 5048/2016) revocó la tobillera electrónica y las restricciones de visitas en su arresto domiciliario tras constatar cumplimiento satisfactorio y custodia policial permanente.",
+              "Entre 2007 y 2015 el INDEC intervenido subestimó el IPC, sobreestimó el PBI (+0,05% informado en 2009 frente a -5,9% real) y dejó de publicar la pobreza en 2013 (Chequeado)."
             ],
             "audioUrl": "/audio/cristina-fernandez-de-kirchner/axis_institucionalidad.mp3",
             "audioDurationSec": 113.45
+          }
+        ],
+        "fallacies": [
+          {
+            "title": "El supuesto crecimiento sostenido del PBI en su segundo mandato",
+            "fallacyType": "Engañoso",
+            "claim": "En 2015 crecimos al 3 y pico por ciento, como habíamos crecido también en 2013. Terminemos con el mito este de que hace 10 años que nadie crece.",
+            "shortDebunk": "Si bien la economía creció en 2013 y 2015, cayó en 2012 y 2014, por lo que Cristina Fernández de Kirchner terminó su segundo mandato con un PBI per cápita 2,9% inferior al de 2011. Además, el crecimiento de 2015 fue de 2,7% y no superior al 3%.",
+            "deepAnalysis": "La maniobra consiste en seleccionar únicamente los años impares (electorales) de expansión económica e ignorar las recesiones de los años pares dentro del mismo período presidencial. Según las series oficiales revisadas del INDEC, tras crecer 2,4% en 2013 y 2,7% en 2015, la economía sufrió contracciones de 1% en 2012 y de 2,5% en 2014. Al observar el ciclo completo 2012-2015, el PBI total cerró apenas 1% acumulado por encima de 2011, mientras que el crecimiento poblacional provocó que el PBI por habitante terminara 2,9% por debajo del punto de partida. Informes del Banco Mundial y de consultoras privadas citados por Chequeado confirman que desde 2011 se agotó la estrategia basada en la demanda y se inició una fase de estancamiento en forma de zig-zag que se prolongó durante toda la década siguiente.",
+            "dataPoints": [
+              "Variación del PBI según INDEC: -1% en 2012, +2,4% en 2013, -2,5% en 2014 y +2,7% en 2015.",
+              "PBI per cápita al finalizar su segundo mandato (2015): 2,9% menor al de 2011 (Chequeado / INDEC).",
+              "Crecimiento acumulado del PBI en 2012-2015: 1% total (Portal de Revistas - Universidad Austral)."
+            ],
+            "source": "Chequeado, INDEC, Banco Mundial y Universidad Austral"
+          },
+          {
+            "title": "El salto de la inversión educativa del 2% al 6,47% del PBI",
+            "fallacyType": "Dato incompleto",
+            "claim": "En 2003 la Argentina destinaba el 5% de su PBI a la deuda y sólo el 2% a la educación. Hoy destina el 2% del PBI a la deuda y 6,47% a la educación.",
+            "shortDebunk": "Chequeado calificó la afirmación como exagerada porque en 2003 el gasto consolidado en educación ya era del 4% del PBI y no del 2%. Aunque efectivamente se superó la meta legal del 6%, el punto de partida fue duplicado a la baja en el spot oficial.",
+            "deepAnalysis": "El recorte estadístico utilizado en la comunicación oficial comparó cifras de distinta cobertura para exagerar el contraste entre 2003 y la gestión kirchnerista. De acuerdo con los registros del Ministerio de Educación y el monitoreo de CIPPEC verificados por Chequeado, la inversión consolidada en educación, ciencia y tecnología —sumando los presupuestos de Nación y de las provincias— fue del 4% del PBI en 2003, el nivel más bajo de esa década, y ascendió al 6,4% en 2009, cumpliendo y superando la meta del 6% fijada por la Ley de Financiamiento Educativo de 2005. Respecto de la deuda, la comparación aludía exclusivamente al pago de intereses (no a los servicios totales que incluyen amortizaciones), los cuales bajaron de 5,1% del PBI en 2001 a 2,6% en 2009 y 2,15% proyectado en 2012, mientras que el stock total de deuda se redujo de 139% en 2003 a 46,3% en marzo de 2011.",
+            "dataPoints": [
+              "Gasto consolidado en educación, ciencia y tecnología (Nación y provincias): pasó de 4% del PBI en 2003 a 6,4% en 2009 (Ministerio de Educación / CIPPEC).",
+              "Pago de intereses de la deuda pública: 5,1% del PBI en 2001, 2,6% en 2009 y 2,15% en 2012 (Ministerio de Economía / Chequeado).",
+              "Stock total de deuda pública respecto del PBI: pasó de 139% en 2003 a 46,3% en marzo de 2011 (Chequeado)."
+            ],
+            "source": "Chequeado, Ministerio de Educación, Ministerio de Economía y CIPPEC"
+          },
+          {
+            "title": "La supuesta libertad para comprar hasta US$ 2.500 por mes hasta diciembre de 2015",
+            "fallacyType": "Engañoso",
+            "claim": "Hasta el 10 de diciembre de 2015 los argentinos podían comprar US$ 2.500 por mes en el mercado de cambios.",
+            "shortDebunk": "Chequeado calificó el dato como engañoso: el tope máximo nominal vigente en diciembre de 2015 era de US$ 2.000 mensuales y no de US$ 2.500. Además, existían controles fiscales y límites por ingresos que restringían severamente el acceso real de la población.",
+            "deepAnalysis": "La afirmación presenta el tope teórico del régimen cambiario vigente al final de su segundo mandato como si hubiera sido un acceso libre y universal para cualquier ciudadano. En realidad, tras la corrida cambiaria de 2011 —con una fuga de divisas declarada de USD 18.650 millones y una caída neta de reservas de USD 6.108 millones—, el gobierno instauró en noviembre de 2011 el denominado cepo cambiario, prohibiendo de hecho el atesoramiento hasta 2014 y habilitando luego un cupo mensual máximo de US$ 2.000 condicionado a la validación de ingresos ante la AFIP. Ese esquema operó como un impuesto implícito a las exportaciones y generó una brecha cambiaria superior al 50% en el mercado paralelo, retracción exportadora (-28% en el período), caída de la inversión extranjera directa (de USD 4.400 millones en 2011 a USD 200 millones en 2012) y un descenso del 44% en las reservas brutas del Banco Central.",
+            "dataPoints": [
+              "Tope oficial de compra de dólar ahorro al 10 de diciembre de 2015: US$ 2.000 mensuales, sujeto a validación de AFIP (Chequeado).",
+              "Reservas brutas del BCRA en el segundo mandato: cayeron de USD 46.500 millones en noviembre de 2011 a USD 26.200 millones en noviembre de 2015, un -44% (Mandatos).",
+              "Inversión extranjera directa y remisión de utilidades: cayó de USD 4.400 millones en 2011 a USD 200 millones en 2012 (agenda financiera / BCRA)."
+            ],
+            "source": "Chequeado, Mandatos, BCRA y Desarrollo Económico"
+          },
+          {
+            "title": "La confiabilidad de las estadísticas de desempleo y pobreza en 2015",
+            "fallacyType": "Contexto omitido",
+            "claim": "Cuando dejé el gobierno la desocupación era del 5,9% y ese dato no lo medía el INDEC sino los institutos provinciales de estadísticas.",
+            "shortDebunk": "Aunque los operativos de campo de la Encuesta Permanente de Hogares contaban con participación provincial, especialistas y Chequeado documentaron que durante la intervención del INDEC (2007-2015) se reclasificó a desocupados como inactivos. Asimismo, el organismo dejó de publicar datos de pobreza en 2013 y en 2016 el propio INDEC y la OIT dispusieron tomar toda la serie 2007-2015 con reservas.",
+            "deepAnalysis": "Al atribuir la cifra de 5,9% exclusivamente a los institutos provinciales, se omite que la metodología, consolidación y validación de la Encuesta Permanente de Hogares (EPH) respondían al INDEC intervenido entre 2007 y 2015. Según documentó Chequeado, la distorsión estadística de ese período transformaba a personas que no trabajaban y buscaban empleo en población económicamente inactiva, reduciendo artificialmente la tasa de desocupación abierta. Paralelamente, la subestimación del Índice de Precios al Consumidor (IPC) abarataba artificialmente la Canasta Básica y distorsionaba la medición de la pobreza, hasta que en 2013 el INDEC discontinuó por completo su publicación alegando carencias metodológicas mientras el entonces ministro Axel Kicillof calificaba la medición de la pobreza como estigmatizante. Por ese deterioro generalizado de credibilidad, en 2016 el INDEC y la Organización Internacional del Trabajo declararon oficialmente bajo reserva todas las series publicadas entre 2007 y 2015.",
+            "dataPoints": [
+              "Período de intervención y reserva estadística del INDEC: primer trimestre de 2007 al cuarto trimestre de 2015 (INDEC 2016 / OIT / Chequeado).",
+              "Discontinuación oficial de las estadísticas de pobreza e indigencia: año 2013 hasta el cambio de gestión en 2015 (Chequeado).",
+              "Tasa de desempleo oficial informada en el 3T 2015: 5,9%, cifra sujeta a reservas por reclasificación de inactivos (Chequeado / Mandatos)."
+            ],
+            "source": "Chequeado, INDEC, OIT y Mandatos"
+          },
+          {
+            "title": "El mito de que la intervención del INDEC solo ahorró pagos de deuda",
+            "fallacyType": "Contexto omitido",
+            "claim": "El relato oficialista y defensores de la intervención minimizaron las alteraciones del IPC y del PBI durante 2007-2015.",
+            "shortDebunk": "Si bien la subestimación del IPC redujo el ajuste de los bonos indexados por el coeficiente CER, el INDEC intervenido también sobreestimó el crecimiento del PBI (informando +0,05% en 2009 cuando cayó -5,9%). Ex directivos del organismo advirtieron que esa sobreestimación terminó beneficiando a los tenedores de cupones atados al PBI.",
+            "deepAnalysis": "La intervención del INDEC iniciada a comienzos de 2007 produjo efectos asimétricos y contradictorios sobre las cuentas públicas que desmienten cualquier justificación técnica. De acuerdo con estudios citados por Chequeado (Javier Lindenboim y Cynthia Pok), trascendió extraoficialmente que el ajuste a la baja del IPC buscaba contener el pago de la deuda pública en pesos indexada por el Coeficiente de Estabilización de Referencia (CER). Sin embargo, en simultáneo, el instituto sobreestimó sistemáticamente la evolución del PBI: entre 2003 y 2011 informó crecimiento ininterrumpido, marcando +0,05% en el año crítico de 2009, cuando la serie oficial corregida posteriormente demostró una contracción de -5,9%. Dado que existía deuda soberana emitida en los canjes con pagos contingentes atados al crecimiento del PBI, la propia ex directora del INDEC Cynthia Pok señaló que el fraude estadístico terminó beneficiando francamente a los bonistas de esos títulos.",
+            "dataPoints": [
+              "PBI de 2009 según INDEC intervenido vs. serie revisada: +0,05% informado originalmente frente a -5,9% real (INDEC / Chequeado).",
+              "Discontinuación de la Cuenta de Generación del Ingreso en el INDEC: entre 2008 y 2015 (Chequeado / Fundar).",
+              "Efecto sobre bonos públicos: licuación de deuda en pesos ajustada por CER y gatillo de pagos por sobreestimación de cupones PBI (Chequeado / Cynthia Pok)."
+            ],
+            "source": "Chequeado, INDEC y Universidad Austral"
+          },
+          {
+            "title": "El relato del desendeudamiento continuo sin aumento de pasivos internos",
+            "fallacyType": "Dato incompleto",
+            "claim": "Pagamos 100.000 millones de dólares de deuda que no habíamos contraído y mantuvimos niveles de endeudamiento bajísimos sin volver a endeudar al país.",
+            "shortDebunk": "Aunque entre 2007 y 2015 la deuda pública bruta bajó de 62,1% a 52,6% del PBI, durante su segundo mandato (2011-2015) la deuda bruta aumentó 13,7 puntos porcentuales (+35%). Además, se financió al Tesoro entregando USD 64.484 millones en letras intransferibles al BCRA y tomando un swap de USD 11.000 millones con China.",
+            "deepAnalysis": "La narrativa del desendeudamiento agrupa los resultados del ciclo 2003-2011 (donde el canje de 2005 con quita nominal de 43,3%, la reapertura de 2010 con 93% de aceptación y la cancelación de USD 9.810 millones al FMI redujeron fuertemente el ratio deuda/PBI) y oculta la reversión registrada entre 2011 y 2015. Según los registros oficiales compilados por Mandatos, la deuda pública bruta saltó de 38,9% del PBI en diciembre de 2011 a 52,6% en diciembre de 2015. Al perder el superávit fiscal primario y carecer de acceso al mercado internacional por los litigios con los holdouts en Nueva York, el gobierno recurrió masivamente al financiamiento intraestatal: el Tesoro tomó reservas del Banco Central para pagar deuda externa entregando a cambio letras intransferibles que acumularon USD 64.484 millones hacia 2015, además de activar un acuerdo de intercambio de divisas con el Banco Central de China por USD 11.000 millones.",
+            "dataPoints": [
+              "Deuda pública bruta en el 2° mandato: subió de 38,9% del PBI (dic. 2011) a 52,6% (dic. 2015), un aumento de +13,7 pp o +35% (Mandatos).",
+              "Letras intransferibles del Tesoro acumuladas en el BCRA al año 2015: USD 64.484 millones (BCRA / Universidad Austral).",
+              "Acuerdo de swap de monedas con el Banco Central de China: USD 11.000 millones (Universidad Austral)."
+            ],
+            "source": "Mandatos, BCRA y Portal de Revistas - Universidad Austral"
+          },
+          {
+            "title": "La omisión del deterioro fiscal y externo en la reivindicación de su segundo gobierno",
+            "fallacyType": "Contexto omitido",
+            "claim": "Mi segundo gobierno fue cuando más plata ganaron los trabajadores y cuando más pudo ahorrar la gente.",
+            "shortDebunk": "Si bien es verdadero que en 2015 la participación asalariada en el PBI alcanzó un récord histórico de 53,2% y el salario mínimo lideró la región, el mismo período cerró con déficit fiscal primario de -3,8% del PBI, déficit comercial de -USD 3.400 millones e inflación acumulada del 188%.",
+            "deepAnalysis": "La defensa de su segundo mandato (2011-2015) se apoya en indicadores distributivos verificados —como la participación de los trabajadores en el ingreso nacional de 53,2% según la serie CEPED-UBA/Fundar y el liderazgo regional del salario mínimo en paridad de poder adquisitivo—, pero omite los desequilibrios macroeconómicos que financiaron esa expansión del consumo. De acuerdo con Mandatos y el análisis de la Universidad Austral, los superávits gemelos se extinguieron tras 2010: el resultado fiscal primario pasó de un superávit de +0,2% en 2011 a un déficit de -3,8% del PBI en 2015, mientras el gasto público crecía al 4,5% anual promedio. En el frente externo, la cuenta corriente fue deficitaria durante todo el mandato, la balanza comercial pasó de un superávit de USD 11.300 millones en 2007 a un déficit de -USD 3.400 millones en 2015, y el atraso tarifario junto al déficit energético de USD 6.000 millones en 2013-2014 derivaron en una estanflación sostenida.",
+            "dataPoints": [
+              "Participación salarial en el PBI en 2015: 53,2%, máximo histórico de la serie (CEPED-UBA / Fundar / Chequeado).",
+              "Resultado fiscal primario: pasó de +2,9% del PBI (2007) y +0,2% (2011) a -3,8% del PBI en 2015 (Mandatos).",
+              "Inflación acumulada 2012-2015: 188%, equivalente a 30% promedio anual, y balanza comercial de -USD 3.400 millones en 2015 (Universidad Austral / Mandatos)."
+            ],
+            "source": "Chequeado, Fundar, Mandatos y Universidad Austral"
+          },
+          {
+            "title": "Giro en materia laboral: de revisar convenios antiguos a la contrarreforma sindical",
+            "fallacyType": "Contradicción",
+            "claim": "En 2024 sostuvo que debían revisarse los convenios colectivos antiguos porque los derechos acarrean obligaciones; en 2025 avaló una contrarreforma centrada en reducir la jornada y elevar el salario mínimo sin revisar convenios.",
+            "shortDebunk": "En febrero de 2024 CFK planteó actualizar convenios colectivos de décadas atrás bajo la premisa de que un derecho sin obligaciones se vuelve un privilegio. Sin embargo, en diciembre de 2025 respaldó el proyecto del PJ-CGT-CTA enfocado en bajar la jornada a 42-40 horas, ampliar licencias y equiparar el salario mínimo a la Canasta Básica sin incorporar aquella revisión.",
+            "deepAnalysis": "La comparación documental entre el documento programático de febrero de 2024 y la iniciativa parlamentaria de diciembre de 2025 evidencia un viraje táctico frente a la reforma laboral de Javier Milei. En su texto de 2024, la ex presidenta había abierto un debate inusual dentro del peronismo al afirmar que las formas de contratación vigentes debían revisarse actualizando convenios colectivos de décadas atrás y advirtiendo que el ejercicio de un derecho sin cumplimiento de obligaciones correlativas constituía un privilegio. No obstante, al articular la respuesta legislativa conjunta con la CGT, la CTA y la Secretaría de Relaciones Laborales del PJ en diciembre de 2025, la propuesta se concentró exclusivamente en la expansión de derechos y regulaciones —salario mínimo equivalente a una Canasta Básica Total superior a 1.257.000 pesos frente a los 338.400 pesos vigentes, reducción horaria de 48 a 42 horas y licencia por paternidad de 90 días—, dejando de lado la revisión de obligaciones laborales.",
+            "dataPoints": [
+              "Documento de CFK (14/02/2024): propuso revisar formas de contratación y convenios colectivos antiguos bajo el principio de derechos y obligaciones correlativas (Infobae).",
+              "Contrarreforma PJ-CGT-CTA con aval de CFK (14/12/2025): reducción de jornada a 42 horas (meta 40), paternidad a 90 días y derecho a desconexión digital (Infobae).",
+              "Brecha salarial citada en el proyecto opositor (dic. 2025): Salario Mínimo de 338.400 pesos frente a una Canasta Básica Total mayor a 1.257.000 pesos (Infobae)."
+            ],
+            "source": "Infobae y Secretaría de Relaciones Laborales del PJ"
+          },
+          {
+            "title": "Cambio de postura sobre el Estado presente y la privatización parcial de empresas públicas",
+            "fallacyType": "Contradicción",
+            "claim": "Durante sus presidencias estatizó las AFJP e YPF y defendió la expansión del rol estatal; en 2024 sostuvo que no basta el 'Estado presente' y propuso abrir empresas públicas al capital privado.",
+            "shortDebunk": "Tras dos mandatos marcados por la estatización de fondos previsionales, la expropiación de YPF y la expansión del gasto público, en febrero de 2024 CFK admitió que la consigna del 'Estado presente' es insuficiente. En ese documento propuso debatir la incorporación de capital privado y la cotización en bolsa de las empresas estatales.",
+            "deepAnalysis": "El contraste entre la praxis de gobierno de 2007-2015 y la plataforma escrita de 2024 refleja una revisión doctrinaria relevante sobre la gestión estatal. Durante sus presidencias, el kirchnerismo estatizó las AFJP en 2008 conformando el Fondo de Garantía Sustentable (USD 66.000 millones), confiscó el control de YPF en 2012 y amplió el peso del Estado en la economía con fuerte regulación y subsidios. Frente al avance discursivo del ajuste libertario en febrero de 2024, la ex presidenta reconoció explícitamente que no alcanza con repetir la consigna del 'Estado presente' para resolver los problemas del país, reclamó auditar la eficiencia y asignación de recursos públicos y propuso integrar las empresas del Estado con participación de capital privado, de las provincias y mediante cotización bursátil bajo un esquema de asociación público-privada.",
+            "dataPoints": [
+              "Gestión 2008-2012: estatización de AFJP (creación del FGS de USD 66.000 millones) y expropiación de YPF (Universidad Austral / agenda financiera).",
+              "Documento de febrero de 2024: rechazo a la suficiencia del 'Estado presente' y propuesta de capital privado y cotización en bolsa para empresas estatales (Infobae).",
+              "Propuesta complementaria de 2024: disposición a discutir un régimen de incentivo a grandes inversiones con agregado de valor y transferencia tecnológica (Infobae)."
+            ],
+            "source": "Infobae, Portal de Revistas - Universidad Austral y UNLa"
+          },
+          {
+            "title": "De la comisión de unidad con Axel Kicillof a la ruptura abierta en el PJ",
+            "fallacyType": "Contradicción",
+            "claim": "En junio de 2025 acordó con Axel Kicillof negociar listas de unidad para el peronismo; en 2026 la conducción cristinista acusó al kicillofismo de traición y de quererla presa.",
+            "shortDebunk": "Aunque en junio de 2025 CFK y Kicillof conformaron una comisión para negociar la unidad electoral del PJ, la tregua fracasó por completo. Hacia octubre de 2026 la ruptura escaló con acusaciones de traición del cristinismo contra el gobernador y la negativa del Movimiento Derecho al Futuro a alinearse automáticamente para 2027.",
+            "deepAnalysis": "La relación política entre la presidenta del PJ nacional y el gobernador bonaerense exhibe un quiebre entre los compromisos públicos de unidad y la disputa real por la sucesión. Tras meses de fricciones por el desdoblamiento electoral en la provincia de Buenos Aires, ambos dirigentes se reunieron en junio de 2025 y anunciaron una comisión negociadora para alcanzar listas conjuntas. Sin embargo, tras la confirmación de la condena de CFK por la Corte Suprema y la consolidación del Movimiento Derecho al Futuro (MDF), el conflicto se profundizó hasta octubre de 2026: el jefe de Gabinete bonaerense Carlos Bianco señaló que un dictamen del Comité de Derechos Humanos de la ONU no es vinculante y que el MDF no se alineará automáticamente en 2027, mientras dirigentes cercanos a Máximo Kirchner acusaron al kicillofismo de traidores y de especular con que CFK siga presa para despejar una candidatura presidencial propia.",
+            "dataPoints": [
+              "Junio de 2025: cumbre CFK-Kicillof y creación de comisión negociadora para listas de unidad (Letra P).",
+              "Octubre de 2026: ruptura declarada con acusaciones de traición del cristinismo y rechazo del MDF a un alineamiento automático rumbo a 2027 (Infobae).",
+              "Eje institucional de la disputa: desdoblamiento electoral bonaerense y alcance no vinculante de una eventual resolución de la ONU sobre la inhabilitación de CFK (Infobae)."
+            ],
+            "source": "Infobae y Letra P"
+          },
+          {
+            "title": "El relato de condena sin pruebas en la causa Vialidad frente a la revisión de su arresto",
+            "fallacyType": "Contexto omitido",
+            "claim": "La condena en la causa Vialidad carece de sustento probatorio y constituye un 'cepo al voto popular' ejecutado por un Partido Judicial.",
+            "shortDebunk": "Es falso que la sentencia carezca de pruebas según el Máximo Tribunal: el 10 de junio de 2025 la Corte Suprema ratificó por unanimidad la condena a 6 años de prisión e inhabilitación perpetua destacando la 'profusa prueba producida'. Aunque en diciembre de 2026 Casación revocó la tobillera electrónica y las restricciones de visitas, el fallo principal y el decomiso de bienes quedaron firmes.",
+            "deepAnalysis": "La defensa pública de Cristina Fernández de Kirchner suele fusionar dos planos judiciales distintos: la validez de la condena penal por corrupción y la proporcionalidad de las restricciones impuestas durante su ejecución domiciliaria. En cuanto al fondo, tras la condena del Tribunal Oral Federal 2 y la confirmación de Casación sobre irregularidades en 51 obras viales en Santa Cruz (2003-2015), la Corte Suprema rechazó por unanimidad el recurso de queja el 10 de junio de 2025, concluyendo que las sentencias se basaron en profusa prueba —incluido un peritaje sobre cinco obras representativas con irregularidades no refutadas— sin vulnerar garantías constitucionales, y en mayo de 2026 Casación avaló el decomiso de 111 bienes por más de 684 mil millones de pesos. En paralelo, si bien es cierto que fue sobreseída antes del juicio en tres causas previas y que en diciembre de 2026 la Sala IV de Casación dejó sin efecto la tobillera electrónica y el límite de visitas por deficiente fundamentación y violación del principio acusatorio, ello no revierte la condena firme ni la inhabilitación perpetua.",
+            "dataPoints": [
+              "10 de junio de 2025: la Corte Suprema confirmó por unanimidad la condena a 6 años de prisión e inhabilitación perpetua en la causa Vialidad (Chequeado / CSJN).",
+              "28 de mayo de 2026: la Sala IV de Casación dejó firme el avance del decomiso de 111 bienes por más de 684 mil millones de pesos (Perfil / TOF 2).",
+              "Diciembre de 2026: la Sala IV de Casación (CFP 5048/2016) revocó la tobillera electrónica y el régimen restrictivo de visitas en San José 1111 (Poder Judicial de la Nación)."
+            ],
+            "source": "Corte Suprema de Justicia, Cámara Federal de Casación Penal, Chequeado y Perfil"
+          },
+          {
+            "title": "Expansión universitaria y cobertura sanitaria frente a la deserción y fragmentación real",
+            "fallacyType": "Dato incompleto",
+            "claim": "El ciclo kirchnerista reivindicó la creación de 19 universidades nacionales, becas masivas y la ampliación de programas sanitarios como prueba de inclusión plena.",
+            "shortDebunk": "Aunque se crearon 19 universidades y el Plan Nacer superó los 445.000 beneficiarios, investigaciones académicas documentaron un amesetamiento de la matrícula universitaria estatal con abandono cercano al 60% en primer año. En salud, relevamientos municipales mostraron faltantes en botiquines de Remediar y más del 45% de la población acudiendo al hospital público pese a tener cobertura.",
+            "deepAnalysis": "La presentación de cifras brutas de infraestructura y transferencia de fondos oculta cuellos de botella severos en los resultados efectivos de inclusión. En educación superior, el estudio sobre la política universitaria de la gestión Kirchner (Universidad Nacional de San Luis) advirtió que, pese a crear nuevas casas de estudio —muchas veces guiadas por acuerdos parlamentarios más que por demografía, como en La Rioja y San Luis—, la matrícula estatal se amesetó frente al crecimiento sostenido de las universidades privadas y mantuvo una tasa de abandono en primer año cercana al 60%. En salud, la investigación de la Universidad Nacional de Luján (SEDICI) demostró que, aunque las transferencias al municipio crecieron de 12,29 millones de pesos en 2003 a 49,07 millones en 2009 para sostener 20 programas, persistieron faltantes de insumos en Remediar y PRODIABA, se abandonó la producción pública de medicamentos y más del 45% de los vecinos terminó en el hospital público por trabas y coseguros en obras sociales.",
+            "dataPoints": [
+              "Deserción universitaria en primer año durante la gestión Kirchner: cercana al 60%, con amesetamiento de matrícula estatal frente al sector privado (Universidad Nacional de San Luis).",
+              "Transferencias sanitarias al Partido de Luján: subieron de 12,29 millones de pesos (2003) a 49,07 millones (2009), sosteniendo 20 CAPS y el Plan Nacer con más de 445.000 beneficiarios (SEDICI-UNLu).",
+              "Sobrecarga hospitalaria en Luján: pese a que 60% tenía obra social y 7% prepaga, más del 45% se atendió en el hospital público y CAPS (DEIS / Dirección de Medicina Preventiva)."
+            ],
+            "source": "SEDICI - Universidad Nacional de Luján y Universidad Nacional de San Luis"
           }
         ],
         "archiveComparisons": [
           {
             "topic": "Reforma laboral y convenios colectivos de trabajo",
             "pastDate": "Febrero 2024",
-            "pastQuote": "Planteó que las formas de contratación laboral incluidas en el sistema legal debían ser revisadas mediante la actualización de los convenios colectivos de trabajo, señalando que 'los derechos acarrean obligaciones que deben cumplirse' para no convertirse en un privilegio.",
+            "pastQuote": "Planteó revisar las formas de contratación laboral mediante la actualización de los convenios colectivos de trabajo antiguos y sostuvo que los derechos consagrados acarrean obligaciones que deben cumplirse para no convertirse en un privilegio.",
             "presentDate": "Diciembre 2025",
-            "presentQuote": "Con su aval, el PJ junto a sindicatos de la CGT y la CTA impulsó una contrarreforma laboral centrada en elevar el Salario Mínimo, Vital y Móvil al nivel de la Canasta Básica Total, reducir la jornada semanal de 48 a 42 horas (con meta en 40), ampliar la licencia por paternidad a 90 días y regular plataformas digitales.",
+            "presentQuote": "Con su aval, el PJ junto a sindicatos de la CGT y la CTA presentó una contrarreforma laboral centrada en llevar el Salario Mínimo, Vital y Móvil al valor de la Canasta Básica Total, reducir la jornada semanal de 48 a 42 horas (con meta en 40), ampliar la licencia por paternidad a 90 días y regular aplicaciones digitales.",
             "verdict": "Matizó",
-            "source": "Infobae (Las propuestas de Cristina Kirchner en economía, salud, seguridad y educación / El kirchnerismo presentará una contrarreforma laboral)"
+            "source": "Infobae / elDiarioAR"
           },
           {
             "topic": "Rol del Estado y participación privada en empresas públicas",
             "pastDate": "2011–2015",
-            "pastQuote": "Durante su segundo mandato sostuvo una fuerte intervención estatal en la economía, con expansión del gasto público, subsidios a los servicios públicos y la estatización de YPF como eje del patrón de acumulación.",
+            "pastQuote": "Durante su segundo mandato sostuvo una fuerte intervención estatal, con expansión del gasto público, estatización de YPF en 2012, controles de precios y reintroducción del cepo cambiario en noviembre de 2011 ante la salida de capitales.",
             "presentDate": "Febrero 2024",
-            "presentQuote": "Afirmó que 'no basta con la consigna del Estado presente para resolver los problemas del país', reclamó revisar la eficiencia y asignación de recursos estatales y propuso discutir la integración de empresas del Estado con capital privado, provincias y cotización en bolsa.",
+            "presentQuote": "Afirmó que no basta con la consigna del 'Estado presente' para resolver los problemas del país, reclamó revisar la eficiencia y asignación de recursos estatales y propuso discutir la integración de empresas públicas con capital privado, provincias y cotización en bolsa.",
             "verdict": "Matizó",
-            "source": "Los tres kirchnerismos (UNLa) / Infobae (El documento completo de Cristina Kirchner sobre el gobierno de Javier Milei)"
+            "source": "Infobae / Portal de Revistas - Universidad Austral / Portal revistas UNLa"
           },
           {
             "topic": "Relación con Axel Kicillof y unidad del peronismo",
             "pastDate": "Junio 2025",
-            "pastQuote": "Tras meses de tensión por el desdoblamiento electoral bonaerense, CFK y Axel Kicillof mantuvieron una cumbre reservada y acordaron conformar una comisión negociadora para buscar listas de unidad en la provincia de Buenos Aires y a nivel nacional.",
+            "pastQuote": "Cristina Fernández de Kirchner y Axel Kicillof mantuvieron una cumbre reservada y acordaron habilitar negociaciones mediante una comisión para buscar listas de unidad en la provincia de Buenos Aires y a nivel nacional.",
             "presentDate": "Octubre 2026",
-            "presentQuote": "La interna escaló a una ruptura abierta: el jefe de Gabinete bonaerense Carlos Bianco afirmó que el dictamen de la ONU no es vinculante y que el MDF no se alineará automáticamente a CFK en 2027, mientras el entorno de Máximo Kirchner acusó al kicillofismo de 'traidores' y de pretender que CFK siga presa.",
+            "presentQuote": "La interna escaló a una ruptura abierta: el jefe de Gabinete bonaerense Carlos Bianco afirmó que el dictamen del Consejo de Derechos Humanos de la ONU no es vinculante para la Justicia argentina y que el MDF no se alineará automáticamente a CFK en 2027, mientras dirigentes cristinistas acusaron al kicillofismo de pretender que la ex presidenta siga presa.",
             "verdict": "Contradicción",
-            "source": "Letra P / Infobae (La interna entre CFK y Kicillof divide cada vez más al PJ y dificulta un acuerdo electoral para el 2027)"
+            "source": "Letra P / Infobae"
           },
           {
             "topic": "Seguridad pública y conducción política de las fuerzas",
             "pastDate": "Diciembre 2010",
-            "pastQuote": "Creó el Ministerio de Seguridad de la Nación tras los hechos del Parque Indoamericano y el crimen de Mariano Ferreyra, implementando operativos federales (Plan Centinela, Cinturón Sur, Escudo Norte) y el Cuerpo de Prevención Barrial bajo conducción civil.",
+            "pastQuote": "Creó el Ministerio de Seguridad de la Nación tras la represión en el Parque Indoamericano y el asesinato de Mariano Ferreyra, implementando el Plan Centinela, el Operativo Cinturón Sur, el Escudo Norte y el Cuerpo de Prevención Barrial bajo conducción civil.",
             "presentDate": "Febrero 2024",
-            "presentQuote": "Sostuvo que 'con la desigualdad social por un lado o el gatillo fácil por el otro no puede elaborarse ningún plan de seguridad' y propuso combinar inteligencia criminal, policía de proximidad, drones y cámaras con inteligencia artificial bajo conducción política transparente que evite la autonomización policial.",
+            "presentQuote": "Sostuvo que ni con la desigualdad social ni con el gatillo fácil puede elaborarse un plan de seguridad y propuso desarrollar inteligencia criminal, policía de proximidad, drones y cámaras operadas con inteligencia artificial bajo conducción política transparente que combata la corrupción policial.",
             "verdict": "Consistente",
-            "source": "Fundación DHI (Propuestas para una política de seguridad) / Infobae"
+            "source": "Fundación DHI / Infobae"
           },
           {
             "topic": "Causa Vialidad y denuncia de proscripción judicial",
             "pastDate": "Diciembre 2022",
-            "pastQuote": "Tras ser condenada en juicio oral a 6 años de prisión e inhabilitación perpetua en la causa Vialidad (con fallo aún no firme), denunció la existencia de una 'derecha mafiosa' y un 'Partido Judicial' orientado a proscribir su candidatura presidencial.",
+            "pastQuote": "Tras ser condenada en juicio oral a 6 años de prisión e inhabilitación perpetua en la causa Vialidad por irregularidades en 51 obras viales en Santa Cruz (fallo entonces apelable), denunció la existencia de un 'Partido Judicial' orientado a proscribirla.",
             "presentDate": "Diciembre 2026",
-            "presentQuote": "Con la condena firme ratificada por la Corte Suprema en junio de 2025 y el decomiso de 111 bienes por más de $684 mil millones avalado por Casación en mayo de 2026, mantuvo la denuncia de 'cepo al voto popular' ante el Comité de Derechos Humanos de la ONU y obtuvo en diciembre de 2026 que Casación revocara la tobillera electrónica y las restricciones de visitas.",
+            "presentQuote": "Con la condena firme ratificada por la Corte Suprema en junio de 2025 y el decomiso de 111 bienes por más de 684 mil millones de pesos avalado por Casación en mayo de 2026, mantuvo la denuncia de 'cepo al voto popular' ante el Comité de Derechos Humanos de la ONU y obtuvo en diciembre de 2026 que la Sala IV de Casación dejara sin efecto la tobillera electrónica y las restricciones de visitas.",
             "verdict": "Consistente",
             "source": "Chequeado / Perfil / Poder Judicial de la Nación (CFCP Sala IV) / Presentación ante el Comité de Derechos Humanos de la ONU"
           }
@@ -969,37 +1139,37 @@
           {
             "title": "Meta del 6% del PBI en inversión educativa (Ley de Financiamiento Educativo 26.075)",
             "status": "Cumplida",
-            "detail": "Según datos del Ministerio de Educación y CIPPEC citados por Chequeado, el gasto consolidado en educación, ciencia y tecnología (Nación y provincias) subió de 4% del PBI en 2003 a 6,4% en 2009, superando la meta legal del 6%, aunque Chequeado calificó como exagerado un spot suyo que afirmaba haber partido de 2% en 2003.",
+            "detail": "Según datos del Ministerio de Educación y CIPPEC verificados por Chequeado, el gasto consolidado en educación, ciencia y tecnología de Nación y provincias pasó de 4% del PBI en 2003 a 6,4% en 2009, superando la meta legal del 6%, aunque Chequeado calificó como exagerado un spot suyo que afirmaba haber partido de 2% en 2003.",
             "source": "Chequeado / La política universitaria de la gestión Kirchner"
           },
           {
             "title": "Contrarreforma laboral: Salario Mínimo igual a Canasta Básica Total y reducción de jornada a 42-40 horas",
             "status": "En curso",
-            "detail": "Borrador coordinado por la Secretaría de Relaciones Laborales del PJ Nacional con aval de CFK en diciembre de 2025 para su debate parlamentario frente al proyecto de Javier Milei; al presentarse la iniciativa, el salario mínimo oficial era de $338.400 frente a una Canasta Básica Total superior a $1.257.000.",
+            "detail": "Borrador coordinado por la Secretaría de Relaciones Laborales del PJ Nacional con aval de CFK en diciembre de 2025 para debatir en el Congreso frente al proyecto de Javier Milei; al presentarse la iniciativa, el salario mínimo oficial era de 338.400 pesos frente a una Canasta Básica Total superior a 1.257.000 pesos.",
             "source": "Infobae / elDiarioAR"
           },
           {
             "title": "Elaboración de un Plan de Desarrollo Productivo para el PJ",
             "status": "En curso",
-            "detail": "El 17 de noviembre de 2025 recibió de nueve economistas vinculados al Partido Justicialista un documento programático de más de 400 páginas con lineamientos de desarrollo económico, que quedó pendiente de análisis y discusión interna dentro del partido.",
+            "detail": "El 17 de noviembre de 2025 recibió en San José 1111 a nueve economistas del PJ que, en representación de más de 80 profesionales, le entregaron un documento de más de 400 páginas con propuestas de crecimiento productivo y federal para su análisis y debate en el partido.",
             "source": "BAE Negocios"
           },
           {
             "title": "Mejora distributiva, reducción de pobreza y recuperación salarial (2007–2015)",
             "status": "Cumplida",
-            "detail": "Entre 2007 y 2015 la pobreza bajó de 34,8% a 26,9%, la indigencia de 9,6% a 4,7%, el desempleo de 8,1% a 5,9% y la participación de los trabajadores en el PBI alcanzó su pico histórico del 53,2% en 2015 (Fundar/Chequeado); sin embargo, en su segundo mandato el resultado fiscal primario cayó a -3,8% del PBI, la balanza comercial pasó a déficit (-USD 3.400 millones) y se intervino el INDEC.",
-            "source": "Mandatos / Chequeado / Universidad Austral"
+            "detail": "Entre 2007 y 2015 la pobreza bajó de 34,8% a 26,9%, la indigencia de 9,6% a 4,7%, el desempleo de 8,1% a 5,9% y la participación de los trabajadores en el PBI alcanzó su pico histórico del 53,2% en 2015 (Fundar/Chequeado); sin embargo, en el segundo mandato el PBI per cápita cayó 2,9% y la inflación acumulada llegó al 188%.",
+            "source": "Mandatos / Chequeado / Portal de Revistas - Universidad Austral"
           },
           {
             "title": "Fortalecimiento de la Atención Primaria de la Salud y Política Nacional de Medicamentos",
             "status": "Parcial",
-            "detail": "Se ampliaron los CAPS, el Plan Nacer superó los 445.000 beneficiarios y las transferencias al municipio de Luján crecieron de $12,29 millones (2003) a $49,07 millones (2009); no obstante, estudios de la UNLu registraron persistente fragmentación entre subsistemas, faltantes en los botiquines de Remediar y PRODIABA y más del 45% de la población atendida en el sistema público.",
-            "source": "SEDICI - UNLu (Políticas de Salud a nivel Nacional y Partido de Luján)"
+            "detail": "El Plan Nacer superó los 445.000 beneficiarios y las transferencias nacionales y provinciales al Partido de Luján crecieron de 12.288.906 pesos en 2003 a 49.073.708 pesos en 2009; no obstante, relevamientos de la UNLu registraron falencias en los botiquines de Remediar y PRODIABA y el abandono del proyecto de producción pública de medicamentos.",
+            "source": "SEDICI - Universidad Nacional de Luján"
           },
           {
             "title": "Escuelas de jornada completa en barrios vulnerables y asociación público-privada en empresas estatales",
             "status": "Sin datos",
-            "detail": "Propuestas enunciadas en su documento programático de febrero de 2024 y en su discurso en la Facultad de Ciencias Sociales para contener a jóvenes frente al narcotráfico y abrir empresas públicas a capital privado y provincial; al encontrarse fuera del Poder Ejecutivo nacional, no existen indicadores de ejecución verificables.",
+            "detail": "Propuestas enunciadas en su documento de 33 páginas de febrero de 2024 y en su discurso en la Facultad de Ciencias Sociales para contener a jóvenes frente al narcotráfico y abrir empresas públicas a capital privado y provincial; al encontrarse fuera del Poder Ejecutivo nacional, no existen indicadores de ejecución verificables.",
             "source": "Infobae / Discurso en Facultad de Ciencias Sociales"
           }
         ],
@@ -1010,64 +1180,64 @@
         },
         "crossAccusations": [
           {
-            "topic": "Emisión monetaria, déficit fiscal y rechazo a la dolarización",
+            "topic": "Emisión monetaria, Banco Central y rechazo a la dolarización",
             "fromId": "javier-milei",
             "fromName": "Javier Milei",
-            "accusation": "Sostiene que el Banco Central es un mecanismo de estafa que financia el gasto político mediante emisión monetaria para cubrir el déficit fiscal (señalando una emisión equivalente a 16 puntos del PBI en tres años) y acusa a Cristina Fernández de Kirchner de rechazar la dolarización para conservar el control político de la moneda.",
+            "accusation": "Sostiene que el Banco Central es un mecanismo de estafa que roba a los ciudadanos mediante emisión monetaria de curso forzoso para financiar el gasto político —señalando una emisión equivalente a 16 puntos del PBI en tres años— y acusa a Cristina Fernández de Kirchner de rechazar la dolarización para conservar el control político de la moneda.",
             "accusationSource": "Cristina y un discurso de una hora contra Milei",
-            "response": "Rechaza que el déficit fiscal y la emisión sean la causa principal de la inflación; sostiene que en una economía bimonetaria los precios se disparan por la escasez de dólares, califica la dolarización como la pérdida definitiva del desarrollo nacional y advierte que el endeudamiento en dólares impulsado junto a Luis Caputo agrava la restricción externa.",
-            "responseSource": "El documento completo de Cristina Kirchner sobre el gobierno de Javier Milei - Infobae / Las propuestas de Cristina Kirchner en economía, salud, seguridad y educación; ¿una plataforma electoral? - Infobae",
-            "factCheck": "Se confirma que durante su segundo mandato (2011-2015) el resultado fiscal primario pasó de 0,2% a -3,8% del PBI, las reservas brutas del BCRA cayeron 44% (de USD 46,5 mil millones a USD 26,2 mil millones) y la inflación acumulada llegó al 188%. Es parcial atribuir todo el período 2007-2015 a un deterioro macroeconómico sin matices, ya que en esos ocho años la deuda pública bruta bajó de 62,1% a 52,6% del PBI y el salario real creció 30%. Se desmiente que la política de ajuste posterior haya resuelto de inmediato el ingreso y el empleo: con Milei la inflación interanual cayó de 160,9% a 31,9%, pero el salario real subió solo 2% y el desempleo aumentó de 5,7% a 8,3%.",
+            "response": "Rechaza que el déficit fiscal y la emisión sean la causa principal de la inflación; sostiene que en una economía bimonetaria los precios se disparan por la escasez de dólares, califica la dolarización como la pérdida definitiva del desarrollo nacional y advierte que el endeudamiento en dólares impulsado por el gobierno agrava la restricción externa.",
+            "responseSource": "El documento completo de Cristina Kirchner sobre el gobierno de Javier Milei - Infobae",
+            "factCheck": "Se confirma que durante su segundo mandato (2011-2015) el resultado fiscal primario pasó de 0,2% a -3,8% del PBI, las reservas brutas del BCRA cayeron de USD 46.500 millones a USD 26.200 millones y la inflación acumulada llegó al 188%. Es parcial atribuir todo su ciclo a un deterioro continuo, ya que entre 2007 y 2015 la deuda pública bruta bajó de 62,1% a 52,6% del PBI y el salario real creció 30%. Se desmiente que la política libertaria haya resuelto de inmediato el ingreso y el empleo: con Milei la inflación interanual bajó de 160,9% a 31,9%, pero el salario real subió solo 2% y el desempleo aumentó de 5,7% a 8,3%.",
             "factSource": "Mandatos / INDEC / Portal de Revistas - Universidad Austral"
-          },
-          {
-            "topic": "Modelo laboral, rigidez de convenios y reforma del empleo",
-            "fromId": "javier-milei",
-            "fromName": "Javier Milei",
-            "accusation": "Cuestiona la rigidez de los convenios colectivos y el esquema indemnizatorio defendido por el kirchnerismo, impulsando una reforma laboral orientada a la flexibilización y reducción de costos mediante la creación del Fondo de Asistencia Laboral (FAL) con 3% de contribuciones patronales, el fin de la ultraactividad de convenios, la figura de repartidor independiente y pagos en especie.",
-            "accusationSource": "El kirchnerismo presentará una contrarreforma laboral: más salario mínimo, menos horas de trabajo y regulaciones a las aplicaciones - Infobae",
-            "response": "Con su aval, el PJ junto a la CGT y la CTA presentó una contrarreforma laboral que exige equiparar el Salario Mínimo, Vital y Móvil a la Canasta Básica Total, reducir la jornada semanal de 48 a 42 horas (con meta en 40), respetar paritarias libres y pagos íntegros en dinero, argumentando que el empleo depende del modelo económico y no de reducir derechos.",
-            "responseSource": "El kirchnerismo presentará una contrarreforma laboral: más salario mínimo, menos horas de trabajo y regulaciones a las aplicaciones - Infobae / La reforma laboral del peronismo: cuáles son los ejes de la contrapropuesta de CFK",
-            "factCheck": "Se confirma que bajo el esquema laboral de sus gestiones la participación de los trabajadores en el PBI alcanzó su pico histórico del 53,2% en 2015 (frente al 44,1% en el primer año de Milei) y Argentina registró el salario mínimo más alto de América Latina en paridad de poder adquisitivo (USD 742,3). Es parcial afirmar que sus cifras laborales estuvieron exentas de problemas, pues Chequeado documentó que la EPH del INDEC intervenido distorsionaba la medición transformando desocupados en inactivos. Se desmiente que la flexibilización iniciada con la Ley Bases haya generado más empleo en el corto plazo: un año y medio después se registró menor empleo, desempleo en 8,3% (3T 2026) y un salario mínimo de $338.400 frente a una Canasta Básica Total superior a $1.257.000.",
-            "factSource": "Chequeado / Fundar / Mandatos / Infobae"
           },
           {
             "topic": "Intervención del INDEC, medición de la pobreza y herencia de 2015",
             "fromId": "mauricio-macri",
             "fromName": "Mauricio Macri",
-            "accusation": "Cuestionó la herencia recibida en 2015 al señalar que, tras normalizar las estadísticas oficiales del INDEC, aproximadamente uno de cada tres argentinos era pobre, y acusó al espacio kirchnerista en la provincia de Buenos Aires de representar un 'kirchnerismo de hambre'.",
-            "accusationSource": "Cristina Kirchner con Rozín: Entrevista completa - Morfi / CRISTINA KIRCHNER con GUSTAVO SYLVESTRE en MINUTO UNO / ¿Qué fue la intervención del INDEC y cómo impactó en los datos? - Chequeado",
-            "response": "Defendió sus dos presidencias argumentando que al dejar el cargo la desocupación era del 5,9%, el riesgo país se ubicaba en 495 puntos y la inflación medida por la Ciudad de Buenos Aires era del 23,9% con jubilaciones, AUH y salario mínimo por encima de los precios, responsabilizando al gobierno de Macri por agravar el déficit fiscal, la inflación y el desempleo.",
-            "responseSource": "Cristina Kirchner con Rozín: Entrevista completa - Morfi / Entrevista de Cristina Kirchner con Luis Novaresio en Infobae / Cristina Fernández de Kirchner Archives - Página 3 de 28 - Chequeado",
-            "factCheck": "Se confirma que el INDEC estuvo intervenido entre 2007 y 2015, subestimó sistemáticamente la inflación, sobreestimó el PBI (informó +0,05% en 2009 cuando cayó -5,9%) y dejó de publicar datos de pobreza en 2013, por lo que en 2016 el instituto y la OIT dispusieron considerar esas series con reservas. Es parcial la acusación de 'kirchnerismo de hambre' o deterioro social continuo: los registros reconstruidos por Mandatos muestran que entre 2007 y 2015 la pobreza bajó de 34,8% a 26,9%, la indigencia de 9,6% a 4,7% y el coeficiente de Gini mejoró de 0,460 a 0,410. Se desmiente que el crecimiento del segundo mandato haya sido sostenido, ya que por las recesiones de 2012 (-1%) y 2014 el PBI per cápita de 2015 cerró por debajo del de 2011.",
+            "accusation": "Cuestionó la herencia recibida en diciembre de 2015 tras normalizar las estadísticas oficiales del INDEC, señalando que aproximadamente uno de cada tres argentinos era pobre frente a las cifras subestimadas que exhibía la gestión kirchnerista.",
+            "accusationSource": "Cristina Kirchner con Rozín: Entrevista completa - Morfi / ¿Qué fue la intervención del INDEC y cómo impactó en los datos? - Chequeado",
+            "response": "Defendió sus dos presidencias afirmando que en 2015 la desocupación era del 5,9%, la inflación medida por la Ciudad de Buenos Aires era del 23,9% y las jubilaciones, la AUH y el salario mínimo superaban los precios, acusando al gobierno de Macri de agravar el déficit fiscal, la inflación y la desocupación en el conurbano.",
+            "responseSource": "Cristina Kirchner con Rozín: Entrevista completa - Morfi / Entrevista de Cristina Kirchner con Luis Novaresio en Infobae",
+            "factCheck": "Se confirma que el INDEC estuvo intervenido entre 2007 y 2015, subestimó sistemáticamente la inflación, sobreestimó el PBI (informó +0,05% en 2009 cuando cayó -5,9%) y discontinuó en 2013 la medición de la pobreza, por lo que en 2016 se dispuso tomar esas series con reservas. Es parcial sostener que sus gestiones empeoraron las condiciones sociales: las series reconstruidas por Mandatos muestran que entre 2007 y 2015 la pobreza bajó de 34,8% a 26,9% y la indigencia de 9,6% a 4,7%. Se desmiente que el crecimiento del segundo mandato fuera sostenido, dado que por las recesiones de 2012 y 2014 el PBI per cápita de 2015 terminó por debajo del de 2011.",
             "factSource": "Chequeado / Mandatos / INDEC"
-          },
-          {
-            "topic": "Corrupción en la obra pública, causa Vialidad y decomiso de bienes",
-            "fromId": "javier-milei",
-            "fromName": "Javier Milei",
-            "accusation": "Dirigentes y referentes comunicacionales del oficialismo libertario acusan a Cristina Fernández de Kirchner de haber encabezado una trama de corrupción en la obra pública y de haber dejado tras dos décadas de predominio indicadores económicos peores que los de 2001, con más pobreza, deuda e inflación y menos reservas.",
-            "accusationSource": "Cristina Kirchner atacó a Javier Milei con dureza / Causa Vialidad: qué puede hacer la Justicia con las propiedades y empresas que recupera de la corrupción - Chequeado",
-            "response": "Rechaza haber cometido delito alguno, sostiene que las sentencias carecen de sustento probatorio y denuncia una proscripción política del 'Partido Judicial' y de un 'triunvirato de impresentables' en la Corte Suprema, elevando una presentación ante el Comité de Derechos Humanos de la ONU contra lo que califica como un 'cepo al voto popular'.",
-            "responseSource": "Las 3 claves del fallo de la Corte Suprema que ratifica la condena a Cristina Fernández de Kirchner a 6 años de prisión en la causa “Vialidad” - Chequeado / Presentación de Cristina Fernández de Kirchner ante el Comité de Derechos Humanos de Naciones Unidas",
-            "factCheck": "Se confirma mediante fallo firme que existió administración fraudulenta en perjuicio del Estado: el 10 de junio de 2025 la Corte Suprema ratificó por unanimidad su condena a 6 años de prisión e inhabilitación perpetua por irregularidades en 51 obras viales en Santa Cruz (2003-2015), y en mayo de 2026 Casación avaló el decomiso de 111 bienes por más de $684 mil millones. Es parcial sostener que todas las restricciones impuestas durante la ejecución de la pena fueron válidas, ya que en diciembre de 2026 la Sala IV de Casación revocó la tobillera electrónica y los límites de visitas por deficiente fundamentación y vulneración del principio acusatorio. Se desmiente la afirmación opositora de que sus gestiones dejaran más pobreza y más deuda que en 2001: entre 2007 y 2015 la pobreza bajó de 34,8% a 26,9% y la deuda pública de 62,1% a 52,6% del PBI.",
-            "factSource": "Corte Suprema de Justicia / Cámara Federal de Casación Penal (Sala IV) / Chequeado / Mandatos"
           },
           {
             "topic": "Conducción del PJ, desdoblamiento electoral e interna rumbo a 2027",
             "fromId": "axel-kicillof",
             "fromName": "Axel Kicillof",
-            "accusation": "El gobernador bonaerense y su espacio Movimiento Derecho al Futuro (MDF) cuestionaron la conducción centralizada del cristinismo, impulsaron el desdoblamiento electoral en la provincia de Buenos Aires y, mediante declaraciones de Carlos Bianco, señalaron que el dictamen del Comité de Derechos Humanos de la ONU no es vinculante para la Justicia argentina y que en 2027 no habrá alineamiento automático con CFK.",
+            "accusation": "El gobernador bonaerense y su espacio Movimiento Derecho al Futuro (MDF) cuestionaron la conducción centralizada del cristinismo, impulsaron el desdoblamiento electoral en la provincia de Buenos Aires y, mediante declaraciones de su jefe de Gabinete Carlos Bianco, remarcaron que un eventual dictamen de la ONU no es vinculante para la Justicia argentina y que en 2027 no habrá alineamiento automático con CFK.",
             "accusationSource": "La interna entre CFK y Kicillof divide cada vez más al PJ y dificulta un acuerdo electoral para el 2027 - Infobae / CFK y Axel Kicillof se reunieron y mandaron a armar una comisión para negociar la unidad",
-            "response": "CFK rechazó el desdoblamiento electoral bonaerense por considerar que dificulta irradiar un triunfo nacional y reclamó unidad partidaria; tras los dichos de Bianco, dirigentes del cristinismo acusaron al entorno de Kicillof de 'traidores' y de pretender que la ex presidenta continúe presa para despejar una candidatura presidencial propia.",
+            "response": "CFK rechazó el desdoblamiento bonaerense por considerar que dificulta irradiar un triunfo nacional y reclamó listas de unidad; tras los dichos de Bianco, dirigentes del cristinismo acusaron al entorno de Kicillof de pretender que la ex presidenta continúe presa para despejar una candidatura presidencial propia.",
             "responseSource": "CRISTINA KIRCHNER con GUSTAVO SYLVESTRE en MINUTO UNO / La interna entre CFK y Kicillof divide cada vez más al PJ y dificulta un acuerdo electoral para el 2027 - Infobae",
-            "factCheck": "Se confirma que la inhabilitación perpetua ratificada por la Corte Suprema el 10 de junio de 2025 impide legalmente a CFK ser candidata a cargos electivos en el país, y que la comisión de unidad acordada en junio de 2025 derivó en una fractura abierta hacia octubre de 2026. Es parcial reducir la situación judicial a un cierre definitivo sin instancias pendientes, ya que su defensa recurrió ante la ONU y logró en diciembre de 2026 que Casación revocara la tobillera electrónica y las restricciones de visitas. Se desmiente que la ruptura responda solo a una discusión técnica sobre fechas electorales: las fuentes evidencian una disputa política y personal por la sucesión y el liderazgo del peronismo de cara a 2027.",
+            "factCheck": "Se confirma que la inhabilitación perpetua ratificada por la Corte Suprema el 10 de junio de 2025 impide legalmente a CFK ser candidata a cargos electivos en el país y que la comisión de unidad de junio de 2025 derivó en una fractura abierta hacia octubre de 2026. Es parcial dar por cerrada su situación procesal de ejecución, ya que su defensa recurrió ante la ONU y logró en diciembre de 2026 que la Sala IV de Casación revocara la tobillera electrónica y las restricciones de visitas. Se desmiente que la ruptura responda solo a un debate técnico sobre fechas electorales: las fuentes muestran una disputa política y personal por el liderazgo y la sucesión en el peronismo.",
             "factSource": "Corte Suprema de Justicia / Cámara Federal de Casación Penal / Chequeado / Infobae"
+          },
+          {
+            "topic": "Política de seguridad, narcotráfico y acusaciones de corrupción",
+            "fromId": "patricia-bullrich",
+            "fromName": "Patricia Bullrich",
+            "accusation": "Desde su gestión al frente del Ministerio de Seguridad (2015-2019 y posteriormente en LLA), promovió un giro discursivo y operativo contra el modelo previo basado en la 'lucha contra las mafias', acusando de corrupción a adversarios políticos y sindicales y priorizando un 'enfrentamiento al narcotráfico' centrado en el blindaje de fronteras y la 'pacificación' de barrios populares.",
+            "accusationSource": "propuestas para una política de seguridad: demandas, evidencia y resultados - Fundación DHI",
+            "response": "CFK la señaló públicamente en declaraciones judiciales como presunta articuladora de maniobras junto a fiscales y jueces federales de Comodoro Py en causas como la denominada 'ruta del dinero K', y en 2024 propuso abandonar el consignismo punitivo para combinar inteligencia criminal, policía de proximidad, drones y videovigilancia con IA bajo conducción civil.",
+            "responseSource": "La DECLARACIÓN de CRISTINA KIRCHNER / Las propuestas de Cristina Kirchner en economía, salud, seguridad y educación; ¿una plataforma electoral? - Infobae",
+            "factCheck": "Se confirma que durante el kirchnerismo se creó en 2010 el Ministerio de Seguridad de la Nación tras episodios de violencia como el Parque Indoamericano (2 muertos) y el crimen de Mariano Ferreyra, sin resolver el autogobierno policial. Es parcial atribuir al kirchnerismo un garantismo absoluto, ya que informes de la Fundación DHI documentan que coexistió la no represión de la protesta con el endurecimiento penal de las Leyes Blumberg (2004). Se desmiente que el enfoque punitivo posterior haya eliminado los delitos graves: según datos del Ministerio de Seguridad Nacional (2026), en 2025 los robos totales bajaron 22,4% interanual pero los robos agravados por lesiones o muerte subieron 72% acumulado desde 2023.",
+            "factSource": "Fundación DHI / Ministerio de Seguridad Nacional"
+          },
+          {
+            "topic": "Corrupción en la obra pública, causa Vialidad y decomiso de bienes",
+            "fromId": "javier-milei",
+            "fromName": "Javier Milei",
+            "accusation": "Referentes y comunicadores del oficialismo libertario la acusan de haber encabezado una trama de corrupción en la obra pública por la que debe responder patrimonialmente (señalando el monto inicial de 84.835 millones de pesos) y sostienen que tras dos décadas de predominio kirchnerista quedaron indicadores económicos peores que en 2001, con más pobreza, deuda e inflación y menos reservas.",
+            "accusationSource": "Cristina Kirchner atacó a Javier Milei con dureza / Cristina y un discurso de una hora contra Milei",
+            "response": "Rechaza haber cometido delito alguno, sostiene que las sentencias carecen de sustento probatorio y denuncia una proscripción política del 'Partido Judicial' y de un 'triunvirato de impresentables' en la Corte Suprema, elevando su caso ante el Comité de Derechos Humanos de la ONU.",
+            "responseSource": "Las 3 claves del fallo de la Corte Suprema que ratifica la condena a Cristina Fernández de Kirchner a 6 años de prisión en la causa “Vialidad” - Chequeado / Presentación de Cristina Fernández de Kirchner ante el Comité de Derechos Humanos de Naciones Unidas",
+            "factCheck": "Se confirma mediante fallo firme que existió administración fraudulenta en perjuicio del Estado: el 10 de junio de 2025 la Corte Suprema ratificó por unanimidad su condena a 6 años de prisión e inhabilitación perpetua por irregularidades en 51 obras viales en Santa Cruz (2003-2015), y en mayo de 2026 Casación avaló el decomiso de 111 bienes por más de 684 mil millones de pesos. Es parcial presentar las restricciones de ejecución como definitivas, dado que en diciembre de 2026 Casación revocó la tobillera electrónica y los límites de visitas. Se desmiente que sus presidencias dejaran más pobreza y deuda que en 2001: entre 2007 y 2015 la pobreza bajó de 34,8% a 26,9% y la deuda pública de 62,1% a 52,6% del PBI.",
+            "factSource": "Corte Suprema de Justicia / Cámara Federal de Casación Penal / Chequeado / Mandatos"
           }
         ],
         "crossPerspective": {
-          "oppositionPositive": "Analistas críticos y opositores reconocen su centralidad política y capacidad de marcar agenda como contracara de Milei, al punto de describir una dinámica de polarización funcional entre ambos líderes. Asimismo, informes independientes y verificaciones de Chequeado y Mandatos validan mejoras efectivas durante sus presidencias en reducción de la indigencia (de 9,6% a 4,7%), desempleo (de 8,1% a 5,9%), desendeudamiento externo y ampliación de cobertura social mediante la Asignación Universal por Hijo.",
-          "alliesNegative": "Dentro del propio peronismo, el gobernador Axel Kicillof y su Movimiento Derecho al Futuro (MDF) cuestionan la delegación de poder del Frente de Todos y acusan al cristinismo de no asumir haber boicoteado la gestión de Alberto Fernández. Dirigentes bonaerenses como Carlos Bianco marcaron distancia respecto de la estrategia judicial de CFK ante la ONU y rechazaron un alineamiento automático para 2027, mientras estudios afines al campo académico y sanitario señalan el agotamiento pos-2011, la persistente fragmentación de la salud y la deserción universitaria."
+          "oppositionPositive": "Analistas políticos críticos y sectores opositores reconocen su centralidad política y capacidad para ordenar la agenda pública frente a Milei en una dinámica de polarización funcional entre ambos líderes. Asimismo, series oficiales reconstruidas y verificaciones de Chequeado y Mandatos confirman avances efectivos durante sus gestiones en desendeudamiento público, reducción de la indigencia a menos de la mitad, expansión de la Asignación Universal por Hijo y creación de 19 universidades nacionales.",
+          "alliesNegative": "Dentro de su propio espacio, el gobernador Axel Kicillof y su Movimiento Derecho al Futuro (MDF) cuestionan la concentración de poder y acusan al cristinismo de no asumir haber boicoteado diariamente la gestión de Alberto Fernández, rechazando un alineamiento automático para 2027. A su vez, dirigentes bonaerenses como Carlos Bianco marcaron que un eventual dictamen de la ONU no es vinculante para la Justicia argentina, mientras estudios académicos del campo nacional-popular señalan el agotamiento pos-2011, la persistente fragmentación sanitaria y un abandono universitario de primer año cercano al 60%."
         },
         "summaryAudioUrl": "/audio/cristina-fernandez-de-kirchner/global.mp3",
         "summaryAudioDurationSec": 875.91
