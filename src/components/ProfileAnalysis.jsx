@@ -446,3 +446,194 @@ export function DiscoursePanel({ discourseProfile, trajectory = [] }) {
     </section>
   );
 }
+
+const KEY_POINT_STATUS_STYLE = {
+  Estable: 'border-emerald-400/30 bg-emerald-400/10 text-emerald-200',
+  Matizado: 'border-amber-400/30 bg-amber-400/10 text-amber-200',
+  Modificado: 'border-rose-400/30 bg-rose-400/10 text-rose-200',
+};
+
+const IMPACT_BADGE_STYLE = {
+  'Confirma arquetipo': 'border-white/15 bg-white/5 text-white/70',
+  'Matiza punto clave': 'border-amber-400/30 bg-amber-400/10 text-amber-200',
+  'Modifica punto clave': 'border-rose-400/35 bg-rose-400/10 text-rose-200',
+};
+
+/** Pestaña: Arquetipo persistente (Puntos clave) + Línea de tiempo cronológica de novedades */
+export function ArchetypeTimelinePanel({
+  keyPoints = [],
+  axes = [],
+  timeline = [],
+  archiveComparisons = [],
+  statements = [],
+}) {
+  // Si aún no hay `keyPoints` persistidos, derivamos el arquetipo estructural desde los ejes definidos
+  const effectiveKeyPoints =
+    keyPoints.length > 0
+      ? keyPoints
+      : axes
+          .filter((a) => (a.stance || a.summary) && a.clarity !== 'Sin datos')
+          .map((a) => ({
+            id: a.axisId || a.id,
+            label: a.label || a.axisId || a.id,
+            position: a.stance || a.summary,
+            status: 'Estable',
+            lastReviewedAt: a.date || '',
+            history: [],
+          }));
+
+  // Unifica línea de tiempo automática + eventos cronológicos existentes (ordenados del más reciente al más antiguo)
+  const combinedTimeline = [
+    ...timeline.map((t, idx) => ({
+      id: t.id || `tl-${idx}`,
+      date: t.date || '',
+      title: t.title || t.summary || 'Declaración registrada',
+      summary: t.summary || '',
+      quote: t.quote || '',
+      sourceName: t.sourceName || '',
+      sourceUrl: t.sourceUrl || '',
+      impact: t.impact || 'Confirma arquetipo',
+    })),
+    ...archiveComparisons
+      .filter((c) => c.presentDate || c.after?.date)
+      .map((c, idx) => ({
+        id: `arc-${c.id || idx}`,
+        date: c.after?.date || c.presentDate || '',
+        title: c.topic || 'Contraste de archivo',
+        summary: c.note || c.presentQuote || c.after?.quote || '',
+        quote: c.after?.quote || c.presentQuote || '',
+        sourceName: c.after?.sourceName || c.source || '',
+        sourceUrl: c.after?.sourceUrl || '',
+        impact:
+          String(c.verdict || '').toLowerCase().includes('contrad') ||
+          String(c.verdict || '').toLowerCase().includes('camb')
+            ? 'Modifica punto clave'
+            : String(c.verdict || '').toLowerCase().includes('matiz')
+              ? 'Matiza punto clave'
+              : 'Confirma arquetipo',
+      })),
+    ...statements
+      .filter((s) => s.date || s.createdAt)
+      .map((s) => ({
+        id: `st-${s.id}`,
+        date: s.date || '',
+        title: s.angle || 'Video verificable',
+        summary: s.quote || '',
+        quote: s.quote || '',
+        sourceName: s.sourceName || 'YouTube · VotoClaro',
+        sourceUrl: s.sourceUrl || s.videoUrl || '',
+        impact: 'Confirma arquetipo',
+      })),
+  ].sort((a, b) => String(b.date || '').localeCompare(String(a.date || '')));
+
+  return (
+    <section className="animate-fade-up space-y-8">
+      {/* 1. Arquetipo · Puntos clave persistentes */}
+      <div className="space-y-3">
+        <div className="space-y-1">
+          <div className="flex items-center gap-2">
+            <ShieldCheck size={17} className="text-brand-400" />
+            <h2 className="text-base font-bold text-white">Arquetipo · Puntos clave persistentes</h2>
+          </div>
+          <p className="text-xs text-white/50">
+            Estructura central que se mantiene en el tiempo y se revisa automáticamente si una declaración nueva la modifica.
+          </p>
+        </div>
+
+        {effectiveKeyPoints.length === 0 ? (
+          <div className="card p-6 text-center text-sm text-white/50">
+            Todavía no hay puntos clave estructurales registrados para este dirigente.
+          </div>
+        ) : (
+          <div className="grid grid-cols-1 gap-3.5 md:grid-cols-2">
+            {effectiveKeyPoints.map((kp, idx) => {
+              const badgeCls = KEY_POINT_STATUS_STYLE[kp.status] || KEY_POINT_STATUS_STYLE.Estable;
+              return (
+                <article key={kp.id || idx} className="card space-y-2.5 p-4">
+                  <div className="flex items-center justify-between gap-2">
+                    <h3 className="text-sm font-bold text-white">{kp.label}</h3>
+                    <span className={`shrink-0 rounded-full border px-2 py-0.5 text-[10px] font-bold ${badgeCls}`}>
+                      {kp.status || 'Estable'}
+                    </span>
+                  </div>
+                  <p className="text-xs leading-relaxed text-white/80">{kp.position}</p>
+                  {kp.lastReviewedAt && (
+                    <p className="text-[10px] text-white/40">Última revisión: {formatDateEs(kp.lastReviewedAt) || kp.lastReviewedAt}</p>
+                  )}
+                  {Array.isArray(kp.history) && kp.history.length > 0 && (
+                    <div className="rounded-xl border border-amber-400/20 bg-amber-400/[0.05] p-2.5 text-[11px]">
+                      <p className="font-bold text-amber-200">Cambio registrado ({kp.history[0].changedAt})</p>
+                      <p className="mt-0.5 text-white/70">Antes: {kp.history[0].previousPosition}</p>
+                      {kp.history[0].reason && <p className="mt-0.5 text-white/55">Motivo: {kp.history[0].reason}</p>}
+                    </div>
+                  )}
+                </article>
+              );
+            })}
+          </div>
+        )}
+      </div>
+
+      {/* 2. Línea de tiempo cronológica */}
+      <div className="space-y-3">
+        <div className="space-y-1">
+          <div className="flex items-center gap-2">
+            <CalendarDays size={17} className="text-brand-400" />
+            <h2 className="text-base font-bold text-white">Línea de tiempo cronológica</h2>
+          </div>
+          <p className="text-xs text-white/50">
+            Declaraciones y novedades recabadas en orden cronológico (de lo más reciente a lo más antiguo).
+          </p>
+        </div>
+
+        {combinedTimeline.length === 0 ? (
+          <div className="card p-6 text-center text-sm text-white/50">
+            Aún no hay eventos cronológicos registrados. El radar 24/7 incorporará nuevas declaraciones automáticamente.
+          </div>
+        ) : (
+          <ol className="relative space-y-4 border-l border-white/15 pl-5">
+            {combinedTimeline.map((ev) => {
+              const impactCls = IMPACT_BADGE_STYLE[ev.impact] || IMPACT_BADGE_STYLE['Confirma arquetipo'];
+              return (
+                <li key={ev.id} className="relative">
+                  <span className="absolute -left-[25px] top-1.5 h-2.5 w-2.5 rounded-full border-2 border-ink-950 bg-brand-400" />
+                  <article className="card space-y-2 p-4">
+                    <div className="flex flex-wrap items-center justify-between gap-2">
+                      <span className="text-[11px] font-bold text-brand-300">
+                        {ev.date ? formatDateEs(ev.date) || ev.date : 'Fecha reciente'}
+                      </span>
+                      <span className={`rounded-full border px-2 py-0.5 text-[10px] font-bold ${impactCls}`}>
+                        {ev.impact}
+                      </span>
+                    </div>
+                    <h3 className="text-sm font-bold text-white">{ev.title}</h3>
+                    {ev.summary && ev.summary !== ev.title && (
+                      <p className="text-xs leading-relaxed text-white/75">{ev.summary}</p>
+                    )}
+                    {ev.sourceName && (
+                      <p className="text-[11px] text-white/45">
+                        Fuente:{' '}
+                        {isSafeHttpUrl(ev.sourceUrl) ? (
+                          <a
+                            href={ev.sourceUrl}
+                            target="_blank"
+                            rel="noreferrer noopener"
+                            className="underline hover:text-white"
+                          >
+                            {ev.sourceName}
+                          </a>
+                        ) : (
+                          ev.sourceName
+                        )}
+                      </p>
+                    )}
+                  </article>
+                </li>
+              );
+            })}
+          </ol>
+        )}
+      </div>
+    </section>
+  );
+}

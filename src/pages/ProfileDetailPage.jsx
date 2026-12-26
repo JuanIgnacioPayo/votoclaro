@@ -6,7 +6,13 @@ import Avatar from '../components/Avatar';
 import AttributeChip from '../components/AttributeChip';
 import VerticalFeed from '../components/VerticalFeed';
 import AudioSummaryPlayer from '../components/AudioSummaryPlayer';
-import { ArchivePromisesPanel, AxesPanel, DiscoursePanel, SourcesSummaryBadge } from '../components/ProfileAnalysis';
+import {
+  ArchetypeTimelinePanel,
+  ArchivePromisesPanel,
+  AxesPanel,
+  DiscoursePanel,
+  SourcesSummaryBadge,
+} from '../components/ProfileAnalysis';
 import { formatDateEs } from '../../shared/publishMeta';
 import { isSafeHttpUrl, youTubeThumb, detectVideo } from '../lib/video';
 
@@ -28,8 +34,9 @@ function Thumb({ statement }) {
 
 const PROFILE_TABS = [
   { id: 'posturas', label: 'Posturas' },
+  { id: 'arquetipo', label: 'Arquetipo y cronología' },
+  { id: 'archivo', label: 'Críticas y archivo' },
   { id: 'videos', label: 'Videos' },
-  { id: 'archivo', label: 'Archivo y promesas' },
 ];
 
 export default function ProfileDetailPage() {
@@ -297,6 +304,16 @@ export default function ProfileDetailPage() {
               )}
             </section>
           </div>
+        )}
+
+        {section === 'arquetipo' && (
+          <ArchetypeTimelinePanel
+            keyPoints={analysis?.keyPoints ?? []}
+            axes={analysis?.axes ?? []}
+            timeline={analysis?.timeline ?? []}
+            archiveComparisons={analysis?.archiveComparisons ?? []}
+            statements={own}
+          />
         )}
 
         {section === 'archivo' && (

@@ -76,6 +76,18 @@ FOCUS_CANDIDATES = {
     "juan-grabois",
     "myriam-bregman",
 }
+# Cadencia automática de recopilación (días entre corridas): diaria para agenda intensa, semanal para el resto
+CANDIDATE_CADENCE_DAYS: dict[str, int] = {
+    "javier-milei": 1,
+    "axel-kicillof": 1,
+    "cristina-fernandez-de-kirchner": 1,
+    "patricia-bullrich": 1,
+    "victoria-villarruel": 1,
+    "mauricio-macri": 7,
+    "guillermo-moreno": 7,
+    "juan-grabois": 7,
+    "myriam-bregman": 7,
+}
 DEDUP_INDEX_DIR = Path("automation/output/dedup_index")
 TRACKING_PARAMS = {
     "utm_source",
@@ -146,10 +158,21 @@ class CrossCheckComparison(BaseModel):
     afterSourceUrl: str = ""
 
 
+class KeyPointRevision(BaseModel):
+    keyPointId: str
+    newPosition: str
+    status: str = "Matizado"  # "Matizado" | "Modificado"
+    reason: str = ""
+    date: str = ""
+    sourceName: str = ""
+    sourceUrl: str = ""
+
+
 class CrossCheckResultModel(BaseModel):
     axesUpdates: list[DeltaAxisFinding] = Field(default_factory=list)
     newArchiveComparisons: list[CrossCheckComparison] = Field(default_factory=list)
     newPromises: list[DeltaPromiseFinding] = Field(default_factory=list)
+    keyPointRevisions: list[KeyPointRevision] = Field(default_factory=list)
     summaryNote: str = ""
 
 
@@ -565,10 +588,122 @@ def merge_delta_into_analysis(
         stats["new_promises"] += 1
     analysis["promises"] = existing_promises[:20]
 
-    # 4. Actualizar contador de fuentes y fecha
+    # 4. Arquetipo persistente (`keyPoints`) + Línea de tiempo cronológica (`timeline`)
+    today_iso = datetime.now(timezone.utc).strftime("%Y-%m-%d")
+    existing_kp = [dict(k) for k in (analysis.get("keyPoints") or []) if isinstance(k, dict)]
+    if not existing_kp:
+        # Inicializa los 6 puntos clave estructurales desde los ejes actuales
+        for ax in analysis.get("axes") or []:
+            ax_id = _slugify(ax.get("axisId") or ax.get("id") or "")
+            pos = str(ax.get("stance") or ax.get("summary") or "").strip()
+            if ax_id and pos:
+                existing_kp.append(
+                    {
+                        "id": ax_id,
+                        "label": str(ax.get("label") or STANDARD_AXIS_BY_ID.get(ax_id, {}).get("label") or ax_id),
+                        "position": pos[:420],
+                        "status": "Estable",
+                        "lastReviewedAt": today_iso,
+                        "history": [],
+                    }
+                )
+    kp_by_id = {str(k.get("id") or ""): k for k in existing_kp}
+
+    # Aplicar revisiones explícitas de puntos clave cuando una declaración modifica el arquetipo
+    revised_kp_ids: set[str] = set()
+    if cross_check and cross_check.keyPointRevisions:
+        for rev in cross_check.keyPointRevisions:
+            kid = _slugify(rev.keyPointId)
+            if not kid or not rev.newPosition.strip():
+                continue
+            target_kp = kp_by_id.get(kid)
+            if target_kp:
+                prev_pos = str(target_kp.get("position") or "").strip()
+                if prev_pos and prev_pos != rev.newPosition.strip():
+                    hist = list(target_kp.get("history") or [])
+                    hist.insert(
+                        0,
+                        {
+                            "previousPosition": prev_pos,
+                            "changedAt": _normalize_yyyymmdd(rev.date) or today_iso,
+                            "reason": rev.reason.strip()[:260],
+                            "sourceName": rev.sourceName.strip()[:120],
+                            "sourceUrl": rev.sourceUrl.strip() if is_safe_http_url(rev.sourceUrl) else "",
+                        },
+                    )
+                    target_kp["history"] = hist[:8]
+                target_kp["position"] = rev.newPosition.strip()[:420]
+                target_kp["status"] = "Modificado" if "modif" in rev.status.lower() else "Matizado"
+                target_kp["lastReviewedAt"] = _normalize_yyyymmdd(rev.date) or today_iso
+                revised_kp_ids.add(kid)
+                stats["revised_key_points"] = stats.get("revised_key_points", 0) + 1
+
+    # Si hubo un contraste real en Archivo vs Presente sobre un eje, también marcar revisión del arquetipo
+    if cross_check and cross_check.newArchiveComparisons:
+        for cmp_item in cross_check.newArchiveComparisons:
+            kid = _slugify(cmp_item.axisId)
+            if kid in kp_by_id and kid not in revised_kp_ids and cmp_item.afterQuote.strip():
+                target_kp = kp_by_id[kid]
+                verdict_low = (cmp_item.verdict or "").lower()
+                new_status = "Modificado" if ("camb" in verdict_low or "contrad" in verdict_low) else "Matizado"
+                hist = list(target_kp.get("history") or [])
+                hist.insert(
+                    0,
+                    {
+                        "previousPosition": str(target_kp.get("position") or "")[:300],
+                        "changedAt": _normalize_yyyymmdd(cmp_item.afterDate) or today_iso,
+                        "reason": (cmp_item.note or cmp_item.topic).strip()[:260],
+                        "sourceName": cmp_item.afterSourceName.strip()[:120],
+                        "sourceUrl": cmp_item.afterSourceUrl.strip() if is_safe_http_url(cmp_item.afterSourceUrl) else "",
+                    },
+                )
+                target_kp["history"] = hist[:8]
+                target_kp["status"] = new_status
+                target_kp["lastReviewedAt"] = _normalize_yyyymmdd(cmp_item.afterDate) or today_iso
+                revised_kp_ids.add(kid)
+
+    analysis["keyPoints"] = existing_kp
+
+    # Construir / actualizar línea de tiempo cronológica (más reciente primero)
+    existing_tl = [dict(t) for t in (analysis.get("timeline") or []) if isinstance(t, dict)]
+    existing_tl_keys = {
+        f"{t.get('date', '')}|{str(t.get('title') or t.get('quote') or '').strip().lower()[:80]}"
+        for t in existing_tl
+    }
+    for f in delta.newAxesFindings:
+        ev_date = _normalize_yyyymmdd(f.date) or today_iso
+        ax_id = _slugify(f.axisId) or "institucionalidad"
+        title = (f.context or f.summary or f.quote or "").strip()[:120]
+        if not title:
+            continue
+        dedup_k = f"{ev_date}|{title.lower()[:80]}"
+        if dedup_k in existing_tl_keys:
+            continue
+        impact = "Modifica punto clave" if ax_id in revised_kp_ids else "Confirma arquetipo"
+        existing_tl.append(
+            {
+                "id": f"tl-{hashlib.sha1(dedup_k.encode('utf-8')).hexdigest()[:10]}",
+                "date": ev_date,
+                "axisId": ax_id,
+                "title": title,
+                "summary": (f.summary or f.context or "").strip()[:360],
+                "quote": f.quote.strip()[:420],
+                "sourceName": f.sourceName.strip()[:140],
+                "sourceUrl": f.sourceUrl.strip() if is_safe_http_url(f.sourceUrl) else "",
+                "impact": impact,
+                "relatedKeyPointId": ax_id if ax_id in kp_by_id else "",
+            }
+        )
+        existing_tl_keys.add(dedup_k)
+        stats["new_timeline"] = stats.get("new_timeline", 0) + 1
+
+    existing_tl.sort(key=lambda item: str(item.get("date") or ""), reverse=True)
+    analysis["timeline"] = existing_tl[:40]
+
+    # 5. Actualizar contador de fuentes y fecha
     nb = dict(analysis.get("notebook") or {})
     nb["sourcesCount"] = int(nb.get("sourcesCount") or 0) + max(0, added_sources_count)
-    nb["analyzedAt"] = datetime.now(timezone.utc).strftime("%Y-%m-%d")
+    nb["analyzedAt"] = today_iso
     analysis["notebook"] = nb
 
     return analysis, stats
@@ -589,11 +724,15 @@ def cross_check_delta_with_gemini(
         from google.genai import types
 
         compact_current = {
+            "keyPoints": [
+                {"id": k.get("id"), "label": k.get("label"), "position": k.get("position", "")}
+                for k in (current_analysis.get("keyPoints") or [])
+            ],
             "axes": [
                 {
-                    "axisId": a.get("axisId"),
+                    "axisId": a.get("axisId") or a.get("id"),
                     "clarity": a.get("clarity"),
-                    "summary": a.get("summary", ""),
+                    "summary": a.get("summary") or a.get("stance") or "",
                     "quote": a.get("quote", ""),
                     "date": a.get("date", ""),
                     "sourceName": a.get("sourceName", ""),
@@ -603,12 +742,13 @@ def cross_check_delta_with_gemini(
             ],
             "promises": [p.get("title", "") for p in (current_analysis.get("promises") or [])],
         }
-        prompt = f"""Sos editor verificador de VotoClaro. Compará los HALLAZGOS NUEVOS de {candidate_name} contra su FICHA VIGENTE.
+        prompt = f"""Sos editor verificador de VotoClaro. Compará los HALLAZGOS NUEVOS de {candidate_name} contra su ARQUETIPO (puntos clave persistentes) y su FICHA VIGENTE.
 REGLAS:
 1. En `axesUpdates`: incluí SOLO ejes que estaban "Sin datos" y ahora tienen datos nuevos, O ejes donde el hallazgo nuevo actualiza/supera claramente la postura anterior. Si repite lo mismo que ya estaba, dejalo afuera.
 2. En `newArchiveComparisons`: creá una comparación Antes vs Después ÚNICAMENTE si el hallazgo nuevo contradice o matiza de forma real y verificable una cita previa de la ficha vigente. Si no hay contraste real, devolvé lista vacía `[]`.
-3. En `newPromises`: incluí solo promesas que NO estén ya repetidas en la ficha vigente.
-4. Conservá intactos `context`, fechas y URLs reales (no inventes nada).
+3. En `keyPointRevisions`: si alguna declaración nueva MODIFICA o MATIZA uno de los `keyPoints` persistentes del arquetipo del dirigente, incluí la revisión actualizada (`keyPointId`, `newPosition`, `status`="Matizado"|"Modificado", `reason`, `date`, `sourceName`, `sourceUrl`). Si el arquetipo no cambió, devolvé `[]`.
+4. En `newPromises`: incluí solo promesas que NO estén ya repetidas en la ficha vigente.
+5. Conservá intactos `context`, fechas y URLs reales (no inventes nada).
 
 FICHA VIGENTE:
 {json.dumps(compact_current, ensure_ascii=False)}
@@ -716,7 +856,7 @@ def run_daily_research_for_candidate(
 
     now_iso = datetime.now(timezone.utc).isoformat()
     db.collection("politicians").document(pol_id).set(
-        {"analysis": merged_analysis, "updatedAt": now_iso},
+        {"analysis": merged_analysis, "updatedAt": now_iso, "lastResearchAt": now_iso},
         merge=True,
     )
 
@@ -739,14 +879,42 @@ def run_daily_research_for_candidate(
     return {"politicianId": pol_id, "discovered": len(discovered), "fresh": len(fresh), **stats}
 
 
+def _should_run_by_cadence(politician: dict[str, Any], *, force: bool = False) -> bool:
+    """Respeta cadencia diaria (1 día) o semanal (7 días) por dirigente salvo `--force-cadence`."""
+    if force:
+        return True
+    pol_id = str(politician.get("id") or "")
+    cadence_days = CANDIDATE_CADENCE_DAYS.get(pol_id, 7)
+    if cadence_days <= 1:
+        return True
+    last_raw = str(politician.get("lastResearchAt") or "").strip()
+    if not last_raw:
+        return True
+    try:
+        last_dt = datetime.fromisoformat(last_raw.replace("Z", "+00:00"))
+        elapsed_days = (datetime.now(timezone.utc) - last_dt).total_seconds() / 86400.0
+        if elapsed_days < cadence_days:
+            logger.info(
+                "Omitiendo %s por cadencia semanal (última corrida hace %.1f días < %d).",
+                pol_id,
+                elapsed_days,
+                cadence_days,
+            )
+            return False
+    except Exception:
+        return True
+    return True
+
+
 def main(argv: list[str] | None = None) -> int:
     logging.basicConfig(level=logging.INFO, format="%(asctime)s [%(levelname)s] %(name)s: %(message)s")
     parser = argparse.ArgumentParser(description="Investigación diaria incremental de candidatos VotoClaro.")
-    parser.add_argument("--candidate", default="", help="ID puntual de candidato (vacío = foco Moreno + Milei).")
-    parser.add_argument("--all-candidates", action="store_true", help="Investiga todos los candidatos (desactiva foco Moreno/Milei).")
+    parser.add_argument("--candidate", default="", help="ID puntual de candidato (vacío = Top 9).")
+    parser.add_argument("--all-candidates", action="store_true", help="Investiga todos los candidatos.")
     parser.add_argument("--days", type=int, default=3, help="Ventana de días para Google News RSS (default: 3).")
     parser.add_argument("--max-sources", type=int, default=4, help="Máximo de fuentes nuevas por candidato (default: 4).")
     parser.add_argument("--dry-run", action="store_true", help="Solo descubre y deduplica sin modificar NotebookLM/Firestore.")
+    parser.add_argument("--force-cadence", action="store_true", help="Ignora cadencia semanal y corre sobre todos.")
     args = parser.parse_args(argv)
 
     config = PipelineConfig.from_env()
@@ -761,12 +929,15 @@ def main(argv: list[str] | None = None) -> int:
 
     results = []
     for pol in politicians:
+        if not args.candidate and not _should_run_by_cadence(pol, force=args.force_cadence):
+            continue
         try:
+            pol_days = max(args.days, CANDIDATE_CADENCE_DAYS.get(pol["id"], 3))
             res = run_daily_research_for_candidate(
                 config,
                 db,
                 pol,
-                days=args.days,
+                days=pol_days,
                 max_sources=args.max_sources,
                 dry_run=args.dry_run,
             )
