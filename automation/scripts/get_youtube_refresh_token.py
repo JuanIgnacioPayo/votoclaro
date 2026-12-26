@@ -22,7 +22,26 @@ if str(ROOT_DIR) not in sys.path:
 
 from automation.config import PipelineConfig  # noqa: E402
 
-SCOPES = ["https://www.googleapis.com/auth/youtube.upload"]
+SCOPES = [
+    "https://www.googleapis.com/auth/youtube.upload",
+    "https://www.googleapis.com/auth/youtube.force-ssl",
+]
+
+
+def _update_env_refresh_token(env_path: Path, refresh_token: str) -> None:
+    """Actualiza o agrega YOUTUBE_REFRESH_TOKEN en `.env` localmente sin exponerlo en logs."""
+    lines = env_path.read_text(encoding="utf-8").splitlines() if env_path.is_file() else []
+    updated = False
+    out: list[str] = []
+    for line in lines:
+        if line.strip().startswith("YOUTUBE_REFRESH_TOKEN="):
+            out.append(f"YOUTUBE_REFRESH_TOKEN={refresh_token}")
+            updated = True
+        else:
+            out.append(line)
+    if not updated:
+        out.append(f"YOUTUBE_REFRESH_TOKEN={refresh_token}")
+    env_path.write_text("\n".join(out) + "\n", encoding="utf-8")
 
 
 def main() -> int:
@@ -38,6 +57,11 @@ def main() -> int:
         type=int,
         default=8080,
         help="Puerto local para el callback OAuth (default 8080).",
+    )
+    parser.add_argument(
+        "--save-env",
+        action="store_true",
+        help="Guarda automáticamente el nuevo YOUTUBE_REFRESH_TOKEN en .env.",
     )
     args = parser.parse_args()
 
@@ -81,8 +105,12 @@ def main() -> int:
         )
         return 1
 
-    print("\n✅ Token obtenido con éxito. Cargalo como Secret en GitHub (NO lo subas a Git):\n")
-    print(f"YOUTUBE_REFRESH_TOKEN={creds.refresh_token}\n")
+    if args.save_env:
+        _update_env_refresh_token(ROOT_DIR / ".env", creds.refresh_token)
+        print("\n✅ YOUTUBE_REFRESH_TOKEN actualizado automáticamente en .env (no se imprime por seguridad).\n")
+    else:
+        print("\n✅ Token obtenido con éxito. Cargalo como Secret en GitHub (NO lo subas a Git):\n")
+        print(f"YOUTUBE_REFRESH_TOKEN={creds.refresh_token}\n")
     return 0
 
 
