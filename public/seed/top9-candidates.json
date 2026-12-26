@@ -3864,6 +3864,19 @@
       "attributeIds": [],
       "preserveExistingAnalysis": false,
       "analysis": {}
+    },
+    {
+      "id": "cesar-biondini",
+      "displayOrder": 18,
+      "name": "César Biondini",
+      "party": "Frente Patriota Federal",
+      "role": "Referente · Frente Patriota Federal",
+      "district": "Nación",
+      "photoUrl": "https://votoclaro-app.web.app/avatars/cesar-biondini.jpg",
+      "bio": "Abogado, presidente y referente nacional del Frente Patriota Federal.",
+      "attributeIds": [],
+      "preserveExistingAnalysis": false,
+      "analysis": {}
     }
   ],
   "statements": [

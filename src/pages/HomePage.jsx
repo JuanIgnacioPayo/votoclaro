@@ -25,6 +25,7 @@ const BASE_SECONDARY = [
   { id: 'maximiliano-pullaro', displayOrder: 15, name: 'Maximiliano Pullaro', role: 'Gobernador de Santa Fe' },
   { id: 'martin-llaryora', displayOrder: 16, name: 'Martín Llaryora', role: 'Gobernador de Córdoba' },
   { id: 'miguel-angel-pichetto', displayOrder: 17, name: 'Miguel Ángel Pichetto', role: 'Encuentro Federal' },
+  { id: 'cesar-biondini', displayOrder: 18, name: 'César Biondini', role: 'Frente Patriota Federal' },
 ];
 
 const ALL_BASE = [...BASE_TOP9, ...BASE_SECONDARY];
@@ -186,7 +187,7 @@ export default function HomePage() {
     });
     return {
       ordered: sorted.slice(0, 9),
-      secondary: sorted.slice(9, 17),
+      secondary: sorted.slice(9, 18),
     };
   }, [politicians]);
 
@@ -448,9 +449,9 @@ export default function HomePage() {
         </div>
       )}
 
-      {/* 1b. Segunda línea: 2 filas compactas de 4 miniaturas (análisis escrito verificable) */}
+      {/* 1b. Segunda línea: grilla 3×3 más compacta (análisis escrito verificable) */}
       {!loading && secondary.length > 0 && (
-        <section aria-label="Otros dirigentes analizados" className="mt-8 sm:mt-10">
+        <section aria-label="Otros dirigentes analizados" className="mx-auto mt-8 max-w-2xl sm:mt-10">
           <div className="mb-3 flex items-center justify-between px-1">
             <h2 className="text-xs font-extrabold uppercase tracking-wider text-white/55 sm:text-sm">
               Otros dirigentes
@@ -460,7 +461,7 @@ export default function HomePage() {
             </span>
           </div>
 
-          <div className="grid grid-cols-4 gap-2 sm:gap-3.5">
+          <div className="grid grid-cols-3 gap-2.5 sm:gap-4">
             {secondary.map((pol) => {
               const definedAxes = (pol?.analysis?.axes ?? []).filter(
                 (a) => a.clarity && a.clarity !== 'Sin datos',
