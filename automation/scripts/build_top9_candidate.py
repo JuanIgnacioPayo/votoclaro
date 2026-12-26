@@ -58,9 +58,10 @@ def _extract_json_clean(raw: str) -> Any:
     if m:
         txt = m.group(1).strip()
 
-    # Recorta desde el primer { o [ hasta el último } o ]
+    # Recorta desde el primer objeto `{` o array de objetos `[{` (evita confundir citas `[1]` con arrays JSON)
+    m_arr = re.search(r"\[\s*\{", txt)
+    first_arr = m_arr.start() if m_arr else -1
     first_obj = txt.find("{")
-    first_arr = txt.find("[")
     starts = [i for i in (first_obj, first_arr) if i >= 0]
     if starts:
         s0 = min(starts)
@@ -243,39 +244,47 @@ Generá exactamente 5 elementos en archiveComparisons y 6 elementos en promises.
     if args.cross_json and Path(args.cross_json).is_file():
         crosses_clean = json.loads(Path(args.cross_json).read_text(encoding="utf-8"))
     else:
-        prompt_cross = f"""Con base EXCLUSIVA en las fuentes de este cuaderno sobre {name}, devolvé SOLO un array JSON válido (sin markdown y SIN corchetes numéricos como [1]) con exactamente 5 críticas opositoras fuertes y concretas contra {name} formuladas por otros dirigentes del Top 9 (Javier Milei, Axel Kicillof, Cristina Fernández de Kirchner, Mauricio Macri, Victoria Villarruel, Patricia Bullrich, Guillermo Moreno, Juan Grabois, Myriam Bregman), cada una contrastada rigurosamente con datos duros para que no quede en opinión subjetiva:
-[
-  {{
-    "topic": "Tema central de la crítica opositora",
-    "fromId": "slug-del-opositor (ej: javier-milei, cristina-fernandez-de-kirchner, mauricio-macri, axel-kicillof, patricia-bullrich, victoria-villarruel, guillermo-moreno, juan-grabois, myriam-bregman)",
-    "fromName": "Nombre completo del dirigente que formula la crítica",
-    "accusation": "Explicación clara y directa de la crítica o acusación opositora contra {name}, atribuida con precisión.",
-    "accusationSource": "Fuente verificable",
-    "response": "Respuesta, defensa o argumento de {name} o su espacio frente a esa crítica.",
-    "responseSource": "Fuente verificable",
-    "factCheck": "Contraste con información y datos duros (cifras oficiales, indicadores, fallos judiciales o auditorías) indicando con precisión qué parte de la crítica se confirma en los hechos, qué parte es parcial y qué se desmiente.",
-    "factSource": "Organismo oficial o verificador independiente"
-  }}
-]"""
-        crosses_raw = _query_nlm_json(args.notebook_id, prompt_cross)
-        crosses_clean = crosses_raw if isinstance(crosses_raw, list) else (crosses_raw.get("crossAccusations") or [])
-        crosses_clean = crosses_clean[:5]
+        prompt_cross = f"""Con base EXCLUSIVA en las fuentes de este cuaderno sobre {name}, devolvé SOLO un objeto JSON válido (sin markdown y SIN corchetes numéricos como [1]) con clave "crossAccusations" conteniendo 5 críticas opositoras fuertes contra {name} formuladas por otros dirigentes del Top 9, contrastadas con datos duros:
+{{
+  "crossAccusations": [
+    {{
+      "topic": "Tema central de la crítica opositora",
+      "fromId": "slug-del-opositor (ej: cristina-fernandez-de-kirchner, mauricio-macri, axel-kicillof, guillermo-moreno, patricia-bullrich, victoria-villarruel, juan-grabois, myriam-bregman)",
+      "fromName": "Nombre completo del dirigente que formula la crítica",
+      "accusation": "Explicación clara y directa de la crítica o acusación opositora contra {name}, atribuida con precisión.",
+      "accusationSource": "Fuente verificable",
+      "response": "Respuesta, defensa o argumento de {name} o su espacio frente a esa crítica.",
+      "responseSource": "Fuente verificable",
+      "factCheck": "Contraste con información y datos duros indicando qué se confirma, qué es parcial y qué se desmiente.",
+      "factSource": "Organismo oficial o verificador independiente"
+    }}
+  ]
+}}"""
+        try:
+            crosses_raw = _query_nlm_json(args.notebook_id, prompt_cross, retries=2)
+            crosses_clean = crosses_raw if isinstance(crosses_raw, list) else (crosses_raw.get("crossAccusations") or [])
+            crosses_clean = crosses_clean[:5]
+        except Exception as exc:
+            logger.warning("[%s] No se pudieron renovar cruces (%s); conservando los existentes.", args.slug, exc)
+            crosses_clean = list((pol.get("analysis") or {}).get("crossAccusations") or [])
 
     # 3b. Falacias y afirmaciones engañosas desmontadas con datos duros (SIN límite artificial, acumulables)
     prompt_fallacies = f"""Actuá como verificador de datos riguroso de VotoClaro.
 Con base EXCLUSIVA en las fuentes de este cuaderno sobre {name}, identificá TODAS las afirmaciones engañosas, medias verdades, falacias discursivas, recortes estadísticos o contradicciones relevantes y verificables en el discurso o gestión de {name} (apuntá a extraer entre 8 y 12 o más si las fuentes lo respaldan; no omitas ninguna relevante) y desmontá cada una con datos duros oficiales y explicación didáctica.
-Devolvé SOLO un array JSON válido (sin markdown ni corchetes numéricos como [1]):
-[
-  {{
-    "title": "Título breve y directo de la falacia o mito a desmontar",
-    "fallacyType": "Dato incompleto" | "Afirmación falsa" | "Contexto omitido" | "Contradicción" | "Engañoso",
-    "claim": "La frase, afirmación o relato que sostiene {name} o su espacio.",
-    "shortDebunk": "Desmentida o aclaración rápida en 2 oraciones claras con el dato central.",
-    "deepAnalysis": "Explicación extensa y didáctica (120-200 palabras) para quien quiera profundizar: cómo funciona la maniobra o recorte estadístico, qué dice la metodología oficial (INDEC, FMI, OPC, BCRA, SIPA, Justicia) y cuál es la película completa.",
-    "dataPoints": ["Dato oficial 1 con cifra y período", "Dato oficial 2 con cifra y período", "Dato oficial 3 con cifra y período"],
-    "source": "Organismos oficiales y medios verificadores citados"
-  }}
-]"""
+Devolvé SOLO un objeto JSON válido (sin markdown ni corchetes numéricos como [1]) con clave "fallacies":
+{{
+  "fallacies": [
+    {{
+      "title": "Título breve y directo de la falacia o mito a desmontar",
+      "fallacyType": "Dato incompleto" | "Afirmación falsa" | "Contexto omitido" | "Contradicción" | "Engañoso",
+      "claim": "La frase, afirmación o relato que sostiene {name} o su espacio.",
+      "shortDebunk": "Desmentida o aclaración rápida en 2 oraciones claras con el dato central.",
+      "deepAnalysis": "Explicación extensa y didáctica (120-200 palabras) para quien quiera profundizar: cómo funciona la maniobra o recorte estadístico, qué dice la metodología oficial (INDEC, FMI, OPC, BCRA, SIPA, Justicia) y cuál es la película completa.",
+      "dataPoints": ["Dato oficial 1 con cifra y período", "Dato oficial 2 con cifra y período", "Dato oficial 3 con cifra y período"],
+      "source": "Organismos oficiales y medios verificadores citados"
+    }}
+  ]
+}}"""
     fallacies_raw = _query_nlm_json(args.notebook_id, prompt_fallacies)
     new_fallacies = fallacies_raw if isinstance(fallacies_raw, list) else (fallacies_raw.get("fallacies") or [])
     # Acumula sin pisar falacias previas ya verificadas (dedup por título normalizado)
