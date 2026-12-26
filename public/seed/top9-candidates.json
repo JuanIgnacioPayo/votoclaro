@@ -1136,98 +1136,98 @@
       ],
       "preserveExistingAnalysis": false,
       "analysis": {
-        "executiveSummary": "Como vicepresidenta de la Nación y titular del Senado desde diciembre de 2023, Victoria Villarruel mantuvo inicialmente un rol legislativo clave para el oficialismo, aunque su vínculo con el presidente Javier Milei y la secretaria general Karina Milei se deterioró hasta quedar excluida de la mesa de decisiones del Ejecutivo y ser calificada de 'traidora' por el mandatario [1, 2]. A favor de la agenda oficialista, su voto de desempate permitió aprobar en general la Ley Bases tras un empate 36 a 36 en junio de 2024 [3, 4], y bajo su presidencia el Senado sancionó la Boleta Única de Papel y dio media sanción a la reforma laboral por 42 votos contra 30 [5, 6]. En sentido contrario, sectores del oficialismo —incluidos Javier Milei y Patricia Bullrich— la criticaron por habilitar sesiones en las que se rechazó el DNU 656/2024 de fondos reservados para la SIDE ($100.000 millones) [6, 7] y se aprobaron leyes con impacto fiscal como aumentos jubilatorios y la emergencia en discapacidad [8, 9], además de cuestionar sus dichos sobre Francia y su homenaje a Isabel Martínez de Perón [10, 11]. Villarruel ha sostenido una postura propia centrada en la defensa del reglamento del Senado [9], el rechazo a la intervención militar en seguridad interior [12], el reclamo por el bajo presupuesto de Defensa y la agenda de 'memoria completa' sobre la década de 1970 [13, 14].",
+        "executiveSummary": "Ex titular del Centro de Estudios Legales sobre el Terrorismo y sus Víctimas (CELT), diputada nacional por La Libertad Avanza desde 2021 y vicepresidenta de la Nación y presidenta del Senado desde diciembre de 2023, Victoria Villarruel transitó de pieza legislativa clave del oficialismo a figura enfrentada con la Casa Rosada. Reivindica haber aportado el voto de desempate para aprobar la Ley Bases (37 a 36), impulsado la sanción de la Boleta Única de Papel, conducido la media sanción de la reforma laboral (42 a 30) y sostenido el apego al reglamento parlamentario y el rechazo a militarizar la seguridad interior. Desde la oposición y organismos de derechos humanos, medios como Perycia y bloques parlamentarios critican su agenda de 'memoria completa', sus homenajes sin mención a los crímenes de la dictadura y la designación en el Senado de figuras cuestionadas como Nicolás Kasanzew y familiares de represores condenados a perpetua, además de su acuerdo con la UCR en 2024 para dilatar la movilidad previsional (0,43% del PBI según la OPC). En paralelo, Javier Milei la acusó de haberlo traicionado 'absolutamente' y sectores libertarios le atribuyen responsabilidad por los rechazos a los DNU 70/2023 (42 a 25) y 656/2024 de la SIDE ($100.000 millones) y las insistencias sobre vetos presidenciales, mientras Chequeado verificó que las dietas senatoriales alcanzarán $13 millones brutos en enero de 2027.",
         "axes": [
           {
             "id": "economia",
             "label": "Economía",
             "clarity": "Parcial",
             "specificity": "Media",
-            "stance": "Villarruel respaldó las reformas económicas centrales del Ejecutivo al desempatar a favor de la Ley Bases y el paquete fiscal en junio de 2024, habilitando el RIGI, privatizaciones y facultades delegadas [3, 15]. Asimismo, acordó con la UCR en julio de 2024 dilatar el dictamen de la ley de movilidad jubilatoria cuyo costo fiscal fue estimado en 0,43% del PBI por la Oficina de Presupuesto del Congreso [16, 17]. Sin embargo, en diciembre de 2026 cuestionó el tratamiento apresurado del acuerdo comercial ARTI con Estados Unidos, que preveía eliminar aranceles a 221 productos estadounidenses a cambio de aplicar el arancel general a 1.675 productos argentinos [18-20].",
+            "stance": "Villarruel respaldó las reformas económicas iniciales del Ejecutivo al desempatar a favor de la Ley Bases y sus capítulos de privatizaciones y facultades delegadas en junio de 2024, y acordó con la UCR en julio de 2024 dilatar el dictamen de la ley de movilidad jubilatoria. Bloques opositores como Unión por la Patria y el radical Martín Lousteau criticaron que se priorizaran garantías de 30 años para el RIGI y rebajas en Bienes Personales mientras se postergaba la recomposición previsional, aunque en diciembre de 2026 la propia vicepresidenta cuestionó la falta de tiempo de estudio del acuerdo comercial ARTI con Estados Unidos. Los datos oficiales confirman que la Ley Bases se aprobó en general por 37 votos contra 36 (con 8 empresas sujetas a privatización), que la Oficina de Presupuesto del Congreso estimó en 0,43% del PBI el costo fiscal de la movilidad postergada y que el ARTI contemplaba aplicar el arancel general estadounidense a 1.675 productos argentinos.",
             "evidence": [
-              "Desempató la votación en general de la Ley Bases en el Senado (37 votos a favor contra 36 en contra) el 12 de junio de 2024 (Cenital / Chequeado) [3, 4, 21].",
-              "Acordó con la UCR postergar el dictamen del proyecto de movilidad previsional, estimado en 0,43% del PBI de costo fiscal por la Oficina de Presupuesto del Congreso (Letra P) [16, 17].",
-              "Señaló que el tiempo de análisis del acuerdo comercial ARTI con EE. UU. (1.675 productos argentinos y 221 estadounidenses sin aranceles) había sido insuficiente antes de que la sesión cayera por falta de quórum en diciembre de 2026 (Chequeado) [18-20, 22]."
+              "Desempató la votación en general de la Ley Bases (37 votos positivos contra 36 negativos) y la votación de facultades delegadas (35 a 35 más su desempate) el 12 de junio de 2024 (Senado / Cenital).",
+              "Acordó con la UCR postergar el dictamen de la movilidad jubilatoria, cuyo costo fiscal fue calculado en 0,43% del PBI por la Oficina de Presupuesto del Congreso (Letra P).",
+              "Señaló que el tiempo de análisis del acuerdo comercial ARTI con EE. UU. —que abarcaba 1.675 productos argentinos bajo arancel general— había sido insuficiente antes de caer la sesión por falta de quórum en diciembre de 2026 (Chequeado)."
             ],
             "audioUrl": "/audio/victoria-villarruel/axis_economia.mp3",
-            "audioDurationSec": 85.53
+            "audioDurationSec": 97.58
           },
           {
             "id": "trabajo",
             "label": "Trabajo",
             "clarity": "Parcial",
             "specificity": "Media",
-            "stance": "Bajo su conducción en el Senado, se aprobó en general en febrero de 2026 el proyecto de reforma laboral ('modernización laboral') por 42 votos a favor y 30 en contra, además de las reformas laborales incluidas previamente en la Ley Bases [5, 15, 23]. En materia de ingresos y previsión, defendió la actualización salarial de los senadores [24, 25] —cuyas dietas equivalen a casi 8 sueldos privados y 25 jubilaciones y llegarían a $13 millones brutos en enero de 2027 según Chequeado [26]— y presidió en julio de 2025 la sesión en la que el Senado sancionó un aumento del 7,2% a jubilados y la moratoria previsional [8, 9].",
+            "stance": "Bajo su conducción parlamentaria, el Senado aprobó el capítulo de modernización laboral de la Ley Bases en junio de 2024 y dio media sanción a la reforma laboral en febrero de 2026, mientras la vicepresidenta defendió los aumentos salariales de los senadores argumentando que sueldos bajos los vuelven susceptibles a la corrupción. El peronismo y el kirchnerismo advirtieron en el recinto que la reforma laboral 'abarata los despidos' y 'elimina derechos' de los trabajadores, en tanto el oficialismo cuestionó tanto las dietas legislativas como el hecho de que Villarruel presidiera en julio de 2025 la sesión que sancionó un aumento del 7,2% a jubilados y la moratoria previsional. Según registros legislativos y de Chequeado, la reforma laboral de 2026 obtuvo 42 votos afirmativos contra 30 negativos, y las dietas senatoriales equivalen a casi 8 sueldos privados y 25 jubilaciones, alcanzando $13 millones brutos en enero de 2027.",
             "evidence": [
-              "Presidió la sesión de más de 14 horas en febrero de 2026 en la que el Senado dio media sanción a la reforma laboral con 42 votos afirmativos y 30 negativos (iProfesional) [1, 5].",
-              "Defendió el aumento de sueldos a senadores; según Chequeado, las dietas equivalen a casi 8 sueldos privados y 25 jubilaciones y alcanzarán $13 millones brutos en enero de 2027 (TN / Chequeado) [24, 26].",
-              "Presidió la sesión del 10 de julio de 2025 en la que se sancionaron el aumento del 7,2% a jubilados y la moratoria previsional, pese al cuestionamiento del oficialismo (Chequeado) [8, 9]."
+              "El Senado aprobó el capítulo de modernización laboral de la Ley Bases por 37 votos positivos contra 33 negativos en junio de 2024 y dio media sanción a la reforma laboral por 42 votos a 30 en febrero de 2026 (El Diario de la República / iProfesional).",
+              "Según Chequeado, las dietas de los senadores equivalen a casi 8 sueldos privados y 25 jubilaciones y llegarán a $13 millones brutos en enero de 2027 (Chequeado).",
+              "Presidió la sesión del 10 de julio de 2025 en la que el Senado sancionó el aumento del 7,2% a jubilados y la moratoria previsional con el bloque oficialista ausente (Chequeado)."
             ],
             "audioUrl": "/audio/victoria-villarruel/axis_trabajo.mp3",
-            "audioDurationSec": 75.71
+            "audioDurationSec": 101.58
           },
           {
             "id": "salud",
             "label": "Salud",
             "clarity": "Ambigua",
             "specificity": "Baja",
-            "stance": "Las fuentes del cuaderno no registran pronunciamientos o propuestas programáticas propias de Villarruel en materia sanitaria, por lo que su actuación se refleja en su rol institucional al frente del Senado. Bajo su presidencia, la Cámara Alta sancionó en julio de 2025 la emergencia en discapacidad [8, 9] y el 2 de octubre de 2025 insistió con la Ley 27.796 de emergencia sanitaria de la salud pediátrica y del Hospital Garrahan por 59 votos afirmativos, 7 negativos y 3 abstenciones tras el veto presidencial [27-30].",
+            "stance": "Las fuentes del archivo no registran propuestas ni definiciones programáticas propias de Villarruel en materia sanitaria, por lo que su papel en este eje se limitó a la presidencia reglamentaria de las sesiones del Senado. Mientras senadores de La Libertad Avanza denunciaron una 'utilización política de la salud de los niños' por parte del kirchnerismo y cuestionaron la validez de la sesión de julio de 2025 en la que se sancionó la emergencia en discapacidad, bloques de Unión por la Patria y la UCR alertaron sobre el desfinanciamiento del Hospital Garrahan y la sobrecarga de los sistemas provinciales. Las actas oficiales del Senado confirman que el 2 de octubre de 2025 la Cámara Alta rechazó el veto presidencial e insistió con la Ley 27.796 de emergencia sanitaria en salud pediátrica por 59 votos afirmativos, 7 negativos y 3 abstenciones, además de rechazar con 58 votos el decreto 681/25 que suspendía la emergencia en discapacidad.",
             "evidence": [
-              "El 2 de octubre de 2025, el Senado insistió con la Ley 27.796 de emergencia sanitaria en salud pediátrica (Hospital Garrahan) con 59 votos afirmativos, 7 negativos y 3 abstenciones tras el veto del Ejecutivo (Senado de la Nación) [27-30].",
-              "El 10 de julio de 2025, el Senado presidido por Villarruel convirtió en ley la emergencia en discapacidad, con el oficialismo ausente y cuestionando la validez de la sesión (Chequeado) [8, 9].",
-              "Las fuentes disponibles no registran declaraciones ni iniciativas sanitarias propias de Villarruel fuera de la conducción parlamentaria de las sesiones (Senado de la Nación / Chequeado) [8, 29]."
+              "El 2 de octubre de 2025, bajo presidencia de Villarruel, el Senado insistió con la Ley 27.796 de emergencia sanitaria en salud pediátrica por 59 votos afirmativos, 7 negativos y 3 abstenciones (Senado de la Nación).",
+              "En la misma sesión del 2 de octubre de 2025, el Senado aprobó con 58 votos afirmativos y 9 negativos el rechazo al decreto 681/25 que suspendía la ejecución de la Ley 27.793 de emergencia en discapacidad (Senado de la Nación).",
+              "El 10 de julio de 2025, el Senado presidido por Villarruel convirtió en ley la emergencia en discapacidad con el oficialismo ausente del recinto (Chequeado)."
             ],
             "audioUrl": "/audio/victoria-villarruel/axis_salud.mp3",
-            "audioDurationSec": 77.68
+            "audioDurationSec": 114.64
           },
           {
             "id": "educacion",
             "label": "Educación",
             "clarity": "Ambigua",
             "specificity": "Baja",
-            "stance": "Tampoco se registran definiciones programáticas directas de Villarruel sobre política educativa en las fuentes consultadas. Su intervención se limitó a presidir el Senado cuando este sancionó en septiembre de 2024 la actualización del presupuesto universitario ajustado por inflación [6, 31] y cuando, el 2 de octubre de 2025, insistió con la Ley 27.795 de financiamiento universitario y recomposición salarial docente por 58 votos afirmativos, 7 negativos y 4 abstenciones [27, 29], episodio por el cual sectores de La Libertad Avanza le atribuyeron responsabilidad política [32].",
+            "stance": "Tampoco se registran pronunciamientos programáticos directos de Villarruel sobre política educativa en las fuentes consultadas, concentrándose su intervención en conducir los debates parlamentarios del área. Referentes de La Libertad Avanza —como Ezequiel Atauche y Patricia Bullrich— responsabilizaron a la vicepresidenta por los reveses del oficialismo y acusaron a las universidades de funcionar como 'usinas de financiamiento político' sin indicar fuente de recursos, mientras senadores de Unión por la Patria y la UCR denunciaron una caída superior a un tercio en el poder adquisitivo salarial docente y no docente. Según informes de la Oficina de Presupuesto del Congreso y registros del Senado, la actualización universitaria desde diciembre de 2023 representaba un impacto presupuestario de $738.595 millones (0,14% del PBI) en 2024, y el 2 de octubre de 2025 la Cámara Alta rechazó el veto del Ejecutivo e insistió con la Ley 27.795 por 58 votos afirmativos, 7 negativos y 4 abstenciones.",
             "evidence": [
-              "El 12 de septiembre de 2024, el Senado aprobó el proyecto de financiamiento universitario ajustado a la inflación desde diciembre de 2023 (Infobae / El Litoral) [6, 31].",
-              "El 2 de octubre de 2025, el Senado rechazó el veto presidencial e insistió con la Ley 27.795 de financiamiento universitario con 58 votos afirmativos, 7 negativos y 4 abstenciones (Senado de la Nación) [27, 29].",
-              "Referentes y fuentes de La Libertad Avanza responsabilizaron a Villarruel por los reveses del oficialismo en el Senado, incluyendo el financiamiento universitario (Infobae) [32]."
+              "La Oficina de Presupuesto del Congreso estimó en $738.595 millones (0,14% del PBI) el impacto presupuestario en 2024 del proyecto de recomposición salarial docente y no docente aprobado el 12 de septiembre de 2024 (Infobae).",
+              "El 2 de octubre de 2025, el Senado insistió con la Ley 27.795 de financiamiento universitario y recomposición docente por 58 votos afirmativos, 7 negativos y 4 abstenciones tras el veto presidencial (Senado de la Nación).",
+              "Dirigentes de La Libertad Avanza responsabilizaron políticamente a Villarruel por los traspiés oficialistas en el Senado, incluido el financiamiento universitario (Infobae)."
             ],
             "audioUrl": "/audio/victoria-villarruel/axis_educacion.mp3",
-            "audioDurationSec": 79.01
+            "audioDurationSec": 107.6
           },
           {
             "id": "seguridad",
             "label": "Seguridad",
             "clarity": "Definida",
             "specificity": "Alta",
-            "stance": "Villarruel sostiene una postura definida y contraria a la del Ejecutivo respecto del despliegue militar en Rosario: rechaza la intervención de las Fuerzas Armadas en seguridad interior porque 'su función no es combatir a civiles' y la ley vigente solo permite su actuación ante estado de sitio o enemigo estatal externo [12, 33, 34]. Asimismo, advierte que Argentina tiene la octava extensión territorial del mundo pero destina menos del 1% de su PBI a Defensa —el presupuesto más bajo de la región— y reclama fortalecer las cuatro fuerzas federales y el accionar de la Justicia federal frente al narcotráfico [13, 35-37].",
+            "stance": "Villarruel sostiene desde 2023 una postura definida en contra de emplear a las Fuerzas Armadas en seguridad interior para combatir el narcotráfico en Rosario porque 'su función no es combatir a civiles', reclamando en cambio que las cuatro fuerzas federales recuperen su rol original y que la Justicia federal acelere las causas pendientes. Los ministros Patricia Bullrich y Luis Petri discreparon públicamente con ella en marzo de 2024, exigiendo 'sacar a las Fuerzas Armadas del rincón de la penitencia' para actuar frente a hechos equiparables al terrorismo y defendiendo el apoyo logístico desplegado con 5 helicópteros y aviones Hércules bajo la ley vigente. Chequeado calificó como verdadera la afirmación de Villarruel de que Argentina es la octava extensión territorial del mundo según el IGN y posee el presupuesto de Defensa más bajo de Sudamérica, con menos del 1% del PBI (0,4% según datos del SIPRI y Banco Mundial de 2022 frente al 1%–1,1% regional, o 0,79% según estimaciones oficiales del Ministerio de Defensa en 2023).",
             "evidence": [
-              "Chequeado calificó como verdadera su afirmación de que Argentina es la octava extensión territorial del mundo (IGN) y posee el presupuesto de Defensa más bajo de la región, menor al 1% del PBI (Chequeado) [13, 38].",
-              "Se opuso a la reforma de la Ley de Seguridad Interior impulsada por Patricia Bullrich y Luis Petri: 'La función de las Fuerzas Armadas no es combatir a civiles. El narco es un civil para el derecho' (TN / Perfil / La Capital) [12, 34, 39].",
-              "Exigió que la Policía Federal, PSA, Prefectura y Gendarmería recuperen su rol original y reclamó que las causas de narcotráfico 'no pueden estar durmiendo en los juzgados federales' (El Litoral) [36, 37]."
+              "Chequeado verificó como verdadera su afirmación de que Argentina es la octava extensión territorial del mundo (IGN) y tiene el gasto militar más bajo de Sudamérica, menor al 1% del PBI: 0,4% según SIPRI/Banco Mundial en 2022 (Chequeado).",
+              "Rechazó reformar la Ley de Seguridad Interior ante Bullrich y Petri: 'La función de las Fuerzas Armadas no es combatir a civiles. El narco es un civil para el derecho' (Perfil / Clarín / El Litoral).",
+              "Bajo la legislación vigente, Defensa desplegó apoyo logístico en Rosario con 5 helicópteros de la Fuerza Aérea y aviones Hércules sin funciones de combate directo (El Litoral / Vía País)."
             ],
             "audioUrl": "/audio/victoria-villarruel/axis_seguridad.mp3",
-            "audioDurationSec": 70.38
+            "audioDurationSec": 87.63
           },
           {
             "id": "institucionalidad",
             "label": "Institucionalidad",
             "clarity": "Definida",
             "specificity": "Alta",
-            "stance": "Villarruel defiende el cumplimiento estricto del reglamento y su rol constitucional de presidir las sesiones del Senado 'le gusten o no' [9, 40], bajo cuya gestión la Cámara Alta rechazó el DNU 70/2023 (42 a 25) y concretó junto a Diputados el primer rechazo histórico a un DNU con el Decreto 656/2024 de fondos reservados para la SIDE ($100.000 millones) [6, 41, 42]. Paralelamente, impulsa una agenda propia de 'memoria completa' sobre los años 70 —celebrando la revisión de indemnizaciones a víctimas del terrorismo de Estado e inaugurando un busto de Isabel Martínez de Perón en el Senado— [14, 43, 44], lo que derivó en una ruptura abierta con Javier Milei, Karina Milei y Patricia Bullrich [2, 45, 46].",
+            "stance": "Como titular del Senado, Villarruel reivindicó su deber institucional de presidir todas las sesiones 'me gusten o no' y respetar el reglamento, al tiempo que impulsó una agenda propia de 'memoria completa' sobre los años 70 que incluyó homenajes a víctimas de organizaciones armadas, el respaldo a la revisión de indemnizaciones y la inauguración de un busto de Isabel Martínez de Perón. Organismos de derechos humanos y medios críticos denunciaron el sesgo negacionista de sus actos y nombramientos en la Cámara Alta —entre ellos Claudia Rucci, Nicolás Kasanzew y familiares de represores condenados a perpetua—, mientras Javier Milei y Karina Milei la acusaron de traición y debieron gestionar disculpas diplomáticas en la embajada de Francia por sus dichos. Los documentos oficiales acreditan que bajo su conducción el Senado rechazó el DNU 70/2023 (42 a 25) y que su firma en la Resolución 32/2024 oficializó el primer rechazo histórico a un DNU con el Decreto 656/2024 de $100.000 millones para la SIDE (49 votos negativos, 11 positivos y 2 abstenciones).",
             "evidence": [
-              "Suscribió la Resolución 32/2024 oficializando el rechazo histórico al DNU 656/2024 de $100.000 millones para la SIDE (49 votos negativos, 11 positivos y 2 abstenciones) (Senado / Parlamentario / El Litoral) [6, 7, 42, 47].",
-              "Presidió la sesión del 14 de marzo de 2024 en la que el Senado rechazó el DNU 70/2023 por 42 votos negativos, 25 positivos y 4 abstenciones (Senado de la Nación) [41].",
-              "Javier Milei declaró que Villarruel lo traicionó 'absolutamente' y criticó su homenaje a Isabel Perón, mientras Bullrich la acusó de operar contra el quórum y Villarruel reivindicó su deber institucional (El Sol / C5N / Infobae / Chequeado) [9, 10, 48, 49]."
+              "Suscribió la Resolución 32/2024 (Boletín Oficial 35.510) que oficializó el primer rechazo histórico a un DNU en ambas cámaras: el Decreto 656/2024 de $100.000 millones para la SIDE, rechazado en el Senado por 49 votos contra 11 y 2 abstenciones (Argentina.gob.ar / Parlamentario / El Litoral).",
+              "Presidió la sesión del 14 de marzo de 2024 en la que el Senado rechazó el DNU 70/2023 por 42 votos negativos, 25 positivos y 4 abstenciones (Senado de la Nación).",
+              "Designó en el Senado a Claudia Rucci y Nicolás Kasanzew e inauguró un busto de Isabel Martínez de Perón el 17 de octubre de 2024 en el Salón de las Provincias, generando críticas de organismos de derechos humanos y de Javier Milei (Perycia / Senado de la Nación / C5N)."
             ],
             "audioUrl": "/audio/victoria-villarruel/axis_institucionalidad.mp3",
-            "audioDurationSec": 89.96
+            "audioDurationSec": 125.27
           }
         ],
         "archiveComparisons": [
           {
             "topic": "Intervención de las Fuerzas Armadas en seguridad interior",
             "pastDate": "Febrero 2023",
-            "pastQuote": "Como diputada nacional, rechazó la propuesta de Patricia Bullrich de enviar tropas del Ejército a combatir el narcotráfico en Rosario, reclamando que las cuatro fuerzas federales recuperen su rol original y advirtiendo sobre el bajo presupuesto de Defensa.",
+            "pastQuote": "Como diputada nacional, rechazó en X la propuesta de Patricia Bullrich de enviar tropas del Ejército a combatir el narcotráfico en Rosario, reclamando que las cuatro fuerzas federales recuperen su rol original y advirtiendo sobre el bajo presupuesto de Defensa.",
             "presentDate": "Marzo 2024",
             "presentQuote": "Ya como vicepresidenta, reiteró su oposición al proyecto de Bullrich y Luis Petri para reformar la Ley de Seguridad Interior: 'No estoy de acuerdo, lo dije en campaña y lo sigo sosteniendo. La función de las Fuerzas Armadas no es combatir a civiles'.",
             "verdict": "Consistente",
@@ -1238,34 +1238,34 @@
             "pastDate": "Junio 2024",
             "pastQuote": "Aportó su voto de desempate (37 a 36) para aprobar en general la Ley Bases en el Senado y acordó con la UCR en julio de 2024 dilatar el dictamen de la ley de movilidad jubilatoria.",
             "presentDate": "Diciembre 2026",
-            "presentQuote": "Tras presidir sesiones donde se sancionaron leyes rechazadas por el Ejecutivo y se insistió sobre vetos presidenciales, cuestionó el tratamiento apresurado del acuerdo comercial ARTI con Estados Unidos señalando que 'el tiempo ha sido insuficiente'; Javier Milei la acusó de haberlo traicionado 'absolutamente'.",
+            "presentQuote": "Tras presidir sesiones donde se sancionaron leyes rechazadas por el Ejecutivo y se insistió sobre vetos presidenciales, cuestionó el tratamiento apresurado del acuerdo comercial ARTI con Estados Unidos señalando que el tiempo había sido insuficiente; Javier Milei la acusó de haberlo traicionado 'absolutamente'.",
             "verdict": "Contradicción",
-            "source": "Chequeado, Letra P, El Sol Mendoza, Senado de la Nación"
+            "source": "Chequeado, Letra P, Diario El Sol Mendoza, Senado de la Nación"
           },
           {
             "topic": "Vínculo político con Patricia Bullrich",
             "pastDate": "Marzo 2024",
-            "pastQuote": "Mantuvo un duro contrapunto público con la entonces ministra de Seguridad por el despliegue militar en Rosario y, entre noviembre de 2025 y julio de 2026, protagonizó fuertes cruces y discusiones con ella en el Senado.",
+            "pastQuote": "Mantuvo un duro contrapunto público con la entonces ministra de Seguridad por el despliegue militar en Rosario y, posteriormente, protagonizó fuertes cruces con ella en el Senado.",
             "presentDate": "Diciembre 2026",
-            "presentQuote": "Tras meses de enfrentamientos y una denuncia penal entre colaboradores de ambas, acercaron posiciones en el Senado mediante un pedido de disculpas que destrabó el conflicto judicial, mientras Villarruel profundizaba sus diferencias con Javier y Karina Milei.",
+            "presentQuote": "Tras meses de enfrentamientos y una denuncia penal entre colaboradores de ambas, aceptaron acercar posiciones en el Senado y el fiscal pidió cerrar la causa, mientras Bullrich mostraba diferencias con Javier y Karina Milei.",
             "verdict": "Matizó",
             "source": "TN, Clarín, Infobae, La Noticia Web"
           },
           {
             "topic": "Agenda de 'memoria completa' y revisión histórica de los años 70",
             "pastDate": "Septiembre 2023",
-            "pastQuote": "Como diputada nacional, encabezó un acto en la Legislatura porteña en homenaje a víctimas de organizaciones armadas y repartió diplomas por los 'caídos en la lucha contra la subversión'.",
+            "pastQuote": "Como diputada nacional, encabezó un acto en el Salón Dorado de la Legislatura porteña y repartió diplomas para homenajear a los 'caídos en la lucha contra la subversión'.",
             "presentDate": "Octubre 2024",
-            "presentQuote": "Como titular del Senado, celebró la revisión de indemnizaciones a víctimas del terrorismo de Estado, organizó un homenaje a víctimas del terrorismo en agosto de 2024 e inauguró en octubre un busto de Isabel Martínez de Perón como 'acto de reparación histórica'.",
+            "presentQuote": "Como titular del Senado, celebró la revisión de indemnizaciones a víctimas del terrorismo de Estado, organizó un 'homenaje a las víctimas del terrorismo' el 27 de agosto de 2024 e inauguró el 17 de octubre un busto de Isabel Martínez de Perón como 'acto de reparación histórica'.",
             "verdict": "Consistente",
-            "source": "Perycia, Senado de la Nación, Perfil, C5N"
+            "source": "Perycia, Senado de la Nación, Radio Mitre, C5N"
           },
           {
             "topic": "Presupuesto de Defensa y equipamiento de las Fuerzas Armadas",
-            "pastDate": "Octubre 2023",
-            "pastQuote": "En el debate de candidatos a vicepresidente afirmó: 'No vamos a militarizar a los policías ni vamos a policializar a los militares. Tanto en Seguridad como en Defensa tenemos los presupuestos más bajos de toda la región'.",
+            "pastDate": "Septiembre 2023",
+            "pastQuote": "En el debate de candidatos a vicepresidente en TN afirmó: 'No vamos a militarizar a los policías ni vamos a policializar a los militares. Tanto en Seguridad como en Defensa tenemos los presupuestos más bajos de toda la región'.",
             "presentDate": "Julio 2025",
-            "presentQuote": "Reiteró en televisión que 'Argentina es la octava extensión territorial del mundo y tiene el presupuesto de Defensa más bajo de la región' (menor al 1% del PBI), afirmación que Chequeado calificó como verdadera según datos del IGN y fuentes internacionales.",
+            "presentQuote": "Reiteró en TN que 'Argentina es la octava extensión territorial del mundo y tiene el presupuesto de Defensa más bajo de la región' (menor al 1% del PBI), afirmación que Chequeado calificó como verdadera según datos del IGN y fuentes internacionales.",
             "verdict": "Consistente",
             "source": "Chequeado, El Litoral"
           }
@@ -1274,38 +1274,38 @@
           {
             "title": "No militarizar a las policías ni policializar a los militares",
             "status": "Cumplida",
-            "detail": "Sostuvo su compromiso de campaña al oponerse públicamente en 2024 al proyecto del Ejecutivo para reformar la Ley de Seguridad Interior y enviar militares a combatir el narcotráfico en Rosario, aunque el Ministerio de Defensa dispuso apoyo logístico mínimo bajo la ley vigente.",
-            "source": "Chequeado, Perfil, Vía País"
+            "detail": "Sostuvo su compromiso de campaña al oponerse públicamente en 2024 al proyecto de Bullrich y Petri para reformar la Ley de Seguridad Interior y enviar militares a combatir al narcotráfico en Rosario, aunque el Ministerio de Defensa dispuso apoyo logístico bajo la ley vigente.",
+            "source": "Chequeado, Perfil, Vía País, La Capital"
           },
           {
             "title": "Recomponer el presupuesto de Defensa frente al rezago regional",
             "status": "Sin datos",
-            "detail": "Pese a señalar en 2023 y reiterar en 2025 que la inversión militar es menor al 1% del PBI y la más baja de Sudamérica (dato verificado como verdadero por Chequeado), las fuentes del archivo no registran cifras oficiales de ejecución presupuestaria de Defensa en 2026.",
+            "detail": "Pese a advertir en 2023 y reiterar en 2025 que la inversión militar argentina es menor al 1% del PBI y la más baja de Sudamérica (dato verificado como verdadero por Chequeado), las fuentes del cuaderno no registran cifras oficiales de ejecución presupuestaria de Defensa en 2026.",
             "source": "Chequeado, El Litoral"
           },
           {
             "title": "Impulsar la aprobación de las reformas estructurales del Ejecutivo en el Senado",
             "status": "Parcial",
             "detail": "Facilitó la aprobación en general de la Ley Bases con su voto de desempate (37 a 36) en junio de 2024, la Boleta Única de Papel en septiembre de 2024 y la media sanción de la reforma laboral (42 a 30) en febrero de 2026; sin embargo, bajo su presidencia el Senado rechazó los DNU 70/2023 y 656/2024 (SIDE) y no dio quórum al acuerdo ARTI en diciembre de 2026.",
-            "source": "Senado de la Nación, Cenital, iProfesional, Chequeado"
+            "source": "Senado de la Nación, Cenital, El Litoral, Chequeado"
           },
           {
             "title": "Cumplir con el reglamento del Senado e imparcialidad institucional en las sesiones",
             "status": "Cumplida",
-            "detail": "Presidió las sesiones ordinarias y especiales más allá de la postura del oficialismo —incluyendo el rechazo al DNU 70/2023, la sanción de leyes previsionales y la insistencia sobre vetos en octubre de 2025—, sosteniendo en X que su rol institucional implica presidir las sesiones 'me gusten o no', aunque referentes de LLA la acusaron de perjudicar al Gobierno.",
+            "detail": "Presidió las sesiones ordinarias y especiales más allá de la postura del oficialismo —incluyendo el rechazo a los DNU 70/2023 y 656/2024, la sanción de leyes previsionales y la insistencia sobre vetos en octubre de 2025—, sosteniendo en X que su rol institucional implica presidir las sesiones 'me gusten o no'.",
             "source": "Senado de la Nación, Chequeado, Infobae"
           },
           {
             "title": "Promover la agenda de 'memoria completa' y reparación a víctimas de organizaciones armadas",
             "status": "En curso",
-            "detail": "Impulsó homenajes a víctimas del terrorismo en el Senado (agosto de 2024), celebró la revisión de indemnizaciones a víctimas del terrorismo de Estado (abril de 2024), validó una compensación a víctimas de Montoneros e inauguró un busto de Isabel Martínez de Perón (octubre de 2024), aunque sectores afines como Cecilia Pando reclamaron sin éxito la liberación de militares presos por lesa humanidad.",
-            "source": "Perycia, Letra P, Perfil, Página 12"
+            "detail": "Impulsó homenajes a víctimas del terrorismo en el Senado (agosto de 2024), celebró la revisión de indemnizaciones a víctimas del terrorismo de Estado e inauguró un busto de Isabel Martínez de Perón (octubre de 2024), aunque sectores afines como Cecilia Pando reclamaron sin éxito la liberación de militares presos por lesa humanidad.",
+            "source": "Perycia, Página 12, Radio Mitre"
           },
           {
             "title": "Austeridad y contención del gasto político y previsional",
             "status": "Incumplida",
-            "detail": "Aunque en julio de 2024 acordó con la UCR dilatar la movilidad previsional (estimada en 0,43% del PBI por la OPC), defendió públicamente los aumentos salariales de los senadores —cuyas dietas alcanzarían $13 millones brutos en enero de 2027, equivalentes a casi 8 sueldos privados y 25 jubilaciones según Chequeado— y presidió la aprobación de subas jubilatorias en julio de 2025.",
-            "source": "Chequeado, TN, Letra P, Cba24n"
+            "detail": "Aunque en julio de 2024 acordó con la UCR dilatar el dictamen de la movilidad previsional, defendió públicamente los aumentos salariales de los senadores —cuyas dietas equivalen a casi 8 sueldos privados y 25 jubilaciones y alcanzarían $13 millones brutos en enero de 2027 según Chequeado— y presidió la aprobación de subas jubilatorias en julio de 2025.",
+            "source": "Chequeado, Cba24n, Letra P, Clarín"
           }
         ],
         "notebook": {
@@ -1315,52 +1315,67 @@
         },
         "crossAccusations": [
           {
-            "topic": "Acusación de 'traición' y rol institucional en el Senado",
+            "topic": "Acusación de 'traición' y responsabilidad por derrotas legislativas en el Senado",
             "fromId": "javier-milei",
             "fromName": "Javier Milei",
-            "accusation": "Tras la aprobación en el Senado del aumento del 7,2% a jubilados, la moratoria previsional y la emergencia en discapacidad en julio de 2025, Milei llamó 'traidora' a Villarruel en la Bolsa de Comercio; en diciembre de 2026 reiteró en entrevista con Pedro Rosemblat que se equivocó al elegirla y que lo traicionó 'absolutamente'.",
+            "accusation": "Tras la sesión del 10 de julio de 2025 en la que el Senado sancionó el aumento del 7,2% a jubilados, la moratoria previsional y la emergencia en discapacidad, Milei llamó 'traidora' a Villarruel en la Bolsa de Comercio de Buenos Aires. En diciembre de 2026, entrevistado por Pedro Rosemblat, ratificó que se equivocó al elegirla y que lo traicionó 'absolutamente'.",
             "accusationSource": "Chequeado / Diario El Sol Mendoza / Despertar Entrerriano",
-            "response": "Villarruel rechazó haber actuado contra el Gobierno y sostuvo en X que su deber constitucional es dirigir las sesiones más allá de su postura personal: 'Como Vicepresidente cumplo con mi rol institucional el cual implica que presida las sesiones me gusten o no'.",
+            "response": "Villarruel rechazó las acusaciones y sostuvo en X que su deber constitucional es dirigir los debates más allá de su postura personal: 'Como Vicepresidente cumplo con mi rol institucional el cual implica que presida las sesiones me gusten o no'.",
             "responseSource": "Chequeado (cuenta oficial de X de Victoria Villarruel)",
-            "factCheck": "Registros oficiales del Senado confirman que la sesión del 10 de julio de 2025 se realizó con quórum reglamentario y el oficialismo ausente, convirtiendo en ley esas iniciativas; posteriormente la vicepresidenta quedó excluida de la mesa de decisiones del Ejecutivo.",
-            "factSource": "Senado de la Nación / Chequeado"
+            "factCheck": "Se confirma que bajo su presidencia el Senado dio quórum opositor para rechazar el DNU 656/2024 de $100.000 millones para la SIDE (49 votos negativos contra 11 afirmativos y 2 abstenciones) e insistir el 2 de octubre de 2025 sobre los vetos en financiamiento universitario (58-7-4) y emergencia pediátrica (59-7-3). Sin embargo, es parcial atribuirle un alineamiento opositor constante, ya que su voto de desempate (37 a 36) permitió aprobar en general la Ley Bases en junio de 2024 y Chequeado desmintió que posara con un cartel de 'Cristina Libre' o visitara a Cristina Fernández de Kirchner.",
+            "factSource": "Senado de la Nación / Chequeado / Parlamentario"
           },
           {
-            "topic": "Intervención de las Fuerzas Armadas en Seguridad Interior (Rosario)",
+            "topic": "Oposición a la intervención de las Fuerzas Armadas en Seguridad Interior (Rosario)",
             "fromId": "patricia-bullrich",
             "fromName": "Patricia Bullrich",
-            "accusation": "La ministra de Seguridad discrepó públicamente con Villarruel en marzo de 2024, afirmó estar dispuesta a debatir con ella y sostuvo que hay que 'sacar a las Fuerzas Armadas del rincón de la penitencia' para reformar la ley y enfrentar acciones narcocriminales equiparables al terrorismo en Rosario.",
+            "accusation": "En marzo de 2024, la ministra de Seguridad discrepó públicamente con Villarruel por rechazar el envío de militares contra el narcotráfico en Rosario, reclamando 'sacar a las Fuerzas Armadas del rincón de la penitencia' y 'superar los miedos' para reformar la ley frente a crímenes de mensaje mafioso equiparables al terrorismo.",
             "accusationSource": "TN / Clarín / Vía País",
-            "response": "Villarruel se opuso a la reforma de la Ley de Seguridad Interior y respondió que 'la función de las Fuerzas Armadas no es combatir a civiles', señalando que 'el narco es un civil para el derecho' y recordando que quienes combatieron el terrorismo en los años 70 terminaron presos.",
-            "responseSource": "TN / La Capital / Perfil",
-            "factCheck": "Bajo la legislación argentina vigente citada en las fuentes, las Fuerzas Armadas solo pueden intervenir en operaciones de combate dentro del territorio nacional ante la declaración de estado de sitio o frente a un enemigo estatal del exterior.",
-            "factSource": "La Capital / El Litoral"
+            "response": "Villarruel mantuvo su postura de campaña y respondió que 'la función de las Fuerzas Armadas no es combatir a civiles. El narco es un civil para el derecho', advirtiendo que en los años 70 quienes combatieron el terrorismo terminaron presos y reclamando que se fortalezca a las cuatro fuerzas federales y a la Justicia.",
+            "responseSource": "TN / Perfil / El Litoral",
+            "factCheck": "Se confirma que la legislación vigente citada en las fuentes no habilita el combate militar contra civiles salvo declaración de estado de sitio o enemigo estatal externo, limitando el despliegue en Rosario al apoyo logístico mínimo previsto en la Ley de Seguridad Interior (5 helicópteros y aviones Hércules). Asimismo, Chequeado calificó como verdadera la afirmación de Villarruel de que Argentina posee el presupuesto de Defensa más bajo de la región (menor al 1% del PBI) pese a ser la octava extensión territorial del mundo según el IGN.",
+            "factSource": "La Capital / El Litoral / Chequeado"
           },
           {
             "topic": "Homenaje a Isabel Martínez de Perón y conflicto diplomático con Francia",
             "fromId": "javier-milei",
             "fromName": "Javier Milei",
-            "accusation": "Milei criticó en octubre de 2024 que Villarruel inaugurara un busto de Isabel Perón en el Senado —calificando su gobierno de 'espantoso', vinculándolo al Rodrigazo y la Triple A y afirmando 'yo no lo hubiera hecho'— y previamente, en julio de 2024, calificó de 'no feliz' el tuit en el que la vicepresidenta tildó de 'colonialista' a Francia.",
+            "accusation": "En octubre de 2024, Milei cuestionó que Villarruel inaugurara un busto de Isabel Martínez de Perón en el Senado —calificando su gobierno de 'espantoso', vinculándolo al Rodrigazo y la Triple A y afirmando 'yo no lo hubiera hecho'— y en julio de 2024 tildó de 'no feliz' el tuit en el que la vicepresidenta calificó de 'colonialista' a Francia.",
             "accusationSource": "C5N / Clarín",
-            "response": "Sobre las críticas por Francia, Villarruel declaró: 'Yo siempre quise defender a la Selección Argentina y a los argentinos, así que todas las demás interpretaciones la verdad que paso por alto y no me ofendo'; respecto del busto, sostuvo que no vino a ensalzar la gestión de Isabel Perón sino a realizar 'un acto de reparación histórica'.",
+            "response": "Ante las críticas por Francia, Villarruel declaró: 'Yo siempre quise defender a la Selección Argentina y a los argentinos, así que todas las demás interpretaciones la verdad que paso por alto y no me ofendo'; respecto del busto, defendió el acto en el Salón de las Provincias como 'un acto de reparación histórica'.",
             "responseSource": "Clarín / Radio Mitre",
-            "factCheck": "La secretaria general Karina Milei debió reunirse de urgencia durante más de media hora con el embajador francés Romain Nadal en julio de 2024 para desactivar el conflicto diplomático antes de la visita de Javier Milei a París.",
-            "factSource": "Infobae / Página 12 / Filo News"
+            "factCheck": "Se confirma que el busto fue inaugurado el 17 de octubre de 2024 en el Senado y que las expresiones sobre Francia obligaron a Karina Milei a reunirse de urgencia durante más de media hora con el embajador Romain Nadal en julio de 2024 para desactivar el conflicto diplomático antes del viaje presidencial a París. Al mismo tiempo, el propio Milei reconoció que el episodio del busto reflejó una diferencia de criterio político ('ella tiene una visión de las cosas y yo no comparto') sin implicar una violación normativa.",
+            "factSource": "Infobae / Página 12 / C5N"
           },
           {
-            "topic": "Condena por corrupción y desmentida de vínculos políticos",
-            "fromId": "cristina-fernandez-de-kirchner",
-            "fromName": "Cristina Fernández de Kirchner",
-            "accusation": "En noviembre de 2024, Villarruel cuestionó a la expresidenta tras la confirmación de su condena a 6 años de prisión: 'Es una humillación enorme para el pueblo argentino tener una ex presidente de la Nación condenada en segunda instancia por corrupción', y en julio de 2025 reafirmó en X que al kirchnerismo lo combatió 'siempre'.",
-            "accusationSource": "Chequeado",
-            "response": "Las fuentes del archivo no registran una réplica directa de Fernández de Kirchner a esas declaraciones, aunque documentan que la única reunión oficial entre ambas ocurrió en noviembre de 2023 en el Senado durante la transición presidencial.",
+            "topic": "Conducción reglamentaria de sesiones y acusaciones de operar contra el quórum",
+            "fromId": "patricia-bullrich",
+            "fromName": "Patricia Bullrich",
+            "accusation": "Durante la sesión del 10 de julio de 2025, Bullrich reclamó públicamente a Villarruel que se levantara del estrado para impedir el debate de los proyectos jubilatorios y de emergencia en discapacidad; posteriormente, en diciembre de 2026, el entorno de Bullrich responsabilizó a Villarruel por supuestas 'fuertes operaciones' para impedir el quórum oficialista en el Senado.",
+            "accusationSource": "Chequeado / Infobae",
+            "response": "Villarruel respondió a Bullrich en X señalando que presidir las sesiones es su obligación constitucional ('me gusten o no') y rechazó cualquier acercamiento al peronismo: 'Todos los argentinos saben de qué lado estoy en lo que a kirchnerismo se refiere porque los combatí siempre'.",
             "responseSource": "Chequeado",
-            "factCheck": "Chequeado desmintió reiteradas desinformaciones virales que intentaron mostrar cercanía entre ambas: verificó que fue editada la foto de Villarruel en el Senado con un cartel de 'Cristina Libre' (julio de 2025), que una imagen juntas en septiembre de 2025 fue generada con IA y que es falso que la visitara en prisión domiciliaria en agosto de 2026.",
-            "factSource": "Chequeado / Reverso (AFP)"
+            "factCheck": "Se confirma que el 10 de julio de 2025 el Senado sesionó con quórum opositor mientras el bloque oficialista se ausentó del recinto, convirtiendo en ley el aumento del 7,2% a jubilados, la moratoria previsional y la emergencia en discapacidad. En cuanto a la acusación de diciembre de 2026 sobre el quórum, los hechos muestran que es parcial: el oficialismo finalmente reunió quórum para votar pliegos de jueces y fuentes del propio bloque violeta reconocieron la escasez de senadores propios y el faltazo de dos integrantes de La Libertad Avanza.",
+            "factSource": "Chequeado / Infobae / Senado de la Nación"
+          },
+          {
+            "topic": "Críticas del Frente de Izquierda a la fórmula libertaria Milei-Villarruel",
+            "fromId": "myriam-bregman",
+            "fromName": "Myriam Bregman",
+            "accusation": "Durante la campaña presidencial de 2023, la entonces candidata presidencial del Frente de Izquierda y de los Trabajadores (FIT) criticó en reiterados pasajes de una entrevista televisiva a los candidatos de La Libertad Avanza, Javier Milei y Victoria Villarruel.",
+            "accusationSource": "Chequeado",
+            "response": "Las fuentes del cuaderno no registran una respuesta directa de Villarruel a esas críticas específicas de Bregman, aunque la dirigente libertaria sostuvo en campaña su agenda de defensa de las fuerzas armadas y de seguridad y de rechazo a las políticas del kirchnerismo y la izquierda.",
+            "responseSource": "El Litoral / Chequeado",
+            "factCheck": "Chequeado verificó en noviembre de 2023 que era falsa una pieza viral en redes sociales que recortaba esa entrevista para afirmar que Bregman 'bancó a Milei y defendió a Villarruel', confirmando que la dirigente del FIT criticó a ambos candidatos libertarios. Sin embargo, los registros disponibles en el archivo no documentan cifras ni pronunciamientos posteriores de Bregman sobre la gestión específica de Villarruel en el Senado.",
+            "factSource": "Chequeado"
           }
         ],
+        "crossPerspective": {
+          "oppositionPositive": "Senadores de bloques dialoguistas y aliados iniciales, como Luis Juez, le agradecieron públicamente en el recinto su apego estricto al reglamento del Senado por brindar garantías institucionales a todos los espacios. Asimismo, dirigentes de Unión por la Patria y bloques provinciales valoraron que presidiera las sesiones sin levantarlas ante mayorías opositoras —permitiendo rechazar el DNU de fondos reservados de la SIDE e insistir en leyes vetadas— y que en diciembre de 2026 respaldara frenar el tratamiento apresurado del acuerdo comercial ARTI con Estados Unidos.",
+          "alliesNegative": "Dentro de La Libertad Avanza, Javier Milei declaró que Villarruel lo traicionó 'absolutamente' y que se equivocó al elegirla, cuestionando su homenaje a Isabel Martínez de Perón ('yo no lo hubiera hecho') y sus dichos sobre Francia, que obligaron a Karina Milei a disculparse de urgencia en la embajada francesa. Por su parte, Patricia Bullrich y el entorno presidencial la acusaron de operar contra el quórum oficialista, de no levantar la sesión de julio de 2025 y de oponerse a la reforma de la Ley de Seguridad Interior, manteniéndola excluida de la mesa política del Ejecutivo."
+        },
         "summaryAudioUrl": "/audio/victoria-villarruel/global.mp3",
-        "summaryAudioDurationSec": 425.92
+        "summaryAudioDurationSec": 855.34
       }
     },
     {
