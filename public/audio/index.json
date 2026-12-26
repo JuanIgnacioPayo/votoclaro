@@ -88,5 +88,50 @@
         "voice": "Kore"
       }
     }
+  },
+  "axel-kicillof": {
+    "global": {
+      "url": "/audio/axel-kicillof/global.mp3",
+      "durationSec": 106.84,
+      "hash": "0e54075ef3413687"
+    },
+    "axes": {
+      "economia": {
+        "url": "/audio/axel-kicillof/axis_economia.mp3",
+        "durationSec": 60.02,
+        "hash": "320919c7d14a58bb",
+        "voice": "Charon"
+      },
+      "trabajo": {
+        "url": "/audio/axel-kicillof/axis_trabajo.mp3",
+        "durationSec": 53.2,
+        "hash": "ad7804b9f3f1fa27",
+        "voice": "Kore"
+      },
+      "seguridad": {
+        "url": "/audio/axel-kicillof/axis_seguridad.mp3",
+        "durationSec": 51.88,
+        "hash": "43200882a581a036",
+        "voice": "Charon"
+      },
+      "educacion": {
+        "url": "/audio/axel-kicillof/axis_educacion.mp3",
+        "durationSec": 58.91,
+        "hash": "735f29e7093f7ca5",
+        "voice": "Kore"
+      },
+      "salud": {
+        "url": "/audio/axel-kicillof/axis_salud.mp3",
+        "durationSec": 53.16,
+        "hash": "d6ab11c2538d6424",
+        "voice": "Charon"
+      },
+      "institucionalidad": {
+        "url": "/audio/axel-kicillof/axis_institucionalidad.mp3",
+        "durationSec": 54.3,
+        "hash": "df58201eda4e1f7e",
+        "voice": "Kore"
+      }
+    }
   }
 }

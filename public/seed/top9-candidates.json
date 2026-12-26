@@ -278,7 +278,230 @@
         "salud",
         "institucionalidad"
       ],
-      "preserveExistingAnalysis": false
+      "preserveExistingAnalysis": false,
+      "analysis": {
+        "executiveSummary": "Axel Kicillof gobierna la Provincia de Buenos Aires desde diciembre de 2019 y fue reelegido en 2023 con el 44,84% de los votos, consolidando en 2025 su liderazgo con un triunfo legislativo del 47,2% mediante elecciones desdobladas. Su segundo mandato se estructuró como un \"escudo y red\" frente al recorte de transferencias nacionales, priorizando la obra pública, la asistencia social y reclamos ante la Corte Suprema por fondos como el FOFOFI. Entre sus resultados verificados destacan una caída sostenida de la tasa de homicidios —ubicada entre las más bajas desde 1995— y la obtención de superávit primario en el tercer trimestre de 2026 con un stock de deuda de USD 12.112 millones (5,0% del PBG). No obstante, su gestión enfrenta críticas técnicas documentadas por una caída real del 22,7% en los salarios docentes desde 2019, un recorte real superior al 30% en la inversión de capital en 2026 y una severa crisis prestacional y financiera en el IOMA.",
+        "axes": [
+          {
+            "axisId": "economia",
+            "label": "Economía",
+            "clarity": "En evolución",
+            "summary": "Kicillof defiende la intervención estatal, la progresividad tributaria y la inversión pública frente al ajuste nacional. Sin embargo, en 2026 aplicó una fuerte contención del gasto que le permitió alcanzar superávit primario tras cuatro años.",
+            "quote": "La administración bonaerense debe actuar como escudo y red ante la ausencia del Estado nacional",
+            "context": "Al 30 de junio de 2026 la deuda pública provincial era de USD 12.112 millones (5,0% del PBG). Tras cerrar el primer semestre de 2026 con un déficit financiero de $917.000 millones, la Provincia logró en el tercer trimestre un superávit primario del 6,8% y financiero del 1,4% de sus ingresos mediante un recorte real del 30,8% al 34% en gastos de capital. Para 2027 propuso actualizar el Inmobiliario Urbano un 30,4% y bajar nominalmente la Patente al 88,6% de los vehículos.",
+            "date": "2026-12-03",
+            "sourceName": "Kicillof ajustó el gasto y logró el superávit primario en la Provincia - BorderPeriodismo",
+            "sourceUrl": "https://borderperiodismo.com/actualidad/kicillof-ajusto-el-gasto-y-logro-el-superavit-primario-en-la-provincia-por-primera-vez-en-cuatro-anos/"
+          },
+          {
+            "axisId": "trabajo",
+            "label": "Trabajo",
+            "clarity": "Clara",
+            "summary": "Sostiene una postura de defensa de las paritarias, la regularización del empleo público y la protección de la industria y las pymes. Responsabiliza a la política económica nacional por la pérdida de empleadores y el deterioro del salario mínimo.",
+            "quote": "Es una carnicería de empresas lo que está haciendo Milei",
+            "context": "Entre noviembre de 2023 y septiembre de 2026, la Provincia perdió 9.452 empleadores registrados (28,8% del total nacional) según CEPA con datos de la SRT. La planta estatal bonaerense registra 37,6 cargos cada 1.000 habitantes, la segunda más baja del país frente a un promedio de 49,8. Chequeado calificó como engañosa la afirmación de Kicillof de marzo de 2025 sobre el Índice Salarial del INDEC (dijo 14% cuando la caída real fue del 2%).",
+            "date": "2026-12-19",
+            "sourceName": "Kicillof gestión bonaerense crítica política: los datos que el relato esconde - Rumbo Liberal",
+            "sourceUrl": ""
+          },
+          {
+            "axisId": "seguridad",
+            "label": "Seguridad",
+            "clarity": "Clara",
+            "summary": "Su gestión enfatiza la inversión en patrulleros, fondos municipales de seguridad y la reducción histórica de los homicidios dolosos. Presenta los indicadores de criminalidad letal como uno de los principales logros de sus dos mandatos.",
+            "quote": "En los seis años de gestión, la Provincia registró niveles de homicidios inferiores a los 25 años anteriores",
+            "context": "Chequeado verificó esta afirmación como verdadera según datos del Sistema Nacional de Información Criminal (SNIC). Entre 2020 y 2024 la Provincia registró tasas de entre 5,22 y 4,34 homicidios cada 100 mil habitantes (810 víctimas y tasa de 4,4 en 2024; 740 y 4,1 en 2022), los valores más bajos desde 1995 con la única excepción de 2019 (5,05).",
+            "date": "2026-03-03",
+            "sourceName": "Axel Kicillof, en la apertura de sesiones bonaerenses 2026: \"En los 6 años de gestión, la Provincia registró niveles de homicidios inferiores a los 25 años anteriores\" - Chequeado",
+            "sourceUrl": "https://chequeado.com/ultimas-noticias/axel-kicillof-en-la-apertura-de-sesiones-bonaerenses-2026-en-los-6-anos-de-gestion-la-provincia-registro-niveles-de-homicidios-inferiores-a-los-25-anos-anteriores/"
+          },
+          {
+            "axisId": "educacion",
+            "label": "Educación",
+            "clarity": "Clara",
+            "summary": "Defiende la educación pública y universal como responsabilidad indelegable del Estado, destacando la construcción de nuevos edificios escolares y el inicio regular de clases. Atribuye las restricciones presupuestarias del área al recorte nacional del FONID.",
+            "quote": "Sin Estado no hay educación",
+            "context": "Pese a inaugurar más de 148 edificios escolares y cumplir con los ciclos lectivos sin paros en su primer mandato, un informe de Chequeado de agosto de 2026 reveló que los salarios docentes bonaerenses cayeron un 22,7% real desde el cuarto trimestre de 2019. En marzo de 2026 un maestro de grado con 10 años de antigüedad cobró $891.493, el nivel más bajo desde 2004 y el puesto 21 del país frente a la canasta básica, al no compensar la Provincia la quita del FONID.",
+            "date": "2026-08-05",
+            "sourceName": "Los salarios de los docentes bonaerenses cayeron 22,7% en la gestión de Axel Kicillof y se ubican en los niveles más bajos desde 2004 - Chequeado",
+            "sourceUrl": "https://chequeado.com/el-explicador/los-salarios-de-los-docentes-bonaerenses-cayeron-227-en-la-gestion-de-axel-kicillof-y-se-ubican-en-los-niveles-mas-bajos-desde-2004/"
+          },
+          {
+            "axisId": "salud",
+            "label": "Salud",
+            "clarity": "Ambigua",
+            "summary": "Reivindica la ampliación del sistema público de salud y la entrega de ambulancias, responsabilizando a la Nación por la falta de medicamentos. Sin embargo, la obra social provincial IOMA atraviesa una crisis de pagos, cortes y denuncias judiciales.",
+            "quote": "La provincia de Buenos Aires donde el único prestador de salud muchas veces es el público",
+            "context": "Con más de dos millones de afiliados y un presupuesto superior a $2,4 billones, el IOMA acumula deudas con hospitales municipales, aranceles congelados desde 2023 y cortes de cobertura. En diciembre de 2026 la institución IDANI reclamó $895 millones impagos (con solo $55 millones desembolsados), mientras avanza una causa penal en La Plata contra autoridades del IOMA y Kicillof por presunta triangulación de fondos mediante ACEAPP.",
+            "date": "2026-08-18",
+            "sourceName": "IOMA, bajo presión: deudas, cortes y falta de cobertura ponen a Kicillof frente a una crisis fuera de control - El Cronista",
+            "sourceUrl": "https://www.cronista.com/economia-politica/ioma-bajo-presion-deudas-cortes-y-falta-de-cobertura-ponen-a-kicillof-frente-a-una-crisis-fuera-de-control/"
+          },
+          {
+            "axisId": "institucionalidad",
+            "label": "Institucionalidad",
+            "clarity": "Clara",
+            "summary": "Mantiene un reclamo institucional permanente por la distribución de la coparticipación federal y acudió a la Corte Suprema contra el Gobierno nacional. En el plano político provincial, desdobló las elecciones de 2025 y suspendió las PASO.",
+            "quote": "La Provincia aporta el 40% de la recaudación, pero recibe por coparticipación cerca del 22%",
+            "context": "En marzo de 2024 la Procuración nacional dictaminó la competencia originaria de la Corte Suprema en la demanda de Kicillof contra Javier Milei por la eliminación del FOFOFI y el reintegro de $89.000 millones. En 2025, Kicillof impulsó el desdoblamiento electoral y obtuvo el 47,2% con Fuerza Patria frente al 33,7% de La Libertad Avanza, en medio de tensiones internas con La Cámpora.",
+            "date": "2024-03-21",
+            "sourceName": "Quita de fondos: El reclamo de Axel Kicillof contra Javier Milei se encamina hacia la Corte Suprema | Infocielo",
+            "sourceUrl": ""
+          }
+        ],
+        "archiveComparisons": [
+          {
+            "axisId": "economia",
+            "topic": "Expropiación y juicio YPF",
+            "verdict": "Consistente",
+            "note": "Desde 2012 hasta 2026 mantuvo la misma defensa jurídica y política de la expropiación del 51% de YPF, cuestionando la validez del estatuto privado frente a la Constitución y rechazando la condena de primera instancia en Nueva York.",
+            "before": {
+              "quote": "¡Porque los tarados son los que piensan que el Estado tiene que ser estúpido y comprar todo según la ley de la propia YPF, respetando su estatuto!",
+              "date": "2012-04-17",
+              "sourceName": "¿Cómo es el juicio por la expropiación de YPF y cómo podría afectar a la Argentina?"
+            },
+            "after": {
+              "quote": "Nacionalizar YPF fue una de las decisiones estratégicas más importantes de la Argentina en las últimas décadas... Los buitres no siempre ganan. YPF es de los argentinos",
+              "date": "2026-03-27",
+              "sourceName": "Axel Kicillof - Wikipedia, la enciclopedia libre"
+            }
+          },
+          {
+            "axisId": "economia",
+            "topic": "Impuestos/presión fiscal ARBA",
+            "verdict": "Matizó postura",
+            "note": "Tras impulsar en 2024 subas progresivas en el Impuesto Inmobiliario de hasta el 200% para las propiedades de mayor valuación, para 2027 moderó la pauta al ritmo inflacionario (30,4%) y propuso rebajas nominales en Patentes e Ingresos Brutos para pymes.",
+            "before": {
+              "quote": "En 2024 se aprobó una Ley Impositiva con topes progresivos de incremento en el inmobiliario, con un máximo del 200 % para propiedades de mayor valuación",
+              "date": "2023-12-29",
+              "sourceName": "Axel Kicillof - Wikipedia, la enciclopedia libre"
+            },
+            "after": {
+              "quote": "El proyecto contempla una actualización promedio del 30,4% en el Inmobiliario Urbano y una reducción nominal de la Patente para el 88,6% de los vehículos",
+              "date": "2026-11-19",
+              "sourceName": "Patentes más baratas y suba del 30% en el Inmobiliario: qué propone Kicillof"
+            }
+          },
+          {
+            "axisId": "educacion",
+            "topic": "Salarios docentes PBA",
+            "verdict": "Cambio de postura",
+            "note": "En 2023 reivindicaba la recuperación salarial real mediante paritarias y la ausencia de paros; sin embargo, entre fines de 2023 y 2026 no compensó con fondos provinciales la quita nacional del FONID, acumulando una caída real del 22,7%.",
+            "before": {
+              "quote": "Gracias a los acuerdos paritarios los salarios se van recuperando... en términos reales según cada uno de los regímenes se recuperaron entre 4 y 13 puntos de salario real",
+              "date": "2023-03-01",
+              "sourceName": "EN VIVO | Apertura de Sesiones Ordinarias: habla Axel Kicillof"
+            },
+            "after": {
+              "quote": "Los salarios docentes de la provincia de Buenos Aires cayeron 22,7% en lo que va de la gestión de Axel Kicillof y se ubican en los niveles más bajos desde el 2004",
+              "date": "2026-08-05",
+              "sourceName": "Los salarios de los docentes bonaerenses cayeron 22,7% en la gestión de Axel Kicillof y se ubican en los niveles más bajos desde 2004 - Chequeado"
+            }
+          },
+          {
+            "axisId": "institucionalidad",
+            "topic": "Relación con Nación/Coparticipación",
+            "verdict": "Cambio de postura",
+            "note": "Pasó de una coordinación financiera y de deuda absoluta con el Gobierno nacional en 2020 a un conflicto abierto y judicializado ante la Corte Suprema contra la administración de Javier Milei por recortes de fondos y deudas por $13 a $20,7 billones.",
+            "before": {
+              "quote": "La estrategia de la provincia de Buenos Aires está absolutamente coordinada con la estrategia nacional y no puede ser de otra manera",
+              "date": "2020-03-02",
+              "sourceName": "Discurso Gobernador Axel Kicillof-Asamblea Legislativa - 148° Período de Sesiones Ordinarias"
+            },
+            "after": {
+              "quote": "Nos quitaron los recursos, 12 millones de millones de pesos nos arrebató el gobierno nacional... veníamos a funcionar ante esta política cruel como un escudo",
+              "date": "2026-09-07",
+              "sourceName": "🚨 EN VIVO - ARGENTINA | Discurso de Axel Kicillof, el gran ganador de la elección bonaerense"
+            }
+          },
+          {
+            "axisId": "institucionalidad",
+            "topic": "Liderazgo interno PJ",
+            "verdict": "Matizó postura",
+            "note": "Aunque reconoce el peso histórico de Cristina Fernández de Kirchner, en 2025 ejerció autonomía política al desdoblar los comicios bonaerenses pese a las críticas de La Cámpora, consolidando un perfil propio dentro del peronismo.",
+            "before": {
+              "quote": "Cristina es la que conduce el peronismo... hay una demanda, un pedido muy grande porque Cristina vuelva a ser candidata y vuelve a ser presidenta",
+              "date": "2023-05-01",
+              "sourceName": "Axel Kicillof: \"Hay una demanda para que Cristina vuelva a ser presidenta\""
+            },
+            "after": {
+              "quote": "Pese a las críticas de La Cámpora, Kicillof ratifica las elecciones desdobladas... el triunfo de Fuerza Patria fortaleció su figura y proyección política",
+              "date": "2026-09-09",
+              "sourceName": "Axel Kicillof - Wikipedia, la enciclopedia libre"
+            }
+          }
+        ],
+        "promises": [
+          {
+            "axisId": "economia",
+            "title": "Mantener la deuda pública en niveles sostenibles y cumplir vencimientos",
+            "quote": "El objetivo es dar cumplimiento a las obligaciones financieras que enfrenta la Provincia, manteniendo su deuda en niveles sostenibles",
+            "context": "Al 30 de junio de 2026 el stock de deuda bajó 1,7% en dólares en el semestre hasta USD 12.112 millones (5,0% del PBG), con el 85,5% de vencimientos a mediano y largo plazo. Sin embargo, la Provincia cerró el primer semestre con déficit financiero de $917.000 millones y requiere autorización legislativa de endeudamiento para 2027.",
+            "specificity": "Compromiso",
+            "status": "En curso",
+            "date": "2025-11-03",
+            "sourceName": "Verónica Magario: “La Provincia está presentando un presupuesto que pone en valor a la gente” - Senado BA"
+          },
+          {
+            "axisId": "seguridad",
+            "title": "Reducir los niveles de homicidios en la Provincia de Buenos Aires",
+            "quote": "En los seis años de gestión, la Provincia registró niveles de homicidios inferiores a los 25 años anteriores",
+            "context": "Chequeado verificó la afirmación como verdadera con datos del SNIC del Ministerio de Seguridad nacional: entre 2020 y 2024 la tasa bonaerense se ubicó entre 5,22 y 4,34 cada 100 mil habitantes (4,4 en 2024), el registro más bajo desde 1995 salvo 2019 (5,05).",
+            "specificity": "Medible",
+            "status": "Cumplida",
+            "date": "2026-03-03",
+            "sourceName": "Axel Kicillof, en la apertura de sesiones bonaerenses 2026: \"En los 6 años de gestión, la Provincia registró niveles de homicidios inferiores a los 25 años anteriores\" - Chequeado"
+          },
+          {
+            "axisId": "educacion",
+            "title": "Recuperar el poder adquisitivo del salario docente mediante paritarias",
+            "quote": "Creemos que esto es por recuperar salario, no perseguir docentes e invertir en infraestructura",
+            "context": "Según datos oficiales analizados por Chequeado en agosto de 2026, el salario docente bonaerense cayó un 22,7% real entre el cuarto trimestre de 2019 y marzo de 2026, ubicándose en su peor nivel desde 2004 al no compensar la Provincia el recorte del FONID.",
+            "specificity": "Medible",
+            "status": "Incumplida",
+            "date": "2026-08-05",
+            "sourceName": "Los salarios de los docentes bonaerenses cayeron 22,7% en la gestión de Axel Kicillof y se ubican en los niveles más bajos desde 2004 - Chequeado"
+          },
+          {
+            "axisId": "salud",
+            "title": "Garantizar la cobertura y prestaciones de salud en la Provincia",
+            "quote": "Cuidar la salud, la educación, seguir la obra pública, cuidar el trabajo... nos comprometimos y cumplimos",
+            "context": "Pese a sostener el presupuesto sanitario, el IOMA enfrenta cortes de prestaciones, aranceles congelados desde 2023 en hospitales municipales, un reclamo de $895 millones de la entidad de discapacidad IDANI (con solo $55 millones pagados) y una investigación judicial por presunta triangulación con ACEAPP.",
+            "specificity": "Compromiso",
+            "status": "Incumplida",
+            "date": "2026-12-16",
+            "sourceName": "Milei y Kicillof no quieren a los discapacitados: IOMA les debe $895 millones"
+          },
+          {
+            "axisId": "economia",
+            "title": "Sostener la inversión en obra pública frente al recorte nacional",
+            "quote": "Para atenuar el impacto de la crisis, la provincia sostiene la inversión pública",
+            "context": "Aunque el Presupuesto 2026 previó $3,2 billones en inversión de capital y el de 2027 proyecta $2,19 billones, informes de Facimex y Rumbo Liberal muestran que el gasto de capital cayó entre 30,8% y 34% real en 2026, siendo la principal variable de ajuste para lograr el superávit primario.",
+            "specificity": "Medible",
+            "status": "Contradicha",
+            "date": "2026-12-03",
+            "sourceName": "Kicillof ajustó el gasto y logró el superávit primario en la Provincia - BorderPeriodismo"
+          },
+          {
+            "axisId": "institucionalidad",
+            "title": "Recuperar por vía judicial el Fondo de Fortalecimiento Fiscal (FOFOFI)",
+            "quote": "El proyecto de presupuesto incluye un Fondo de Recupero de Deudas del Estado Nacional, y aspiramos a que el gobierno nacional cumpla con estas obligaciones",
+            "context": "En marzo de 2024 la Procuración avaló la competencia originaria de la Corte Suprema ante la demanda bonaerense por el FOFOFI y $89.000 millones iniciales. Hacia fines de 2026 el reclamo provincial por deudas nacionales escaló a $20,7 billones sin fallo definitivo.",
+            "specificity": "Compromiso",
+            "status": "En curso",
+            "date": "2024-03-21",
+            "sourceName": "Quita de fondos: El reclamo de Axel Kicillof contra Javier Milei se encamina hacia la Corte Suprema | Infocielo"
+          }
+        ],
+        "notebook": {
+          "notebookId": "42699d29-9f63-4632-861c-a3289728f261",
+          "notebookUrl": "https://notebook.google.com/notebook/42699d29-9f63-4632-861c-a3289728f261",
+          "sourcesCount": 42,
+          "analyzedAt": "2026-12-26"
+        },
+        "summaryAudioUrl": "/audio/axel-kicillof/global.mp3",
+        "summaryAudioDurationSec": 106.84
+      }
     },
     {
       "id": "cristina-fernandez-de-kirchner",
