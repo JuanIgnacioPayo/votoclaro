@@ -18,6 +18,7 @@ from pathlib import Path
 from typing import Any, Callable
 from urllib.parse import urlparse
 
+from automation.buffer_publisher import BufferPublisher
 from automation.collage_renderer import render_collage_video
 from automation.config import PipelineConfig, parse_video_formats
 from automation.firestore_client import AnalysisUnit, _safe_doc_id, init_firestore
@@ -106,6 +107,7 @@ def run_pipeline(
     tts_fn: Callable[..., Any] | None = None,
     render_fn: Callable[..., Path] | None = None,
     uploader: YouTubeUploader | None = None,
+    buffer_publisher: BufferPublisher | None = None,
     radar_fn: Callable[[], dict[str, int]] | None = None,
 ) -> RunSummary:
     """Ejecuta una corrida completa respetando dosis de Gemini/YouTube y lock secuencial."""
@@ -115,6 +117,15 @@ def run_pipeline(
     queue = queue_manager or QueueManager(firestore_db, config)
     scripter = script_generator or ScriptGenerator(config, qm)
     yt = uploader or YouTubeUploader(config)
+    buf = buffer_publisher or (
+        BufferPublisher(
+            config.buffer_api_key,
+            organization_id=config.buffer_organization_id,
+            share_mode=config.buffer_share_mode,
+        )
+        if config.buffer_api_key
+        else None
+    )
     tts_runner = tts_fn or generate_tts_and_subtitles
     renderer = render_fn or render_vertical_video
     radar_runner = radar_fn or (
@@ -446,6 +457,32 @@ def run_pipeline(
             if primary_res is None:
                 break
 
+            # 4c) Replicación automática a X (hilo video + respuesta con link), TikTok e Instagram Reels vía Buffer
+            buffer_posts: dict[str, Any] = {}
+            if buf is not None and buf.is_configured:
+                try:
+                    first_cita_buf = (script_data.get("citas_verificables") or [{}])[0]
+                    buf_quote = str(
+                        first_cita_buf.get("texto")
+                        or unit.payload.get("quote")
+                        or unit.payload.get("summary")
+                        or unit.titulo_contexto
+                        or ""
+                    ).strip()
+                    buffer_posts = buf.publish_to_connected_channels(
+                        short_mp4=format_mp4_paths.get("9:16"),
+                        landscape_mp4=format_mp4_paths.get("16:9"),
+                        personaje_nombre=pol_name,
+                        politician_id=pol_id,
+                        titulo=str(script_data.get("titulo_yt") or unit.titulo_contexto),
+                        quote=buf_quote,
+                        site_url=config.public_site_url,
+                        tags=script_data.get("tags") or [],
+                    )
+                except Exception as buf_exc:
+                    logger.warning("No se pudo replicar %s en Buffer: %s", analisis_id, buf_exc)
+                    buffer_posts = {"error": str(buf_exc)[:300]}
+
             job_publish_extra: dict[str, Any] = {
                 "youtube_video_id": primary_res.video_id,
                 "youtube_url": primary_res.url,
@@ -455,6 +492,8 @@ def run_pipeline(
             if short_res is not None:
                 job_publish_extra["youtube_short_id"] = short_res.video_id
                 job_publish_extra["youtube_short_url"] = short_res.url
+            if buffer_posts:
+                job_publish_extra["buffer_posts"] = buffer_posts
 
             queue.advance_job_state(analisis_id, "publicado", job_publish_extra)
 

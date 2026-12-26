@@ -113,6 +113,9 @@ jobs:
           VIDEO_LOOK: ${{ inputs.video_look || vars.VIDEO_LOOK || 'auto' }}
           VIDEO_FORMATS: ${{ inputs.video_formats || vars.VIDEO_FORMATS || 'both' }}
           FOLEY_ENABLED: ${{ vars.FOLEY_ENABLED || 'true' }}
+          BUFFER_API_KEY: ${{ secrets.BUFFER_API_KEY }}
+          BUFFER_ORGANIZATION_ID: ${{ vars.BUFFER_ORGANIZATION_ID }}
+          BUFFER_SHARE_MODE: ${{ vars.BUFFER_SHARE_MODE || 'addToQueue' }}
           INPUT_DRY_RUN: ${{ inputs.dry_run }}
           INPUT_MAX_VIDEOS: ${{ inputs.max_videos }}
         run: |

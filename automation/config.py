@@ -102,6 +102,11 @@ class PipelineConfig:
     youtube_privacy_status: str = "private"
     youtube_category_id: str = "25"  # News & Politics
 
+    # Buffer API (Free / GraphQL + tus: X hilo + TikTok + Instagram Reels)
+    buffer_api_key: str = ""
+    buffer_organization_id: str = ""
+    buffer_share_mode: str = "addToQueue"  # "addToQueue" | "shareNow" | "shareNext"
+
     # Sitio y salida local
     public_site_url: str = "https://aquienvoto.com.ar/"
     output_dir: Path = AUTOMATION_DIR / "output"
@@ -136,6 +141,9 @@ class PipelineConfig:
             youtube_refresh_token=os.getenv("YOUTUBE_REFRESH_TOKEN", "").strip(),
             youtube_privacy_status=os.getenv("YOUTUBE_PRIVACY_STATUS", "private").strip() or "private",
             youtube_category_id=os.getenv("YOUTUBE_CATEGORY_ID", "25").strip() or "25",
+            buffer_api_key=os.getenv("BUFFER_API_KEY", "").strip(),
+            buffer_organization_id=os.getenv("BUFFER_ORGANIZATION_ID", "").strip(),
+            buffer_share_mode=os.getenv("BUFFER_SHARE_MODE", "addToQueue").strip() or "addToQueue",
             public_site_url=os.getenv("PUBLIC_SITE_URL", "https://aquienvoto.com.ar/").strip()
             or "https://aquienvoto.com.ar/",
             output_dir=output_dir,
