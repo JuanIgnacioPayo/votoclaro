@@ -87,6 +87,14 @@ export default function HomePage() {
   const [audioProgress, setAudioProgress] = useState({ current: 0, duration: 0 });
   const [toastMsg, setToastMsg] = useState('');
   const audioRef = useRef(null);
+  const videosRowRef = useRef(null);
+
+  const scrollVideosRow = (dir) => {
+    const el = videosRowRef.current;
+    if (!el) return;
+    const step = Math.max(260, Math.round(el.clientWidth * 0.85));
+    el.scrollBy({ left: dir * step, behavior: 'smooth' });
+  };
 
   useEffect(() => {
     let active = true;
@@ -433,9 +441,24 @@ export default function HomePage() {
               Últimos videos
             </h2>
             {latestVideos.length > 3 && (
-              <span className="text-[11px] font-medium text-white/40">
-                Deslizá →
-              </span>
+              <div className="flex items-center gap-1.5">
+                <button
+                  type="button"
+                  onClick={() => scrollVideosRow(-1)}
+                  aria-label="Videos anteriores"
+                  className="grid h-7 w-7 place-items-center rounded-lg border border-white/15 bg-white/[0.06] text-white/80 transition hover:border-brand-400/50 hover:bg-white/15 hover:text-white active:scale-95"
+                >
+                  <ChevronLeft size={15} />
+                </button>
+                <button
+                  type="button"
+                  onClick={() => scrollVideosRow(1)}
+                  aria-label="Siguientes videos"
+                  className="grid h-7 w-7 place-items-center rounded-lg border border-white/15 bg-white/[0.06] text-white/80 transition hover:border-brand-400/50 hover:bg-white/15 hover:text-white active:scale-95"
+                >
+                  <ChevronRight size={15} />
+                </button>
+              </div>
             )}
           </div>
 
@@ -445,7 +468,15 @@ export default function HomePage() {
             </div>
           )}
 
-          <div className="-mx-3 flex snap-x snap-mandatory gap-3 overflow-x-auto px-3 pb-2 [scrollbar-width:none] sm:-mx-1 sm:gap-4 sm:px-1 [&::-webkit-scrollbar]:hidden">
+          <div
+            ref={videosRowRef}
+            onWheel={(e) => {
+              if (Math.abs(e.deltaY) > Math.abs(e.deltaX) && videosRowRef.current) {
+                videosRowRef.current.scrollLeft += e.deltaY;
+              }
+            }}
+            className="-mx-3 flex snap-x snap-mandatory gap-3 overflow-x-auto px-3 pb-2 [scrollbar-width:none] sm:-mx-1 sm:gap-4 sm:px-1 [&::-webkit-scrollbar]:hidden"
+          >
             {latestVideos.map((st) => {
               const pol = politiciansById?.[st.politicianId];
 
