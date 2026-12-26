@@ -358,5 +358,50 @@
         "voice": "Kore"
       }
     }
+  },
+  "myriam-bregman": {
+    "global": {
+      "url": "/audio/myriam-bregman/global.mp3",
+      "durationSec": 828.9,
+      "hash": "69f0d35bc0991dc2"
+    },
+    "axes": {
+      "economia": {
+        "url": "/audio/myriam-bregman/axis_economia.mp3",
+        "durationSec": 114.49,
+        "hash": "b7827aaeba8e1b79",
+        "voice": "Charon"
+      },
+      "trabajo": {
+        "url": "/audio/myriam-bregman/axis_trabajo.mp3",
+        "durationSec": 101.93,
+        "hash": "7968405af3bd244f",
+        "voice": "Kore"
+      },
+      "salud": {
+        "url": "/audio/myriam-bregman/axis_salud.mp3",
+        "durationSec": 92.31,
+        "hash": "2507997a9b5bc395",
+        "voice": "Charon"
+      },
+      "educacion": {
+        "url": "/audio/myriam-bregman/axis_educacion.mp3",
+        "durationSec": 85.5,
+        "hash": "85a7954f2800f421",
+        "voice": "Kore"
+      },
+      "seguridad": {
+        "url": "/audio/myriam-bregman/axis_seguridad.mp3",
+        "durationSec": 107.11,
+        "hash": "0731441b7e742b6b",
+        "voice": "Charon"
+      },
+      "institucionalidad": {
+        "url": "/audio/myriam-bregman/axis_institucionalidad.mp3",
+        "durationSec": 101.56,
+        "hash": "5b16f8dd3a980cdc",
+        "voice": "Kore"
+      }
+    }
   }
 }
