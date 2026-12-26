@@ -612,7 +612,277 @@
         "salud",
         "institucionalidad"
       ],
-      "preserveExistingAnalysis": false
+      "preserveExistingAnalysis": false,
+      "analysis": {
+        "executiveSummary": "Cristina Fernández de Kirchner ejerció la presidencia del Partido Justicialista nacional entre 2024 y 2026, aunque su conducción enfrentó una profunda fractura interna con el gobernador bonaerense Axel Kicillof y su Movimiento Derecho al Futuro de cara a las elecciones de 2027. Frente al gobierno de Javier Milei, articuló una oposición centrada en rechazar la dolarización, el endeudamiento en dólares y el ajuste fiscal, impulsando un plan de desarrollo de 400 páginas y una contrarreforma laboral con reducción de jornada y recuperación del salario mínimo. En el plano judicial, en junio de 2025 la Corte Suprema dejó firme su condena a 6 años de prisión e inhabilitación perpetua para ejercer cargos públicos en la causa Vialidad; cumple arresto domiciliario en San José 1111, mientras en mayo de 2026 Casación avaló el decomiso de 111 bienes por más de 684 mil millones de pesos y en diciembre de 2026 dejó sin efecto el uso de tobillera electrónica y las restricciones de visitas.",
+        "axes": [
+          {
+            "axisId": "economia",
+            "label": "Economía",
+            "clarity": "Clara",
+            "summary": "Sostiene que la inflación en la Argentina se origina estructuralmente en la escasez de dólares de una economía bimonetaria y no únicamente en el déficit fiscal o la emisión monetaria. Rechaza de forma taxativa la dolarización y el endeudamiento externo compulsivo, y en noviembre de 2025 recibió de nueve economistas del PJ un plan de desarrollo de más de 400 páginas para debatir en el partido.",
+            "quote": "nosotros sostenemos que la inflación en Argentina se dispara ante la escasez de dólares y que el endeudamiento compulsivo en dicha moneda no hace más que agravar dicha escasez",
+            "context": "Según el comparativo de Mandatos entre su presidencia (2007-2015) y la gestión de Milei (hasta 2026), con CFK la pobreza bajó de 34,8% a 26,9% y el salario real creció 30%, mientras que con Milei la pobreza pasó de 41,7% a 32,3%, el salario real subió 2% y la deuda pública se redujo de 154,5% a 71,4% del PBI.",
+            "date": "2024-02-14",
+            "sourceName": "Las propuestas de Cristina Kirchner en economía, salud, seguridad y educación; ¿una plataforma electoral? - Infobae",
+            "sourceUrl": ""
+          },
+          {
+            "axisId": "trabajo",
+            "label": "Trabajo",
+            "clarity": "Clara",
+            "summary": "Con su aval, el PJ y dirigentes sindicales de la CGT y la CTA elaboraron una contrarreforma laboral frente al proyecto oficialista de Javier Milei. La iniciativa propone llevar el Salario Mínimo, Vital y Móvil al valor de la Canasta Básica Total, reducir la jornada semanal de 48 a 42 horas con meta de 40 horas, regular plataformas digitales, ampliar la licencia por paternidad a 90 días e incorporar el derecho a la desconexión digital.",
+            "quote": "Resulta ineludible discutir seriamente un plan de actualización laboral que brinde respuestas a las nuevas formas de relaciones laborales surgidas a la luz de los avances tecnológicos",
+            "context": "El borrador presentado en diciembre de 2025 contrasta un salario mínimo de $338.400 frente a una canasta básica superior a $1.257.000, exige paritarias libres y pago íntegro en dinero, y rechaza los bancos de horas de hasta 12 horas y el Fondo de Asistencia Laboral impulsados por el Gobierno.",
+            "date": "2025-12-14",
+            "sourceName": "El kirchnerismo presentará una contrarreforma laboral: más salario mínimo, menos horas de trabajo y regulaciones a las aplicaciones - Infobae",
+            "sourceUrl": ""
+          },
+          {
+            "axisId": "seguridad",
+            "label": "Seguridad",
+            "clarity": "En evolución",
+            "summary": "Plantea abandonar el consignismo y evitar tanto la desigualdad social como el gatillo fácil, proponiendo mayor inteligencia criminal contra el delito organizado y policía de proximidad para la prevención. Promueve incorporar videovigilancia con inteligencia artificial, drones y anillos de seguridad bajo conducción política transparente que combata la corrupción policial.",
+            "quote": "Con la desigualdad social por un lado o el gatillo fácil por el otro, no puede elaborarse ningún plan de seguridad.",
+            "context": "En 2010 su gobierno creó el Ministerio de Seguridad de la Nación e implementó el Plan Centinela y el Cuerpo de Prevención Barrial; sin embargo, informes de la Fundación DHI señalan que las gestiones kirchneristas combinaron impulsos reformistas con reformas que aumentaron la severidad penal y tensiones sobre el autogobierno policial.",
+            "date": "2024-02-14",
+            "sourceName": "Las propuestas de Cristina Kirchner en economía, salud, seguridad y educación; ¿una plataforma electoral? - Infobae",
+            "sourceUrl": ""
+          },
+          {
+            "axisId": "educacion",
+            "label": "Educación",
+            "clarity": "Clara",
+            "summary": "Defiende el financiamiento estatal de la educación pública y las universidades nacionales frente al ajuste presupuestario, y propone implementar escuelas de jornada completa con alimentación garantizada en los barrios más vulnerables para alejar a los jóvenes del narcotráfico. A la vez, llama a revisar por qué sectores medios y bajos optan por escuelas privadas para asegurar clases todos los días.",
+            "quote": "levantar la escuela pública de la que somos hijos significa pensar cuál es la razón entonces por la que parte de los sectores medios y medios bajos hacen un esfuerzo para enviar a sus hijos a escuelas de gestión privada para que tengan clases todos los días",
+            "context": "Chequeado calificó como exagerado un spot suyo que afirmaba que la inversión educativa pasó de 2% en 2003 a 6,47% del PBI, precisando que en realidad subió de 4% en 2003 a 6,4% en 2009, superando igualmente la meta del 6% fijada por la Ley de Financiamiento Educativo de 2005.",
+            "date": "2024-02-14",
+            "sourceName": "Las propuestas de Cristina Kirchner en economía, salud, seguridad y educación; ¿una plataforma electoral? - Infobae",
+            "sourceUrl": ""
+          },
+          {
+            "axisId": "salud",
+            "label": "Salud",
+            "clarity": "Clara",
+            "summary": "Propone replantear integralmente el sistema público de salud al diagnosticar que su descentralización entre Nación, provincias y municipios y la fragmentación entre hospitales públicos, obras sociales y prepagas generan inequidad e ineficiencia. Advierte que las demoras en turnos y el encarecimiento del complejo médico-industrial tornan insostenible el sistema sin una reforma.",
+            "quote": "sostenemos la necesidad de replantear el actual sistema público de salud, cuya descentralización (entre Nación, provincias y municipios), fragmentación (entre los subsistemas público, de obras sociales y prepagas) y mala regulación, han ido provocando su debilitamiento",
+            "context": "Estudios académicos sobre sus gestiones (SEDICI/UNLu) señalan que, pese a mayores transferencias y campañas de vacunación y atención primaria, persistió la fragmentación sanitaria; en discursos recientes CFK también cuestionó la quita de medicamentos gratuitos del PAMI y la falta de compra de vacunas.",
+            "date": "2024-02-14",
+            "sourceName": "Las propuestas de Cristina Kirchner en economía, salud, seguridad y educación; ¿una plataforma electoral? - Infobae",
+            "sourceUrl": ""
+          },
+          {
+            "axisId": "institucionalidad",
+            "label": "Institucionalidad",
+            "clarity": "Clara",
+            "summary": "Denuncia una proscripción electoral y persecución del 'Partido Judicial' tras la confirmación de su condena en la causa Vialidad, y elevó una presentación ante el Comité de Derechos Humanos de la ONU invocando el derecho político a votar y ser votada. En paralelo, sostiene en su documento programático que debe revisarse la eficiencia del Estado más allá de la consigna del 'Estado presente'.",
+            "quote": "Esta Argentina que hoy estamos viviendo no deja de sorprendernos, y ahora el Partido Judicial le agrega el cepo al voto popular",
+            "context": "El 10 de junio de 2025 la Corte Suprema ratificó por unanimidad su condena a 6 años de prisión e inhabilitación perpetua; en mayo de 2026 Casación avaló el decomiso de 111 bienes por más de $684 mil millones, y en diciembre de 2026 la Sala IV de Casación revocó la tobillera electrónica y las restricciones de visitas en su prisión domiciliaria.",
+            "date": "2025-06-10",
+            "sourceName": "Las 3 claves del fallo de la Corte Suprema que ratifica la condena a Cristina Fernández de Kirchner a 6 años de prisión en la causa “Vialidad” - Chequeado",
+            "sourceUrl": ""
+          }
+        ],
+        "archiveComparisons": [
+          {
+            "axisId": "trabajo",
+            "topic": "Reforma laboral y actualización de convenios",
+            "verdict": "Matizó postura",
+            "note": "En febrero de 2024 propuso revisar convenios colectivos de trabajo antiguos señalando que los derechos acarrean obligaciones; hacia fines de 2025, ante la reforma de Milei, el PJ con su aval presentó una contrarreforma enfocada en reducir la jornada laboral, elevar el salario mínimo y ampliar licencias.",
+            "before": {
+              "quote": "las formas de contratación laboral ya incluidas en nuestro sistema legal también deben ser revisadas, mediante la actualización de los convenios colectivos de trabajo (...) los derechos acarrean obligaciones que deben cumplirse",
+              "date": "2024-02-14",
+              "sourceName": "Las propuestas de Cristina Kirchner en economía, salud, seguridad y educación; ¿una plataforma electoral? - Infobae"
+            },
+            "after": {
+              "quote": "El kirchnerismo presentará en el Congreso un proyecto de reforma laboral alternativa, con participación de sindicatos de la CGT y la CTA, y el aval de Cristina Fernández de Kirchner: más salario mínimo, menos horas de trabajo y regulaciones a las aplicaciones.",
+              "date": "2025-12-14",
+              "sourceName": "El kirchnerismo presentará una contrarreforma laboral: más salario mínimo, menos horas de trabajo y regulaciones a las aplicaciones - Infobae"
+            }
+          },
+          {
+            "axisId": "economia",
+            "topic": "Estado presente, eficiencia y déficit fiscal",
+            "verdict": "Matizó postura",
+            "note": "Mantuvo su rechazo a explicar la inflación solo por el déficit fiscal y la emisión, pero revisó el enfoque tradicional del kirchnerismo al admitir que no alcanza con el 'Estado presente' y abrir el debate sobre participación privada y cotización bursátil en empresas públicas.",
+            "before": {
+              "quote": "A diferencia de lo que se afirma habitualmente, en cuanto a que el principal problema de la economía argentina es el déficit fiscal y la principal causa de la inflación, la emisión monetaria necesaria para cubrirlo; nosotros sostenemos que la inflación en Argentina se dispara ante la escasez de dólares",
+              "date": "2024-02-14",
+              "sourceName": "El documento completo de Cristina Kirchner sobre el gobierno de Javier Milei - Infobae"
+            },
+            "after": {
+              "quote": "no basta con la consigna del 'Estado presente' para resolver los problemas del país (...) queremos discutir la integración de las empresas del estado tanto por vía de la participación del capital privado como de las provincias, como así su cotización en bolsa",
+              "date": "2024-02-14",
+              "sourceName": "Las propuestas de Cristina Kirchner en economía, salud, seguridad y educación; ¿una plataforma electoral? - Infobae"
+            }
+          },
+          {
+            "axisId": "institucionalidad",
+            "topic": "Relación con Axel Kicillof e interna del PJ",
+            "verdict": "Cambio de postura",
+            "note": "Luego de acordar una tregua y conformar una comisión negociadora de unidad con Axel Kicillof en junio de 2025 tras tensiones por el desdoblamiento electoral, en octubre de 2026 la interna escaló a una ruptura abierta con acusaciones mutuas y falta de alineamiento del MDF hacia CFK.",
+            "before": {
+              "quote": "Cristina Fernández de Kirchner (CFK) y Axel Kicillof acordaron habilitar negociaciones entre los sectores que lideran para buscar puntos de encuentro que le permita al peronismo enfrentar las elecciones con listas de unidad.",
+              "date": "2025-06-05",
+              "sourceName": "CFK y Axel Kicillof se reunieron y mandaron a armar una comisión para negociar la unidad"
+            },
+            "after": {
+              "quote": "El peronismo está roto. Muchos de los dirigentes del cristinismo creen que Axel Kicillof y sus principales aliados pretenden que Cristina Kirchner siga presa.",
+              "date": "2026-10-10",
+              "sourceName": "La interna entre CFK y Kicillof divide cada vez más al PJ y dificulta un acuerdo electoral para el 2027 - Infobae"
+            }
+          },
+          {
+            "axisId": "seguridad",
+            "topic": "Seguridad y rol del Estado",
+            "verdict": "Consistente",
+            "note": "Mantuvo una postura consistente al reivindicar la conducción política y la inversión estatal en fuerzas federales y prevención barrial desde la creación del Ministerio de Seguridad en 2010 hasta sus propuestas de 2024 basadas en inteligencia criminal, videovigilancia y rechazo al 'gatillo fácil'.",
+            "before": {
+              "quote": "En 2010 el gobierno de Cristina Fernández de Kirchner decidió crear el Ministerio de Seguridad de la Nación, implementando operativos como el Plan Centinela y el Cuerpo de Prevención Barrial.",
+              "date": "2010-01-01",
+              "sourceName": "propuestas para una política de seguridad: demandas, evidencia y resultados - Fundación DHI"
+            },
+            "after": {
+              "quote": "Se debe desarrollar más inteligencia para desarmar la criminalidad organizada y policía de proximidad para la prevención (...) con drones de vigilancia, cámaras operadas con inteligencia artificial y anillos de seguridad.",
+              "date": "2024-02-14",
+              "sourceName": "Las propuestas de Cristina Kirchner en economía, salud, seguridad y educación; ¿una plataforma electoral? - Infobae"
+            }
+          },
+          {
+            "axisId": "institucionalidad",
+            "topic": "Justicia y causa Vialidad",
+            "verdict": "Consistente",
+            "note": "Sostuvo sin variantes su denuncia de persecución y proscripción política desde que la condena en la causa Vialidad no estaba firme en 2023 hasta su ratificación por la Corte Suprema en 2025, el aval de Casación al decomiso en 2026 y su presentación ante la ONU.",
+            "before": {
+              "quote": "La Vicepresidenta fue condenada a 6 años de prisión e inhabilitación perpetua para ejercer cargos públicos, pero este fallo no se encuentra firme y puede ser apelado ante la Cámara de Casación y la Corte Suprema.",
+              "date": "2023-02-27",
+              "sourceName": "Cristina Fernández de Kirchner Archives - Página 3 de 28 - Chequeado"
+            },
+            "after": {
+              "quote": "La Cámara Federal de Casación Penal rechazó los últimos recursos presentados por Cristina Kirchner, Máximo y Florencia Kirchner y dejó firme el avance del decomiso de 111 bienes por más de 684 mil millones de pesos.",
+              "date": "2026-05-28",
+              "sourceName": "Revés judicial para Cristina Kirchner y sus hijos: Casación avaló el decomiso de bienes por la causa Vialidad - Perfil"
+            }
+          }
+        ],
+        "promises": [
+          {
+            "axisId": "trabajo",
+            "title": "Contrarreforma laboral: salario mínimo igual a Canasta Básica y reducción de jornada a 42-40 horas",
+            "quote": "El proyecto plantea que el Salario Mínimo, Vital y Móvil debe cubrir el costo de la Canasta Básica Total y reducir la jornada semanal de 48 horas a 42 horas, con el objetivo de alcanzar las 40 horas.",
+            "context": "Borrador coordinado por la Secretaría de Relaciones Laborales del PJ Nacional con aval de CFK para debatir en el Congreso frente al proyecto de Milei; al presentarse, el salario mínimo era de $338.400 frente a una canasta superior a $1.257.000.",
+            "specificity": "Medible",
+            "status": "En curso",
+            "date": "2025-12-14",
+            "sourceName": "El kirchnerismo presentará una contrarreforma laboral: más salario mínimo, menos horas de trabajo y regulaciones a las aplicaciones - Infobae"
+          },
+          {
+            "axisId": "economia",
+            "title": "Plan de desarrollo productivo de 400 páginas elaborado por economistas del PJ",
+            "quote": "Cristina Kirchner recibió a una delegación de nueve economistas vinculados al Partido Justicialista que le entregaron un extenso documento de más de 400 páginas con un plan de desarrollo para el país, que será presentado ante el PJ para su análisis.",
+            "context": "Documento programático entregado el 17 de noviembre de 2025 para estructurar una alternativa económica del peronismo frente al programa libertario.",
+            "specificity": "Compromiso",
+            "status": "En curso",
+            "date": "2025-11-17",
+            "sourceName": "Cristina Kirchner recibió a nueve economistas del PJ y analiza un plan de desarrollo de 400 páginas - BAE Negocios"
+          },
+          {
+            "axisId": "economia",
+            "title": "Rechazo taxativo a la dolarización y defensa de la Ley de Sostenibilidad de la Deuda",
+            "quote": "Significaría perder para siempre la posibilidad de desarrollo de nuestro país (...) Otorgar patente de corso para que Milei y Caputo sigan endeudando al país en dólares significaría una verdadera catástrofe de carácter irreparable.",
+            "context": "Fijado como posición taxativa en su documento de 33 páginas de febrero de 2024 y sostenido por el bloque opositor frente al oficialismo.",
+            "specificity": "Compromiso",
+            "status": "Vigente",
+            "date": "2024-02-14",
+            "sourceName": "Las propuestas de Cristina Kirchner en economía, salud, seguridad y educación; ¿una plataforma electoral? - Infobae"
+          },
+          {
+            "axisId": "educacion",
+            "title": "Escuelas de jornada completa en sectores vulnerables",
+            "quote": "Tenemos que ir a una escuela de jornada completa en serio, pero no empezar masivamente sino en los sectores más vulnerables (...) lograr una escuela en donde el pibe desayune, almuerce y meriende.",
+            "context": "Propuesta formulada en la Facultad de Ciencias Sociales para contener a jóvenes frente al narcotráfico; en cuanto a inversión educativa previa, Chequeado verificó que su gestión alcanzó el 6,4% del PBI en 2009 superando la meta legal del 6%.",
+            "specificity": "Compromiso",
+            "status": "Vigente",
+            "date": "2024-02-14",
+            "sourceName": "DISCURSO completo de CRISTINA KIRCHNER en el auditorio de la FACULTAD de CIENCIAS SOCIALES"
+          },
+          {
+            "axisId": "salud",
+            "title": "Reordenamiento integral del sistema de salud para superar la fragmentación",
+            "quote": "Sostenemos la necesidad de replantear el actual sistema público de salud, cuya descentralización, fragmentación y mala regulación han ido provocando su debilitamiento e inequidad.",
+            "context": "Lineamiento incluido en su plataforma de 33 páginas para articular los subsistemas público, de obras sociales y prepagas y reducir las demoras en turnos y autorizaciones.",
+            "specificity": "Intención",
+            "status": "Vigente",
+            "date": "2024-02-14",
+            "sourceName": "Las propuestas de Cristina Kirchner en economía, salud, seguridad y educación; ¿una plataforma electoral? - Infobae"
+          },
+          {
+            "axisId": "seguridad",
+            "title": "Plan de seguridad con videovigilancia con IA, inteligencia criminal y policía de proximidad",
+            "quote": "Se debe desarrollar más inteligencia para desarmar la criminalidad organizada y policía de proximidad para la prevención (...) la video vigilancia puede ser un método eficaz con drones, cámaras operadas con inteligencia artificial y anillos de seguridad.",
+            "context": "Propuesta programática presentada en febrero de 2024 que exige conducción política transparente para combatir la corrupción policial y evitar su autonomización.",
+            "specificity": "Intención",
+            "status": "Vigente",
+            "date": "2024-02-14",
+            "sourceName": "Las propuestas de Cristina Kirchner en economía, salud, seguridad y educación; ¿una plataforma electoral? - Infobae"
+          }
+        ],
+        "notebook": {
+          "notebookId": "b13d763a-c8bc-4086-8976-2a9883b47c2b",
+          "notebookUrl": "https://notebook.google.com/notebook/b13d763a-c8bc-4086-8976-2a9883b47c2b",
+          "sourcesCount": 40,
+          "analyzedAt": "2026-12-26"
+        },
+        "crossAccusations": [
+          {
+            "topic": "Estatización de YPF y litigio en Nueva York",
+            "fromId": "javier-milei",
+            "fromName": "Javier Milei",
+            "accusation": "En redes sociales y declaraciones públicas, Javier Milei y funcionarios de La Libertad Avanza criticaron la nacionalización de YPF realizada durante el gobierno de Cristina Fernández de Kirchner utilizando argumentos coincidentes con los de los fondos demandantes en Nueva York.",
+            "accusationSource": "A favor de Argentina y contra la presión buitre - Página/12",
+            "response": "Desde el espacio kirchnerista y el entorno de Axel Kicillof se sostiene que la estatización no fue una decisión unilateral del Ejecutivo ni de Cristina Kirchner, sino una ley aprobada por el Congreso Nacional (208 votos a favor sobre 237 bancas), y que la defensa soberana del Estado argentino se mantuvo sin cambios desde 2015.",
+            "responseSource": "“Si Trump se entera, lo mata a Milei”: líder opositor Kicillof critica la política económica (CNN en Español); Axel Kicillof - Wikipedia",
+            "factCheck": "En agosto de 2025 la Corte de Apelaciones del Segundo Circuito de Nueva York suspendió la orden de entregar el 51% de las acciones de YPF, y el 27 de marzo de 2026 revocó la sentencia de primera instancia de la jueza Loretta Preska, desestimando los reclamos contra la República Argentina y confirmando la decisión favorable a YPF.",
+            "factSource": "A favor de Argentina y contra la presión buitre - Página/12 (15-AGO-2025); Axel Kicillof - Wikipedia"
+          },
+          {
+            "topic": "Interna peronista, desdoblamiento electoral 2025 y conducción del PJ bonaerense",
+            "fromId": "axel-kicillof",
+            "fromName": "Axel Kicillof",
+            "accusation": "Pese a las críticas de La Cámpora, Kicillof ratificó el desdoblamiento de las elecciones bonaerenses de 2025, impulsó la suspensión de las PASO y lanzó en febrero de 2025 el Movimiento Derecho al Futuro (MDF) para diferenciarse del kirchnerismo tradicional y consolidar una conducción propia bajo la consigna de que 'el único adversario que tenemos es Javier Milei. Y está afuera, no adentro'.",
+            "accusationSource": "Axel Kicillof - Wikipedia; AXEL KICILLOF: “MILEI es HIJO de DOS FRACASOS” | Con Pedro ROSEMBLAT",
+            "response": "Según coberturas periodísticas y trascendidos citados en las fuentes, Cristina Fernández de Kirchner —como presidenta del PJ nacional— y La Cámpora se opusieron al desdoblamiento electoral en la Provincia de Buenos Aires, generando fuertes tensiones internas en el peronismo bonaerense.",
+            "responseSource": "AXEL KICILLOF: “MILEI es HIJO de DOS FRACASOS” | Con Pedro ROSEMBLAT; Axel Kicillof - Wikipedia",
+            "factCheck": "La Legislatura bonaerense aprobó la suspensión de las PASO el 28 de abril de 2025; en las elecciones provinciales desdobladas del 7 de septiembre de 2025 la coalición oficialista Fuerza Patria obtuvo el 47,2% frente al 33,7% de La Libertad Avanza; y el 15 de marzo de 2026 Kicillof asumió la presidencia del PJ bonaerense en reemplazo de Máximo Kirchner.",
+            "factSource": "Axel Kicillof - Wikipedia (con citas a Chequeado, Infobae y Junta Electoral PBA)"
+          },
+          {
+            "topic": "Dolarización, emisión monetaria y resultados económicos",
+            "fromId": "javier-milei",
+            "fromName": "Javier Milei",
+            "accusation": "Sostiene que la emisión monetaria para cubrir el déficit fiscal desde el Banco Central es la única causa de la inflación y una estafa contra los ciudadanos, por lo que quienes rechazan la dolarización defienden mantener la 'maquinita de imprimir billetes' y el control político de la moneda.",
+            "accusationSource": "Cristina y un discurso de una hora contra Milei / Cristina Kirchner atacó a Javier Milei con dureza",
+            "response": "Rechaza que el déficit fiscal sea la causa principal de la inflación y afirma que esta se dispara por la escasez de dólares en una economía bimonetaria; advierte que la dolarización clausuraría el desarrollo y que el endeudamiento compulsivo en dólares y la devaluación de 118% agravaron los precios y los ingresos.",
+            "responseSource": "El documento completo de Cristina Kirchner sobre el gobierno de Javier Milei - Infobae",
+            "factCheck": "Según Mandatos (datos oficiales INDEC/MECON al 23/12/2026), con CFK (2007-2015) la inflación interanual pasó de 27,1% a 23,9% (-12%), el salario real subió 30% y la pobreza bajó de 34,8% a 26,9%; con Milei (2023-2026) la inflación bajó de 160,9% a 31,9% (-80%), la pobreza pasó de 41,7% a 32,3%, el salario real subió 2% y el desempleo subió de 5,7% a 8,3%.",
+            "factSource": "Mandatos (INDEC / datos oficiales)"
+          },
+          {
+            "topic": "Reforma laboral, salario mínimo y modelo de empleo",
+            "fromId": "javier-milei",
+            "fromName": "Javier Milei",
+            "accusation": "Impulsa una reforma laboral orientada a la flexibilización y reducción de costos empresariales, creando el Fondo de Asistencia Laboral (FAL) con 3% de contribuciones patronales, modificando indemnizaciones, eliminando la ultraactividad de convenios, introduciendo la figura de repartidor independiente y habilitando pagos en especie.",
+            "accusationSource": "El kirchnerismo presentará una contrarreforma laboral: más salario mínimo, menos horas de trabajo y regulaciones a las aplicaciones - Infobae",
+            "response": "Con su aval, el PJ junto a la CGT y la CTA presentó una contrarreforma que exige elevar el Salario Mínimo, Vital y Móvil hasta cubrir la Canasta Básica Total, reducir la jornada semanal de 48 a 42 horas (con meta en 40), respetar paritarias libres, pagar salarios íntegramente en dinero, regular plataformas digitales y garantizar el derecho a la desconexión.",
+            "accusationSource_alt": null,
+            "responseSource": "El kirchnerismo presentará una contrarreforma laboral: más salario mínimo, menos horas de trabajo y regulaciones a las aplicaciones - Infobae",
+            "factCheck": "Según los datos oficiales citados en el proyecto opositor (diciembre de 2025), el salario mínimo era de $338.400 frente a una Canasta Básica Total superior a $1.257.000; la oposición estimó que el FAL implicaría una pérdida de USD 2.500 millones anuales para la Seguridad Social y señaló que tras la Ley Bases se registró menos empleo y menos empresas.",
+            "factSource": "Infobae / datos oficiales citados en el borrador del PJ"
+          }
+        ],
+        "summaryAudioUrl": "/audio/cristina-fernandez-de-kirchner/global.mp3",
+        "summaryAudioDurationSec": 96.39
+      }
     },
     {
       "id": "mauricio-macri",
