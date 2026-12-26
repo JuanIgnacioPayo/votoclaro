@@ -901,7 +901,234 @@
         "salud",
         "institucionalidad"
       ],
-      "preserveExistingAnalysis": false
+      "preserveExistingAnalysis": false,
+      "analysis": {
+        "executiveSummary": "Mauricio Macri presidió la Argentina entre el 10 de diciembre de 2015 y el 9 de diciembre de 2019 por Cambiemos [1], y hacia 2025-2026, alejado de la función pública como líder del PRO, se desempeña como figura de consulta del presidente Javier Milei mientras negocia con Karina Milei un eventual acuerdo electoral rumbo a 2027 [2, 3]. Entre los datos oficiales favorables de su mandato se destacan la reducción del déficit fiscal primario de 3,8% a 0,4%-0,5% del PBI [4, 5], el aumento de reservas brutas del BCRA de US$ 26.200 millones a US$ 43.500 millones [4], la normalización del INDEC [6] y el descenso en las tasas de homicidios dolosos y mortalidad infantil [7, 8]. Como contrapartida, cifras oficiales y verificaciones de Chequeado, Mandatos y Datulis registran que entre 2015 y 2019 el PBI cayó 4,2% [1], la inflación interanual subió de 23,9% a 52,1% [9], la pobreza aumentó a 35,5% [1, 10], el salario real cayó entre 20% y 22% [9, 11] y la deuda pública bruta escaló de 52,6% a 89,8% del PBI tras el acuerdo récord con el FMI [4, 12, 13].",
+        "axes": [
+          {
+            "id": "economia",
+            "label": "Economía",
+            "clarity": "Definida",
+            "specificity": "Alta",
+            "stance": "Durante su presidencia (2015-2019), Macri priorizó la reducción del déficit fiscal primario —que pasó de 3,8% del PBI en 2015 a 0,4%-0,5% en 2019 [4, 5]—, la salida del cepo cambiario y el financiamiento externo, incluyendo un acuerdo stand-by con el FMI ampliado hasta US$ 57.100 millones [14]. Pese a revertir el saldo comercial a un superávit de US$ 16.000 millones en 2019 y elevar las reservas brutas del BCRA [4, 9], el período cerró con caída del PBI (-4,2%) [1], inflación interanual de 52,1% [9], pobreza en 35,5% [1, 10] y deuda bruta en 89,8% del PBI [4]. En 2024-2026, la conducción del PRO acompaña las reformas de equilibrio fiscal y desregulación impulsadas por el gobierno de Javier Milei [15, 16].",
+            "evidence": [
+              "Inflación acumulada de 277,8% entre 2015 y 2019 (interanual de 23,9% a 52,1%) y dólar oficial de $9,75 a $62,50, con caída del PBI de 4,2% y pobreza final de 35,5% (Datulis; Mandatos, [1, 9, 10]).",
+              "El déficit primario bajó de 3,8% a 0,4%-0,5% del PBI, pero el déficit financiero cerró en 3,8% del PBI en 2019; Chequeado calificó como falsa la afirmación de Hernán Lacunza sobre ausencia de desequilibrio fiscal (Chequeado; Mandatos, [4, 5, 17, 18]).",
+              "La deuda pública bruta pasó de 52,6% del PBI (2015) a 89,8% (2019) con desembolsos del FMI cercanos a US$ 45.000 millones; Chequeado calificó como falsa la afirmación de Macri de que la deuda creció menos en relación al PBI que en el kirchnerismo (Chequeado; Mandatos, [4, 12, 19, 20])."
+            ],
+            "audioUrl": "/audio/mauricio-macri/axis_economia.mp3",
+            "audioDurationSec": 128.92
+          },
+          {
+            "id": "trabajo",
+            "label": "Trabajo",
+            "clarity": "Definida",
+            "specificity": "Alta",
+            "stance": "Al asumir en 2016, Macri cuestionó que el gobierno anterior había camuflado el desempleo mediante empleo público y planteó al sector privado como motor de generación de puestos de trabajo [21, 22]. Sin embargo, entre 2015 y 2019 la desocupación subió de 5,9% a 8,9% (con un registro de 9,7% en el 3T de 2019), se perdieron 230 mil empleos asalariados privados registrados y el salario real retrocedió entre 20% y 22% [9, 11, 23]. En la etapa 2024-2026, el PRO ubicó la modernización laboral, el fin de bloqueos a empresas y la democratización sindical entre sus prioridades parlamentarias [24, 25].",
+            "evidence": [
+              "La tasa de desempleo pasó de 5,9% (3T 2015) a 8,9% (4T 2019), alcanzando 9,7% en el 3T 2019, mientras el empleo asalariado privado registrado cayó en 230 mil puestos, de 6.254 mil a 6.024 mil (Mandatos; Datulis, [9, 23]).",
+              "El salario real cayó entre 20% y 22% y la jubilación real retrocedió 25% sin bonos entre noviembre de 2015 y noviembre de 2019; además, en el Presupuesto 2019 las prestaciones sociales cayeron 0,3% real (Chequeado; Mandatos, [9, 11, 26]).",
+              "En julio de 2024, el bloque de diputados del PRO presentó una agenda legislativa que incluyó la modernización laboral (bloqueo de empresas, reforma laboral y democratización sindical) y la derogación de jubilaciones de privilegio (Letra P, [24, 25])."
+            ],
+            "audioUrl": "/audio/mauricio-macri/axis_trabajo.mp3",
+            "audioDurationSec": 98.73
+          },
+          {
+            "id": "salud",
+            "label": "Salud",
+            "clarity": "Parcial",
+            "specificity": "Media",
+            "stance": "Durante su presidencia, Macri denunció despilfarro y corrupción en el PAMI [27] e impulsó la Cobertura Universal de Salud con historias clínicas digitales, telemedicina e interoperabilidad entre Nación, provincias y obras sociales [28, 29]. En su mandato bajó la mortalidad infantil, aumentó la cobertura de agua y cloacas [7], se lograron descuentos en medicamentos ambulatorios del PAMI [30, 31] y el gasto nacional ejecutado en Salud se ubicó en 0,79% del PBI en 2019 [32]. Las fuentes recientes (2024-2026) no detallan nuevas propuestas sanitarias específicas de Macri.",
+            "evidence": [
+              "Chequeado calificó como verdadero que el acuerdo del PAMI con cámaras farmacéuticas en marzo de 2018 generó descuentos de hasta 14%-16% en medicamentos ambulatorios para afiliados, aunque especialistas señalaron que mantenía precios altos para quienes no tienen cobertura (Chequeado, [30, 31, 33]).",
+              "Entre 2015 y 2019 cayeron la mortalidad infantil y mejoró la cobertura de agua y cloacas; en 2019 el gasto nacional ejecutado en Salud fue de 0,79% del PBI (Chequeado, [7, 32]).",
+              "En el Compromiso Federal para la Modernización del Estado, Macri promovió la Cobertura Universal de Salud con historias clínicas digitales y la interoperabilidad entre el Hospital Garrahan, provincias y el PAMI (Casa Rosada, [28, 29])."
+            ],
+            "audioUrl": "/audio/mauricio-macri/axis_salud.mp3",
+            "audioDurationSec": 87.07
+          },
+          {
+            "id": "educacion",
+            "label": "Educación",
+            "clarity": "Parcial",
+            "specificity": "Media",
+            "stance": "En 2016, Macri diagnosticó que pese a mayores recursos previos no hubo mejoras en las escuelas y anunció el impulso a la escolaridad desde los 3 años mediante un acuerdo nacional encabezado por el ministro Esteban Bullrich [21, 34]. Al cierre de su gestión en 2019, la inversión nacional en Educación representó el 1,1% del PBI [32]. En la agenda parlamentaria presentada en 2024, el PRO volvió a priorizar el eje educativo mediante el proyecto para declarar la educación como servicio esencial [24, 25].",
+            "evidence": [
+              "Ante la Asamblea Legislativa de 2016, Macri cuestionó la falta de mejoras escolares previas y anunció la promoción de la escolaridad desde los 3 años a partir de un acuerdo nacional del Ministerio de Educación (La Política Online, [21, 34]).",
+              "Según datos de Argentinos por la Educación citados por Chequeado, el gasto nacional destinado a Educación fue de 1,1% del PBI en 2019 (Chequeado, [32]).",
+              "En julio de 2024, el bloque de diputados del PRO incluyó la declaración de la 'Educación esencial' como segundo punto prioritario en su agenda legislativa enviada al Gobierno nacional (Letra P, [24, 25])."
+            ],
+            "audioUrl": "/audio/mauricio-macri/axis_educacion.mp3",
+            "audioDurationSec": 72.72
+          },
+          {
+            "id": "seguridad",
+            "label": "Seguridad",
+            "clarity": "Definida",
+            "specificity": "Alta",
+            "stance": "La gestión de Macri, con Patricia Bullrich como ministra, declaró la emergencia nacional en seguridad, reorientó la Policía Federal hacia el delito complejo y el narcotráfico, revitalizó el Consejo de Seguridad Interior y aplicó un protocolo de protesta social [35-37]. Los homicidios dolosos bajaron 22,7% a nivel nacional (de 6,6 a 5,1 cada 100 mil habitantes) y 29,4% en Rosario entre 2015 y 2019 [8, 38], aunque Chequeado señaló exageraciones en cifras difundidas por Bullrich [39-41], organismos como CELS y CORREPI denunciaron represión estatal [37, 42] y Axel Kicillof advirtió un aumento en robos y otros delitos [43]. En 2024, el PRO impulsó la baja de la edad de imputabilidad, el registro de reincidencia y una agencia antinarcotráfico [24, 25].",
+            "evidence": [
+              "Datos del SNIC muestran que entre 2015 y 2019 los homicidios dolosos bajaron 22,7% a nivel nacional (de 6,6 a 5,1 cada 100 mil habitantes) y 29,4% en Rosario (de 18,64 a 13,16), aunque Chequeado indicó que Bullrich exageró al hablar de una baja del 30% nacional o de '8 a 5' (Chequeado, [8, 38-40]).",
+              "El CELS criticó el protocolo de protesta social por criminalizar reclamos, CORREPI atribuyó 1.206 muertes a fuerzas estatales en 1.110 días de gobierno y el opositor Axel Kicillof sostuvo que los robos terminaron por encima de 2015 (Wikipedia; Chequeado, [37, 42, 43]).",
+              "La agenda legislativa del PRO en 2024 propuso la baja en la edad de imputabilidad, el registro de reincidencia y reiterancia, la legítima defensa y la creación de una agencia de seguridad antinarcotráfico (Letra P, [24, 25])."
+            ],
+            "audioUrl": "/audio/mauricio-macri/axis_seguridad.mp3",
+            "audioDurationSec": 131.03
+          },
+          {
+            "id": "institucionalidad",
+            "label": "Institucionalidad",
+            "clarity": "Definida",
+            "specificity": "Alta",
+            "stance": "Macri centró su discurso institucional en la transparencia estadística —creando un índice de precios porteño ante la intervención del INDEC en 2013 y normalizando el organismo en 2016 bajo Jorge Todesca [6, 44]—, la modernización estatal con expedientes y licitaciones electrónicas y el reclamo de independencia judicial frente a la corrupción [22, 27, 45]. No obstante, su gestión recibió críticas opositoras por operativos de Gendarmería frente al Congreso y denuncias contra exfuncionarios [42, 46]. Entre 2024 y 2026, el PRO impulsó la boleta única, ficha limpia y fin de la obligatoriedad de las PASO [24, 25], mientras Macri respaldó la gobernabilidad de Milei y negocia un acuerdo rumbo a 2027 en medio de tensiones internas por candidaturas [2, 3].",
+            "evidence": [
+              "Tras lanzar el índice de precios porteño en 2013 contra la intervención del INDEC, el gobierno de Macri normalizó las estadísticas oficiales en 2016 y presentó el Compromiso Federal para la Modernización del Estado con expediente y licitaciones electrónicas (Cadena 3; Infobae; Casa Rosada, [6, 22, 44, 45]).",
+              "Según LLYC, Macri emitió Decretos de Necesidad y Urgencia (DNU) con menor frecuencia que la administración de Javier Milei; en 2024 el PRO priorizó en el Congreso la boleta única, ficha limpia, extinción de dominio y eliminación de la obligatoriedad de las PASO (LLYC; Letra P, [24, 25, 47]).",
+              "Diputados opositores denunciaron en su mandato que Gendarmería impidió el ingreso de legisladores al Congreso, mientras que en 2025-2026 Macri actúa como referente de consulta de Milei y negocia con Karina Milei un acuerdo electoral para 2027, descartando su conducción la candidatura de Hernán Lacunza con el sello PRO (Wikipedia; Grant Thornton; Diario PERFIL, [2, 3, 42])."
+            ],
+            "audioUrl": "/audio/mauricio-macri/axis_institucionalidad.mp3",
+            "audioDurationSec": 107.09
+          }
+        ],
+        "archiveComparisons": [
+          {
+            "topic": "Equilibrio fiscal y déficit público",
+            "pastDate": "Marzo 2016",
+            "pastQuote": "Ante la Asamblea Legislativa, Macri criticó el déficit heredado (al que estimó en 7% del PBI) y reivindicó la necesidad de recuperar el superávit fiscal.",
+            "presentDate": "Diciembre 2026",
+            "presentQuote": "Tras cerrar su mandato en 2019 con un déficit primario de 0,4%-0,5% del PBI (y financiero de 3,8%), el PRO conducido por Macri acompaña y busca blindar las políticas de superávit fiscal y reducción del gasto de Javier Milei.",
+            "verdict": "Consistente",
+            "source": "La Política Online; Chequeado; Mandatos; Diario PERFIL"
+          },
+          {
+            "topic": "Evolución de la deuda pública sobre el PBI",
+            "pastDate": "Octubre 2019",
+            "pastQuote": "En el debate presidencial de la Universidad del Litoral, Macri sostuvo: \"En nuestro gobierno la deuda creció el 26% del PBI, en el gobierno kirchnerista creció el 38% del PBI\".",
+            "presentDate": "Diciembre 2019",
+            "presentQuote": "Presidencia aclaró a Chequeado que el cálculo correspondía al stock en dólares y no al porcentaje del PBI; los datos de la Secretaría de Finanzas y Mandatos registran que la deuda pública bruta subió de 52,6% a 89,8% del PBI entre 2015 y 2019.",
+            "verdict": "Contradicción",
+            "source": "Chequeado; Mandatos"
+          },
+          {
+            "topic": "Inflación y estadísticas del INDEC",
+            "pastDate": "Junio 2013",
+            "pastQuote": "Como jefe de Gobierno porteño, Macri lanzó un índice de precios propio y criticó la intervención del organismo: \"Si algo simboliza la mentira en este país es el Indec, porque simboliza lo trucho como cultura\".",
+            "presentDate": "Diciembre 2019",
+            "presentQuote": "Durante su presidencia normalizó el INDEC bajo la dirección de Jorge Todesca retomando mediciones en 2016, aunque no logró desacelerar los precios y la inflación interanual subió de 23,9% en noviembre de 2015 a 52,1% en noviembre de 2019.",
+            "verdict": "Matizó",
+            "source": "Cadena 3 Argentina; Infobae; Mandatos"
+          },
+          {
+            "topic": "Reforma electoral y eliminación de las PASO",
+            "pastDate": "Julio 2024",
+            "pastQuote": "En su agenda legislativa de 15 prioridades enviada al Ejecutivo, el bloque de diputados del PRO impulsó la boleta única, el proyecto de ficha limpia y la eliminación de la obligatoriedad de las PASO.",
+            "presentDate": "Diciembre 2026",
+            "presentQuote": "El Congreso aprobó la suspensión de las PASO en el cierre legislativo de 2026, mientras el PRO y La Libertad Avanza mantienen vigente la discusión sobre las reglas electorales rumbo a 2027.",
+            "verdict": "Consistente",
+            "source": "Letra P; Diario PERFIL; Parlamentario"
+          },
+          {
+            "topic": "Vínculo político y acuerdo electoral con La Libertad Avanza",
+            "pastDate": "Julio 2024",
+            "pastQuote": "Tras tensiones por el Pacto de Mayo y cruces con Patricia Bullrich por la absorción del espacio, Macri preparó una agenda legislativa propia para marcarle la cancha a la Casa Rosada.",
+            "presentDate": "Diciembre 2026",
+            "presentQuote": "Alejado de la función pública, Macri actúa como figura de consulta de Javier Milei y mantiene conversaciones con Karina Milei para definir un eventual acuerdo electoral en 2027, descartando la conducción del PRO una candidatura de Hernán Lacunza con el sello partidario.",
+            "verdict": "Matizó",
+            "source": "Letra P; Grant Thornton Argentina; Diario PERFIL; Parlamentario"
+          }
+        ],
+        "promises": [
+          {
+            "title": "Reducir el déficit fiscal heredado",
+            "status": "Parcial",
+            "detail": "El déficit fiscal primario bajó de 3,8% del PBI en 2015 a 0,4%-0,5% en 2019, pero Chequeado calificó como falsa la afirmación de ausencia de desequilibrio fiscal porque 2019 cerró con un déficit financiero de 3,8% del PBI al incluir intereses de la deuda.",
+            "source": "Chequeado; Mandatos"
+          },
+          {
+            "title": "Normalizar y transparentar las estadísticas oficiales del INDEC",
+            "status": "Cumplida",
+            "detail": "Bajo la conducción de Jorge Todesca, el organismo discontinuó las series intervenidas y retomó las mediciones oficiales de inflación y pobreza a mediados de 2016, siendo sus cifras validadas como referencia comparable por centros como Cedlas.",
+            "source": "Infobae; Chequeado"
+          },
+          {
+            "title": "Controlar la inflación y el financiamiento monetario del gasto",
+            "status": "Incumplida",
+            "detail": "Pese a atribuir en 2016 la suba de precios a la emisión del Banco Central y prometer contenerla, la inflación acumulada entre 2015 y 2019 fue de 277,8% y la interanual pasó de 23,9% a 52,1%.",
+            "source": "La Política Online; Mandatos; Datulis"
+          },
+          {
+            "title": "Reducir los niveles estructurales de pobreza",
+            "status": "Incumplida",
+            "detail": "Aunque en 2016 planteó la generación de empleo privado como vía para bajar la pobreza (que ubicó en 29% al asumir), los registros del INDEC y Cedlas muestran que subió de 30,1% (1S 2015) o 31,4% (2016) a 35,5% en el segundo semestre de 2019.",
+            "source": "La Política Online; Chequeado; Mandatos; Datulis"
+          },
+          {
+            "title": "Ejecutar el Compromiso Federal para la Modernización del Estado y la Cobertura Universal de Salud",
+            "status": "Parcial",
+            "detail": "Se implementaron el expediente y las licitaciones electrónicas a nivel nacional, bajó la mortalidad infantil, mejoró la cobertura de agua y cloacas y se lograron descuentos de hasta 14%-16% en medicamentos ambulatorios del PAMI, aunque con cobertura incompleta de servicios básicos urbanos.",
+            "source": "Casa Rosada; Chequeado"
+          },
+          {
+            "title": "Reducir la tasa de homicidios y combatir el delito complejo",
+            "status": "Cumplida",
+            "detail": "Según datos del SNIC y del Ministerio de Seguridad de Santa Fe citados por Chequeado, entre 2015 y 2019 los homicidios dolosos bajaron de 6,6 a 5,1 cada 100 mil habitantes a nivel nacional y 29,4% en Rosario (de 18,64 a 13,16), aunque Chequeado señaló exageraciones en cifras difundidas por Patricia Bullrich y la oposición cuestionó el alza en robos.",
+            "source": "Chequeado; Wikipedia"
+          }
+        ],
+        "notebook": {
+          "id": "3dedab76-e1c3-4233-8cb4-3ae1e164cfd2",
+          "title": "VotoClaro · Mauricio Macri (Archivo Completo 2015–2026)",
+          "sourceCount": 44
+        },
+        "crossAccusations": [
+          {
+            "topic": "Endeudamiento público durante la gestión de Cambiemos",
+            "fromId": "cristina-fernandez-de-kirchner",
+            "fromName": "Cristina Fernández de Kirchner",
+            "accusation": "En septiembre de 2018, durante una sesión en el Senado, Cristina Fernández de Kirchner acusó al gobierno de Cambiemos de haber contraído en dos años y medio una deuda superior a la que contrajo la última dictadura militar durante todo su gobierno.",
+            "accusationSource": "Chequeado (14 de septiembre de 2018)",
+            "response": "En el debate presidencial de octubre de 2019 en la Universidad del Litoral, Mauricio Macri sostuvo que durante su gobierno la deuda creció el 26% del PBI, mientras que en el gobierno kirchnerista había crecido el 38% del PBI; luego Presidencia aclaró que el cálculo aludía al stock en dólares.",
+            "responseSource": "Chequeado (28 de octubre de 2019)",
+            "factCheck": "Chequeado calificó como verdadera la afirmación de Fernández de Kirchner porque entre fines de 2015 y el primer trimestre de 2018 la deuda pasó de US$ 241 mil millones a US$ 331 mil millones (sin contar el primer desembolso del FMI) y la relación deuda/PBI subió desde 52,6% a estimaciones de entre 82% y 107%, superando los 30 puntos de aumento de la dictadura; en cambio, calificó como falsa la comparación de Macri porque la deuda/PBI cayó en los mandatos kirchneristas y subió hasta 89,8%-90% en 2019.",
+            "factSource": "Chequeado; Ministerio de Hacienda / Secretaría de Finanzas; Mandatos"
+          },
+          {
+            "topic": "Evolución de las estadísticas delictivas y homicidios",
+            "fromId": "axel-kicillof",
+            "fromName": "Axel Kicillof",
+            "accusation": "En enero de 2020, el gobernador bonaerense Axel Kicillof cuestionó la gestión de seguridad de Cambiemos afirmando que 'si uno mira las estadísticas de hechos delictivos, de seguridad, no mejoraron. Empeoraron en casi todos los renglones', y señaló que el aumento de detenidos en cárceles bonaerenses (de 33.000 a 49.000) no redujo el delito.",
+            "accusationSource": "Chequeado (23 de enero de 2020)",
+            "response": "La administración de Mauricio Macri y su ministra Patricia Bullrich defendieron su política de seguridad destacando la reconstrucción de las estadísticas criminales discontinuadas entre 2008 y 2014 y el descenso sostenido en la tasa de homicidios dolosos.",
+            "responseSource": "Chequeado; La Política Online",
+            "factCheck": "Chequeado calificó la frase de Kicillof como engañosa: datos de la Procuración bonaerense (IPP) muestran que entre 2015 y 2018 aumentaron las causas iniciadas por estafas (97%), hurtos (57%) y robos (27%), pero la tasa de homicidios dolosos —indicador más confiable por su bajo subregistro— cayó 21% en la provincia y 22,7% a nivel nacional entre 2015 y 2019 (de 6,6 a 5,1 cada 100 mil habitantes).",
+            "factSource": "Chequeado; Ministerio de Seguridad de la Nación (SNIC); Ministerio Público bonaerense"
+          },
+          {
+            "topic": "Agenda legislativa, DNU y negociación electoral PRO–LLA",
+            "fromId": "javier-milei",
+            "fromName": "Javier Milei",
+            "accusation": "En julio de 2024, tras tensiones por lo que Mauricio Macri describió como un 'destrato' durante la firma del Pacto de Mayo en Tucumán, el líder del PRO impulsó una agenda legislativa propia de 15 prioridades para marcarle la cancha a la Casa Rosada; además, el vínculo sufrió un quiebre de nueve meses tras la salida de Guillermo Francos y el ascenso de Manuel Adorni.",
+            "accusationSource": "Letra P (16 de julio de 2024); Parlamentario",
+            "response": "El gobierno de Javier Milei avanzó con su agenda mediante DNU y vetos presidenciales, buscó ampliar su base sumando referentes del PRO y, a través de Karina Milei, retomó el diálogo con Macri para explorar una alianza rumbo a 2027 bajo la condición de ir con el color violeta, nombre y símbolo de La Libertad Avanza, y priorizando el fin de las PASO.",
+            "responseSource": "LLYC; Parlamentario; Diario PERFIL",
+            "factCheck": "Los registros legislativos muestran que el PRO garantizó gobernabilidad a Milei y coincidió en iniciativas como la suspensión de las PASO, mientras un análisis de LLYC documenta que la administración Milei utilizó Decretos de Necesidad y Urgencia (DNU) con una frecuencia significativamente mayor que Mauricio Macri y Cristina Fernández de Kirchner.",
+            "factSource": "LLYC; Grant Thornton Argentina; Diario PERFIL"
+          },
+          {
+            "topic": "Disputa interna en el PRO y absorción hacia La Libertad Avanza",
+            "fromId": "patricia-bullrich",
+            "fromName": "Patricia Bullrich",
+            "accusation": "En julio de 2024, ya como ministra de Seguridad de Javier Milei, Patricia Bullrich aseguró que La Libertad Avanza ya 'absorbió' al PRO, adelantó que trabajaría para que el oficialismo sume más diputados y senadores en 2025 y deslizó que el camino de Mauricio Macri 'depende de él'.",
+            "accusationSource": "Letra P (16 de julio de 2024); Wikipedia",
+            "response": "La conducción del PRO encabezada por Mauricio Macri —quien sucedió a Bullrich en la presidencia del partido en marzo de 2024— resistió la cooptación o dilución de la identidad partidaria, presentó una agenda legislativa propia y, hacia diciembre de 2026, negocia directamente con Karina Milei un eventual acuerdo electoral sin ceder el sello a candidaturas individuales.",
+            "responseSource": "Wikipedia; Letra P; Agencia Paco Urondo; Diario PERFIL",
+            "factCheck": "Los registros partidarios y periodísticos confirman que Bullrich presidió el PRO hasta el 19 de marzo de 2024, cuando fue sucedida por Macri, y que el 6 de mayo de 2025 anunció su afiliación formal a La Libertad Avanza, consolidando la separación orgánica entre el sector integrado al Ejecutivo nacional y la conducción del PRO.",
+            "factSource": "Wikipedia; Letra P; Diario PERFIL"
+          }
+        ],
+        "summaryAudioUrl": "/audio/mauricio-macri/global.mp3",
+        "summaryAudioDurationSec": 498.55
+      }
     },
     {
       "id": "victoria-villarruel",
