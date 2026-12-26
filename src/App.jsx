@@ -76,11 +76,7 @@ function AppShell() {
           <Route path="*" element={<Navigate to="/" replace />} />
         </Routes>
       </main>
-      {!isStudio && !isVideos && (
-        <footer className="py-6 text-center text-[11px] text-white/30">
-          VotoClaro · Fuentes oficiales y archivo verificable
-        </footer>
-      )}
+      {!isStudio && !isVideos && <SiteFooter />}
     </div>
   );
 }
