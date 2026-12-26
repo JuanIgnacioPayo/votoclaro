@@ -63,6 +63,93 @@ class YouTubeUploader:
         self._service = build("youtube", "v3", credentials=creds, cache_discovery=False)
         return self._service
 
+    def upload_video(
+        self,
+        video_path: Path,
+        titulo_yt: str,
+        descripcion_yt: str,
+        tags: list[str] | None = None,
+        thumbnail_path: Path | None = None,
+        publish_at: str | None = None,
+        privacy_status: str | None = None,
+    ) -> UploadResult:
+        """Sube un video común horizontal (16:9) a YouTube y retorna ID + URL estándar (`watch?v=`)."""
+        if not video_path.is_file():
+            raise FileNotFoundError(f"No se encontró el archivo de video para subir: {video_path}")
+
+        title = " ".join(str(titulo_yt or "").split()).strip()
+        title = title.replace("<", "").replace(">", "")[:100]
+
+        description = str(descripcion_yt or "").strip()
+        description = description.replace("<", "").replace(">", "")
+
+        clean_tags = [
+            str(t).lstrip("#").strip()
+            for t in (tags or [])
+            if str(t).strip() and str(t).lstrip("#").strip().lower() != "shorts"
+        ][:15]
+
+        effective_privacy = str(privacy_status or self.config.youtube_privacy_status or "private").strip().lower()
+        status_block: dict[str, Any] = {
+            "privacyStatus": "private" if publish_at else effective_privacy,
+            "selfDeclaredMadeForKids": False,
+        }
+        if publish_at:
+            status_block["publishAt"] = publish_at
+
+        body = {
+            "snippet": {
+                "title": title,
+                "description": description[:5000],
+                "tags": clean_tags,
+                "categoryId": self.config.youtube_category_id,
+                "defaultLanguage": "es",
+                "defaultAudioLanguage": "es-419",
+            },
+            "status": status_block,
+        }
+
+        service = self._get_service()
+        from googleapiclient.http import MediaFileUpload
+
+        media = MediaFileUpload(
+            str(video_path),
+            mimetype="video/mp4",
+            chunksize=4 * 1024 * 1024,
+            resumable=True,
+        )
+        request = service.videos().insert(part="snippet,status", body=body, media_body=media)
+
+        response: dict[str, Any] | None = None
+        while response is None:
+            status, response = request.next_chunk()
+            if status:
+                logger.info("Subiendo video a YouTube: %d%%", int(status.progress() * 100))
+
+        video_id = str((response or {}).get("id") or "").strip()
+        if not video_id:
+            raise RuntimeError(f"YouTube API no devolvió video ID: {response}")
+
+        url = f"https://www.youtube.com/watch?v={video_id}"
+        logger.info("Video publicado en YouTube (%s): %s", status_block["privacyStatus"], url)
+
+        if thumbnail_path is not None and Path(thumbnail_path).is_file():
+            try:
+                thumb_media = MediaFileUpload(str(thumbnail_path), mimetype="image/jpeg")
+                service.thumbnails().set(videoId=video_id, media_body=thumb_media).execute()
+                logger.info("Portada 16:9 personalizada cargada en YouTube para %s.", video_id)
+            except Exception as exc:
+                logger.warning(
+                    "El video se subió pero YouTube no aceptó la portada personalizada: %s",
+                    exc,
+                )
+
+        return UploadResult(
+            video_id=video_id,
+            url=url,
+            privacy_status=status_block["privacyStatus"],
+        )
+
     def upload_short(
         self,
         video_path: Path,

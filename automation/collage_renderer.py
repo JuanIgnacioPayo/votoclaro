@@ -35,6 +35,10 @@ logger = logging.getLogger(__name__)
 HYPERFRAMES_VERSION = "0.10.34"
 HF_WIDTH = 720
 HF_HEIGHT = 1280
+HF_LANDSCAPE_WIDTH = 1280
+HF_LANDSCAPE_HEIGHT = 720
+VIDEO_LANDSCAPE_WIDTH = 1920
+VIDEO_LANDSCAPE_HEIGHT = 1080
 SEAM_TRANSITIONS = ("zoom_dive", "paper_rip", "whip_left", "z_sweep")
 
 
@@ -91,7 +95,7 @@ def build_fallback_beats(
     titulo_contexto: str,
     guion_locucion: str,
     citas_verificables: list[dict[str, Any]],
-    site_label: str = "votoclaro-app.web.app",
+    site_label: str = "votoclaro.com.ar",
 ) -> list[dict[str, Any]]:
     """Genera un storyboard documental de 7–8 beats cuando el guion no incluye `visual_beats`."""
     citas = [c for c in (citas_verificables or []) if isinstance(c, dict) and str(c.get("texto") or "").strip()]
@@ -644,11 +648,17 @@ def build_hyperframes_project(
     total_duration: float,
     personaje_nombre: str,
     personaje_subtitulo: str,
-    site_label: str = "votoclaro-app.web.app",
+    site_label: str = "votoclaro.com.ar",
     photo_url: str = "",
     topic: str = "POLÍTICA ARGENTINA",
+    aspect: str = "16:9",
 ) -> Path:
     """Escribe el proyecto HyperFrames completo (`index.html`, `hyperframes.json`, `meta.json` y `assets/`)."""
+    is_landscape = str(aspect or "16:9").strip() == "16:9"
+    hf_w = HF_LANDSCAPE_WIDTH if is_landscape else HF_WIDTH
+    hf_h = HF_LANDSCAPE_HEIGHT if is_landscape else HF_HEIGHT
+    root_cls = "landscape" if is_landscape else "portrait"
+
     project_dir.mkdir(parents=True, exist_ok=True)
     assets_dir = project_dir / "assets"
     tactile_pack = generate_tactile_pack(
@@ -690,7 +700,7 @@ def build_hyperframes_project(
 <html lang="es">
   <head>
     <meta charset="UTF-8" />
-    <meta name="viewport" content="width={HF_WIDTH}, height={HF_HEIGHT}" />
+    <meta name="viewport" content="width={hf_w}, height={hf_h}" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@600;700;800&family=Oswald:wght@600;700&family=Playfair+Display:ital,wght@0,600;0,700;1,600;1,700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet" />
@@ -707,8 +717,8 @@ def build_hyperframes_project(
       }}
       * {{ margin: 0; padding: 0; box-sizing: border-box; }}
       html, body {{
-        width: {HF_WIDTH}px;
-        height: {HF_HEIGHT}px;
+        width: {hf_w}px;
+        height: {hf_h}px;
         overflow: hidden;
         background: #0d1016;
         font-family: 'Inter', 'DejaVu Sans', sans-serif;
@@ -716,8 +726,8 @@ def build_hyperframes_project(
       }}
       #root {{
         position: relative;
-        width: {HF_WIDTH}px;
-        height: {HF_HEIGHT}px;
+        width: {hf_w}px;
+        height: {hf_h}px;
         overflow: hidden;
       }}
       .brand-bug {{
@@ -1129,16 +1139,108 @@ def build_hyperframes_project(
       #root .rip-layer[id^="rip-r-"] {{
         clip-path: polygon(51% 0, 100% 0, 100% 100%, 50% 100%, 46% 88%, 52% 76%, 47% 63%, 51% 50%, 46% 37%, 52% 24%, 47% 12%);
       }}
+      /* ── Overrides panorámicos 16:9 (1280x720 -> 1920x1080 Full HD) ── */
+      #root.landscape .brand-bug {{
+        top: 28px;
+        left: 48px;
+        right: 48px;
+        font-size: 13px;
+      }}
+      #root.landscape .reg-marks {{
+        inset: 22px;
+      }}
+      #root.landscape .stage-safe {{
+        top: 78px;
+        left: 72px;
+        right: 72px;
+        height: 520px;
+      }}
+      #root.landscape .crimson-thread {{
+        width: 1280px;
+        height: 720px;
+      }}
+      #root.landscape .stage-polaroid {{
+        flex-direction: row;
+        align-items: center;
+        justify-content: center;
+        text-align: left;
+        gap: 48px;
+      }}
+      #root.landscape .polaroid-wrap {{
+        width: 320px;
+        height: 384px;
+        flex-shrink: 0;
+      }}
+      #root.landscape .pol-title {{
+        font-size: 48px;
+        max-width: 560px;
+      }}
+      #root.landscape .ft-serif {{
+        font-size: 46px;
+      }}
+      #root.landscape .ft-impact {{
+        font-size: 76px;
+        max-width: 1020px;
+      }}
+      #root.landscape .mono-meta {{
+        max-width: 860px;
+        font-size: 15px;
+      }}
+      #root.landscape .press-strip {{
+        max-width: 1020px;
+        margin: 0 auto;
+        padding: 28px 42px;
+      }}
+      #root.landscape .press-strip-title {{
+        font-size: 62px;
+      }}
+      #root.landscape .stage-dossier {{
+        max-width: 980px;
+        margin: 0 auto;
+        width: 100%;
+      }}
+      #root.landscape .dossier-paper {{
+        padding: 32px 44px 26px;
+      }}
+      #root.landscape .dossier-quote {{
+        font-size: 31px;
+        line-height: 1.3;
+      }}
+      #root.landscape .mini-pol-right {{
+        top: 86px;
+        right: 54px;
+        width: 150px;
+        height: 180px;
+      }}
+      #root.landscape .mini-pol-dossier {{
+        top: -36px;
+        right: -22px;
+        width: 132px;
+        height: 158px;
+      }}
+      #root.landscape .verdict-hero {{
+        font-size: 64px;
+        max-width: 980px;
+      }}
+      #root.landscape .rubber-stamp-inner {{
+        font-size: 48px;
+        padding: 10px 28px;
+      }}
+      #root.landscape .stat-hero {{
+        font-size: 84px;
+        max-width: 1020px;
+      }}
     </style>
   </head>
   <body>
     <div
       id="root"
+      class="{root_cls}"
       data-composition-id="main"
       data-start="0"
       data-duration="{dur_str}"
-      data-width="{HF_WIDTH}"
-      data-height="{HF_HEIGHT}"
+      data-width="{hf_w}"
+      data-height="{hf_h}"
       data-fps="{VIDEO_FPS}"
       data-motion-blur="on"
     >
@@ -1200,12 +1302,16 @@ def render_collage_video(
     titulo_contexto: str = "",
     photo_url: str = "",
     duration_hint_sec: float = 40.0,
-    site_label: str = "votoclaro-app.web.app",
+    site_label: str = "votoclaro.com.ar",
     look: str = "A",
     foley_enabled: bool = True,
+    aspect: str = "16:9",
     work_dir: Path | None = None,
 ) -> Path:
-    """Renderiza el Short 9:16 completo estilo Documentary Collage Motion (HyperFrames + Foley + Look A/B + Subs)."""
+    """Renderiza el video completo estilo Documentary Collage Motion (16:9 Full HD por defecto, o 9:16)."""
+    is_landscape = str(aspect or "16:9").strip() == "16:9"
+    out_w = VIDEO_LANDSCAPE_WIDTH if is_landscape else VIDEO_WIDTH
+    out_h = VIDEO_LANDSCAPE_HEIGHT if is_landscape else VIDEO_HEIGHT
     chosen_look = "B" if str(look or "A").strip().upper() == "B" else "A"
     snap_fps = 12.0 if chosen_look == "B" else 10.0
 
@@ -1236,6 +1342,7 @@ def render_collage_video(
         site_label=site_label,
         photo_url=photo_url,
         topic=titulo_contexto or personaje_nombre,
+        aspect=aspect,
     )
 
     # 2. Sintetiza Foley procedural + mezcla broadcast -14 LUFS con la locución
@@ -1294,9 +1401,9 @@ def render_collage_video(
     paper_overlay = hf_dir / "assets" / "tex_paper_parchment.jpg" if chosen_look == "B" else None
     grade_video(smooth30_mp4, graded_mp4, look=chosen_look, posterize=True, paper_path=paper_overlay, phase=1)
 
-    # 5. Upscale limpio a 1080x1920 + subtítulos .ass nítidos a 30fps + mux audio -14 LUFS con corte exacto `-t`
+    # 5. Upscale limpio a 1920x1080 (16:9) o 1080x1920 (9:16) + subtítulos .ass nítidos a 30fps + mux audio -14 LUFS
     ass_escaped = _escape_ffmpeg_filter_path(ass_path)
-    vf_final = f"scale={VIDEO_WIDTH}:{VIDEO_HEIGHT}:flags=lanczos,ass='{ass_escaped}'"
+    vf_final = f"scale={out_w}:{out_h}:flags=lanczos,ass='{ass_escaped}'"
     mux_cmd = [
         "ffmpeg",
         "-y",

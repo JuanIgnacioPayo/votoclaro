@@ -80,7 +80,7 @@ def _cleanup_job_files(job_dir: Path, output_dir: Path, keep_mp4: Path | None = 
 
 def _site_host_label(url: str) -> str:
     parsed = urlparse(url)
-    return parsed.netloc or "votoclaro-app.web.app"
+    return parsed.netloc or "votoclaro.com.ar"
 
 
 def run_pipeline(
@@ -343,6 +343,7 @@ def run_pipeline(
                 )
                 break
 
+            upload_fn = getattr(yt, "upload_video", None) or yt.upload_short
             upload_kwargs: dict[str, Any] = {
                 "video_path": mp4_path,
                 "titulo_yt": script_data["titulo_yt"],
@@ -352,10 +353,10 @@ def run_pipeline(
             if thumb_path is not None and thumb_path.is_file():
                 import inspect
 
-                if "thumbnail_path" in inspect.signature(yt.upload_short).parameters:
+                if "thumbnail_path" in inspect.signature(upload_fn).parameters:
                     upload_kwargs["thumbnail_path"] = thumb_path
 
-            upload_res = yt.upload_short(**upload_kwargs)
+            upload_res = upload_fn(**upload_kwargs)
             qm.record_youtube_upload()
             queue.advance_job_state(
                 analisis_id,

@@ -176,19 +176,33 @@ def _fallback_timings_from_text(text: str, total_duration: float, offset_sec: fl
     return timings
 
 
+LANDSCAPE_BOTTOM_SAFE_MARGIN_V = 64
+
+
 def build_ass_content(
     blocks: list[CaptionBlock],
     font_name: str = "DejaVu Sans",
-    margin_v: int = SHORTS_BOTTOM_SAFE_MARGIN_V,
+    margin_v: int | None = None,
+    aspect: str = "9:16",
 ) -> str:
-    """Construye el archivo ASS completo para 1080x1920 con subtítulos de alto contraste."""
+    """Construye el archivo ASS completo para 1920x1080 (16:9) o 1080x1920 (9:16)."""
+    is_landscape = str(aspect or "9:16").strip() == "16:9"
+    play_x = 1920 if is_landscape else 1080
+    play_y = 1080 if is_landscape else 1920
+    font_size = 56 if is_landscape else 54
+    margin_h = 140 if is_landscape else 76
+    eff_margin_v = (
+        margin_v
+        if margin_v is not None
+        else (LANDSCAPE_BOTTOM_SAFE_MARGIN_V if is_landscape else SHORTS_BOTTOM_SAFE_MARGIN_V)
+    )
     header = "\n".join(
         [
             "[Script Info]",
             "Title: VotoClaro Subtitles",
             "ScriptType: v4.00+",
-            "PlayResX: 1080",
-            "PlayResY: 1920",
+            f"PlayResX: {play_x}",
+            f"PlayResY: {play_y}",
             "WrapStyle: 2",
             "ScaledBorderAndShadow: yes",
             "",
@@ -197,8 +211,8 @@ def build_ass_content(
             "Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, "
             "Shadow, Alignment, MarginL, MarginR, MarginV, Encoding",
             # Primary editorial warm-white, thick dark ink outline, crisp shadow, bottom-center (Alignment=2)
-            f"Style: Default,{font_name},54,&H00EEF3F5,&H0038BDF8,&H000E1012,&HA805070D,"
-            f"-1,0,0,0,100,100,0,0,1,5,3,2,76,76,{margin_v},1",
+            f"Style: Default,{font_name},{font_size},&H00EEF3F5,&H0038BDF8,&H000E1012,&HA805070D,"
+            f"-1,0,0,0,100,100,0,0,1,5,3,2,{margin_h},{margin_h},{eff_margin_v},1",
             "",
             "[Events]",
             "Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text",
@@ -218,6 +232,7 @@ async def _synthesize_async(
     ass_path: Path,
     voice: str,
     rate: str,
+    aspect: str = "16:9",
 ) -> TTSResult:
     import edge_tts
 
@@ -275,7 +290,7 @@ async def _synthesize_async(
         duration_sec = est_duration
         blocks = group_words_into_blocks(word_timings)
 
-    ass_content = build_ass_content(blocks)
+    ass_content = build_ass_content(blocks, aspect=aspect)
     ass_path.write_text(ass_content, encoding="utf-8")
 
     logger.info(
@@ -349,6 +364,7 @@ def generate_gemini_tts_and_subtitles(
     ),
     chapters: list[str] | None = None,
     pause_between_chapters_sec: float = 0.28,
+    aspect: str = "16:9",
 ) -> TTSResult:
     """Genera locución documental de alta expresividad con Gemini TTS (`v1beta`) y subtítulos `.ass` sincronizados.
 
@@ -433,7 +449,7 @@ def generate_gemini_tts_and_subtitles(
         wf.writeframes(bytes(combined_pcm))
 
     blocks = group_words_into_blocks(all_words)
-    ass_path.write_text(build_ass_content(blocks), encoding="utf-8")
+    ass_path.write_text(build_ass_content(blocks, aspect=aspect), encoding="utf-8")
 
     logger.info(
         "Gemini TTS generado (%s / %s): %.1fs, %d bloques narrativos, %d palabras → %s",
@@ -461,6 +477,7 @@ def generate_tts_and_subtitles(
     provider: str = "edge",
     chapters: list[str] | None = None,
     alternate_gender: bool = True,
+    aspect: str = "16:9",
 ) -> TTSResult:
     """Punto de entrada sincrónico para generar locución + `.ass` (`edge` o `gemini` con fallback a `edge`)."""
     if provider == "gemini":
@@ -471,7 +488,17 @@ def generate_tts_and_subtitles(
                 ass_path=ass_path,
                 chapters=chapters,
                 alternate_gender=alternate_gender,
+                aspect=aspect,
             )
         except Exception as exc:
             logger.warning("Gemini TTS falló (%s); usando fallback edge-tts (%s).", exc, voice)
-    return asyncio.run(_synthesize_async(text=text, audio_path=audio_path, ass_path=ass_path, voice=voice, rate=rate))
+    return asyncio.run(
+        _synthesize_async(
+            text=text,
+            audio_path=audio_path,
+            ass_path=ass_path,
+            voice=voice,
+            rate=rate,
+            aspect=aspect,
+        )
+    )

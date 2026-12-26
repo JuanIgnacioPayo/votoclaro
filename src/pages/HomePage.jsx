@@ -1,8 +1,7 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
-import { Clock, Film, Pause, Play, Volume2 } from 'lucide-react';
+import { ChevronLeft, ChevronRight, Clock, ExternalLink, Film, Pause, Play, Volume2, X } from 'lucide-react';
 import { useData } from '../lib/DataContext';
-import VerticalFeed from '../components/VerticalFeed';
 import { detectVideo, youTubeThumb } from '../lib/video';
 
 const BASE_TOP9 = [
@@ -179,6 +178,20 @@ export default function HomePage() {
     setPlayer({ items: playableVideos, index: idx >= 0 ? idx : 0 });
   };
 
+  useEffect(() => {
+    if (!player) return undefined;
+    const onKey = (e) => {
+      if (e.key === 'Escape') setPlayer(null);
+      else if (e.key === 'ArrowRight') {
+        setPlayer((p) => (p && p.index + 1 < p.items.length ? { ...p, index: p.index + 1 } : p));
+      } else if (e.key === 'ArrowLeft') {
+        setPlayer((p) => (p && p.index > 0 ? { ...p, index: p.index - 1 } : p));
+      }
+    };
+    window.addEventListener('keydown', onKey);
+    return () => window.removeEventListener('keydown', onKey);
+  }, [player]);
+
   return (
     <div className="mx-auto w-full max-w-4xl px-3 pb-16 pt-6 sm:px-6 sm:pt-10">
       {/* 1. Grilla 3×3 de dirigentes */}
@@ -347,7 +360,7 @@ export default function HomePage() {
             </div>
           )}
 
-          <div className="-mx-3 flex snap-x snap-mandatory gap-2.5 overflow-x-auto px-3 pb-2 [scrollbar-width:none] sm:-mx-1 sm:gap-5 sm:px-1 [&::-webkit-scrollbar]:hidden">
+          <div className="-mx-3 flex snap-x snap-mandatory gap-3 overflow-x-auto px-3 pb-2 [scrollbar-width:none] sm:-mx-1 sm:gap-4 sm:px-1 [&::-webkit-scrollbar]:hidden">
             {latestVideos.map((st) => {
               const pol = politiciansById?.[st.politicianId];
 
@@ -356,7 +369,7 @@ export default function HomePage() {
                   key={st.id}
                   type="button"
                   onClick={() => handleVideoClick(st)}
-                  className="group relative aspect-[9/16] w-[31%] min-w-[31%] shrink-0 snap-start overflow-hidden rounded-2xl border border-white/[0.08] bg-ink-900 text-left transition duration-200 hover:-translate-y-0.5 hover:border-brand-400/50 focus:outline-none focus-visible:ring-2 focus-visible:ring-brand-400 sm:w-[calc((100%-40px)/3)] sm:min-w-[calc((100%-40px)/3)]"
+                  className="group relative aspect-video w-[78%] min-w-[78%] shrink-0 snap-start overflow-hidden rounded-2xl border border-white/[0.08] bg-ink-900 text-left transition duration-200 hover:-translate-y-0.5 hover:border-brand-400/50 focus:outline-none focus-visible:ring-2 focus-visible:ring-brand-400 sm:w-[calc((100%-32px)/3)] sm:min-w-[calc((100%-32px)/3)]"
                 >
                   {st._thumbSrc ? (
                     <img
@@ -373,17 +386,17 @@ export default function HomePage() {
                     </div>
                   )}
 
-                  <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-black/92 via-black/25 to-black/20" />
+                  <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-black/92 via-black/25 to-black/15" />
 
                   {st._isScheduled && (
-                    <span className="absolute left-2 top-2 inline-flex items-center gap-1 rounded-full border border-amber-400/35 bg-black/70 px-2 py-0.5 text-[9px] font-bold text-amber-200 backdrop-blur-md sm:text-[10px]">
+                    <span className="absolute left-2 top-2 inline-flex items-center gap-1 rounded-full border border-amber-400/35 bg-black/75 px-2 py-0.5 text-[10px] font-bold text-amber-200 backdrop-blur-md">
                       <Clock size={10} /> Estrena {formatArtHour(st._schedIso)} hs
                     </span>
                   )}
 
                   <div className="pointer-events-none absolute inset-0 grid place-items-center">
                     <div
-                      className={`grid h-9 w-9 place-items-center rounded-full border shadow-lg backdrop-blur-md transition duration-200 sm:h-11 sm:w-11 ${
+                      className={`grid h-10 w-10 place-items-center rounded-full border shadow-lg backdrop-blur-md transition duration-200 sm:h-11 sm:w-11 ${
                         st._isScheduled
                           ? 'border-white/20 bg-black/60 text-white/60'
                           : 'border-white/25 bg-black/55 text-white group-hover:scale-110 group-hover:bg-brand-400 group-hover:text-ink-950'
@@ -392,17 +405,17 @@ export default function HomePage() {
                       {st._isScheduled ? (
                         <Clock size={16} />
                       ) : (
-                        <Play size={16} className="ml-0.5 fill-current sm:h-[18px] sm:w-[18px]" />
+                        <Play size={17} className="ml-0.5 fill-current" />
                       )}
                     </div>
                   </div>
 
-                  <div className="absolute inset-x-2 bottom-2 sm:inset-x-3 sm:bottom-3">
-                    <p className="line-clamp-2 text-[10px] font-bold leading-snug text-white drop-shadow sm:text-xs">
+                  <div className="absolute inset-x-2.5 bottom-2.5 sm:inset-x-3 sm:bottom-3">
+                    <p className="line-clamp-2 text-xs font-bold leading-snug text-white drop-shadow">
                       {st.angle || st.quote}
                     </p>
                     {pol?.name && (
-                      <p className="mt-0.5 hidden truncate text-[10px] font-medium text-white/60 sm:block">
+                      <p className="mt-0.5 truncate text-[10px] font-medium text-white/65">
                         {pol.name}
                       </p>
                     )}
@@ -414,13 +427,107 @@ export default function HomePage() {
         </section>
       )}
 
-      {player && (
-        <VerticalFeed
-          statements={player.items}
-          initialIndex={player.index}
-          onClose={() => setPlayer(null)}
-        />
-      )}
+      {player && (() => {
+        const active = player.items[player.index];
+        if (!active) return null;
+        const activePol = politiciansById?.[active.politicianId];
+        const ytId = active._yt;
+        const watchUrl = ytId ? `https://www.youtube.com/watch?v=${ytId}` : active.videoUrl;
+        const canPrev = player.index > 0;
+        const canNext = player.index + 1 < player.items.length;
+
+        return (
+          <div
+            className="fixed inset-0 z-50 flex items-center justify-center bg-black/85 p-3 backdrop-blur-md sm:p-6"
+            onClick={() => setPlayer(null)}
+            role="dialog"
+            aria-modal="true"
+            aria-label={active.angle || 'Reproductor de video'}
+          >
+            <div
+              className="w-full max-w-4xl overflow-hidden rounded-2xl border border-white/10 bg-ink-950 shadow-2xl"
+              onClick={(e) => e.stopPropagation()}
+            >
+              <div className="flex items-center justify-between gap-3 border-b border-white/[0.08] px-4 py-3">
+                <div className="min-w-0">
+                  <p className="truncate text-sm font-bold text-white">
+                    {active.angle || active.quote || 'Video verificable'}
+                  </p>
+                  {activePol?.name && (
+                    <p className="truncate text-xs text-white/50">{activePol.name}</p>
+                  )}
+                </div>
+                <div className="flex shrink-0 items-center gap-2">
+                  {watchUrl && (
+                    <a
+                      href={watchUrl}
+                      target="_blank"
+                      rel="noreferrer noopener"
+                      className="inline-flex items-center gap-1.5 rounded-xl border border-white/15 bg-white/[0.06] px-3 py-1.5 text-xs font-semibold text-white/85 transition hover:border-brand-400/50 hover:text-white"
+                    >
+                      YouTube <ExternalLink size={12} />
+                    </a>
+                  )}
+                  <button
+                    type="button"
+                    onClick={() => setPlayer(null)}
+                    aria-label="Cerrar reproductor"
+                    className="grid h-8 w-8 place-items-center rounded-xl border border-white/10 bg-white/[0.06] text-white/75 transition hover:bg-white/15 hover:text-white"
+                  >
+                    <X size={16} />
+                  </button>
+                </div>
+              </div>
+
+              <div className="relative aspect-video w-full bg-black">
+                {ytId ? (
+                  <iframe
+                    key={ytId}
+                    src={`https://www.youtube-nocookie.com/embed/${ytId}?autoplay=1&rel=0`}
+                    title={active.angle || 'Video VotoClaro'}
+                    allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; fullscreen"
+                    allowFullScreen
+                    className="h-full w-full border-0"
+                  />
+                ) : (
+                  <video src={active.videoUrl} controls autoPlay className="h-full w-full" />
+                )}
+              </div>
+
+              <div className="flex items-center justify-between gap-3 border-t border-white/[0.06] px-4 py-3">
+                <p className="line-clamp-2 text-xs text-white/65">
+                  {active.quote || active.sourceName || 'Análisis verificable VotoClaro'}
+                </p>
+                {player.items.length > 1 && (
+                  <div className="flex shrink-0 items-center gap-1.5">
+                    <button
+                      type="button"
+                      disabled={!canPrev}
+                      onClick={() => canPrev && setPlayer({ ...player, index: player.index - 1 })}
+                      aria-label="Video anterior"
+                      className="grid h-8 w-8 place-items-center rounded-lg border border-white/10 bg-white/[0.05] text-white transition hover:bg-white/15 disabled:opacity-30"
+                    >
+                      <ChevronLeft size={16} />
+                    </button>
+                    <span className="px-1 text-[11px] font-semibold text-white/45">
+                      {player.index + 1}/{player.items.length}
+                    </span>
+                    <button
+                      type="button"
+                      disabled={!canNext}
+                      onClick={() => canNext && setPlayer({ ...player, index: player.index + 1 })}
+                      aria-label="Siguiente video"
+                      className="grid h-8 w-8 place-items-center rounded-lg border border-white/10 bg-white/[0.05] text-white transition hover:bg-white/15 disabled:opacity-30"
+                    >
+                      <ChevronRight size={16} />
+                    </button>
+                  </div>
+                )}
+              </div>
+            </div>
+          </div>
+        );
+      })()}
     </div>
   );
 }
