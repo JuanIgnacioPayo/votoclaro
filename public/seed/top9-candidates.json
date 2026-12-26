@@ -1393,7 +1393,234 @@
         "salud",
         "institucionalidad"
       ],
-      "preserveExistingAnalysis": false
+      "preserveExistingAnalysis": false,
+      "analysis": {
+        "executiveSummary": "Patricia Bullrich ejerció como ministra de Seguridad de la Nación (2015–2019 y desde diciembre de 2023 en el gobierno de Javier Milei), consolidando una agenda de orden público basada en el Plan Bandera en Rosario y el Protocolo Antipiquetes (Resolución 943/2023), además de alinearse con La Libertad Avanza tras su ruptura con Mauricio Macri en el PRO. Según datos oficiales del Sistema Nacional de Información Criminal (SNIC) verificados por Chequeado, en 2024 la tasa nacional de homicidios dolosos cayó un 13% hasta 3,7 cada 100 mil habitantes (la más baja desde 2000) y los homicidios en Rosario bajaron de 261 en 2023 a 91 en 2024 (65% menos), tras haber descendido un 29,4% en esa ciudad durante su gestión 2015–2019. Sin embargo, verificadores y especialistas señalan que la caída en Rosario ya venía de antes y responde a múltiples factores (como el control carcelario provincial), que en 2025 los homicidios rosarinos repuntaron a 115 según el Observatorio de Seguridad de Santa Fe y que los robos a nivel nacional subieron un 1,4% en 2024. En el plano institucional, el juez federal Martín Cormick declaró nulo el protocolo antipiquetes por asumir facultades del Congreso (aunque sigue vigente por apelación), organismos como Amnistía Internacional y el CELS denunciaron represión y 1.155 heridos en protestas, y la vicepresidenta Victoria Villarruel rechazó la intervención de las Fuerzas Armadas en seguridad interior.",
+        "axes": [
+          {
+            "id": "economia",
+            "label": "Economía",
+            "clarity": "Parcial",
+            "specificity": "Media",
+            "stance": "Bullrich respalda el programa económico del gobierno de Javier Milei orientado a reducir la inflación y el déficit fiscal, tras haber propuesto en 2023 junto a Carlos Melconián un sistema bimonetario pese a criticar luego la dolarización libertaria. En el plano fiscal y operativo, cuestionó la suba de impuestos de los últimos 25 años y dispuso que las organizaciones o responsables afronten el costo de los operativos ante cortes de calles.",
+            "evidence": [
+              "Según Chequeado, la presión fiscal en Argentina pasó del 18,8% del PBI en 1998 al 28% en 2023 (un alza de 9,2 puntos porcentuales), por lo que la afirmación de Bullrich de que había 20 puntos menos de impuestos hace 25 años fue calificada como 'Exagerado' (Chequeado).",
+              "En una carta pública de julio de 2024, Bullrich defendió su apoyo a Milei para 'bajar la inflación, la inseguridad, el déficit' y coincidió en propuestas de liberación del tipo de cambio y privatización de empresas públicas (Página/12).",
+              "La Resolución 943/2023 establece que el Estado no pagará por el uso de las fuerzas de seguridad en piquetes y habilita demandas judiciales contra organizaciones o individuos responsables por dichos gastos (Todo Noticias / Chequeado)."
+            ],
+            "audioUrl": "/audio/patricia-bullrich/axis_economia.mp3",
+            "audioDurationSec": 73.19
+          },
+          {
+            "id": "trabajo",
+            "label": "Trabajo",
+            "clarity": "Parcial",
+            "specificity": "Media",
+            "stance": "Bullrich apoya la reforma laboral oficialista argumentando el estancamiento histórico del empleo privado registrado y lanzó el Servicio Cívico voluntario para jóvenes que no estudian ni trabajan. Paralelamente, mantiene un discurso confrontativo hacia las conducciones sindicales y organizaciones sociales, y acusó al gobernador Axel Kicillof de 'persecución política' por el desplazamiento de 24 policías bonaerenses vinculados a un candidato libertario.",
+            "evidence": [
+              "En el debate por la reforma laboral, Bullrich afirmó que 'el empleo privado formal no crece desde hace casi 15 años', frase calificada como 'Verdadero' por Chequeado al caer un 6% cada mil personas en edad laboral entre 2010 y 2025 según datos oficiales (Chequeado).",
+              "Anunció el regreso del Servicio Cívico voluntario en 11 ciudades para jóvenes de 18 a 24 años que no estudian ni trabajan ('ni-ni'), segmento que según el INDEC subió del 11,65% al 12,09% en el segundo trimestre de 2024 respecto de 2023 (Chequeado).",
+              "En 2024 acusó a 'los sindicatos que solo buscan el beneficio de sus dirigentes', y en diciembre de 2023 afirmó erróneamente que la agencia estatal Télam tenía más de 1.000 trabajadores frente a 200 de Reuters, dicho calificado como 'Falso' por Chequeado (Página/12 / Chequeado)."
+            ],
+            "audioUrl": "/audio/patricia-bullrich/axis_trabajo.mp3",
+            "audioDurationSec": 81.22
+          },
+          {
+            "id": "salud",
+            "label": "Salud",
+            "clarity": "Ambigua",
+            "specificity": "Baja",
+            "stance": "Las fuentes del cuaderno no registran propuestas programáticas ni datos de gestión específicos de Patricia Bullrich sobre políticas sanitarias o el sistema de salud pública. Las únicas referencias vinculadas al ámbito sanitario surgen de coberturas sobre personas heridas e internadas durante operativos de seguridad en manifestaciones y de menciones generales a despidos en el área de Salud.",
+            "evidence": [
+              "No se registran declaraciones, proyectos o indicadores de gestión específicos de Bullrich sobre política de salud pública en las fuentes consultadas (Archivo del cuaderno).",
+              "Durante la marcha de los jubilados del 12 de marzo de 2025 frente al Congreso, el fotoperiodista Pablo Grillo resultó internado en estado crítico tras recibir el impacto de un cartucho de gas lacrimógeno policial; Bullrich respaldó el accionar de las fuerzas (Chequeado / El Salto).",
+              "Un informe de Amnistía Internacional sobre 15 manifestaciones en las que se aplicó el Protocolo Antipiquetes relevó al menos 1.155 personas heridas, entre ellas 33 con impactos faciales (El Salto)."
+            ],
+            "audioUrl": "/audio/patricia-bullrich/axis_salud.mp3",
+            "audioDurationSec": 59.28
+          },
+          {
+            "id": "educacion",
+            "label": "Educación",
+            "clarity": "Ambigua",
+            "specificity": "Baja",
+            "stance": "El archivo no contiene un programa educativo desarrollado por Bullrich, aunque durante la campaña presidencial de 2023 criticó la propuesta de privatizar la educación pública atribuida a Javier Milei. Ya en el Ministerio de Seguridad, sus referencias educativas se limitaron a sanciones vinculadas a la asistencia escolar en protestas y al Servicio Cívico voluntario para jóvenes fuera del sistema educativo y laboral.",
+            "evidence": [
+              "En octubre de 2023, en medio de un cruce electoral con Javier Milei, Bullrich calificó de 'lisa y llanamente insostenibles' iniciativas como 'la privatización de la educación pública' (Página/12).",
+              "Al anunciar el Protocolo Antipiquetes en diciembre de 2023, dispuso que 'se procederá a sancionar a aquellos que lleven niños que deben estar en la escuela' a las manifestaciones (Todo Noticias).",
+              "Impulsó el Servicio Cívico voluntario en 11 ciudades dirigido a jóvenes de 18 a 24 años que no estudian ni trabajan, población que alcanzó el 12,09% según datos del INDEC del segundo trimestre de 2024 (Chequeado)."
+            ],
+            "audioUrl": "/audio/patricia-bullrich/axis_educacion.mp3",
+            "audioDurationSec": 60.57
+          },
+          {
+            "id": "seguridad",
+            "label": "Seguridad",
+            "clarity": "Definida",
+            "specificity": "Alta",
+            "stance": "Es el eje central de su gestión, articulado en torno al despliegue federal contra el narcotráfico en Rosario ('Plan Bandera', con 1.800 efectivos) y el Protocolo Antipiquetes (Resolución 943/2023) que habilita intervenciones sin orden judicial ante cortes de circulación. Las estadísticas oficiales muestran caídas en homicidios dolosos a nivel nacional y en Rosario en 2024, aunque verificadores y especialistas advierten sobre la tendencia previa a la baja, el repunte de homicidios rosarinos en 2025 y el aumento de robos.",
+            "evidence": [
+              "Según el SNIC, en 2024 los homicidios dolosos bajaron un 13% a nivel nacional (de 1.996 a 1.734, tasa de 3,7 cada 100 mil habitantes, la más baja desde 2000), mientras que los robos subieron un 1,4% hasta 466.368 hechos (Chequeado).",
+              "En Rosario, los homicidios pasaron de 261 en 2023 a 91 en 2024 (65% menos según el SNIC), pero ascendieron a 115 en 2025 según el Observatorio de Seguridad de Santa Fe; en su gestión 2015–2019 la tasa rosarina había caído un 29,4% (Chequeado).",
+              "Diagnóstico Político registró 5.996 piquetes en 2024 (27% menos que los 8.239 de 2023, lejos de cero); además, un detenido pasó 21 días preso en Mendoza en 2024 por un peritaje erróneo de Gendarmería que confundió talco con cocaína (Chequeado)."
+            ],
+            "audioUrl": "/audio/patricia-bullrich/axis_seguridad.mp3",
+            "audioDurationSec": 87.25
+          },
+          {
+            "id": "institucionalidad",
+            "label": "Institucionalidad",
+            "clarity": "Definida",
+            "specificity": "Alta",
+            "stance": "Su desempeño político e institucional estuvo marcado por la ruptura con Mauricio Macri en la Asamblea del PRO de julio de 2024 al promover la fusión con La Libertad Avanza, y por cuestionamientos judiciales e internos sobre los límites del Poder Ejecutivo. El protocolo antipiquetes fue declarado nulo en primera instancia por invadir facultades del Congreso —aunque sigue vigente tras apelación— y su impulso a la intervención de las Fuerzas Armadas en seguridad interior recibió el rechazo de la vicepresidenta Victoria Villarruel.",
+            "evidence": [
+              "El juez federal Martín Cormick declaró la nulidad del Protocolo Antipiquetes por considerar que el Poder Ejecutivo asumió competencias legislativas del Congreso y vulneró derechos constitucionales, fallo cuyos efectos fueron suspendidos tras la apelación oficial (Chequeado).",
+              "La vicepresidenta Victoria Villarruel rechazó la intervención de las Fuerzas Armadas en Rosario dispuesta por Bullrich y Luis Petri, afirmando que 'el plexo legal actual no lo permite' fuera de un estado de sitio o enemigo externo (Perfil).",
+              "En julio de 2024 el sector de Bullrich abandonó la Asamblea del PRO tras rechazar Macri la fusión con LLA; por otra parte, la Justicia revirtió la mayoría de las detenciones masivas en protestas como la marcha de jubilados del 12 de marzo de 2025, con 124 detenidos iniciales (Hoy Día Córdoba / Chequeado)."
+            ],
+            "audioUrl": "/audio/patricia-bullrich/axis_institucionalidad.mp3",
+            "audioDurationSec": 77.88
+          }
+        ],
+        "archiveComparisons": [
+          {
+            "topic": "Relación política con Javier Milei",
+            "pastDate": "Octubre 2023",
+            "pastQuote": "En la campaña presidencial acusó a Javier Milei de padecer 'inestabilidad emocional' y sostuvo que de ese estado surgían proyectos 'que dañan a los argentinos o son lisa y llanamente insostenibles'.",
+            "presentDate": "Julio 2024",
+            "presentQuote": "Como ministra de Seguridad publicó una carta afirmando: 'Decidimos apoyar a Javier Milei porque si el cambio no se daba ahora, nos hundíamos', y promovió la fusión del PRO con La Libertad Avanza.",
+            "verdict": "Contradicción",
+            "source": "Página/12; Hoy Día Córdoba"
+          },
+          {
+            "topic": "Libre portación de armas",
+            "pastDate": "2018",
+            "pastQuote": "Durante una recorrida por Córdoba defendió la tenencia armada al declarar: 'El que quiera estar armado que ande armado, la Argentina es un país libre'.",
+            "presentDate": "Octubre 2023",
+            "presentQuote": "En su cruce electoral con Javier Milei incluyó la 'libre portación de armas' entre los proyectos que 'dañan a los argentinos' o resultan 'lisa y llanamente insostenibles'.",
+            "verdict": "Contradicción",
+            "source": "Página/12"
+          },
+          {
+            "topic": "Dolarización y sistema bimonetario",
+            "pastDate": "Septiembre 2023",
+            "pastQuote": "Junto a su referente económico Carlos Melconián propuso la adopción de un 'sistema bimonetario' en el que 'convivan el peso y el dólar'.",
+            "presentDate": "Octubre 2023",
+            "presentQuote": "Cuestionó explícitamente la propuesta de 'dolarización' de Javier Milei calificándola como una iniciativa 'insostenible' surgida de su 'inestabilidad emocional'.",
+            "verdict": "Matizó",
+            "source": "Página/12"
+          },
+          {
+            "topic": "Intervención policial sin orden judicial en protestas",
+            "pastDate": "2015–2019",
+            "pastQuote": "Durante la gestión de Mauricio Macri implementó un protocolo que habilitaba a las fuerzas de seguridad a intervenir sin orden judicial ante cortes, manteniendo instancias previas de negociación.",
+            "presentDate": "Diciembre 2023",
+            "presentQuote": "Mediante la Resolución 943/2023 oficializó el protocolo antipiquetes que autoriza a las fuerzas federales a actuar de inmediato sin orden judicial ni consideración de vías alternativas.",
+            "verdict": "Consistente",
+            "source": "Chequeado; Data Diario"
+          },
+          {
+            "topic": "Custodia estatal a expresidentes (Cristina Kirchner)",
+            "pastDate": "Julio 2016",
+            "pastQuote": "Defendió la custodia oficial al explicar que 'todo ex presidente de la Nación tiene que tener custodia' por mandato constitucional, precisando que Cristina Kirchner contaba con 'entre 70 y 80' efectivos por sus domicilios.",
+            "presentDate": "Abril 2017",
+            "presentQuote": "Reiteró el respaldo operativo a la custodia de la exmandataria al desmentir que hubiera quedado desprotegida en Santa Cruz, detallando que disponía de 'entre 40 y 45 custodios en cinco domicilios' más refuerzos federales.",
+            "verdict": "Consistente",
+            "source": "Diario La Capital de Mar del Plata; Clarín"
+          }
+        ],
+        "promises": [
+          {
+            "title": "Eliminación de piquetes y cortes de calles ('el corte se termina')",
+            "status": "Parcial",
+            "detail": "Mediante la Resolución 943/2023 de diciembre de 2023 buscó erradicar los cortes de circulación. Según Diagnóstico Político, los piquetes bajaron un 27% en 2024 (de 8.239 en 2023 a 5.996 en 2024), cifra aún superior al promedio histórico (5.704) y distante de cero; además, el juez federal Martín Cormick declaró nulo el protocolo en primera instancia, manteniéndose vigente por apelación.",
+            "source": "Chequeado; Todo Noticias"
+          },
+          {
+            "title": "Reducción de homicidios y violencia narco en Rosario (Plan Bandera)",
+            "status": "Parcial",
+            "detail": "Desplegó 1.800 efectivos federales desde enero de 2024. Según el Observatorio de Seguridad de Santa Fe, los homicidios en Rosario bajaron un 56% entre 2023 (262) y 2025 (115), tras una caída del 57% en vía pública en los primeros dos meses. Chequeado señaló que el descenso ya venía desde antes del plan y especialistas advirtieron sobre causas múltiples.",
+            "source": "Chequeado; Argentina.gob.ar"
+          },
+          {
+            "title": "Cobro del costo de operativos antipiquetes a organizaciones y responsables",
+            "status": "Sin datos",
+            "detail": "Al presentar la Resolución 943/2023, Bullrich comprometió que 'el Estado no va a pagar por el uso de la fuerza de seguridad' y que las organizaciones o individuos responsables serían demandados judicialmente. Las fuentes del cuaderno registran la facultad normativa, pero no informan montos recuperados ni sentencias firmes de cobro.",
+            "source": "Todo Noticias; Data Diario"
+          },
+          {
+            "title": "Paquete legislativo contra el crimen organizado (Ley Antimafias y reiterancia)",
+            "status": "En curso",
+            "detail": "En abril de 2024 el Ejecutivo envió al Congreso cuatro proyectos anunciados por Bullrich (Ley Antimafias, Registro Nacional de Datos Genéticos, reiterancia y legítima defensa), obteniendo respaldo en comisiones de Diputados del oficialismo, PRO y UCR frente al rechazo de Unión por la Patria, sin registro de sanción definitiva en el archivo.",
+            "source": "Parlamentario; Chequeado"
+          },
+          {
+            "title": "Habilitación de las Fuerzas Armadas para combatir el narcotráfico en Rosario",
+            "status": "Parcial",
+            "detail": "En marzo de 2024 Bullrich y Luis Petri anunciaron un Comité de Crisis y reformas legales para involucrar a las Fuerzas Armadas en seguridad interior. La iniciativa generó el rechazo público de la vicepresidenta Victoria Villarruel ('el plexo legal actual no lo permite'), sin constancia de aprobación parlamentaria de la reforma.",
+            "source": "Chequeado; Perfil; Infobae"
+          },
+          {
+            "title": "Implementación del Servicio Cívico voluntario para jóvenes 'ni-ni'",
+            "status": "En curso",
+            "detail": "Anunció el relanzamiento del Servicio Cívico voluntario en 11 ciudades para jóvenes de 18 a 24 años que no estudian ni trabajan (segmento que según el INDEC subió del 11,65% al 12,09% en el segundo trimestre de 2024 respecto de 2023), sin datos de ejecución o impacto posteriores en las fuentes.",
+            "source": "Chequeado"
+          }
+        ],
+        "notebook": {
+          "id": "00911c2b-4bbe-4800-a2a7-b806c1678b57",
+          "title": "VotoClaro · Patricia Bullrich (Archivo Completo 2015–2026)",
+          "sourceCount": 64
+        },
+        "crossAccusations": [
+          {
+            "topic": "Acusaciones de campaña y proyectos de gobierno",
+            "fromId": "javier-milei",
+            "fromName": "Javier Milei",
+            "accusation": "En octubre de 2023, tras el debate presidencial, Javier Milei volvió a acusar a Patricia Bullrich de 'montonera tirabombas'; en respuesta, Bullrich atribuyó las iniciativas libertarias a una 'inestabilidad emocional' y calificó de 'insostenibles' proyectos como la dolarización, la libre portación de armas y la privatización de la educación pública.",
+            "accusationSource": "Página/12",
+            "response": "Tras las elecciones, ambos dirigentes dejaron atrás el enfrentamiento y conformaron una alianza de gobierno: ya como ministra de Seguridad de Milei, Bullrich defendió públicamente en julio de 2024 su respaldo al presidente afirmando que 'si el cambio no se daba ahora, nos hundíamos'.",
+            "responseSource": "Página/12; Hoy Día Córdoba",
+            "factCheck": "Según registros periodísticos citados por Página/12, un mes antes de cuestionar la dolarización de Milei en octubre de 2023, Bullrich y su referente económico Carlos Melconián habían propuesto adoptar un 'sistema bimonetario' con convivencia del peso y el dólar.",
+            "factSource": "Página/12"
+          },
+          {
+            "topic": "Fusión del PRO con La Libertad Avanza y conducción partidaria",
+            "fromId": "mauricio-macri",
+            "fromName": "Mauricio Macri",
+            "accusation": "En la Asamblea Nacional del PRO del 4 de julio de 2024, el sector liderado por Mauricio Macri rechazó fusionar el partido con La Libertad Avanza e impuso a Martín Yeza al frente del órgano partidario desplazando al bullrichismo; tras el retiro de los delegados alineados con la ministra, Yeza calificó el episodio como 'actos inmaduros'.",
+            "accusationSource": "Clarín; Nueva Ciudad; Hoy Día Córdoba",
+            "response": "Bullrich acusó al macrismo de romper el pacto para que ella presidiera la Asamblea, retiró a unos 20 delegados del encuentro y publicó una carta asegurando que la disputa no era 'de cargos' sino 'de rumbo', remarcando ante su sector que ya eran 'parte del Gobierno' de Javier Milei.",
+            "responseSource": "Hoy Día Córdoba; Clarín",
+            "factCheck": "La orden del día aprobada formalmente por la Asamblea del PRO estableció 'El PRO no se fusionará con otros partidos', ratificando la conducción institucional de Macri sobre la estructura partidaria aunque manteniendo el apoyo parlamentario a las iniciativas del gobierno nacional.",
+            "factSource": "Infobae; Clarín"
+          },
+          {
+            "topic": "Intervención de las Fuerzas Armadas en Rosario",
+            "fromId": "victoria-villarruel",
+            "fromName": "Victoria Villarruel",
+            "accusation": "En marzo de 2024, la vicepresidenta Victoria Villarruel rechazó públicamente la intervención de las Fuerzas Armadas en seguridad interior impulsada por Patricia Bullrich y el ministro de Defensa Luis Petri en Rosario, afirmando que 'la función de las Fuerzas Armadas no es combatir a civiles' y que 'el narco es un civil para el derecho'.",
+            "accusationSource": "Perfil; Rosario3",
+            "response": "Bullrich y Petri promovieron un Comité de Crisis en Rosario y anunciaron proyectos para reformar la normativa y habilitar la participación militar frente al 'narcoterrorismo', sin constancia de aprobación legislativa en el archivo.",
+            "responseSource": "Chequeado; Rosario3",
+            "factCheck": "Tal como señaló Villarruel, el plexo legal vigente no habilita a los militares a combatir dentro del país salvo ante una declaración de estado de sitio o un enemigo estatal externo. En paralelo, con el despliegue de 1.800 efectivos federales del Plan Bandera, el Observatorio de Seguridad de Santa Fe registró una baja de homicidios en Rosario de 262 en 2023 a 115 en 2025 (-56%).",
+            "factSource": "Perfil; Chequeado"
+          },
+          {
+            "topic": "Cesanteo de 24 policías bonaerenses y seguridad en PBA",
+            "fromId": "axel-kicillof",
+            "fromName": "Axel Kicillof",
+            "accusation": "El 24 de julio de 2025, Patricia Bullrich calificó a Axel Kicillof de 'inútil' y denunció 'pura persecución política' por el desplazamiento de 24 oficiales de la Policía Bonaerense vinculados al excomisario y candidato libertario Maximiliano Bondarenko, acusando al gobernador de estar 'siempre a favor de los delincuentes, mientras los bonaerenses están cada vez peor'.",
+            "accusationSource": "Clarín; Letra P",
+            "response": "El ministro de Seguridad bonaerense, Javier Alonso, respondió que el apartamiento se originó en 'una denuncia anónima muy completa con mucho detalle' sobre una presunta 'confabulación' y tareas político-partidarias desde oficinas oficiales en favor de Bondarenko, elevando el caso a la Justicia Penal. A su vez, Kicillof defendió las estadísticas oficiales de seguridad provincial.",
+            "responseSource": "Letra P; Clarín; Chequeado",
+            "factCheck": "Chequeado calificó como 'Verdadero' el planteo de Kicillof basado en datos del SNIC (publicados por el Ministerio de Seguridad Nacional) y del Ministerio Público provincial: en 2024 la provincia de Buenos Aires registró una tasa de 4,34 homicidios dolosos cada 100 mil habitantes según Nación (la segunda más baja en 25 años) y de 4,76 según registros judiciales provinciales (la tercera más baja de la serie).",
+            "factSource": "Chequeado; Sistema Nacional de Información Criminal (SNIC)"
+          }
+        ],
+        "summaryAudioUrl": "/audio/patricia-bullrich/global.mp3",
+        "summaryAudioDurationSec": 332.88
+      }
     },
     {
       "id": "guillermo-moreno",

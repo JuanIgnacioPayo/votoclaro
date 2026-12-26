@@ -268,5 +268,50 @@
         "voice": "Kore"
       }
     }
+  },
+  "patricia-bullrich": {
+    "global": {
+      "url": "/audio/patricia-bullrich/global.mp3",
+      "durationSec": 332.88,
+      "hash": "9b769de6d6187f72"
+    },
+    "axes": {
+      "economia": {
+        "url": "/audio/patricia-bullrich/axis_economia.mp3",
+        "durationSec": 73.19,
+        "hash": "bc6f822cc9119ebf",
+        "voice": "Charon"
+      },
+      "trabajo": {
+        "url": "/audio/patricia-bullrich/axis_trabajo.mp3",
+        "durationSec": 81.22,
+        "hash": "546394ea911cdfca",
+        "voice": "Kore"
+      },
+      "salud": {
+        "url": "/audio/patricia-bullrich/axis_salud.mp3",
+        "durationSec": 59.28,
+        "hash": "3e4e607338bc30e7",
+        "voice": "Charon"
+      },
+      "educacion": {
+        "url": "/audio/patricia-bullrich/axis_educacion.mp3",
+        "durationSec": 60.57,
+        "hash": "7761d9a91b521a8d",
+        "voice": "Kore"
+      },
+      "seguridad": {
+        "url": "/audio/patricia-bullrich/axis_seguridad.mp3",
+        "durationSec": 87.25,
+        "hash": "cf97adb3c8421f40",
+        "voice": "Charon"
+      },
+      "institucionalidad": {
+        "url": "/audio/patricia-bullrich/axis_institucionalidad.mp3",
+        "durationSec": 77.88,
+        "hash": "b83e0846d97b192c",
+        "voice": "Kore"
+      }
+    }
   }
 }
