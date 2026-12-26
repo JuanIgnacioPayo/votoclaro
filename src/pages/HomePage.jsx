@@ -16,6 +16,19 @@ const BASE_TOP9 = [
   { id: 'myriam-bregman', displayOrder: 9, name: 'Myriam Bregman', role: 'Frente de Izquierda' },
 ];
 
+const BASE_SECONDARY = [
+  { id: 'karina-milei', displayOrder: 10, name: 'Karina Milei', role: 'Sec. Gral. de la Presidencia' },
+  { id: 'nicolas-del-cano', displayOrder: 11, name: 'Nicolás del Caño', role: 'Frente de Izquierda' },
+  { id: 'sergio-massa', displayOrder: 12, name: 'Sergio Massa', role: 'Frente Renovador' },
+  { id: 'jorge-macri', displayOrder: 13, name: 'Jorge Macri', role: 'Jefe de Gobierno CABA' },
+  { id: 'martin-lousteau', displayOrder: 14, name: 'Martín Lousteau', role: 'UCR' },
+  { id: 'maximiliano-pullaro', displayOrder: 15, name: 'Maximiliano Pullaro', role: 'Gobernador de Santa Fe' },
+  { id: 'martin-llaryora', displayOrder: 16, name: 'Martín Llaryora', role: 'Gobernador de Córdoba' },
+  { id: 'miguel-angel-pichetto', displayOrder: 17, name: 'Miguel Ángel Pichetto', role: 'Encuentro Federal' },
+];
+
+const ALL_BASE = [...BASE_TOP9, ...BASE_SECONDARY];
+
 // Horarios de estreno (UTC) para los Shorts programados de hoy 26/12/2026
 const SCHEDULED_RELEASE_UTC = {
   IV0PaZGO2do: '2026-12-26T16:00:00Z', // 13:00 ART
@@ -35,7 +48,7 @@ const LOCAL_THUMB_BY_YT = {
 function getOrder(pol) {
   const explicit = Number(pol?.displayOrder);
   if (Number.isFinite(explicit) && explicit > 0) return explicit;
-  const found = BASE_TOP9.find((b) => b.id === pol?.id);
+  const found = ALL_BASE.find((b) => b.id === pol?.id);
   return found ? found.displayOrder : 99;
 }
 
@@ -155,10 +168,10 @@ export default function HomePage() {
     }
   };
 
-  // Combinar Firestore con BASE_TOP9 para que la grilla 3×3 SIEMPRE muestre las 9 fotos ordenadas
-  const ordered = useMemo(() => {
+  // Combinar Firestore con BASE_TOP9 y BASE_SECONDARY
+  const { ordered, secondary } = useMemo(() => {
     const byId = new Map();
-    for (const b of BASE_TOP9) {
+    for (const b of ALL_BASE) {
       byId.set(b.id, { ...b, _placeholder: true });
     }
     for (const p of politicians ?? []) {
@@ -166,13 +179,15 @@ export default function HomePage() {
       const base = byId.get(p.id) ?? {};
       byId.set(p.id, { ...base, ...p, _placeholder: false });
     }
-    return [...byId.values()]
-      .sort((a, b) => {
-        const diff = getOrder(a) - getOrder(b);
-        if (diff !== 0) return diff;
-        return String(a?.name ?? '').localeCompare(String(b?.name ?? ''), 'es');
-      })
-      .slice(0, 9);
+    const sorted = [...byId.values()].sort((a, b) => {
+      const diff = getOrder(a) - getOrder(b);
+      if (diff !== 0) return diff;
+      return String(a?.name ?? '').localeCompare(String(b?.name ?? ''), 'es');
+    });
+    return {
+      ordered: sorted.slice(0, 9),
+      secondary: sorted.slice(9, 17),
+    };
   }, [politicians]);
 
   // Videos: primero los ya públicos/estrenados, luego los programados del día (scrolleables)
@@ -431,6 +446,97 @@ export default function HomePage() {
             </button>
           </div>
         </div>
+      )}
+
+      {/* 1b. Segunda línea: 2 filas compactas de 4 miniaturas (análisis escrito verificable) */}
+      {!loading && secondary.length > 0 && (
+        <section aria-label="Otros dirigentes analizados" className="mt-8 sm:mt-10">
+          <div className="mb-3 flex items-center justify-between px-1">
+            <h2 className="text-xs font-extrabold uppercase tracking-wider text-white/55 sm:text-sm">
+              Otros dirigentes
+            </h2>
+            <span className="text-[10px] font-medium text-white/35 sm:text-[11px]">
+              Análisis escrito verificable
+            </span>
+          </div>
+
+          <div className="grid grid-cols-4 gap-2 sm:gap-3.5">
+            {secondary.map((pol) => {
+              const definedAxes = (pol?.analysis?.axes ?? []).filter(
+                (a) => a.clarity && a.clarity !== 'Sin datos',
+              ).length;
+              const hasFullMaterial = definedAxes >= 3;
+              const imgSrc = `/avatars/${pol.id}.jpg`;
+
+              const inner = (
+                <>
+                  <img
+                    src={imgSrc}
+                    alt={pol.name}
+                    loading="lazy"
+                    onError={(e) => {
+                      const el = e.currentTarget;
+                      if (el.dataset.fallbackDone) {
+                        el.style.display = 'none';
+                        return;
+                      }
+                      el.dataset.fallbackDone = '1';
+                      if (pol.photoUrl && !pol.photoUrl.endsWith(imgSrc)) {
+                        el.src = pol.photoUrl;
+                      } else {
+                        el.style.display = 'none';
+                      }
+                    }}
+                    className={`h-full w-full object-cover object-top transition duration-300 group-hover:scale-[1.04] ${
+                      hasFullMaterial ? '' : 'opacity-70 grayscale-[30%]'
+                    }`}
+                  />
+                  <div className="pointer-events-none absolute inset-0 -z-10 grid place-items-center bg-gradient-to-br from-ink-800 to-ink-950 text-base font-black text-white/30 sm:text-xl">
+                    {getInitials(pol.name)}
+                  </div>
+                  <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-black/92 via-black/25 to-transparent" />
+                  {hasFullMaterial ? (
+                    <span
+                      className="absolute right-1.5 top-1.5 h-1.5 w-1.5 rounded-full bg-emerald-400 shadow-[0_0_6px_rgba(52,211,153,0.9)]"
+                      title="Análisis escrito completo"
+                    />
+                  ) : (
+                    <span className="absolute right-1 top-1 rounded-full border border-white/15 bg-black/70 px-1.5 py-0.5 text-[8px] font-bold text-white/75 backdrop-blur-md sm:right-2 sm:top-2 sm:text-[9px]">
+                      En análisis
+                    </span>
+                  )}
+                  <div className="absolute inset-x-1.5 bottom-1.5 sm:inset-x-2.5 sm:bottom-2.5">
+                    <p className="line-clamp-2 text-[10px] font-extrabold leading-tight text-white drop-shadow sm:text-xs">
+                      {pol.name}
+                    </p>
+                    {pol.role && (
+                      <p className="mt-0.5 hidden truncate text-[10px] font-medium text-white/60 sm:block">
+                        {pol.role}
+                      </p>
+                    )}
+                  </div>
+                </>
+              );
+
+              return pol._placeholder ? (
+                <div
+                  key={pol.id}
+                  className="group relative aspect-[3/4] overflow-hidden rounded-xl border border-white/[0.08] bg-ink-900"
+                >
+                  {inner}
+                </div>
+              ) : (
+                <Link
+                  key={pol.id}
+                  to={`/perfiles/${pol.id}`}
+                  className="group relative aspect-[3/4] overflow-hidden rounded-xl border border-white/[0.08] bg-ink-900 transition duration-200 hover:-translate-y-0.5 hover:border-brand-400/50 focus:outline-none focus-visible:ring-2 focus-visible:ring-brand-400"
+                >
+                  {inner}
+                </Link>
+              );
+            })}
+          </div>
+        </section>
       )}
 
       {/* 2. Fila scrolleable horizontal de últimos videos (3 columnas visibles) */}
