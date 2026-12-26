@@ -4158,7 +4158,367 @@
       "photoUrl": "https://votoclaro-app.web.app/avatars/nicolas-del-cano.jpg",
       "attributeIds": [],
       "preserveExistingAnalysis": false,
-      "analysis": {}
+      "analysis": {
+        "executiveSummary": "Nicolás del Caño (PTS / Frente de Izquierda y de Trabajadores-Unidad) no ocupó cargos ejecutivos ni presidencias, desarrollando toda su trayectoria institucional en la Cámara de Diputados de la Nación (por Mendoza entre 2013 y 2015, y por la provincia de Buenos Aires en 2017-2021, 2021-2025 y desde diciembre de 2025 bajo el esquema de rotación del FIT-U), además de haber sido candidato presidencial en 2015 (3,23%) y 2019 (2,16%) y candidato a vicepresidente en 2023 (2,70%). Reivindica como logros verificables la donación de la mayor parte de su dieta legislativa a fondos de huelga —reflejada en su declaración jurada de 2025 ante la Oficina Anticorrupción, con un patrimonio austero de $5,8 millones sin vehículos— y el impulso de proyectos como la jornada laboral de 6 horas, la equiparación salarial de funcionarios con docentes y la emergencia crediticia de hogares (3445-D-2026). Desde la oposición liberal y conservadora, dirigentes como Javier Milei cuestionan la viabilidad económica de su reforma laboral, mientras que en 2013 el Partido Demócrata de Mendoza lo acusó de pretender expropiar bienes y en redes sociales circularon montajes falsos sobre autos de lujo que Chequeado desmintió. Asimismo, verificaciones de Chequeado calificaron como exageradas algunas de sus cifras públicas —como los 4 millones de nuevos pobres bajo el gobierno de Mauricio Macri (3 millones entre 2015 y el primer semestre de 2019 según CEDLAS e INDEC, o 4,5 millones desde el piso de 2017) y el alza del 600% en denuncias por violencia policial en cuarentena (441% en promedio diario según datos oficiales de Derechos Humanos)—, aunque validaron sus denuncias sobre precarización juvenil (73% en 2020) y financiamiento empresarial de campañas.",
+        "axes": [
+          {
+            "id": "economia",
+            "label": "Economía",
+            "clarity": "Definida",
+            "specificity": "Alta",
+            "stance": "Rechaza de plano los acuerdos con el FMI, el pago de la deuda externa y los presupuestos oficiales, sosteniendo que generan inflación, tarifazos y licuación de ingresos. Propone que la crisis recaiga sobre grandes empresarios, bancos y terratenientes, y presentó en julio de 2026 el proyecto 3445-D-2026 para declarar la emergencia crediticia de los hogares.",
+            "deepAnalysis": "La línea económica de Del Caño se articula en el rechazo estructural al endeudamiento externo y al ajuste fiscal. En marzo de 2022 interpeló al ministro Martín Guzmán en la Comisión de Presupuesto por el acuerdo con el FMI de US$ 45.000 millones, advirtiendo que las metas de déficit y las referencias a la sustentabilidad previsional encubrían futuros recortes. En diciembre de 2026 votó en contra del Presupuesto 2027 —aprobado por 144 votos afirmativos, 6 negativos y 85 abstenciones de Unión por la Patria—, que proyectó un crecimiento del 4%, inflación anual del 18%, dólar oficial a $1.847,60 y superávit primario del 1,1% del PBI.\n\nSus críticos liberales y el oficialismo de La Libertad Avanza defienden el equilibrio fiscal y sostienen que las medidas de alivio crediticio o emisión agravan la pobreza. En el plano de los datos empíricos, Chequeado evaluó su afirmación del debate presidencial de 2019 sobre 4 millones de nuevos pobres bajo Mauricio Macri y la calificó como exagerada: aunque el INDEC registró 35,4% de pobreza en el primer semestre de 2019, la comparación con el primer semestre de 2015 según CEDLAS (30,1%) arroja 3 millones de personas, mientras que los 4,5 millones surgen de tomar el piso del segundo semestre de 2017 sin incluir aún el impacto de la devaluación pos-PASO.",
+            "evidence": [
+              "Voto negativo al Presupuesto 2027 (aprobado 144 a 6 en diciembre de 2026 con 1,1% de superávit primario y 18% de inflación proyectada).",
+              "Autor del proyecto 3445-D-2026 (24/07/2026) de emergencia crediticia de hogares por dos años prorrogables frente a la crisis de morosidad.",
+              "Interpelación a Martín Guzmán (07/03/2022) por el Memorándum del FMI sobre la deuda de US$ 45.000 millones.",
+              "Chequeo de Chequeado (28/10/2019): 3 millones de nuevos pobres entre H1 2015 (30,1% CEDLAS) y H1 2019 (35,4% INDEC), y 4,5 millones desde H2 2017."
+            ]
+          },
+          {
+            "id": "trabajo",
+            "label": "Trabajo",
+            "clarity": "Definida",
+            "specificity": "Alta",
+            "stance": "Impulsa la reducción de la jornada laboral a 6 horas diarias y 30 semanales sin rebaja salarial, con un piso equivalente a la canasta básica familiar y reparto de horas entre ocupados y desocupados. Rechaza toda flexibilización laboral y votó contra la Ley de Modernización Laboral de 2026.",
+            "deepAnalysis": "Su propuesta insignia en materia laboral, presentada en Diputados junto al economista del PTS Pablo Anino, plantea reducir la jornada a 6 horas en las 12.000 empresas más grandes del país y en organismos públicos, creando comisiones de trabajadores para supervisar su aplicación. Del Caño sostiene que la medida generaría un millón de puestos de trabajo genuinos y elevaría un 33% los salarios, concibiendo el proyecto como una herramienta de organización sindical similar a la conquista histórica de las 8 horas.\n\nEconomistas ortodoxos y Javier Milei —quien lo criticó desde 2017 en El Cronista— objetan que imponer menos horas con igual salario y salarios mínimos elevados destruiría empleo formal. Sin embargo, las cifras oficiales respaldan su diagnóstico sobre la precariedad: Chequeado verificó como verdadera su afirmación sobre precarización juvenil, precisando que en el cuarto trimestre de 2020 alcanzaba al 73% de los jóvenes de 16 a 29 años. Asimismo, datos publicados por Clarín muestran que desde noviembre de 2023 se perdieron más de 130.000 asalariados privados formales, crecieron 85.000 monotributistas y la informalidad alcanza al 40%, contexto en el que Del Caño integró los 115 votos negativos frente a los 135 afirmativos que aprobaron la reforma laboral de 2026.",
+            "evidence": [
+              "Proyecto de jornada laboral de 6 horas (30 semanales) sin rebaja salarial, proyectando 1 millón de empleos y 33% de aumento salarial en 12.000 grandes empresas.",
+              "Voto negativo en la aprobación en general de la Ley de Modernización Laboral (135 a favor, 115 en contra, 6 ausentes).",
+              "Verificación de Chequeado (03/09/2021): el 73% de los jóvenes de 16 a 29 años estaba precarizado en el cuarto trimestre de 2020.",
+              "Datos oficiales citados por Clarín (04/08/2025): caída de más de 130.000 asalariados privados formales desde noviembre de 2023 y 40% de empleo informal."
+            ]
+          },
+          {
+            "id": "salud",
+            "label": "Salud",
+            "clarity": "Definida",
+            "specificity": "Media",
+            "stance": "Denuncia que jubilados y personas con discapacidad son las principales víctimas del ajuste, señalando el recorte en la cobertura del 100% de medicamentos y el congelamiento del bono previsional en $70.000 desde marzo de 2024. Exige una jubilación mínima de alrededor de $1.000.000, la emergencia en discapacidad y mayor presupuesto para hospitales como el Garrahan.",
+            "deepAnalysis": "En el eje previsional y sanitario, Del Caño centra sus críticas en la licuación de los haberes de adultos mayores y el deterioro del sistema público de salud. En la sesión especial de Diputados del 4 de junio de 2025 —que alcanzó el quórum con 131 legisladores— denunció que uno de cada cuatro pesos recortados por el Gobierno recayó sobre el sistema previsional y que el bono complementario de $70.000 debería superar los $160.000 si se hubiera actualizado por inflación, respaldando el aumento excepcional del 7,2%, la prórroga de la moratoria y la declaración de Emergencia en Discapacidad hasta diciembre de 2027, además del emplazamiento por el Hospital Garrahan.\n\nDesde La Libertad Avanza, el diputado Santiago Santurio replicó que la gestión oficial redujo la pobreza y atribuyó la crisis previsional a veinte años de gobiernos kirchneristas, mientras el Ejecutivo vetó leyes de aumento jubilatorio y confirmó ante el FMI en agosto de 2025 que presentará una reforma previsional integral en diciembre de 2026. Aunque en las fuentes no figuran auditorías de ejecución presupuestaria hospitalaria nacional específicas para Del Caño, su bloque provincial acompañó reclamos por recortes de medicamentos y exposición al asbesto en el subte.",
+            "evidence": [
+              "Intervención en Diputados (04/06/2025): denunció bono congelado en $70.000 desde marzo de 2024 (vs. más de $160.000 indexado) y pérdida de medicamentos al 100%.",
+              "Sesión con quórum de 131 diputados (04/06/2025) para tratar suba del 7,2% a jubilados, Emergencia en Discapacidad hasta 2027 y emergencia del Hospital Garrahan.",
+              "Veto presidencial de agosto de 2025 a la suba jubilatoria y confirmación oficial ante el FMI de una reforma previsional para diciembre de 2026.",
+              "Reclamo de una jubilación mínima equivalente a la canasta básica del jubilado, estimada por su bloque en torno a $1.000.000."
+            ]
+          },
+          {
+            "id": "educacion",
+            "label": "Educación",
+            "clarity": "Definida",
+            "specificity": "Media",
+            "stance": "Defiende el financiamiento de la educación pública, becas estudiantiles como el Progresar y salarios docentes dignos —proponiendo pisos como $700.000 y cláusula gatillo por inflación—, además de denunciar falencias en los comedores escolares. Votó contra el Presupuesto 2027 por considerar que incumple la ley de financiamiento universitario.",
+            "deepAnalysis": "La agenda educativa de Del Caño vincula el presupuesto universitario y escolar con las condiciones salariales de los docentes y el sostenimiento de los estudiantes que trabajan. En abril de 2024 integró los 124 diputados que dieron presente en la sesión especial tras la Marcha Federal Universitaria para restituir el Fondo Nacional de Incentivo Docente (FONID) y ampliar el presupuesto universitario, convocatoria que cayó a cinco bancas del quórum. También defendió los regímenes jubilatorios especiales docentes (Ley 27.546) frente a los estudios exigidos en el acuerdo con el FMI y criticó los recortes en becas Progresar durante la pandemia.\n\nEn diciembre de 2026, pese al acuerdo entre el oficialismo y los rectores que elevó la partida universitaria del Presupuesto 2027 a $9,3 billones ($7,4 billones originales más $1,9 billones de la jurisdicción 91, destinados en un 90% a salarios y un 10% a funcionamiento), Del Caño votó en contra. Mientras los bloques mayoritarios destacaron el incremento frente a la pauta inicial del Ejecutivo —aunque por debajo de los $11 billones votados previamente en Diputados—, el referente del PTS argumentó que la norma seguía incumpliendo la ley de financiamiento universitario.",
+            "evidence": [
+              "Voto negativo al Presupuesto 2027 (22/12/2026), que fijó $9,3 billones para universidades ($7,4 billones base + $1,9 billones) frente a $11 billones previos.",
+              "Presencia en la sesión fallida del 24/04/2024 (124 diputados, a 5 del quórum) para restituir el FONID y fondos universitarios.",
+              "Defensa del régimen jubilatorio especial docente bajo la Ley 27.546 frente a la revisión pactada en el Memorándum con el FMI (2022).",
+              "Reclamo de salarios docentes de $700.000, actualización automática por inflación y denuncia por falta de alimentos en escuelas bonaerenses."
+            ]
+          },
+          {
+            "id": "seguridad",
+            "label": "Seguridad",
+            "clarity": "Definida",
+            "specificity": "Alta",
+            "stance": "Rechaza de manera categórica el protocolo antipiquetes de Patricia Bullrich por considerarlo inconstitucional y un instrumento para amedrentar la protesta contra el ajuste. Denuncia la criminalización de manifestantes y los abusos policiales bajo distintos gobiernos.",
+            "deepAnalysis": "Desde diciembre de 2023, Del Caño encabezó audiencias públicas y movilizaciones contra el protocolo antipiquetes que habilitó la intervención de las cuatro fuerzas federales y el Servicio Penitenciario en protestas. El oficialismo y la ministra Patricia Bullrich defendieron los operativos alegando garantizar la libre circulación y calificaron los incidentes del 12 de junio de 2024 frente al Congreso —durante el debate de la Ley Bases— como un intento de golpe de Estado moderno perpetrado por grupos terroristas.\n\nNo obstante, los relevamientos de organismos de derechos humanos respaldan las denuncias de uso excesivo de la fuerza: el CELS y la Comisión Provincial por la Memoria (CPM) documentaron más de 600 personas heridas (al menos 638 asistidas) y 35 detenidas el 12 de junio de 2024, y Amnistía Internacional registró entre 2024 y octubre de 2026 al menos 5.600 heridos y 550 detenidos bajo el protocolo (1.341 heridos en 2025 y 2.959 entre enero y octubre de 2026). Por otro lado, Chequeado calificó como exagerada una afirmación suya de 2021 sobre un alza del 600% en denuncias por violencia policial durante la cuarentena estricta: las cifras oficiales de Derechos Humanos mostraron 71 denuncias en los 100 días previos contra 531 en 141 días posteriores, lo que equivale a un incremento del 441% en el promedio diario.",
+            "evidence": [
+              "Informe de Amnistía Internacional (Disenso en riesgo): al menos 5.600 personas heridas y 550 detenidas bajo el Protocolo Antipiquetes entre 2024 y octubre de 2026.",
+              "Relevamiento de CPM y CELS sobre el 12/06/2024 (Ley Bases): al menos 638 heridos, 35 detenidos y 5 alojados en cárceles federales.",
+              "Informe CPM (05/02/2024) sobre protestas de Ley Bases: 23 detenciones arbitrarias, 285 lesionados, 35 periodistas y 5 defensores de DD.HH. agredidos.",
+              "Chequeo de Chequeado (07/09/2021): denuncias por violencia policial subieron 441% diario (de 0,71 a 3,79 por día), no 600%."
+            ]
+          },
+          {
+            "id": "institucionalidad",
+            "label": "Institucionalidad",
+            "clarity": "Definida",
+            "specificity": "Alta",
+            "stance": "Exige la derogación total del DNU 70/23, la prohibición del financiamiento privado de campañas electorales y la equiparación de las dietas de legisladores y jueces al sueldo de una maestra con 20 años de antigüedad. Cumple con la rotación de bancas del FIT-U y rinde públicamente la donación de la mayor parte de su sueldo.",
+            "deepAnalysis": "La estrategia institucional de Del Caño combina la oposición parlamentaria frontal con gestos de austeridad material para diferenciarse de la dirigencia tradicional. Desde su primer mandato en 2014 presentó proyectos para que funcionarios políticos y jueces ganen como un docente y sean electos o revocables por voto popular, manteniendo en sus declaraciones juradas la constancia de sus donaciones: en 2025 informó ante la Oficina Anticorrupción un patrimonio de $5,8 millones (compuesto por el 50% de una casa heredada en San Martín de 211 m² valuada en $1,3 millones y $4,4 millones en ahorros en pesos), un alza nominal de apenas 6,3% respecto de 2024.\n\nEn materia de reglas electorales y división de poderes, Chequeado verificó como verdadera su denuncia de 2019 sobre la reforma que volvió a habilitar aportes de empresas privadas a campañas tras la prohibición vigente desde 2009. Asimismo, tras tres años de vigencia del DNU 70/23, acusó a la Corte Suprema de actuar en tándem con el Poder Ejecutivo para sostener el decreto, mientras impulsó investigaciones por el caso $Libra y denuncias contra escándalos de financiamiento ilícito. Sin embargo, sectores como Política Obrera le reprochan haber integrado conferencias de unidad opositora con el peronismo y exmileístas en Diputados.",
+            "evidence": [
+              "Declaración jurada 2025 (Oficina Anticorrupción / Chequeado): patrimonio de $5,8 millones (+6,3% nominal vs. $5,5 millones en 2024), sin autos.",
+              "Chequeo de Chequeado (2019): verdadero que la reforma de mayo de 2019 habilitó el financiamiento empresarial en campañas, prohibido desde 2009.",
+              "Cumplimiento de rotación de bancas en sus mandatos 2013-2015 (por Mendoza), 2017-2021 y 2021-2025 (por Buenos Aires), renovada en 2025.",
+              "Proyectos presentados desde 2014/2015 para igualar dietas de diputados y funcionarios al salario de una maestra y reclamo sostenido de derogación del DNU 70/23."
+            ]
+          }
+        ],
+        "fallacies": [
+          {
+            "title": "Recorte estadístico sobre '4 millones de nuevos pobres' con Macri",
+            "fallacyType": "Dato incompleto",
+            "claim": "En el debate presidencial de 2019, Nicolás del Caño afirmó que Mauricio Macri prometió pobreza cero y se iba 'con 4 millones de personas más que han caído debajo de la pobreza'.",
+            "shortDebunk": "Chequeado calificó la frase como exagerada porque comparó el piso de la serie (segundo semestre de 2017) con el techo (primer semestre de 2019). Al medir punta a punta desde 2015, el incremento verificado fue de aproximadamente 3 millones de personas.",
+            "deepAnalysis": "La maniobra estadística consiste en seleccionar el punto más bajo de una serie temporal para maximizar la variación respecto del punto más alto disponible. Según el INDEC, la pobreza alcanzó el 35,4% de la población en el primer semestre de 2019. Como las estadísticas oficiales previas a 2016 no son fiables por la intervención del organismo desde 2007, Chequeado tomó la estimación alternativa del CEDLAS de la Universidad Nacional de La Plata para el primer semestre de 2015 (30,1%), lo que arroja cerca de 3 millones de nuevos pobres durante la gestión de Cambiemos. El cálculo de Del Caño (4,5 millones si se mide exactamente) surge de tomar el segundo semestre de 2017 como base de comparación, omitiendo la evolución del primer tramo del mandato, aunque tampoco incluía aún el impacto de la devaluación posterior a las PASO de agosto de 2019.",
+            "dataPoints": [
+              "35,4% de pobreza en el primer semestre de 2019 (INDEC).",
+              "30,1% de pobreza en el primer semestre de 2015 (CEDLAS-UNLP), equivalente a unos 3 millones de nuevos pobres hasta 2019.",
+              "4,5 millones de nuevos pobres solo si se mide desde el piso del segundo semestre de 2017 hasta el primer semestre de 2019."
+            ],
+            "source": "Chequeado, INDEC y CEDLAS-UNLP"
+          },
+          {
+            "title": "Comparación de períodos desiguales en denuncias por violencia policial ('+600%')",
+            "fallacyType": "Engañoso",
+            "claim": "En septiembre de 2021, Del Caño aseguró en Filo News que 'en la cuarentena estricta aumentaron un 600% las denuncias por violencia policial'.",
+            "shortDebunk": "Chequeado determinó que la cifra es exagerada porque compara en términos brutos dos lapsos de distinta duración. Al calcular el promedio diario de presentaciones en los registros oficiales, el incremento real fue del 441%.",
+            "deepAnalysis": "El equipo de prensa del diputado basó la cifra en un informe presentado en Diputados por el secretario de Derechos Humanos, Horacio Pietragalla, el 7 de agosto de 2020. Allí se contabilizaron 71 denuncias entre el 10 de diciembre de 2019 y el 19 de marzo de 2020, frente a 531 denuncias desde el inicio del aislamiento hasta el 7 de agosto. En números absolutos eso da un 647%, pero el error metodológico radica en comparar 100 días previos contra 141 días posteriores sin normalizar la base temporal. Al dividir por día, se pasó de 0,71 a 3,79 denuncias diarias (+441%). Posteriormente, un pedido de acceso a la información pública de Chequeado hasta el 17 de febrero de 2021 (324 días) registró 1.105 denuncias, equivalente a 3,41 diarias (+387%), confirmando la tendencia grave denunciada por CELS, CPM y Amnistía Internacional, pero no el porcentaje citado.",
+            "dataPoints": [
+              "71 denuncias en 100 días previos a la cuarentena (0,71 diarias) vs. 531 denuncias en 141 días posteriores (3,79 diarias).",
+              "441% de aumento real en el promedio diario oficial (Secretaría de Derechos Humanos de la Nación / Chequeado).",
+              "1.105 denuncias acumuladas en 324 días hasta el 17 de febrero de 2021 (3,41 diarias, +387%)."
+            ],
+            "source": "Chequeado, Secretaría de Derechos Humanos de la Nación, CELS y CPM"
+          },
+          {
+            "title": "Aritmética lineal en la creación de 1 millón de empleos con jornada de 6 horas",
+            "fallacyType": "Engañoso",
+            "claim": "Del Caño sostiene que reducir la jornada laboral a 6 horas sin rebaja salarial en las 12.000 grandes empresas generaría un millón de empleos genuinos y elevaría un 33% los salarios.",
+            "shortDebunk": "Especialistas laborales consultados por Perfil señalan que el cálculo parte de una regla de tres lineal que ignora los costos fijos por trabajador. Reemplazar 100 empleados de 8 horas por 160 de 6 horas encarece la nómina y puede incentivar horas extras o automatización.",
+            "deepAnalysis": "La propuesta elaborada junto al economista del PTS Pablo Anino divide la carga horaria total actual por una jornada menor asumiendo que las empresas absorberán automáticamente la diferencia contratando personal nuevo con el mismo salario mensual. Según explicó la especialista en empleo Nuria Susmel en Perfil, si 100 trabajadores cumplen 800 horas en turnos de 8 horas, cubrir esas mismas 800 horas con turnos de 6 horas exige alrededor de 160 personas, pero el costo laboral no es lineal: cada trabajador adicional suma costos fijos, cargas, infraestructura y mayor probabilidad de despidos y juicios laborales. Desde la vereda liberal, Javier Milei objetó en El Cronista que el encarecimiento forzoso del factor trabajo reduce el ahorro, frena la inversión y se traslada a precios más altos, afectando el bienestar general.",
+            "dataPoints": [
+              "Proyecto aplicable a las 12.000 empresas más grandes del país y organismos públicos (30 horas semanales).",
+              "Proyección de 1 millón de nuevos puestos de trabajo y 33% de suba salarial presentada por Del Caño en septiembre de 2022.",
+              "160 trabajadores de 6 horas frente a 100 de 8 horas para cubrir 800 horas, multiplicando costos fijos según análisis de Nuria Susmel."
+            ],
+            "source": "Perfil (2022) y La Izquierda Diario / El Cronista (2017)"
+          },
+          {
+            "title": "Omisión del pluriempleo real en el debate de reducción horaria",
+            "fallacyType": "Contexto omitido",
+            "claim": "El dirigente presenta la jornada de 6 horas con piso equivalente a la canasta básica familiar como respuesta inmediata al deterioro salarial de la clase trabajadora.",
+            "shortDebunk": "Economistas consultados por Perfil advierten que la iniciativa desconoce la coyuntura de ingresos de los trabajadores, quienes en muchos casos sostienen hasta dos empleos por insuficiencia salarial. Además, el sector formal privado viene contrayéndose y la informalidad alcanza al 40%.",
+            "deepAnalysis": "Mientras el proyecto supone que el Estado y las comisiones obreras en grandes firmas pueden fijar por ley un salario mínimo igual a la canasta familiar reduciendo el tiempo de trabajo, los indicadores del mercado laboral muestran una dinámica inversa. Economistas entrevistados por Perfil remarcaron que resulta inoportuno plantear una reducción horaria cuando gran parte de los ocupados extiende su jornada o toma un segundo trabajo para llegar a fin de mes. A su vez, datos oficiales citados por Clarín en agosto de 2025 muestran que desde noviembre de 2023 se perdieron más de 130.000 asalariados privados formales, crecieron en 85.000 los monotributistas y el empleo informal trepó al 40%, un universo mayoritariamente ajeno al control de las grandes empresas alcanzadas por el proyecto.",
+            "dataPoints": [
+              "Pérdida de más de 130.000 asalariados privados formales desde noviembre de 2023 (datos oficiales citados por Clarín, 2025).",
+              "Incremento de 85.000 monotributistas y 40% de informalidad laboral total (Clarín, 2025).",
+              "73% de informalidad laboral en jóvenes de 16 a 29 años en el cuarto trimestre de 2020 (EPH-INDEC / Conicet)."
+            ],
+            "source": "Perfil (2022), Clarín (2025) e INDEC / Conicet"
+          },
+          {
+            "title": "Crítica frontal al peronismo vs. conferencias de 'unidad opositora' en Diputados",
+            "fallacyType": "Contradicción",
+            "claim": "Del Caño acusa al peronismo de moderar su discurso, pactar con sectores 'cómplices de Milei' como la CGT y no aportar a la resistencia real contra el ajuste.",
+            "shortDebunk": "En agosto de 2026, Política Obrera documentó que el bloque parlamentario del FIT-U integrado por Del Caño y Juan Carlos Giordano compartió una conferencia de prensa de 'unidad opositora' con peronistas y exmileístas. Ese acercamiento táctico contradice su retórica de ruptura irreductible.",
+            "deepAnalysis": "En octubre de 2025, tras consolidar dos bancas bonaerenses, Del Caño afirmó que el peronismo moderó su postura y priorizó acuerdos con la CGT mientras el Frente de Izquierda defendía en solitario a jubilados, discapacitados y despedidos. Sin embargo, el 26 de agosto de 2026, durante la sesión en la que se trataban la reforma del Banco Central y la Ley de Inocencia Fiscal y asumió Juan Carlos Giordano en reemplazo de Néstor Pitrola, la bancada del FIT-U integró una conferencia de prensa común bajo la consigna de 'unidad opositora' junto a legisladores peronistas y exintegrantes de La Libertad Avanza. Para Política Obrera, esa foto parlamentaria expuso un papel 'confusionista' que diluye la delimitación de clase que el propio Del Caño exige en sus discursos de campaña.",
+            "dataPoints": [
+              "Octubre de 2025: declaraciones de Del Caño acusando al peronismo de moderación y complicidad sindical con la CGT.",
+              "26 de agosto de 2026: participación del bloque FIT-U en la conferencia de 'unidad opositora' junto a peronistas y exmileístas.",
+              "Orden del día de esa sesión: reforma del Banco Central y Ley de Inocencia Fiscal."
+            ],
+            "source": "Política Obrera (28/08/2026) y cobertura electoral FIT-U (26/10/2025)"
+          },
+          {
+            "title": "Adhesión a consignas nacionalistas sobre Malvinas frente al programa internacionalista",
+            "fallacyType": "Contradicción",
+            "claim": "El espacio de Del Caño se reivindica como una fuerza trotskista, anticapitalista e internacionalista que rechaza los planteos nacionalistas burgueses.",
+            "shortDebunk": "El 26 de agosto de 2026, tras la jura de su compañero de bloque Juan Carlos Giordano con la bandera 'las Malvinas son argentinas', Del Caño respaldó esa consigna en la red social X. Política Obrera cuestionó el giro como un planteo nacionalista sin distinción de clases.",
+            "deepAnalysis": "Según relató Política Obrera, al asumir su banca por rotación en Diputados en agosto de 2026, Juan Carlos Giordano exhibió una bandera con el lema 'las Malvinas son argentinas' y juró 'en defensa de la tierra y el agua'. Lejos de marcar distancia frente a lo que ese sector de la izquierda definió como una consigna nacionalista ajena a una política obrera independiente, Nicolás del Caño intervino ese mismo día en la polémica en X escribiendo 'las Malvinas son argentinas. Y nuestras tierras también'. El episodio evidenció una tensión entre la tradición programática internacionalista que el PTS declara en sus plataformas y la adopción de consignas territoriales tradicionales en el marco de la disputa parlamentaria contra el oficialismo.",
+            "dataPoints": [
+              "26 de agosto de 2026: jura de Juan Carlos Giordano con la consigna 'las Malvinas son argentinas'.",
+              "Mismo día: publicación de Nicolás del Caño en X respaldando 'las Malvinas son argentinas. Y nuestras tierras también'.",
+              "Crítica formal de Política Obrera el 28/08/2026 señalando la ausencia de distinción de clases en el planteo."
+            ],
+            "source": "Política Obrera (28/08/2026)"
+          },
+          {
+            "title": "Predicación de unidad frente al registro de 'usurpación' de bloque y 'paracaidismo' interno",
+            "fallacyType": "Contradicción",
+            "claim": "Del Caño presenta al Frente de Izquierda como un proyecto colectivo y unitario por encima de los personalismos de la política tradicional.",
+            "shortDebunk": "En 2013 el PTS inscribió la banca de Del Caño bajo nombre propio en lugar de un bloque único del FIT, lo que el Partido Obrero calificó como 'usurpación política'. Además, en 2017 Néstor Pitrola lo acusó de 'paracaidismo' al trasladar su candidatura de Mendoza a Buenos Aires.",
+            "deepAnalysis": "Aunque Del Caño cumplió formalmente con las renuncias de rotación pactadas en sus distintos mandatos (en 2015 por Mendoza y en 2020-2021 y julio de 2025 por Buenos Aires), la convivencia interna del frente registró choques públicos por el manejo de los cargos. En 2013, mientras los diputados del PO Néstor Pitrola y Pablo López conformaron el bloque 'Frente de Izquierda', el PTS anotó la banca de Del Caño de forma separada, repitiendo la disputa al asumir Myriam Bregman. En marzo de 2017, el PTS anunció unilateralmente a Del Caño como precandidato por la provincia de Buenos Aires pese a haber sido diputado por Mendoza, motivando críticas de Pitrola ('hacer paracaidismo al estilo de otros partidos') y de Juan Carlos Giordano (IS), quien reclamó listas unitarias consensuadas.",
+            "dataPoints": [
+              "Diciembre de 2013: inscripción diferenciada de la banca de Del Caño (PTS) frente al bloque común del PO en Diputados.",
+              "Marzo de 2017: lanzamiento unilateral del PTS de Del Caño en Buenos Aires tras su mandato 2013-2015 por Mendoza.",
+              "5,54% de los votos obtenidos finalmente en Buenos Aires en 2017 tras acordarse lista unitaria."
+            ],
+            "source": "Wikipedia (Nicolás del Caño y FIT-U)"
+          },
+          {
+            "title": "Rechazo absoluto al Presupuesto 2027 omitiendo el refuerzo acordado para universidades",
+            "fallacyType": "Contexto omitido",
+            "claim": "Del Caño votó en contra del Presupuesto 2027 argumentando que consolida el ajuste y desfinancia a la educación superior pública.",
+            "shortDebunk": "Si bien la partida final quedó por debajo de los $11 billones aprobados inicialmente en Diputados, la ley sancionada el 22 de diciembre de 2026 incluyó un acuerdo con los rectores que elevó los fondos universitarios a $9,3 billones. Además, incorporó un refuerzo de $598.912 millones para Discapacidad.",
+            "deepAnalysis": "La votación del Presupuesto 2027 (144 afirmativos, 6 negativos y 85 abstenciones de Unión por la Patria) muestra el contraste entre la postura testimonial del FIT-U y la negociación parlamentaria efectiva. El texto sancionado elevó el financiamiento universitario en $1,95 billones respecto de la pauta original del Ejecutivo ($7,4 billones más $1,9 billones de la jurisdicción 91), sumando $400.000 millones indirectos por prórroga de reducción de aportes patronales hasta rondar $9,7 billones, con un 90% destinado a salarios y 10% a funcionamiento. Incluso Unión por la Patria, que defendía los $11 billones previos, optó por abstenerse reconociendo la concesión lograda con los rectores, mientras Del Caño integró los 6 votos de rechazo total junto a su bloque y Lourdes Arrieta.",
+            "dataPoints": [
+              "144 votos a favor, 6 en contra (4 del FIT-U y 1 de Provincias Unidas) y 85 abstenciones el 22 de diciembre de 2026.",
+              "$9,3 billones asignados a universidades nacionales ($9,7 billones con exenciones patronales), frente a $7,4 billones iniciales del Ejecutivo.",
+              "$598.912 millones adicionales previstos para la Ley de Discapacidad y meta de superávit primario del 1,1% del PBI."
+            ],
+            "source": "Diario El Día de La Plata, LT9 y Diario Digital Conclusión (diciembre 2026)"
+          },
+          {
+            "title": "Imprecisión estadística al subestimar la precarización juvenil ('60% vs. 73%')",
+            "fallacyType": "Dato incompleto",
+            "claim": "En septiembre de 2021, Del Caño afirmó en Filo News que 'aproximadamente el 60% de la juventud está precarizada, con distintas formas de precarización'.",
+            "shortDebunk": "Aunque Chequeado validó la tendencia como verdadera, las estadísticas oficiales mostraban una magnitud sensiblemente mayor. Según el Ministerio de Trabajo y microdatos de la EPH del INDEC, la informalidad juvenil trepaba al 65,7% y al 73% respectivamente.",
+            "deepAnalysis": "El caso ilustra el uso aproximado de porcentajes en intervenciones mediáticas sin cita de fuente o corte etario específico. Al verificar la declaración, Chequeado consultó los registros del Ministerio de Trabajo de la Nación correspondientes al primer trimestre de 2021, donde la tasa de empleo no registrado en jóvenes de hasta 24 años ya ascendía al 65,7%. Como esa medición excluye otras formas de precariedad como el cuentapropismo, el investigador principal del Conicet Jorge Paz procesó los microdatos de la Encuesta Permanente de Hogares (EPH) del INDEC del cuarto trimestre de 2020 para la franja de 16 a 29 años, determinando que la informalidad laboral alcanzaba al 73%, trece puntos por encima de la cifra aproximada que mencionó el diputado.",
+            "dataPoints": [
+              "60% citado por Del Caño en entrevista con Filo News (septiembre de 2021).",
+              "65,7% de empleo no registrado en jóvenes de hasta 24 años en el primer trimestre de 2021 (Ministerio de Trabajo).",
+              "73% de informalidad laboral en jóvenes de 16 a 29 años en el cuarto trimestre de 2020 (EPH-INDEC / Jorge Paz, Conicet)."
+            ],
+            "source": "Chequeado (03/09/2021), Ministerio de Trabajo de la Nación e INDEC / Conicet"
+          }
+        ],
+        "archiveComparisons": [
+          {
+            "topic": "Dietas legislativas y donación de sueldo",
+            "pastDate": "Enero 2014",
+            "pastQuote": "Anunció que sólo se quedaría con $8.500 mensuales de su dieta y donaría el resto a luchas obreras (como $20.000 a trabajadores de Lavalle y aportes a obreros de Liliana SRL), además de presentar en marzo un proyecto para que los diputados ganen como un docente.",
+            "presentDate": "Octubre 2025",
+            "presentQuote": "En su declaración jurada de 2025 ante la Oficina Anticorrupción informó un patrimonio de $5,8 millones (el 50% de una casa heredada en San Martín y $4,4 millones en ahorros, sin vehículos) y dejó constancia de que sus ingresos de 2024 fueron donados a sectores en lucha y fondos de huelga.",
+            "verdict": "Consistente",
+            "source": "Infobae (2014), Parlamentario (2014), Chequeado (2025)"
+          },
+          {
+            "topic": "Reducción de la jornada laboral a 6 horas",
+            "pastDate": "Mayo 2017",
+            "pastQuote": "Como precandidato a diputado por Buenos Aires propuso reducir la jornada laboral a 6 horas, 5 días a la semana, con salario mínimo equivalente a la canasta familiar para repartir las horas de trabajo, lo que motivó críticas económicas de Javier Milei en El Cronista.",
+            "presentDate": "Septiembre 2022",
+            "presentQuote": "Defendió ante Perfil el proyecto ya ingresado en Diputados para reducir la jornada a 6 horas diarias (30 semanales) sin rebaja salarial en las 12.000 principales empresas y organismos públicos, proyectando generar un millón de empleos.",
+            "verdict": "Consistente",
+            "source": "La Izquierda Diario / El Cronista (2017), Perfil (2022)"
+          },
+          {
+            "topic": "Acuerdo con el FMI y sistema previsional",
+            "pastDate": "Marzo 2022",
+            "pastQuote": "Interpeló al ministro Martín Guzmán en Diputados por el Memorándum del acuerdo con el FMI por US$ 45.000 millones, advirtiendo que las metas de déficit, la revisión de regímenes especiales y los parámetros estructurales encubrían futuros ataques a las jubilaciones.",
+            "presentDate": "Junio 2025",
+            "presentQuote": "En la sesión especial de Diputados denunció que uno de cada cuatro pesos recortados por el Gobierno recayó en el sistema previsional, criticó el congelamiento del bono de $70.000 desde marzo de 2024 y reclamó un haber mínimo de alrededor de $1.000.000.",
+            "verdict": "Consistente",
+            "source": "La Izquierda Diario (2022), El Litoral (2025)"
+          },
+          {
+            "topic": "Violencia policial y derecho a la protesta",
+            "pastDate": "Septiembre 2021",
+            "pastQuote": "Denunció un aumento del 600% en las denuncias por violencia policial durante la cuarentena estricta; Chequeado calificó la cifra como exagerada al precisar que los datos oficiales mostraban un alza del 441% en el promedio diario (de 71 casos previos a 531 posteriores).",
+            "presentDate": "Diciembre 2023",
+            "presentQuote": "Cuestionó el protocolo antipiquetes de Patricia Bullrich calificándolo de inconstitucional y una vergüenza, y marchó junto a otros diputados para resguardar el derecho a la protesta frente a operativos que organismos como CPM y CELS luego documentaron con cientos de heridos y detenidos.",
+            "verdict": "Consistente",
+            "source": "Chequeado (2021), Crónica TV (2023), CELS / CPM (2024)"
+          },
+          {
+            "topic": "Independencia política y relación con otros bloques opositores",
+            "pastDate": "2013",
+            "pastQuote": "Rechazó votar autoridades de la Cámara de Diputados junto al resto de los bloques en 2013 y en 2017 planteó al FIT como alternativa frente a la polarización entre el kirchnerismo y Cambiemos, acusando en 2025 al peronismo de moderar su discurso y pactar con la CGT.",
+            "presentDate": "Agosto 2026",
+            "presentQuote": "Según Política Obrera, el bloque del FIT-U en el Congreso participó de una conferencia de prensa de unidad opositora junto a peronistas y exmileístas, y Del Caño respaldó en X consignas sobre la soberanía de Malvinas criticadas por ese sector como nacionalistas.",
+            "verdict": "Matizó",
+            "source": "Wikipedia, Unidiversidad (2017), Política Obrera (2026)"
+          }
+        ],
+        "promises": [
+          {
+            "title": "Donación de la mayor parte de su dieta legislativa",
+            "status": "Cumplida",
+            "detail": "Desde su asunción en 2014 anunció que percibiría un monto equivalente al salario docente ($8.500 entonces) donando el resto a fondos de huelga. Su declaración jurada 2025 ante la Oficina Anticorrupción ratificó un patrimonio de $5,8 millones sin vehículos y dejó constancia de la donación de sus ingresos de 2024.",
+            "source": "Infobae (2014), Oficina Anticorrupción / Chequeado (2025)"
+          },
+          {
+            "title": "Ley para que funcionarios y jueces ganen como una maestra",
+            "status": "Incumplida",
+            "detail": "Presentó el proyecto de ley en 2014 y 2015 y reiteró el reclamo en 2017 y en su plataforma de 2023, pero la iniciativa nunca fue aprobada por el Congreso y los legisladores continuaron percibiendo dietas muy superiores al salario docente.",
+            "source": "Parlamentario (2014), La Izquierda Diario (2017), Wikipedia"
+          },
+          {
+            "title": "Rotación de bancas dentro del Frente de Izquierda (FIT-U)",
+            "status": "Cumplida",
+            "detail": "Cumplió el acuerdo rotativo del frente en su banca bonaerense obtenida en 2017 (ejerciendo entre diciembre de 2017 y abril de 2020 antes de ceder el lugar a Mónica Schlotthauer de IS), mecanismo que el FIT-U mantuvo en los períodos 2023-2027 y 2025-2029.",
+            "source": "Wikipedia, Política Obrera (2026)"
+          },
+          {
+            "title": "Reducción de la jornada laboral a 6 horas sin rebaja salarial",
+            "status": "Incumplida",
+            "detail": "Ingresó formalmente el proyecto en Diputados para implementarlo en las 12.000 grandes empresas y el Estado con el objetivo de crear un millón de empleos, pero no obtuvo sanción legislativa y en 2026 la Cámara baja aprobó en general la Ley de Modernización Laboral oficialista por 135 votos contra 115.",
+            "source": "Perfil (2022), Noticias de Necochea (2026)"
+          },
+          {
+            "title": "Emergencia crediticia de los hogares (Proyecto 3445-D-2026)",
+            "status": "En curso",
+            "detail": "Presentado por Del Caño el 24 de julio de 2026 para declarar la emergencia crediticia de los hogares por dos años prorrogables ante la crisis de endeudamiento y morosidad; al relevamiento de septiembre de 2026 el expediente permanecía en comisión sin dictamen de recinto.",
+            "source": "Honorable Cámara de Diputados / Mapeo Legislativo (2026)"
+          },
+          {
+            "title": "Derogación completa del DNU 70/23 y freno a reformas oficiales",
+            "status": "Incumplida",
+            "detail": "Exigió durante tres años la derogación total del DNU 70/23, votó contra el Presupuesto 2027 (aprobado 144 a 6 en diciembre de 2026) y no logró impedir la vigencia del decreto ni el avance del acuerdo con el FMI.",
+            "source": "La Izquierda Diario, Diario El Día de La Plata (2026)"
+          }
+        ],
+        "notebook": {
+          "id": "d1ebea50-c086-42e2-bae1-279d9974c559",
+          "title": "VotoClaro · Nicolás del Caño (Archivo Completo 2023–2026)",
+          "sourceCount": 50
+        },
+        "crossAccusations": [
+          {
+            "topic": "Viabilidad económica de la jornada laboral de 6 horas",
+            "fromId": "javier-milei",
+            "fromName": "Javier Milei",
+            "accusation": "En mayo de 2017, en su columna de El Cronista titulada 'Las brillantes ideas de Nicolás nos mandarán al caño', Javier Milei criticó la propuesta de Del Caño de reducir la jornada laboral a 6 horas, 5 días a la semana, con un salario mínimo igual a la canasta familiar. Sostuvo que parte del error de creer que una mayor eficiencia destruye empleos y advirtió que su aplicación dispararía el costo laboral, reduciría el ahorro y la inversión y provocaría precios más altos y menor bienestar.",
+            "accusationSource": "Las ideas de Del Caño que ponen nerviosos a Milei y a los CEO - La Izquierda Diario (citando El Cronista, mayo 2017)",
+            "response": "Del Caño y su equipo de economistas encabezado por Pablo Anino replicaron que la mayor eficiencia tecnológica sí desplaza horas de trabajo humano y que el reparto de horas afectaría las ganancias empresarias en las 12.000 grandes empresas, pero permitiría crear un millón de puestos de trabajo genuinos y elevar un 33% los salarios, planteando el proyecto como una herramienta de organización sindical similar a la conquista de las 8 horas.",
+            "responseSource": "La Izquierda Diario (19/05/2017) y Perfil (08/09/2022 y 15/09/2022)",
+            "factCheck": "Especialistas como Nuria Susmel señalaron en Perfil que el costo laboral no es lineal y advirtieron que contratar 160 personas de 6 horas en lugar de 100 de 8 horas encarecería costos fijos y podría incentivar horas extras o automatización; sin embargo, los datos oficiales muestran que el esquema vigente tampoco evitó el deterioro del empleo: Clarín reportó la pérdida de más de 130.000 asalariados privados formales desde noviembre de 2023 y un 40% de informalidad, mientras que Chequeado verificó que la precarización juvenil alcanzaba al 73% de los jóvenes de 16 a 29 años en el cuarto trimestre de 2020.",
+            "factSource": "Perfil (2022), Clarín (2025) y Chequeado (2021)"
+          },
+          {
+            "topic": "Protocolo antipiquetes y criminalización de las protestas",
+            "fromId": "patricia-bullrich",
+            "fromName": "Patricia Bullrich",
+            "accusation": "En diciembre de 2023, la ministra de Seguridad Patricia Bullrich defendió la habilitación de las cuatro fuerzas federales y el Servicio Penitenciario contra cortes de calles desestimando las críticas de la izquierda como el 'llanto de la casta política'. El 12 de junio de 2024, tras los incidentes frente al Congreso durante el debate de la Ley Bases, calificó a quienes protestaban como 'grupos terroristas' que intentaron perpetrar un 'golpe de Estado moderno'.",
+            "accusationSource": "Piquetes archivos - Parlamentario (14/12/2023) y 20240613 Art 41. Represión en el Congreso Nacional [Ley Bases] - CELS (junio 2024)",
+            "response": "Del Caño calificó el protocolo de Bullrich como 'inconstitucional' y 'una vergüenza', denunciando que constituye un plan represivo para amedrentar a quienes resisten el ajuste económico, y marchó junto a otros diputados del Frente de Izquierda para resguardar el legítimo derecho a la protesta.",
+            "responseSource": "Crónica TV / YouTube (20/12/2023) y Parlamentario (14/12/2023)",
+            "factCheck": "Los relevamientos de organismos de derechos humanos desmienten la caracterización oficial de un operativo meramente defensivo y documentan graves excesos: el CELS y la Comisión Provincial por la Memoria registraron al menos 638 heridos, 35 detenidos arbitrariamente y 5 alojados en cárceles federales el 12 de junio de 2024 sin pruebas de un plan sedicioso, y Amnistía Internacional contabilizó al menos 5.600 heridos y 550 detenidos bajo el protocolo entre 2024 y octubre de 2026; en paralelo, Chequeado determinó en 2021 que una cifra previa de Del Caño sobre violencia policial en cuarentena (600%) era exagerada frente al 441% de aumento en el promedio diario oficial.",
+            "factSource": "CELS (2024), Comisión Provincial por la Memoria (2024), Amnistía Internacional (Disenso en riesgo) y Chequeado (2021)"
+          },
+          {
+            "topic": "Descalificación personal, trayectoria laboral y amenaza en redes",
+            "fromId": "jose-luis-espert",
+            "fromName": "José Luis Espert",
+            "accusation": "El 14 de diciembre de 2023, en medio del cruce parlamentario por el protocolo antipiquetes, el diputado liberal José Luis Espert atacó directamente a Nicolás del Caño en la red social X llamándolo 'parásito (virgen de CUIT), bueno para nada' y advirtiéndole 'Cárcel o bala si violas la ley'.",
+            "accusationSource": "Piquetes archivos - Parlamentario (14/12/2023)",
+            "response": "Del Caño repudió los dichos de Espert calificándolos como una 'cobarde amenaza' gravísima contra la libertad de expresión y anticipó el planteo de una cuestión de privilegio en el recinto de Diputados, reivindicando su conducta austera en la función pública.",
+            "responseSource": "Piquetes archivos - Parlamentario (14/12/2023)",
+            "factCheck": "Los registros biográficos y patrimoniales desmienten la caracterización de 'virgen de CUIT' o usufructuario de privilegios: según Wikipedia, antes de asumir como diputado en 2013 Del Caño trabajó como vendedor de ropa y empleado de call center mientras estudiaba sociología; además, según su declaración jurada de 2025 ante la Oficina Anticorrupción verificada por Chequeado, posee un patrimonio de $5,8 millones (50% de una casa heredada y ahorros en pesos, sin vehículos) y dona la mayor parte de su dieta legislativa a fondos de huelga.",
+            "factSource": "Wikipedia y Oficina Anticorrupción / Chequeado (2025–2026)"
+          },
+          {
+            "topic": "Sistema previsional, pobreza y equilibrio fiscal",
+            "fromId": "santiago-santurio",
+            "fromName": "Santiago Santurio (La Libertad Avanza)",
+            "accusation": "Durante la sesión especial de Diputados del 4 de junio de 2025 sobre aumentos jubilatorios y emergencia en discapacidad, el diputado oficialista Santiago Santurio acusó a la oposición que reclamaba por los haberes de 'caradurez' al hablar de empatía, asegurando que el gobierno de La Libertad Avanza redujo la pobreza y que la crisis previsional fue heredada de veinte años de gobiernos anteriores.",
+            "accusationSource": "Sesiona Diputados: se debaten los aumentos a jubilados y la emergencia en discapacidad (04/06/2025)",
+            "response": "En la misma sesión, Del Caño replicó que los jubilados fueron 'las principales víctimas de la motosierra de Milei', denunciando que uno de cada cuatro pesos recortados recayó sobre el sistema previsional, que se redujo la cobertura del 100% de medicamentos y que el bono de $70.000 congelado desde marzo de 2024 licuó los haberes mínimos frente a una canasta básica del jubilado cercana a $1.000.000.",
+            "responseSource": "Sesiona Diputados: se debaten los aumentos a jubilados y la emergencia en discapacidad (04/06/2025)",
+            "factCheck": "Las cifras verificadas confirman el congelamiento nominal del bono previsional en $70.000 desde marzo de 2024 —que actualizado por inflación superaría los $160.000 según el cálculo expuesto en el recinto— y muestran que en agosto de 2025 el Ejecutivo vetó la ley de aumento jubilatorio y confirmó ante el FMI la preparación de una reforma previsional para diciembre de 2026; a su vez, el Presupuesto 2027 aprobado en diciembre de 2026 consolidó un superávit primario del 1,1% del PBI, reflejando la prioridad fiscal oficial por encima de la recomposición de haberes.",
+            "factSource": "Sesiona Diputados (04/06/2025), Clarín (2025) y Diario El Día de La Plata (22/12/2026)"
+          },
+          {
+            "topic": "Manejo de bancas y estrategia parlamentaria frente al peronismo",
+            "fromId": "nestor-pitrola",
+            "fromName": "Néstor Pitrola y Política Obrera",
+            "accusation": "Desde su propio campo político, el Partido Obrero encabezado por Néstor Pitrola acusó al PTS y a Del Caño de 'usurpación política' en 2014 por inscribir su banca a nombre propio en lugar de un bloque único del FIT, y en agosto de 2026 Política Obrera cuestionó a Del Caño y a Juan Carlos Giordano por cumplir un 'papel confusionista' en el Congreso al participar de conferencias de 'unidad opositora' junto a peronistas y exmileístas y adoptar consignas nacionalistas sobre Malvinas.",
+            "accusationSource": "Frente de Izquierda y de Trabajadores - Unidad (Wikipedia) y Política Obrera (28/08/2026)",
+            "response": "Del Caño y el PTS defendieron su estrategia de intervención parlamentaria y callejera como herramientas para construir una tercera fuerza independiente frente a la polarización, criticando al peronismo por moderar su discurso y pactar con la CGT, y sosteniendo los acuerdos de rotación de bancas del frente.",
+            "responseSource": "Unidiversidad (2017), El Frente de Izquierda es tercera fuerza en Buenos Aires (2025) y Página 12 (2025)",
+            "factCheck": "Los registros parlamentarios confirman que la inscripción diferenciada del bloque generó fricciones internas en 2014-2015, pero también muestran que Del Caño cumplió efectivamente con la rotación de bancas pactada en el FIT-U al renunciar en diciembre de 2015 por Mendoza y en 2020-2021 y julio de 2025 por Buenos Aires para permitir el ingreso de sus socios de coalición, y que votó en disidencia tanto con el oficialismo como con las abstenciones de Unión por la Patria en leyes clave como el Presupuesto 2027.",
+            "factSource": "Wikipedia (Nicolás del Caño y FIT-U) y Diario El Día de La Plata (22/12/2026)"
+          }
+        ],
+        "crossPerspective": {
+          "oppositionPositive": "Diversos medios y analistas destacan su coherencia personal al cumplir desde 2014 con la donación de la mayor parte de su dieta parlamentaria y mantener un patrimonio declarado de $5,8 millones en 2025, el más bajo entre los principales cabezas de lista bonaerenses y sin vehículos registrados. Además, verificaciones independientes de Chequeado confirmaron la veracidad de varias de sus denuncias centrales, como el alcance de la precarización laboral juvenil y la habilitación legal de aportes empresariales a las campañas electorales en 2019.",
+          "alliesNegative": "Dentro de la propia izquierda y de sus socios del FIT-U enfrentó fuertes tensiones internas: en 2017 Néstor Pitrola (PO) lo acusó de hacer paracaidismo al postularse por Buenos Aires tras haber sido diputado por Mendoza, y Juan Carlos Giordano (IS) criticó el lanzamiento unilateral del PTS sin lista unitaria, sumado a acusaciones previas del PO por inscribir bancas bajo nombre propio. Más recientemente, en agosto de 2026, Política Obrera cuestionó a Del Caño y al FIT-U por cumplir un papel confusionista en el Congreso al compartir conferencias de unidad opositora con peronistas y exmileístas y adoptar consignas nacionalistas sobre Malvinas."
+        },
+        "summaryAudioUrl": "",
+        "summaryAudioDurationSec": 0
+      }
     },
     {
       "id": "sergio-massa",
