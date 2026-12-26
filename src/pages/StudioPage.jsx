@@ -452,8 +452,8 @@ export default function StudioPage() {
 
         {!loading && user && isAdmin && (
           <div className="animate-fade-up space-y-6">
-            {/* Selector de pestaña Admin: Chat Gemini + NotebookLM vs Panel rápido */}
-            <div className="flex flex-wrap items-center gap-2">
+            {/* Selector de pestaña Admin: siempre visible arriba (sticky) */}
+            <div className="sticky top-16 z-10 -mx-2 flex flex-wrap items-center gap-2 rounded-xl border border-white/[0.06] bg-ink-950/90 px-2 py-2 backdrop-blur-xl">
               <button
                 type="button"
                 onClick={() => setAdminTab('assistant')}

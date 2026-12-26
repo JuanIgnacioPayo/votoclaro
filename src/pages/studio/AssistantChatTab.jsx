@@ -141,7 +141,7 @@ export default function AssistantChatTab({ user }) {
   const [sending, setSending] = useState(false);
   const [error, setError] = useState(null);
   const [, setTick] = useState(0);
-  const endRef = useRef(null);
+  const listRef = useRef(null);
 
   // Refrescar estado online/offline y el cronómetro de subtareas activas cada segundo si hay algo ejecutándose
   const hasActive = messages.some((m) => m.role === 'user' && (m.status === 'pending' || m.status === 'processing'));
@@ -171,7 +171,10 @@ export default function AssistantChatTab({ user }) {
   }, []);
 
   useEffect(() => {
-    endRef.current?.scrollIntoView({ behavior: 'smooth' });
+    const el = listRef.current;
+    if (el) {
+      el.scrollTop = el.scrollHeight;
+    }
   }, [messages.length]);
 
   const online = isWorkerOnline(worker);
@@ -287,7 +290,7 @@ export default function AssistantChatTab({ user }) {
       )}
 
       {/* Mensajes */}
-      <div className="flex-1 space-y-4 overflow-y-auto px-4 py-4 sm:px-5">
+      <div ref={listRef} className="flex-1 space-y-4 overflow-y-auto px-4 py-4 sm:px-5">
         {messages.length === 0 ? (
           <div className="mx-auto flex h-full max-w-lg flex-col items-center justify-center text-center">
             <div className="grid h-12 w-12 place-items-center rounded-2xl bg-brand-400/15 text-brand-300">
@@ -373,7 +376,6 @@ export default function AssistantChatTab({ user }) {
             );
           })
         )}
-        <div ref={endRef} />
       </div>
 
       {error && (
