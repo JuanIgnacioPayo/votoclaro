@@ -3,8 +3,10 @@ import { Navigate, Route, Routes, useLocation } from 'react-router-dom';
 import { Loader2 } from 'lucide-react';
 import { AuthProvider } from './lib/AuthContext';
 import { DataProvider } from './lib/DataContext';
+import { SiteStatsProvider } from './lib/SiteStatsContext';
 import TopNav from './components/TopNav';
 import BottomNav from './components/BottomNav';
+import SiteFooter from './components/SiteFooter';
 import HomePage from './pages/HomePage';
 import FeedPage from './pages/FeedPage';
 import ProfilesPage from './pages/ProfilesPage';
@@ -74,7 +76,11 @@ function AppShell() {
           <Route path="*" element={<Navigate to="/" replace />} />
         </Routes>
       </main>
-      {!isStudio && <BottomNav overlay={isVideos} />}
+      {!isStudio && !isVideos && (
+        <footer className="py-6 text-center text-[11px] text-white/30">
+          VotoClaro · Fuentes oficiales y archivo verificable
+        </footer>
+      )}
     </div>
   );
 }
@@ -84,7 +90,9 @@ export default function App() {
     <ErrorBoundary>
       <AuthProvider>
         <DataProvider>
-          <AppShell />
+          <SiteStatsProvider>
+            <AppShell />
+          </SiteStatsProvider>
         </DataProvider>
       </AuthProvider>
     </ErrorBoundary>

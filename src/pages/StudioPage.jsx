@@ -369,20 +369,35 @@ export default function StudioPage() {
     }
   };
 
-  const publishJavierMileiSeed = async () => {
+  const publishTop9GridSeed = async () => {
     if (!db || seedingMilei) return;
     setSeedingMilei(true);
     setFeedback(null);
     try {
-      const resp = await fetch('/seed/javier-milei.json', { cache: 'no-store' });
-      if (!resp.ok) throw new Error('No se encontró /seed/javier-milei.json');
+      const resp = await fetch('/seed/top9-candidates.json', { cache: 'no-store' });
+      if (!resp.ok) throw new Error('No se encontró /seed/top9-candidates.json');
       const payload = await resp.json();
-      const pol = payload.politician;
-      await setDoc(
-        doc(db, 'politicians', pol.id),
-        { ...pol, updatedAt: serverTimestamp(), createdAt: serverTimestamp() },
-        { merge: true },
-      );
+      for (const rawPol of payload.politicians || []) {
+        const { preserveExistingAnalysis, ...pol } = rawPol;
+        if (preserveExistingAnalysis) {
+          // Solo actualiza orden/foto/rol sin pisar el análisis existente de Guillermo Moreno
+          await setDoc(
+            doc(db, 'politicians', pol.id),
+            {
+              displayOrder: pol.displayOrder,
+              ...(pol.photoUrl ? { photoUrl: pol.photoUrl } : {}),
+              updatedAt: serverTimestamp(),
+            },
+            { merge: true },
+          );
+        } else {
+          await setDoc(
+            doc(db, 'politicians', pol.id),
+            { ...pol, updatedAt: serverTimestamp(), createdAt: serverTimestamp() },
+            { merge: true },
+          );
+        }
+      }
       for (const st of payload.statements || []) {
         await setDoc(
           doc(db, 'statements', st.id),
@@ -392,10 +407,10 @@ export default function StudioPage() {
       }
       setFeedback({
         type: 'ok',
-        text: '¡Javier Milei publicado en VotoClaro con 50 fuentes, 6 ejes, 5 Archivo vs Presente, 7 promesas, 5 Shorts y 7 audios broadcast!',
+        text: '¡Grilla 3×3 publicada! Quedaron cargados los 9 dirigentes ordenados (Javier Milei #1 con 50 fuentes, 5 Shorts y 7 audios + Guillermo Moreno intacto).',
       });
     } catch (err) {
-      setFeedback({ type: 'error', text: err?.message ?? 'No se pudo publicar el perfil de Javier Milei.' });
+      setFeedback({ type: 'error', text: err?.message ?? 'No se pudo publicar la grilla de 9 dirigentes.' });
     } finally {
       setSeedingMilei(false);
     }
@@ -533,23 +548,23 @@ export default function StudioPage() {
               <SocialHubTab user={user} politicians={politicians} onAskAssistant={askAssistantFromHub} />
             ) : (
               <>
-            {/* 0. Control de publicación en YouTube (Confirmación vs Modo Turbo) */}
+            {/* 0. Publicación en 1 clic de la grilla 3×3 (9 dirigentes + Milei 50 fuentes + 5 Shorts) */}
             <section className="card border-brand-400/25 bg-brand-400/[0.05] p-5">
               <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
                 <div>
-                  <p className="text-sm font-extrabold text-white">Perfil completo listo: Javier Milei (50 fuentes · 2023–2026)</p>
+                  <p className="text-sm font-extrabold text-white">Grilla 3×3 lista: 9 dirigentes + Javier Milei (50 fuentes · 5 Shorts)</p>
                   <p className="mt-0.5 text-xs text-white/60">
-                    Incluye los 6 ejes, 5 contrastes Archivo vs. Presente, 7 promesas chequeadas, los 5 Shorts de hoy y 7 resúmenes de audio broadcast.
+                    Carga los 9 perfiles ordenados con fotos oficiales, el análisis completo de Milei, los 5 Shorts de hoy y mantiene intacto a Guillermo Moreno.
                   </p>
                 </div>
                 <button
                   type="button"
                   disabled={seedingMilei}
-                  onClick={publishJavierMileiSeed}
+                  onClick={publishTop9GridSeed}
                   className="btn-primary shrink-0 py-2 text-xs"
                 >
                   {seedingMilei ? <Loader2 size={14} className="animate-spin" /> : <Sparkles size={14} />}
-                  {seedingMilei ? 'Publicando…' : 'Publicar Javier Milei en la web'}
+                  {seedingMilei ? 'Publicando…' : 'Publicar grilla 3×3 en la web'}
                 </button>
               </div>
               {feedback && (

@@ -1,0 +1,501 @@
+{
+  "politicians": [
+    {
+      "id": "javier-milei",
+      "name": "Javier Milei",
+      "party": "La Libertad Avanza",
+      "role": "Presidente de la Nación",
+      "district": "República Argentina",
+      "photoUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/25/Retrato_oficial_Presidente_Milei.png/330px-Retrato_oficial_Presidente_Milei.png?utm_source=es.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+      "bio": "Economista liberal-libertario, diputado nacional (2021–2023) y Presidente de la Nación Argentina desde diciembre de 2023. Auditoría integral 2023–2026 basada en 50 fuentes primarias y organismos oficiales.",
+      "attributeIds": [
+        "economia",
+        "trabajo",
+        "seguridad",
+        "educacion",
+        "salud",
+        "institucionalidad"
+      ],
+      "analysis": {
+        "executiveSummary": "Entre diciembre de 2023 y diciembre de 2026, la presidencia de Javier Milei se centró en un programa de ajuste fiscal ortodoxo, desregulación normativa masiva (DNU 70/2023, Ley Bases y más de 800 normas desregulatorias) y una política de orden público centrada en el protocolo antipiquetes. Entre los resultados destacados figuran la recuperación del superávit fiscal primario y financiero tras más de una década, la desaceleración de la inflación mensual del 25,5% en diciembre de 2023 al 1,9% en septiembre de 2026, el aumento de reservas del Banco Central y una reducción de la pobreza del 41,7% al 32,3% al primer semestre de 2026. Como contracara, informes oficiales y centros de estudio registran una caída de 274.000 empleos privados registrados, un aumento del desempleo al 7,9%-8,3%, un retroceso superior al 40% en el poder adquisitivo del salario mínimo y recortes reales superiores al 45% en universidades y al 78% en obra pública. En el plano institucional, su gestión acumuló 124 DNU frente a 104 leyes del Congreso y enfrentó reveses judiciales por la nulidad del protocolo antipiquetes y la inconstitucionalidad de la desregulación de las prepagas.",
+        "axes": [
+          {
+            "axisId": "economia",
+            "label": "Economía",
+            "clarity": "En evolución",
+            "summary": "El eje económico priorizó el equilibrio fiscal y la eliminación de la emisión monetaria mediante un recorte del 30% al 40% del gasto primario real en 2024 y la sanción de más de 20 reducciones impositivas ligadas al comercio exterior. Sin embargo, las promesas centrales de campaña de dolarizar la economía y cerrar el Banco Central fueron reemplazadas en la práctica por una competencia parcial de monedas y el fortalecimiento de reservas de la entidad.",
+            "quote": "en nuestro primer mes eliminamos un déficit fiscal de 5% del PIB de una sola tajada",
+            "context": "Pronunciado en la apertura de sesiones ordinarias del Congreso el 1 de marzo de 2026. Según datos oficiales e informes de Chequeado e InverArg, el Gobierno mantuvo superávit primario (1,3%-1,4% del PBI) y financiero (0,4% del PBI) entre 2024 y 2026, y redujo la inflación interanual de más del 200% en 2023 a cerca del 31,9% a fines de 2026, aunque el 71,4% del ajuste fiscal recayó sobre el sector privado y la deuda bruta creció un 32% en dólares.",
+            "date": "2026-03-01",
+            "sourceName": "El discurso completo de Javier Milei por la apertura de sesiones 2026 en el Congreso",
+            "sourceUrl": ""
+          },
+          {
+            "axisId": "trabajo",
+            "label": "Trabajo",
+            "clarity": "Clara",
+            "summary": "Impulsó una agenda de desregulación y flexibilización laboral culminada con la aprobación de la reforma laboral en 2026, que incluyó bajas de contribuciones patronales y el Fondo de Asistencia Laboral para reemplazar indemnizaciones. Sostuvo la contención salarial y el laudo estatal en el Consejo del Salario como ancla antiinflacionaria.",
+            "quote": "Aprobamos la ley de modernización laboral una ley que viene a barrear con un delirio sancionado hace 50 años",
+            "context": "Expresado ante el Congreso en la apertura de sesiones de 2026. Pese a la reforma, estadísticas oficiales y de CIFRA-CTA muestran que hasta agosto de 2026 se perdieron 274.000 asalariados privados registrados, desaparecieron más de 31.000 empresas empleadoras, el desempleo subió del 5,7% al 7,9%-8,3%, la informalidad escaló del 41,5% al 45% y el Salario Mínimo, Vital y Móvil perdió un 40,8% de su poder de compra, acumulando cinco paros generales de la CGT en tres años.",
+            "date": "2026-03-01",
+            "sourceName": "El discurso completo de Javier Milei por la apertura de sesiones 2026 en el Congreso",
+            "sourceUrl": ""
+          },
+          {
+            "axisId": "seguridad",
+            "label": "Seguridad",
+            "clarity": "Clara",
+            "summary": "Adoptó una doctrina de endurecimiento penal y control del espacio público bajo la consigna 'el que las hace las paga', implementando el protocolo antipiquetes (Resolución 943/23), el Plan Bandera en Rosario y leyes de reincidencia y antimafia. Defendió el despliegue policial para impedir cortes de calle y reducir la conflictividad sindical y piquetera.",
+            "quote": "en nuestro gobierno el que corta no cobra",
+            "context": "Afirmado en la apertura de sesiones ordinarias de 2024. El oficialismo reivindicó en 2026 una baja del 17% en homicidios nacionales, del 65% en Rosario y la reducción de piquetes de 9.000 anuales a cero; no obstante, en diciembre de 2025 el juez federal Martín Cormick declaró nulo el protocolo antipiquetes por inconstitucional, tras contabilizarse 1.399 manifestantes heridos según el CELS (y al menos 5.600 heridos y 550 detenciones en tres años según Amnistía Internacional y la CPM).",
+            "date": "2024-03-01",
+            "sourceName": "El discurso completo de Javier Milei en la apertura de sesiones 2024",
+            "sourceUrl": ""
+          },
+          {
+            "axisId": "educacion",
+            "label": "Educación",
+            "clarity": "Ambigua",
+            "summary": "En el nivel inicial y primario promovió el Plan Nacional de Alfabetización y vouchers educativos para familias de escuelas privadas, mientras en el nivel superior mantuvo un conflicto sostenido por el recorte presupuestario a las universidades nacionales. Aunque en campaña prometió no arancelar la universidad pública en el corto plazo, habilitó por decreto el cobro a extranjeros no residentes.",
+            "quote": "el gasto en educación también aumenta un 8% por encima de la inflación",
+            "context": "Declarado durante la presentación del Presupuesto 2026. Sin embargo, el análisis de Chequeado sobre el Presupuesto 2026 aprobado por el Senado mostró que la función Educación y Cultura cayó 1% real frente a 2025 y 47,7% respecto a 2023, se derogó el piso legal del 6% del PBI para educación y las partidas universitarias sufrieron un recorte real de entre 34,3% (Chequeado) y 45,6% (CEPA) frente a 2023, con salarios docentes un 47% por debajo en términos reales y el Decreto 366/2025 habilitando aranceles a extranjeros temporales.",
+            "date": "2025-09-15",
+            "sourceName": "🚨 EN VIVO - ARGENTINA | Discurso completo de Javier Milei: presentación del Presupuesto 2026",
+            "sourceUrl": ""
+          },
+          {
+            "axisId": "salud",
+            "label": "Salud",
+            "clarity": "En evolución",
+            "summary": "Inició la gestión con una desregulación total de los precios de la medicina prepaga mediante el DNU 70/2023, eliminando la facultad estatal de autorizar aumentos. A la vez, el Presupuesto 2026 proyectó incrementos en partidas de salud y se mantuvieron tensiones por el recorte en hospitales universitarios y el Hospital Garrahan.",
+            "quote": "en materia de salud el sistema se encuentra completamente colapsado los hospitales están destruidos los médicos cobran miseria",
+            "context": "Dicho en su discurso de asunción frente al Congreso el 10 de diciembre de 2023. Tras la desregulación del DNU 70/2023, las cuotas de las prepagas aumentaron un 512,4% frente a una inflación del 354% y casi 1,27 millones de personas perdieron cobertura privada (elevando al 36% la población dependiente del sistema público), hasta que en noviembre de 2026 la Corte Suprema declaró inconstitucionales los artículos del decreto y restituyó el control estatal.",
+            "date": "2023-12-10",
+            "sourceName": "\"NO HAY ALTERNATIVA AL AJUSTE\": DISCURSO COMPLETO DE JAVIER MILEI EN EL CONGRESO DE LA NACIÓN",
+            "sourceUrl": ""
+          },
+          {
+            "axisId": "institucionalidad",
+            "label": "Institucionalidad",
+            "clarity": "Clara",
+            "summary": "Gobernó con minoría parlamentaria inicial priorizando el uso intensivo de decretos de necesidad y urgencia, decretos delegados y vetos presidenciales, además de prorrogar el presupuesto 2023 durante dos ejercicios consecutivos. Mantuvo una relación confrontativa con el Congreso, la prensa crítica y organismos de derechos humanos.",
+            "quote": "hemos tomado todas estas medidas Únicamente con los resortes del poder ejecutivo sin apoyo de ningún tipo del resto del Arco político",
+            "context": "Expresado en la apertura de sesiones ordinarias de 2024. Según el Observatorio de Decretos de la Universidad Austral, en tres años Milei firmó 124 DNU (uno cada nueve días) y 111 decretos delegados frente a 104 leyes sancionadas por el Congreso; en diciembre de 2026 Amnistía Internacional denunció una 'receta autoritaria' por concentración de poder, denuncias judiciales contra ocho periodistas y represión de protestas.",
+            "date": "2024-03-01",
+            "sourceName": "El discurso completo de Javier Milei en la apertura de sesiones 2024",
+            "sourceUrl": ""
+          }
+        ],
+        "archiveComparisons": [
+          {
+            "axisId": "economia",
+            "topic": "Dolarización y cierre del BCRA",
+            "verdict": "Cambio de postura",
+            "note": "En 2023 planteó el cierre del Banco Central como punto 'no negociable' y prometió dolarizar la economía; a tres años de gestión, la entidad sigue operando con fuerte compra de divisas y el gobierno mutó hacia una 'competencia de monedas' sin reemplazar el peso.",
+            "before": {
+              "quote": "para mí el tema del Banco Central es no negociable",
+              "date": "2023-11-20",
+              "sourceName": "Javier Milei: \"El tema del Banco Central no es negociable\""
+            },
+            "after": {
+              "quote": "El BCRA continúa operando, acumuló más de US$ 9.500 millones netos de reservas y el Ejecutivo impulsó una reforma de su Carta Orgánica sin implementar la dolarización legal.",
+              "date": "2026-12-10",
+              "sourceName": "“Vamos a cerrar el Banco Central”: qué pasó con esta promesa de Javier Milei a 3 años como presidente - Chequeado"
+            }
+          },
+          {
+            "axisId": "economia",
+            "topic": "Impuestos y Ganancias",
+            "verdict": "Matizó postura",
+            "note": "Prometió bajar impuestos sosteniendo que subirlos 'es un robo' y eliminó o redujo más de 20 tributos (especialmente al comercio exterior y bienes internos), pero restituyó el impuesto a las Ganancias para trabajadores asalariados y no presentó la reforma tributaria prometida.",
+            "before": {
+              "quote": "vamos a reducir los impuestos y simplificar el sistema tributario",
+              "date": "2023-11-12",
+              "sourceName": "Javier Milei y su promesa a 3 años como presidente: “Vamos a reducir los impuestos”"
+            },
+            "after": {
+              "quote": "Eliminó o redujo más de 20 impuestos, pero restituyó la cuarta categoría del impuesto a las Ganancias para asalariados, no renovó 'Compre sin IVA' y no modificó IVA ni impuesto al cheque.",
+              "date": "2026-12-10",
+              "sourceName": "Javier Milei y su promesa a 3 años como presidente: “Vamos a reducir los impuestos”"
+            }
+          },
+          {
+            "axisId": "economia",
+            "topic": "Relación con Luis Caputo y deuda",
+            "verdict": "Cambio de postura",
+            "note": "Antes de asumir calificaba tomar deuda como 'profundamente inmoral' y criticaba el endeudamiento de la gestión Macri encabezado por Luis Caputo; ya en el gobierno lo elogió como el mejor ministro y la deuda bruta total aumentó un 32% en dólares (aunque cayó del 154,5% al 71,4% respecto del PBI).",
+            "before": {
+              "quote": "tomar deuda es algo profundamente inmoral",
+              "date": "2023-11-19",
+              "sourceName": "Javier MILEI con Pedro ROSEMBLAT en GELATINA"
+            },
+            "after": {
+              "quote": "Muchísimas gracias al mejor ministro de economía del mundo dos veces seguidas Toto Caputo",
+              "date": "2026-03-01",
+              "sourceName": "El discurso completo de Javier Milei por la apertura de sesiones 2026 en el Congreso"
+            }
+          },
+          {
+            "axisId": "educacion",
+            "topic": "Financiamiento universitario",
+            "verdict": "Cambio de postura",
+            "note": "Aunque en campaña aseguró que no arancelaría la universidad pública en el corto plazo, en 2025 habilitó por decreto el cobro a estudiantes extranjeros con residencia temporaria, obstaculizó la Ley de Financiamiento Universitario y redujo entre 34,3% y 45,6% real las partidas universitarias frente a 2023.",
+            "before": {
+              "quote": "No vamos a arancelar en el corto plazo la universidad pública",
+              "date": "2023-11-12",
+              "sourceName": "Las promesas incumplidas o demoradas de Javier Milei, a 1 año de finalizar su mandato"
+            },
+            "after": {
+              "quote": "El Decreto 366/2025 habilitó el arancelamiento a extranjeros temporales y el presupuesto universitario 2026 implicó una caída real de al menos 45,6% según CEPA (34,3% según Chequeado) respecto a 2023.",
+              "date": "2026-04-08",
+              "sourceName": "Las universidades bajo Milei: entre la miseria presupuestaria y la lucha de la juventud"
+            }
+          },
+          {
+            "axisId": "salud",
+            "topic": "Prepagas",
+            "verdict": "Cambio de postura",
+            "note": "Liberó por completo las cuotas de la medicina prepaga en diciembre de 2023 mediante el DNU 70/2023, pero tras aumentos del 512,4% que dejaron a casi 1,3 millones de personas sin cobertura privada, la Corte Suprema anuló esos artículos en noviembre de 2026 y restituyó la regulación estatal.",
+            "before": {
+              "quote": "El DNU 70/2023 derogó las facultades de la Ley 26.682 que permitían al Ministerio de Salud revisar valores y autorizar aumentos de las cuotas de prepagas.",
+              "date": "2023-12-20",
+              "sourceName": "Golpe a Milei en la Corte: vuelven los controles a las prepagas tras un aumento del 512% que dejó a 1,3 millones sin cobertura | El Destape"
+            },
+            "after": {
+              "quote": "La Corte Suprema declaró inconstitucionales los artículos 267 y 269 del DNU 70/2023 y obligó a la autoridad de aplicación a reasumir la fiscalización y autorización de cuotas.",
+              "date": "2026-11-26",
+              "sourceName": "Golpe a Milei en la Corte: vuelven los controles a las prepagas tras un aumento del 512% que dejó a 1,3 millones sin cobertura | El Destape"
+            }
+          }
+        ],
+        "promises": [
+          {
+            "axisId": "economia",
+            "title": "Alcanzar el déficit cero en las cuentas públicas",
+            "quote": "nosotros dijimos vamos a ir a déficit cero",
+            "context": "Alcanzó superávit primario y financiero en 2024, 2025 y los primeros diez meses de 2026 (1,3%-1,4% primario y 0,4% financiero del PBI), convirtiéndose en el eje fiscal más cumplido de su mandato según datos oficiales y Chequeado.",
+            "specificity": "Medible",
+            "status": "Cumplida",
+            "date": "2023-11-19",
+            "sourceName": "La entrevista completa de Javier Milei con Luis Majul tras la apertura de sesiones en el Congreso"
+          },
+          {
+            "axisId": "economia",
+            "title": "Bajar y terminar con la inflación",
+            "quote": "Vamos a terminar con el cáncer de la inflación",
+            "context": "Calificada por Chequeado como 'en proceso, adelantada': la inflación interanual descendió de niveles superiores al 200% en 2023 al 30,4% según el REM (31,9% interanual a noviembre de 2026), con una tasa mensual de 1,9% en septiembre de 2026.",
+            "specificity": "Intención",
+            "status": "En curso",
+            "date": "2023-11-12",
+            "sourceName": "Las promesas cumplidas o avanzadas de Javier Milei, a 1 año de finalizar su mandato"
+          },
+          {
+            "axisId": "economia",
+            "title": "Dolarizar la economía argentina",
+            "quote": "Vamos a dolarizar la economía",
+            "context": "Calificada por Chequeado como 'en proceso, demorada': a tres años de gestión no se implementó la dolarización legal para reemplazar al peso, limitándose a medidas parciales de competencia de monedas y flexibilización de préstamos en dólares.",
+            "specificity": "Compromiso",
+            "status": "En curso",
+            "date": "2023-11-12",
+            "sourceName": "“Vamos a dolarizar la economía”: qué pasó con esta promesa de Javier Milei a 3 años como presidente - Chequeado"
+          },
+          {
+            "axisId": "economia",
+            "title": "Cerrar el Banco Central (BCRA)",
+            "quote": "Vamos a cerrar el Banco Central",
+            "context": "Calificada por Chequeado como 'en proceso, demorada': aunque eliminó el déficit cuasifiscal y los pasivos remunerados del BCRA, la entidad sigue operando, acumuló más de US$ 9.500 millones netos en reservas y reformó su Carta Orgánica.",
+            "specificity": "Compromiso",
+            "status": "En curso",
+            "date": "2023-11-12",
+            "sourceName": "“Vamos a cerrar el Banco Central”: qué pasó con esta promesa de Javier Milei a 3 años como presidente - Chequeado"
+          },
+          {
+            "axisId": "economia",
+            "title": "Reducir los impuestos y simplificar el sistema tributario",
+            "quote": "Vamos a reducir los impuestos",
+            "context": "Calificada por Chequeado como 'en proceso, adelantada': eliminó o redujo más de 20 tributos (retenciones, Bienes Personales, impuestos internos), pero restituyó Ganancias a trabajadores asalariados y no presentó la reforma tributaria integral.",
+            "specificity": "Compromiso",
+            "status": "En curso",
+            "date": "2023-11-12",
+            "sourceName": "Javier Milei y su promesa a 3 años como presidente: “Vamos a reducir los impuestos”"
+          },
+          {
+            "axisId": "economia",
+            "title": "Hacer recaer el recorte del gasto público sobre el Estado y la política",
+            "quote": "Vamos a hacerle cargar el ajuste al Estado",
+            "context": "Calificada por Chequeado como 'incumplida' en 2024, 2025 y 2026: en los primeros diez meses de 2026 frente a 2023, el 71,4% del ajuste recayó sobre el sector privado (prestaciones sociales -15,2% real, obra pública -81,6% y subsidios -51,7%) y el 28,6% sobre el sector público.",
+            "specificity": "Compromiso",
+            "status": "Incumplida",
+            "date": "2023-11-12",
+            "sourceName": "Las promesas incumplidas o demoradas de Javier Milei, a 1 año de finalizar su mandato"
+          },
+          {
+            "axisId": "seguridad",
+            "title": "Implementar el protocolo antipiquetes y terminar con los cortes de calle",
+            "quote": "tal como prometimos en campaña hemos terminado con los piquetes de una vez por todas los cuales pasaron de 9000 por año a cero",
+            "context": "Aunque el Gobierno reivindica haber erradicado los cortes de calle, en diciembre de 2025 el juez federal Martín Cormick declaró nula por inconstitucional la Resolución 943/23 tras dejar 1.399 manifestantes heridos según el CELS y al menos 5.600 heridos en tres años según Amnistía Internacional.",
+            "specificity": "Compromiso",
+            "status": "Contradicha",
+            "date": "2026-03-01",
+            "sourceName": "Declaran nulo el protocolo antipiquetes de Bullrich, que ya dejó 1.400 heridos"
+          }
+        ],
+        "discourse": {
+          "tone": "Confrontativo, polarizante y dogmático en lo económico, con apelación moral constante y descalificaciones directas a adversarios políticos, sindicalistas y periodistas críticos.",
+          "recurringThemes": [
+            "Lucha contra la 'casta' política y el 'Estado presente'",
+            "Equilibrio fiscal innegociable y fin de la emisión monetaria",
+            "Desregulación económica y defensa irrestricta del libre mercado",
+            "Orden público y doctrina 'el que las hace las paga'"
+          ],
+          "rhetoricalStyle": "Combina exposición técnica de indicadores macroeconómicos y teoría austriaca con una lógica binaria de batalla cultural ('parásitos' frente a 'argentinos de bien'), recurriendo a hipérboles de emergencia nacional y confrontación abierta tanto en el Congreso como en foros internacionales como Davos y la ONU."
+        },
+        "notebook": {
+          "notebookId": "f357f7ec-f7fb-4deb-b519-10b15482e9b5",
+          "notebookUrl": "https://notebook.google.com/notebook/f357f7ec-f7fb-4deb-b519-10b15482e9b5",
+          "sourcesCount": 50,
+          "analyzedAt": "2026-12-26"
+        },
+        "summaryAudioUrl": "/audio/javier-milei/global.mp3",
+        "summaryAudioDurationSec": 77.09
+      },
+      "displayOrder": 1
+    },
+    {
+      "id": "axel-kicillof",
+      "displayOrder": 2,
+      "name": "Axel Kicillof",
+      "party": "Unión por la Patria",
+      "role": "Gobernador de Buenos Aires",
+      "district": "Provincia de Buenos Aires",
+      "photoUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/8e/20260417_Barcelona_Reuni%C3%B3n_Petro_Kicillof_1_%28cropped%29.jpg/330px-20260417_Barcelona_Reuni%C3%B3n_Petro_Kicillof_1_%28cropped%29.jpg?utm_source=es.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+      "bio": "Economista, exministro de Economía (2013–2015) y Gobernador de la Provincia de Buenos Aires desde 2019.",
+      "attributeIds": [
+        "economia",
+        "trabajo",
+        "seguridad",
+        "educacion",
+        "salud",
+        "institucionalidad"
+      ],
+      "preserveExistingAnalysis": false
+    },
+    {
+      "id": "cristina-fernandez-de-kirchner",
+      "displayOrder": 3,
+      "name": "Cristina Fernández de Kirchner",
+      "party": "Partido Justicialista",
+      "role": "Expresidenta · Titular del PJ",
+      "district": "República Argentina",
+      "photoUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/22/Cristinakirchnermensaje2010.jpg/330px-Cristinakirchnermensaje2010.jpg?utm_source=es.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+      "bio": "Abogada, dos veces Presidenta de la Nación (2007–2015), exvicepresidenta (2019–2023) y referente del Partido Justicialista.",
+      "attributeIds": [
+        "economia",
+        "trabajo",
+        "seguridad",
+        "educacion",
+        "salud",
+        "institucionalidad"
+      ],
+      "preserveExistingAnalysis": false
+    },
+    {
+      "id": "mauricio-macri",
+      "displayOrder": 4,
+      "name": "Mauricio Macri",
+      "party": "PRO",
+      "role": "Expresidente · Presidente del PRO",
+      "district": "República Argentina",
+      "photoUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/44/Retrato_oficial_del_Presidente_Mauricio_Macri.jpg/330px-Retrato_oficial_del_Presidente_Mauricio_Macri.jpg?utm_source=es.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+      "bio": "Ingeniero, ex Jefe de Gobierno porteño (2007–2015), expresidente de la Nación (2015–2019) y titular del PRO.",
+      "attributeIds": [
+        "economia",
+        "trabajo",
+        "seguridad",
+        "educacion",
+        "salud",
+        "institucionalidad"
+      ],
+      "preserveExistingAnalysis": false
+    },
+    {
+      "id": "victoria-villarruel",
+      "displayOrder": 5,
+      "name": "Victoria Villarruel",
+      "party": "Independiente / Senado",
+      "role": "Vicepresidenta de la Nación",
+      "district": "República Argentina",
+      "photoUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e0/Victoria_Villarruel_Abril_2025_%28cropped%29.jpg/330px-Victoria_Villarruel_Abril_2025_%28cropped%29.jpg?utm_source=es.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+      "bio": "Abogada, exdiputada nacional y Vicepresidenta de la Nación / Presidenta del Senado desde diciembre de 2023.",
+      "attributeIds": [
+        "economia",
+        "trabajo",
+        "seguridad",
+        "educacion",
+        "salud",
+        "institucionalidad"
+      ],
+      "preserveExistingAnalysis": false
+    },
+    {
+      "id": "patricia-bullrich",
+      "displayOrder": 6,
+      "name": "Patricia Bullrich",
+      "party": "La Libertad Avanza",
+      "role": "Ministra de Seguridad",
+      "district": "República Argentina",
+      "photoUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/3f/Patricia_Bullrich_-_Retrato_Oficial_2024.png/330px-Patricia_Bullrich_-_Retrato_Oficial_2024.png?utm_source=es.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+      "bio": "Dirigente política, excandidata presidencial 2023 y Ministra de Seguridad de la Nación.",
+      "attributeIds": [
+        "economia",
+        "trabajo",
+        "seguridad",
+        "educacion",
+        "salud",
+        "institucionalidad"
+      ],
+      "preserveExistingAnalysis": false
+    },
+    {
+      "id": "guillermo-moreno",
+      "displayOrder": 7,
+      "name": "Guillermo Moreno",
+      "party": "Principios y Valores",
+      "role": "Exsecretario de Comercio",
+      "district": "República Argentina",
+      "photoUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/8a/Dia_de_la_Memoria_2019_BA_08_%28cropped%29.jpg/330px-Dia_de_la_Memoria_2019_BA_08_%28cropped%29.jpg?utm_source=es.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+      "bio": "Economista peronista, exsecretario de Comercio Interior (2006–2013) y referente de Principios y Valores.",
+      "attributeIds": [
+        "economia",
+        "trabajo",
+        "seguridad",
+        "educacion",
+        "salud",
+        "institucionalidad"
+      ],
+      "preserveExistingAnalysis": true
+    },
+    {
+      "id": "juan-grabois",
+      "displayOrder": 8,
+      "name": "Juan Grabois",
+      "party": "Patria Grande",
+      "role": "Dirigente político y social",
+      "district": "República Argentina",
+      "photoUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/2c/Conversa_com_Juan_Grabois%2C_Lisboa%2C_Mar._2023_%2852760468063%29_%28cropped%29.jpg/330px-Conversa_com_Juan_Grabois%2C_Lisboa%2C_Mar._2023_%2852760468063%29_%28cropped%29.jpg?utm_source=es.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+      "bio": "Abogado, docente universitario, exprecandidato presidencial 2023 y referente de Patria Grande.",
+      "attributeIds": [
+        "economia",
+        "trabajo",
+        "seguridad",
+        "educacion",
+        "salud",
+        "institucionalidad"
+      ],
+      "preserveExistingAnalysis": false
+    },
+    {
+      "id": "myriam-bregman",
+      "displayOrder": 9,
+      "name": "Myriam Bregman",
+      "party": "Frente de Izquierda (FIT-U)",
+      "role": "Referente del FIT-U",
+      "district": "República Argentina",
+      "photoUrl": "https://upload.wikimedia.org/wikipedia/commons/4/46/Myriam_Bregman.png?utm_source=es.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+      "bio": "Abogada, exdiputada nacional, excandidata presidencial 2023 y referente del Frente de Izquierda.",
+      "attributeIds": [
+        "economia",
+        "trabajo",
+        "seguridad",
+        "educacion",
+        "salud",
+        "institucionalidad"
+      ],
+      "preserveExistingAnalysis": false
+    }
+  ],
+  "statements": [
+    {
+      "id": "milei-ep01-superavit",
+      "politicianId": "javier-milei",
+      "axisId": "economia",
+      "attributeIds": [
+        "economia"
+      ],
+      "angle": "Superávit fiscal vs. Intereses capitalizados",
+      "quote": "¿Superávit fiscal REAL o intereses ocultos? Contrastamos lo dicho por Milei en Gelatina, la objeción de Guillermo Moreno, el manual GFSM 2014 del FMI y los datos de la OPC.",
+      "videoUrl": "https://youtube.com/shorts/PD31h4F2140",
+      "videoType": "youtube",
+      "youtubeId": "PD31h4F2140",
+      "date": "2026-12-26",
+      "sourceName": "FMI (GFSM 2014 / Staff Report) · OPC · Gelatina",
+      "sourceUrl": "https://notebook.google.com/notebook/b8beb0b0-2c4d-4f57-accd-412c9e1ebf7b"
+    },
+    {
+      "id": "milei-ep02-canasta-ipc",
+      "politicianId": "javier-milei",
+      "axisId": "economia",
+      "attributeIds": [
+        "economia"
+      ],
+      "angle": "Canasta del IPC (2004 vs. 2017/18)",
+      "quote": "¿Por qué no alcanza si baja el IPC? La postergación de la nueva canasta ENGHo 2017/18 del INDEC y el peso real de tarifas y transporte.",
+      "videoUrl": "https://youtube.com/shorts/IV0PaZGO2do",
+      "videoType": "youtube",
+      "youtubeId": "IV0PaZGO2do",
+      "date": "2026-12-26",
+      "sourceName": "INDEC · BBVA Research · UNLPam · Chequeado",
+      "sourceUrl": "https://notebook.google.com/notebook/0373be4c-d1b4-4541-988e-a954d7f4265f"
+    },
+    {
+      "id": "milei-ep03-economia-dual",
+      "politicianId": "javier-milei",
+      "axisId": "trabajo",
+      "attributeIds": [
+        "trabajo",
+        "economia"
+      ],
+      "angle": "Economía Dual y Empleo",
+      "quote": "¿Por qué cae el empleo privado registrado en más de 260.000 puestos mientras crecen energía y minería? Datos oficiales SIPA e INDEC.",
+      "videoUrl": "https://youtube.com/shorts/VjDSgteYTmo",
+      "videoType": "youtube",
+      "youtubeId": "VjDSgteYTmo",
+      "date": "2026-12-26",
+      "sourceName": "SIPA (Secretaría de Trabajo) · INDEC EPH",
+      "sourceUrl": "https://votoclaro-app.web.app"
+    },
+    {
+      "id": "milei-ep04-sector-externo",
+      "politicianId": "javier-milei",
+      "axisId": "economia",
+      "attributeIds": [
+        "economia"
+      ],
+      "angle": "Sector Externo y Reservas",
+      "quote": "Superávit comercial en la vidriera, déficit en Cuenta Corriente Cambiaria (-USD 919M) cubierto con Cuenta Financiera (+USD 3.147M).",
+      "videoUrl": "https://youtube.com/shorts/hcyVdfUu07k",
+      "videoType": "youtube",
+      "youtubeId": "hcyVdfUu07k",
+      "date": "2026-12-26",
+      "sourceName": "FMI BPM6 · Informe CSIRA / BCRA",
+      "sourceUrl": "https://notebook.google.com/notebook/b8beb0b0-2c4d-4f57-accd-412c9e1ebf7b"
+    },
+    {
+      "id": "milei-ep05-industria-pymes",
+      "politicianId": "javier-milei",
+      "axisId": "trabajo",
+      "attributeIds": [
+        "trabajo",
+        "economia"
+      ],
+      "angle": "Industria y 21.938 PyMEs cerradas",
+      "quote": "21.938 empleadores menos (98,3% PyMEs) y -294.384 puestos registrados entre nov. 2023 y nov. 2025 según SIPA y SRT.",
+      "videoUrl": "https://youtube.com/shorts/GB0spdH2cB4",
+      "videoType": "youtube",
+      "youtubeId": "GB0spdH2cB4",
+      "date": "2026-12-26",
+      "sourceName": "SIPA · SRT · INDEC",
+      "sourceUrl": "https://notebook.google.com/notebook/b8beb0b0-2c4d-4f57-accd-412c9e1ebf7b"
+    }
+  ]
+}
