@@ -223,5 +223,50 @@
         "voice": "Kore"
       }
     }
+  },
+  "victoria-villarruel": {
+    "global": {
+      "url": "/audio/victoria-villarruel/global.mp3",
+      "durationSec": 425.92,
+      "hash": "53f78e335a17239f"
+    },
+    "axes": {
+      "economia": {
+        "url": "/audio/victoria-villarruel/axis_economia.mp3",
+        "durationSec": 85.53,
+        "hash": "afff2a685c757007",
+        "voice": "Charon"
+      },
+      "trabajo": {
+        "url": "/audio/victoria-villarruel/axis_trabajo.mp3",
+        "durationSec": 75.71,
+        "hash": "cb92662d282e629c",
+        "voice": "Kore"
+      },
+      "salud": {
+        "url": "/audio/victoria-villarruel/axis_salud.mp3",
+        "durationSec": 77.68,
+        "hash": "512496c9022a939c",
+        "voice": "Charon"
+      },
+      "educacion": {
+        "url": "/audio/victoria-villarruel/axis_educacion.mp3",
+        "durationSec": 79.01,
+        "hash": "6731f7d3eb8a56e8",
+        "voice": "Kore"
+      },
+      "seguridad": {
+        "url": "/audio/victoria-villarruel/axis_seguridad.mp3",
+        "durationSec": 70.38,
+        "hash": "5be56a3a49ed4e91",
+        "voice": "Charon"
+      },
+      "institucionalidad": {
+        "url": "/audio/victoria-villarruel/axis_institucionalidad.mp3",
+        "durationSec": 89.96,
+        "hash": "ba07952a63b89b19",
+        "voice": "Kore"
+      }
+    }
   }
 }
