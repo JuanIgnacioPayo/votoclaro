@@ -1671,7 +1671,234 @@
         "salud",
         "institucionalidad"
       ],
-      "preserveExistingAnalysis": false
+      "preserveExistingAnalysis": false,
+      "analysis": {
+        "executiveSummary": "Juan Grabois es diputado nacional por la provincia de Buenos Aires desde diciembre de 2025 (electo por Fuerza Patria con 3.558.527 votos, 40,91%), fundador del MTE, la UTEP y el Frente Patria Grande, y lanzó en diciembre de 2026 su campaña a gobernador bonaerense para 2027 (Wikipedia, Letra P). En el plano judicial y de gestión, fue sobreseído en julio de 2025 en la causa por supuesta malversación en el FISU —cuya auditoría oficial de la SIGEN no detectó delitos— y obtuvo fallos favorables contra el Ministerio de Capital Humano para garantizar alimentos a comedores comunitarios, en un contexto donde la pobreza medida por el INDEC alcanzó el 32,3% en el primer semestre de 2026 (Chequeado, elDiarioAR, Perfil, INDEC). Por el lado crítico, sectores opositores cuestionaron el crecimiento de la planta del FISU de 63 a 613 empleados entre 2019 y 2023, su rechazo legislativo al acuerdo con el FMI y su participación en conflictos por tierras como el caso Etchevehere, mientras que Chequeado desmintió afirmaciones suyas sobre el empleo privado registrado (Clarín, Infobae, Chequeado).",
+        "axes": [
+          {
+            "id": "economia",
+            "label": "Economía",
+            "clarity": "Definida",
+            "specificity": "Alta",
+            "stance": "Rechaza los acuerdos con el FMI —al que los diputados de su espacio no acompañaron en 2022— y propone una reforma agraria en los cordones frutihortícolas junto a un plan habitacional a 8 años que requeriría USD 3.000 millones anuales (USD 24.000 millones totales) más USD 15.000 millones en crédito hipotecario blando (Infobae, Letra P). Cuestiona el programa económico de Javier Milei frente a indicadores sociales que, según el INDEC, ubicaron la pobreza en 32,3% y la indigencia en 7,5% en el primer semestre de 2026 (INDEC, Chequeado).",
+            "evidence": [
+              "Los tres diputados del Frente Patria Grande (Itaí Hagman, Federico Fagioli y Natalia Zaracho) rechazaron votar a favor del acuerdo con el FMI en 2022 (Infobae)",
+              "Propuso un plan habitacional a 8 años de USD 3.000 millones anuales (USD 24.000 millones) y USD 15.000 millones en crédito blando, además de reparto de tierras en La Plata y Mar del Plata (Infobae, Letra P)",
+              "El INDEC registró 32,3% de pobreza y 7,5% de indigencia en el 1° semestre de 2026 con una brecha de pobreza del 35,9%, mientras la UCA estimó 43,4% para el 3° trimestre de 2026 (INDEC, Chequeado)"
+            ],
+            "audioUrl": "/audio/juan-grabois/axis_economia.mp3",
+            "audioDurationSec": 68.71
+          },
+          {
+            "id": "trabajo",
+            "label": "Trabajo",
+            "clarity": "Definida",
+            "specificity": "Alta",
+            "stance": "Centra su agenda en la organización y formalización de la economía popular mediante la UTEP y el programa de las 3T (Tierra, Techo y Trabajo), impulsando leyes como la de Emergencia Social (Ley 27.345) y el litigio por la restitución del monotributo social (Frente Patria Grande, Juan Grabois). Promueve un Salario Básico Universal equivalente a la Canasta Básica Alimentaria para 7,5 millones de trabajadores informales, aunque el proyecto de ley de 2022 no obtuvo estado parlamentario y Chequeado calificó como falso un dato suyo sobre empleo registrado (WIEGO, Chequeado).",
+            "evidence": [
+              "Participó en la redacción de la Ley 27.345 de Emergencia Social (complemento salarial) y litiga por la restitución del monotributo social (Frente Patria Grande, Juan Grabois)",
+              "Impulsó el proyecto de Salario Básico Universal para 7,5 millones de trabajadores informales (Exp. 2083-D-2022), que no alcanzó estado parlamentario (Frente Patria Grande, WIEGO)",
+              "Chequeado calificó como 'Falso' su dicho de que hoy hay 6 millones de trabajadores privados registrados igual que en los años 70 (Chequeado)"
+            ],
+            "audioUrl": "/audio/juan-grabois/axis_trabajo.mp3",
+            "audioDurationSec": 79.39
+          },
+          {
+            "id": "salud",
+            "label": "Salud",
+            "clarity": "Parcial",
+            "specificity": "Baja",
+            "stance": "Vincula el acceso a la salud con la urbanización de barrios populares a través del FISU y con el derecho a la alimentación adecuada en sectores vulnerables (Wikipedia, Perfil). En el lanzamiento de su campaña a gobernador bonaerense en diciembre de 2026 criticó las demoras en las guardias hospitalarias, aunque las fuentes relevadas no detallan propuestas presupuestarias ni metas sanitarias cuantitativas específicas (Letra P).",
+            "evidence": [
+              "Cuestionó en diciembre de 2026 que los bonaerenses deban hacer cola 'a las cinco de la mañana' en las guardias de los hospitales (Letra P)",
+              "Defendió el FISU señalando que la urbanización de más de 4.400 barrios populares mejora el acceso a la salud, el agua potable y las cloacas (Wikipedia, Clarín)",
+              "Impulsó amparos contra Capital Humano para garantizar el abastecimiento alimentario a comedores comunitarios, obteniendo fallos favorables de los jueces Casanello y Lara Correa (Perfil, Wikipedia)"
+            ],
+            "audioUrl": "/audio/juan-grabois/axis_salud.mp3",
+            "audioDurationSec": 49.18
+          },
+          {
+            "id": "educacion",
+            "label": "Educación",
+            "clarity": "Parcial",
+            "specificity": "Baja",
+            "stance": "Como docente de Teoría del Estado en la Facultad de Derecho de la UBA, participó en clases públicas en defensa de la universidad estatal y vinculó la asistencia alimentaria en comedores con la capacidad de aprendizaje infantil (Juan Grabois, Página/12). En diciembre de 2026 reclamó una 'transformación sideral' del sistema educativo bonaerense —criticando tanto a la gestión estatal como a la privada por sostener 'programas del siglo XIX' y un régimen de repitencia ineficaz—, sin detallar planes curriculares ni metas de financiamiento en las fuentes disponibles (Letra P).",
+            "evidence": [
+              "Es docente en la Facultad de Derecho de la UBA y realizó clases públicas en defensa de la universidad pública (Juan Grabois, Chequeado)",
+              "Calificó al sistema educativo bonaerense como 'muy mal', criticando los 'programas del siglo XIX' y el sistema de repitencia actual (Letra P)",
+              "Advirtió en la causa alimentos que 'un pibe que no come dos meses es un pibe que no puede aprender', reclamando un flujo permanente a comedores (Página/12)"
+            ],
+            "audioUrl": "/audio/juan-grabois/axis_educacion.mp3",
+            "audioDurationSec": 60.59
+          },
+          {
+            "id": "seguridad",
+            "label": "Seguridad",
+            "clarity": "Definida",
+            "specificity": "Media",
+            "stance": "En diciembre de 2026 adoptó un discurso de 'mano dura' contra el narcotráfico, el crimen organizado y el dinero sucio, afirmando que los jefes narcos operan en Puerto Madero y no solo en los barrios pobres (Letra P). Previamente criticó a la ministra Patricia Bullrich por emplear gendarmes en protestas sociales en lugar de fronteras y denunció como ilegal el allanamiento a Fernanda Miño en La Cava, operativo que Bullrich atribuyó a la Policía bonaerense de Axel Kicillof (Wikipedia, Informe Político).",
+            "evidence": [
+              "Lanzó su primer spot de campaña a gobernador prometiendo ser 'implacables contra el narcotráfico, el crimen organizado y el dinero sucio' (Letra P)",
+              "Advirtió en 2024 que 'si los gendarmes no están custodiando las fronteras, los narcotraficantes bailan', cuestionando el despliegue de fuerzas federales en protestas (Wikipedia)",
+              "Denunció golpes y un allanamiento ilegal a Fernanda Miño en La Cava en octubre de 2024; la ministra Patricia Bullrich respondió que el procedimiento fue de la Policía bonaerense (Infobae, La Nueva, Informe Político)"
+            ],
+            "audioUrl": "/audio/juan-grabois/axis_seguridad.mp3",
+            "audioDurationSec": 53.55
+          },
+          {
+            "id": "institucionalidad",
+            "label": "Institucionalidad",
+            "clarity": "Definida",
+            "specificity": "Alta",
+            "stance": "Ejerce un activo rol judicial como denunciante y querellante en causas de alto impacto —como alimentos contra Sandra Pettovello, el caso $LIBRA contra Javier Milei y la denuncia contra José Luis Espert por presuntos vínculos con Fred Machado—, mientras fue detenido brevemente en junio de 2025 durante una ocupación simbólica del Instituto Nacional Juan Domingo Perón (Juan Grabois, Wikipedia). En materia de transparencia, fue sobreseído en julio de 2025 en la causa por malversación del FISU (disuelto luego por Decreto 312/2025), tras auditorías de la SIGEN y de Sebastián Pareja que no hallaron delitos, pese a cuestionamientos opositores por la expansión de su planta de 63 a 613 empleados (Chequeado, elDiarioAR, Clarín).",
+            "evidence": [
+              "El juez federal Ariel Lijo lo sobreseyó el 18 de julio de 2025 en la causa FISU por falta de pruebas; la auditoría de la SIGEN y el funcionario oficialista Sebastián Pareja tampoco hallaron irregularidades ni delitos (Chequeado, elDiarioAR, Infobae)",
+              "Patrocinó a UTEP y CELS en el amparo por alimentos que derivó en fallos contra Capital Humano, y actuó como querellante en la causa $LIBRA y denunciante en el caso Espert-Machado (Perfil, Juan Grabois, Wikipedia)",
+              "Fue detenido en junio de 2025 tras ocupar el edificio del Instituto Nacional Juan Domingo Perón, y recibió críticas por el crecimiento de 63 a 613 empleados en el FISU entre 2019 y 2023 (Wikipedia, Clarín)"
+            ],
+            "audioUrl": "/audio/juan-grabois/axis_institucionalidad.mp3",
+            "audioDurationSec": 77.64
+          }
+        ],
+        "archiveComparisons": [
+          {
+            "topic": "Seguridad y rol de las fuerzas policiales",
+            "pastDate": "Octubre 2024",
+            "pastQuote": "Denunció como un 'accionar propio de la dictadura' el allanamiento policial en la casa de Fernanda Miño y criticó a Patricia Bullrich por desplegar fuerzas federales en protestas: 'si los gendarmes no están custodiando las fronteras, los narcotraficantes bailan'.",
+            "presentDate": "Diciembre 2026",
+            "presentQuote": "En su primer spot de campaña a gobernador bonaerense prometió 'mano dura' y ser 'implacables contra el narcotráfico, el crimen organizado y el dinero sucio', situando a los jefes narcos en Puerto Madero.",
+            "verdict": "Matizó",
+            "source": "La Nueva, Perfil, Wikipedia, Letra P"
+          },
+          {
+            "topic": "Alineamiento interno en el peronismo",
+            "pastDate": "Junio 2023",
+            "pastQuote": "Compitió en las PASO de Unión por la Patria contra Sergio Massa —expresando disconformidad con esa fórmula— tras respaldar inicialmente a Eduardo 'Wado' de Pedro y reivindicar el liderazgo de Cristina Fernández de Kirchner.",
+            "presentDate": "Octubre–Diciembre 2026",
+            "presentQuote": "Comenzó a trabajar activamente por una candidatura presidencial de Axel Kicillof para 2027 ('el más preparado para ser presidente') tras dialogar con Cristina Kirchner, aclarando que su espacio no integra el Movimiento Derecho al Futuro.",
+            "verdict": "Matizó",
+            "source": "Página/12, Wikipedia, Identidad Correntina, Letra P"
+          },
+          {
+            "topic": "Posición frente al Fondo Monetario Internacional (FMI)",
+            "pastDate": "Marzo 2022",
+            "pastQuote": "Anunció que los tres diputados del Frente Patria Grande (Itaí Hagman, Federico Fagioli y Natalia Zaracho) no votarían a favor del acuerdo con el FMI, calificándolo como un 'tirano' y 'una pistola sobre las sienes de la Argentina'.",
+            "presentDate": "2024–2026",
+            "presentQuote": "Sostuvo su rechazo al endeudamiento con el organismo como eje programático, cuestionando el préstamo del FMI al contrastarlo con el financiamiento requerido para urbanizar los barrios populares.",
+            "verdict": "Consistente",
+            "source": "Infobae, Página/12"
+          },
+          {
+            "topic": "Transparencia y gestión del FISU",
+            "pastDate": "Febrero 2024",
+            "pastQuote": "Ante denuncias y cuestionamientos sobre el Fondo de Integración Socio Urbana y el crecimiento de su planta de 63 a 613 empleados, defendió la honestidad de las obras ejecutadas y sostuvo que esa 'caja' era menor a la necesaria para las 3T.",
+            "presentDate": "Julio 2025",
+            "presentQuote": "Fue sobreseído de forma firme por el juez federal Ariel Lijo en la causa por supuesta malversación en el FISU, fallo que destacó la transparencia y eficiencia de los informes en línea con auditorías previas sin hallazgos de delitos.",
+            "verdict": "Consistente",
+            "source": "Clarín, Infobae, Chequeado"
+          },
+          {
+            "topic": "Uso de estadísticas públicas en el debate político",
+            "pastDate": "Julio 2023",
+            "pastQuote": "Afirmó públicamente que en la década del 70 había 6 millones de trabajadores privados registrados y que en la actualidad se mantenía esa misma cifra, afirmación calificada como 'Falso' por Chequeado.",
+            "presentDate": "Septiembre 2024",
+            "presentQuote": "Sostuvo que el 40% de las familias argentinas no tiene acceso a gas natural, afirmación que Chequeado calificó como 'Verdadero' al señalar que las estimaciones oficiales arrojan un porcentaje aún mayor (51%).",
+            "verdict": "Matizó",
+            "source": "Chequeado"
+          }
+        ],
+        "promises": [
+          {
+            "title": "Rechazo legislativo del Frente Patria Grande al acuerdo con el FMI",
+            "status": "Cumplida",
+            "detail": "Los tres diputados nacionales de su espacio (Itaí Hagman, Federico Fagioli y Natalia Zaracho) no acompañaron el proyecto de acuerdo con el FMI en marzo de 2022, cumpliendo el compromiso anunciado por Grabois.",
+            "source": "Infobae"
+          },
+          {
+            "title": "Sanción del Salario Básico Universal (SBU) para trabajadores informales",
+            "status": "Incumplida",
+            "detail": "Impulsó un complemento equivalente a la Canasta Básica Alimentaria para 7,5 millones de trabajadores informales; el proyecto presentado en 2022 por el diputado Itai Hagman no obtuvo estado parlamentario ni llegó a debatirse.",
+            "source": "Frente Patria Grande, WIEGO"
+          },
+          {
+            "title": "Acción judicial para restablecer alimentos a comedores comunitarios",
+            "status": "Cumplida",
+            "detail": "Denunció a la ministra Sandra Pettovello en febrero de 2024 e impulsó amparos junto a UTEP y CELS, obteniendo fallos favorables de los jueces Sebastián Casanello y Walter Lara Correa que ordenaron garantizar el abastecimiento.",
+            "source": "Perfil, Wikipedia, Página/12"
+          },
+          {
+            "title": "Competencia en las PASO presidenciales de Unión por la Patria 2023",
+            "status": "Cumplida",
+            "detail": "Oficializó y sostuvo la lista 'Justa y Soberana' junto a Paula Abal Medina en agosto de 2023 frente a Sergio Massa, obteniendo 1.441.504 votos (21,45% dentro de la primaria oficialista y 5,85% del total nacional).",
+            "source": "Página/12, Wikipedia"
+          },
+          {
+            "title": "Plan habitacional de 8 años y reforma agraria frutihortícola (3T)",
+            "status": "En curso",
+            "detail": "Propuso un programa de USD 3.000 millones anuales para urbanizar barrios y crear un millón de lotes con servicios, y en diciembre de 2026 relanzó el reparto de tierras en La Plata y Mar del Plata como eje de campaña provincial.",
+            "source": "Infobae, Letra P"
+          },
+          {
+            "title": "Construcción de un subte en La Plata y reforma educativa bonaerense",
+            "status": "En curso",
+            "detail": "Presentó ambos compromisos en diciembre de 2026 al lanzar su candidatura a gobernador bonaerense para 2027; según Letra P, el proyecto del subte no cuenta aún con licitación, financiamiento confirmado ni plazos oficiales.",
+            "source": "Letra P"
+          }
+        ],
+        "notebook": {
+          "id": "e556c4c9-db9f-4974-aeb2-42da448d0570",
+          "title": "VotoClaro · Juan Grabois (Archivo Completo 2023–2026)",
+          "sourceCount": 61
+        },
+        "crossAccusations": [
+          {
+            "topic": "Allanamiento a Fernanda Miño en Villa La Cava",
+            "fromId": "patricia-bullrich",
+            "fromName": "Patricia Bullrich",
+            "accusation": "En octubre de 2024, Juan Grabois responsabilizó al Gobierno nacional por un presunto 'allanamiento ilegal' con policías encapuchados y golpes contra la ex titular del FISU Fernanda Miño y menores en Villa La Cava, calificándolo como un 'accionar propio de la dictadura'.",
+            "accusationSource": "Infobae, La Nueva, Perfil",
+            "response": "La ministra de Seguridad, Patricia Bullrich, lo cruzó en la red social X y deslindó responsabilidades de Nación: 'Grabois. El operativo que reclamás fue de la Policía de la Provincia de Buenos Aires. Lo que tengas que reclamar, hacéselo a tu amigo Axel Kicillof'.",
+            "responseSource": "La Nueva, La Voz, Informe Político",
+            "factCheck": "Las crónicas periodísticas y un comunicado posterior del propio Grabois confirmaron que el procedimiento fue ejecutado por un grupo especial de la Policía bonaerense (bajo órbita provincial) por el presunto robo de una moto, y que el arma hallada pertenecía legalmente a la pareja de Miño.",
+            "factSource": "La Nueva, Informe Político"
+          },
+          {
+            "topic": "Auditoría y presunta malversación en el FISU",
+            "fromId": "javier-milei",
+            "fromName": "Javier Milei",
+            "accusation": "El gobierno de Javier Milei puso bajo investigación el Fondo de Integración Socio Urbana (FISU), al que señaló como una presunta 'caja' millonaria manejada por Grabois y Fernanda Miño entre 2019 y 2023, y disolvió el fondo en mayo de 2025 mediante el Decreto 312/2025 alegando 'fallas de gestión'.",
+            "accusationSource": "Clarín, Infobae, Chequeado",
+            "response": "Grabois rechazó las acusaciones asegurando que la 'caja' atribuida es 'bastante más chiquita' que la necesaria para su plan habitacional de las 3T, mientras que Miño afirmó que 'no hay choreo' y que contaban con auditorías trimestrales.",
+            "responseSource": "Clarín, Infobae",
+            "factCheck": "En julio de 2025 el juez federal Ariel Lijo sobreseyó a Grabois en la causa por supuesta malversación en el FISU; además, el secretario oficialista Sebastián Pareja y la auditoría previa informaron que no se hallaron delitos ni irregularidades y que había más de 1.200 obras con más del 80% de ejecución.",
+            "factSource": "Chequeado, Perfil, Wikipedia"
+          },
+          {
+            "topic": "Retención de alimentos para comedores comunitarios",
+            "fromId": "javier-milei",
+            "fromName": "Javier Milei",
+            "accusation": "Desde febrero de 2024, Grabois denunció penalmente y mediante amparos al Ministerio de Capital Humano del gobierno de Javier Milei por interrumpir el abastecimiento a comedores populares y retener casi 6 millones de kilos de comida en galpones, acusando al Ejecutivo de 'jugar con el hambre de la gente'.",
+            "accusationSource": "Wikipedia, Página/12, Perfil",
+            "response": "El presidente Javier Milei y funcionarios de su gabinete respaldaron a la ministra Sandra Pettovello, invocaron la existencia de comedores que 'no existen' o 'fantasmas', sostuvieron que la mercadería era un stock de reserva y apelaron los fallos alegando intromisión judicial en la administración.",
+            "responseSource": "Página/12, Diagonales, Infobae, Wikipedia",
+            "factCheck": "El vocero Manuel Adorni admitió el stock de unos 5 millones de kilos y la documentación judicial reveló 5,9 millones de kilos almacenados (incluidos 339.867 kg de leche en polvo próximos a vencer); los jueces Sebastián Casanello y Walter Lara Correa, con ratificación de la Cámara Federal, ordenaron al Gobierno entregar los alimentos y garantizar los programas.",
+            "factSource": "Página/12, Infobae, Perfil"
+          },
+          {
+            "topic": "Estrategia electoral del peronismo rumbo a 2027",
+            "fromId": "cristina-fernandez-de-kirchner",
+            "fromName": "Cristina Fernández de Kirchner",
+            "accusation": "En octubre de 2026, Grabois comenzó a trabajar por una candidatura presidencial de Axel Kicillof al plantear que 'si Cristina no puede jugar, que es el escenario más probable, para nosotros el candidato lógico es Axel', diferenciándose de La Cámpora, que mantiene a Cristina Fernández de Kirchner como única candidata posible.",
+            "accusationSource": "Identidad Correntina",
+            "response": "Desde el entorno de Grabois indicaron que el dirigente dialogó previamente con Cristina Kirchner —quien habría compartido el diagnóstico— y aclaró que la jugada 'no es contra Cristina' ni implica integrarse al Movimiento Derecho al Futuro de Kicillof.",
+            "responseSource": "Identidad Correntina",
+            "factCheck": "Un estudio de Consultora Diagonales (julio de 2026) midió a Kicillof con 31–33% de viabilidad electoral en primera vuelta frente a 6–9% de Grabois, registrando una correlación de voto del 97% de Kicillof con el electorado de Cristina y asignando a Grabois el rol de contener el flanco izquierdo ante Myriam Bregman (11,4% de intención).",
+            "factSource": "Consultora Diagonales"
+          }
+        ],
+        "summaryAudioUrl": "/audio/juan-grabois/global.mp3",
+        "summaryAudioDurationSec": 349.39
+      }
     },
     {
       "id": "myriam-bregman",

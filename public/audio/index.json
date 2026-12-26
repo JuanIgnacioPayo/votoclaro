@@ -313,5 +313,50 @@
         "voice": "Kore"
       }
     }
+  },
+  "juan-grabois": {
+    "global": {
+      "url": "/audio/juan-grabois/global.mp3",
+      "durationSec": 349.39,
+      "hash": "a7ee4c33d91d1c52"
+    },
+    "axes": {
+      "economia": {
+        "url": "/audio/juan-grabois/axis_economia.mp3",
+        "durationSec": 68.71,
+        "hash": "05a24b28b9732a5a",
+        "voice": "Charon"
+      },
+      "trabajo": {
+        "url": "/audio/juan-grabois/axis_trabajo.mp3",
+        "durationSec": 79.39,
+        "hash": "8662596484605953",
+        "voice": "Kore"
+      },
+      "salud": {
+        "url": "/audio/juan-grabois/axis_salud.mp3",
+        "durationSec": 49.18,
+        "hash": "05bd9541b1af05d8",
+        "voice": "Charon"
+      },
+      "educacion": {
+        "url": "/audio/juan-grabois/axis_educacion.mp3",
+        "durationSec": 60.59,
+        "hash": "ba9888aabc3dd68d",
+        "voice": "Kore"
+      },
+      "seguridad": {
+        "url": "/audio/juan-grabois/axis_seguridad.mp3",
+        "durationSec": 53.55,
+        "hash": "bde74054eedbc19b",
+        "voice": "Charon"
+      },
+      "institucionalidad": {
+        "url": "/audio/juan-grabois/axis_institucionalidad.mp3",
+        "durationSec": 77.64,
+        "hash": "69659c3c497c5165",
+        "voice": "Kore"
+      }
+    }
   }
 }
