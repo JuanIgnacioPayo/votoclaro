@@ -31,10 +31,17 @@ import sys
 from dataclasses import dataclass
 from datetime import datetime, timezone
 from difflib import SequenceMatcher
+from pathlib import Path
 from typing import Any
 from urllib.parse import parse_qsl, quote_plus, urlencode, urlparse, urlunparse
 
 from pydantic import BaseModel, Field
+
+from automation.youtube_dedup import (
+    TranscriptDedupIndex,
+    fetch_youtube_transcript_text,
+    prioritize_long_interviews,
+)
 
 from automation.candidate_ingest import (
     STANDARD_AXES,
@@ -58,6 +65,8 @@ from automation.quota_manager import QuotaManager
 logger = logging.getLogger("votoclaro.daily_research")
 
 INGESTED_SUBCOL = "ingested_sources"
+FOCUS_CANDIDATES = {"guillermo-moreno", "javier-milei"}
+DEDUP_INDEX_DIR = Path("automation/output/dedup_index")
 TRACKING_PARAMS = {
     "utm_source",
     "utm_medium",
@@ -252,10 +261,18 @@ def discover_google_news_sources(candidate_name: str, days: int = 3, max_items: 
     return items
 
 
-def discover_youtube_sources(candidate_name: str, max_items: int = 4) -> list[CandidateSourceItem]:
-    """Busca entrevistas recientes en YouTube usando `python -m yt_dlp` desde tu PC (sin API key)."""
-    query = f"ytsearch{max_items}:{candidate_name} entrevista declaraciones Argentina"
-    items: list[CandidateSourceItem] = []
+def discover_youtube_sources(
+    candidate_name: str,
+    max_items: int = 4,
+    *,
+    dedup_index: TranscriptDedupIndex | None = None,
+    query_override: str = "",
+) -> list[CandidateSourceItem]:
+    """Busca entrevistas en YouTube con `yt-dlp`, priorizando entrevistas largas (Capa 2)
+    y filtrando recortes/resubidas por huella de transcripción a costo $0 (Capa 3)."""
+    search_n = max(max_items * 3, 12)
+    query = query_override or f"ytsearch{search_n}:{candidate_name} entrevista completa declaraciones Argentina"
+    raw_entries: list[dict[str, Any]] = []
     try:
         proc = subprocess.run(
             [sys.executable, "-m", "yt_dlp", "--dump-json", "--flat-playlist", "--no-warnings", query],
@@ -263,7 +280,7 @@ def discover_youtube_sources(candidate_name: str, max_items: int = 4) -> list[Ca
             text=True,
             encoding="utf-8",
             errors="replace",
-            timeout=40,
+            timeout=45,
         )
         if proc.returncode != 0:
             return []
@@ -275,27 +292,63 @@ def discover_youtube_sources(candidate_name: str, max_items: int = 4) -> list[Ca
                 info = json.loads(line)
             except json.JSONDecodeError:
                 continue
-            vid = str(info.get("id") or "").strip()
-            title = str(info.get("title") or "").strip()
-            if not vid or not title:
-                continue
-            url = f"https://www.youtube.com/watch?v={vid}"
-            canon = canonicalize_source_url(url)
-            raw_date = str(info.get("upload_date") or "").strip()
-            pub_date = f"{raw_date[:4]}-{raw_date[4:6]}-{raw_date[6:8]}" if len(raw_date) == 8 else ""
-            items.append(
-                CandidateSourceItem(
-                    url=url,
-                    canonical_key=canon,
-                    doc_hash=source_doc_hash(canon),
-                    title=title[:180],
-                    source_name=str(info.get("channel") or info.get("uploader") or "YouTube")[:100],
-                    published_date=pub_date,
-                    kind="youtube",
-                )
-            )
+            if info.get("id") and info.get("title"):
+                raw_entries.append(info)
     except Exception as exc:
         logger.debug("yt-dlp búsqueda rápida falló para '%s': %s", candidate_name, exc)
+        return []
+
+    # Capa 2: Entrevistas completas (>= 15 min) siempre primero que recortes cortos
+    ordered = prioritize_long_interviews(raw_entries)
+    items: list[CandidateSourceItem] = []
+
+    for info in ordered:
+        vid = str(info.get("id") or "").strip()
+        title = str(info.get("title") or "").strip()
+        dur = int(info.get("duration") or 0)
+        url = f"https://www.youtube.com/watch?v={vid}"
+        canon = canonicalize_source_url(url)
+        raw_date = str(info.get("upload_date") or "").strip()
+        pub_date = f"{raw_date[:4]}-{raw_date[4:6]}-{raw_date[6:8]}" if len(raw_date) == 8 else ""
+        channel = str(info.get("channel") or info.get("uploader") or "YouTube")[:100]
+
+        # Capa 3: Deduplicación semántica por huella de transcripción ($0 tokens)
+        if dedup_index is not None:
+            transcript = fetch_youtube_transcript_text(vid)
+            match = dedup_index.check_duplicate(video_id=vid, raw_transcript=transcript, duration_sec=dur)
+            if match.is_duplicate:
+                logger.info(
+                    "Capa 3 bloqueó duplicado (%s, containment=%.2f): '%s' ≈ '%s'",
+                    match.reason,
+                    match.containment,
+                    title[:60],
+                    match.matched_title[:60],
+                )
+                continue
+            if transcript:
+                dedup_index.register(
+                    video_id=vid,
+                    title=title,
+                    raw_transcript=transcript,
+                    duration_sec=dur,
+                    upload_date=pub_date,
+                    channel=channel,
+                )
+
+        items.append(
+            CandidateSourceItem(
+                url=url,
+                canonical_key=canon,
+                doc_hash=source_doc_hash(canon),
+                title=title[:180],
+                source_name=channel,
+                published_date=pub_date,
+                kind="youtube",
+            )
+        )
+        if len(items) >= max_items:
+            break
+
     return items
 
 
@@ -607,11 +660,14 @@ def run_daily_research_for_candidate(
         if t:
             existing_titles.append(t)
 
-    # 2. Descubrir fuentes nuevas gratis (YouTube + Google News RSS)
+    # 2. Descubrir fuentes nuevas gratis (YouTube con Capas 2+3 anti-duplicados + Google News RSS)
+    dedup_index = TranscriptDedupIndex(DEDUP_INDEX_DIR / f"{pol_id}.json")
     discovered = [
-        *discover_youtube_sources(pol_name, max_items=max_sources),
+        *discover_youtube_sources(pol_name, max_items=max_sources, dedup_index=dedup_index),
         *discover_google_news_sources(pol_name, days=days, max_items=max_sources + 2),
     ]
+    if not dry_run:
+        dedup_index.save()
     fresh = deduplicate_sources(discovered, existing_hashes, existing_titles, limit=max_sources)
     logger.info(
         "%s: %d descubiertas → %d nuevas tras deduplicación (ya conocidas=%d).",
@@ -676,7 +732,8 @@ def run_daily_research_for_candidate(
 def main(argv: list[str] | None = None) -> int:
     logging.basicConfig(level=logging.INFO, format="%(asctime)s [%(levelname)s] %(name)s: %(message)s")
     parser = argparse.ArgumentParser(description="Investigación diaria incremental de candidatos VotoClaro.")
-    parser.add_argument("--candidate", default="", help="ID puntual de candidato (vacío = todos los publicados).")
+    parser.add_argument("--candidate", default="", help="ID puntual de candidato (vacío = foco Moreno + Milei).")
+    parser.add_argument("--all-candidates", action="store_true", help="Investiga todos los candidatos (desactiva foco Moreno/Milei).")
     parser.add_argument("--days", type=int, default=3, help="Ventana de días para Google News RSS (default: 3).")
     parser.add_argument("--max-sources", type=int, default=4, help="Máximo de fuentes nuevas por candidato (default: 4).")
     parser.add_argument("--dry-run", action="store_true", help="Solo descubre y deduplica sin modificar NotebookLM/Firestore.")
@@ -687,6 +744,10 @@ def main(argv: list[str] | None = None) -> int:
     politicians = list_politicians(db, collection_name=config.politicians_collection)
     if args.candidate:
         politicians = [p for p in politicians if p["id"] == args.candidate.strip()]
+    elif not args.all_candidates:
+        focused = [p for p in politicians if p["id"] in FOCUS_CANDIDATES]
+        if focused:
+            politicians = focused
 
     results = []
     for pol in politicians:
