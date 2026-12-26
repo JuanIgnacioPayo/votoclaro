@@ -182,44 +182,44 @@
   "mauricio-macri": {
     "global": {
       "url": "/audio/mauricio-macri/global.mp3",
-      "durationSec": 498.55,
-      "hash": "5a4d29b62d74b258"
+      "durationSec": 809.38,
+      "hash": "3c0ea13bcf4b75ef"
     },
     "axes": {
       "economia": {
         "url": "/audio/mauricio-macri/axis_economia.mp3",
-        "durationSec": 128.92,
-        "hash": "bc0075fd44523216",
+        "durationSec": 136.39,
+        "hash": "fae7fb7b80dad6e7",
         "voice": "Charon"
       },
       "trabajo": {
         "url": "/audio/mauricio-macri/axis_trabajo.mp3",
-        "durationSec": 98.73,
-        "hash": "52bdad04dff8076a",
+        "durationSec": 87.1,
+        "hash": "5610cd9eefd3e31e",
         "voice": "Kore"
       },
       "salud": {
         "url": "/audio/mauricio-macri/axis_salud.mp3",
-        "durationSec": 87.07,
-        "hash": "a3d9df5dfdf0e5e7",
+        "durationSec": 83.9,
+        "hash": "c74fb6812f96122c",
         "voice": "Charon"
       },
       "educacion": {
         "url": "/audio/mauricio-macri/axis_educacion.mp3",
-        "durationSec": 72.72,
-        "hash": "e06acba5309e9943",
+        "durationSec": 67.84,
+        "hash": "86a7f335d7bd2432",
         "voice": "Kore"
       },
       "seguridad": {
         "url": "/audio/mauricio-macri/axis_seguridad.mp3",
-        "durationSec": 131.03,
-        "hash": "18f1dfe405624be7",
+        "durationSec": 123.62,
+        "hash": "dbdc24b7515e0b24",
         "voice": "Charon"
       },
       "institucionalidad": {
         "url": "/audio/mauricio-macri/axis_institucionalidad.mp3",
-        "durationSec": 107.09,
-        "hash": "990394c877102b4e",
+        "durationSec": 82.15,
+        "hash": "203b70ec425cf166",
         "voice": "Kore"
       }
     }
