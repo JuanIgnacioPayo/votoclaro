@@ -137,44 +137,44 @@
   "cristina-fernandez-de-kirchner": {
     "global": {
       "url": "/audio/cristina-fernandez-de-kirchner/global.mp3",
-      "durationSec": 96.39,
-      "hash": "66d0e4549a6adda2"
+      "durationSec": 875.91,
+      "hash": "83a1c643f67cd210"
     },
     "axes": {
       "economia": {
         "url": "/audio/cristina-fernandez-de-kirchner/axis_economia.mp3",
-        "durationSec": 60.17,
-        "hash": "599d768c0e89774d",
+        "durationSec": 118.41,
+        "hash": "ff662507f74a2aa0",
         "voice": "Charon"
       },
       "trabajo": {
         "url": "/audio/cristina-fernandez-de-kirchner/axis_trabajo.mp3",
-        "durationSec": 60.49,
-        "hash": "5d457f5d46cb19b1",
+        "durationSec": 105.8,
+        "hash": "e0a7d975a210efa1",
         "voice": "Kore"
       },
       "seguridad": {
         "url": "/audio/cristina-fernandez-de-kirchner/axis_seguridad.mp3",
-        "durationSec": 48.07,
-        "hash": "1d450b0dd927316b",
+        "durationSec": 89.55,
+        "hash": "06dc95c2981a85ad",
         "voice": "Charon"
       },
       "educacion": {
         "url": "/audio/cristina-fernandez-de-kirchner/axis_educacion.mp3",
-        "durationSec": 55.16,
-        "hash": "159b5dfe6b16e416",
+        "durationSec": 90.01,
+        "hash": "24e4ac99ed1580d6",
         "voice": "Kore"
       },
       "salud": {
         "url": "/audio/cristina-fernandez-de-kirchner/axis_salud.mp3",
-        "durationSec": 50.4,
-        "hash": "eb2f8bfe136363f2",
+        "durationSec": 88.24,
+        "hash": "96d4c8e43015bd00",
         "voice": "Charon"
       },
       "institucionalidad": {
         "url": "/audio/cristina-fernandez-de-kirchner/axis_institucionalidad.mp3",
-        "durationSec": 58.26,
-        "hash": "8b76587bbf79e0e6",
+        "durationSec": 113.45,
+        "hash": "1062eae357e9a2c0",
         "voice": "Kore"
       }
     }
