@@ -1,8 +1,12 @@
+import { useState } from 'react';
 import { Link } from 'react-router-dom';
 import {
+  AlertTriangle,
   ArrowRight,
   CalendarDays,
   CheckCircle2,
+  ChevronDown,
+  ChevronUp,
   ExternalLink,
   GitCompareArrows,
   MessageSquareQuote,
@@ -41,7 +45,8 @@ const PROMISE_STYLE = {
 };
 
 export function SourcesSummaryBadge({ notebook }) {
-  const hasSources = Boolean(notebook && (notebook.sourcesCount > 0 || notebook.analyzedAt));
+  const count = Number(notebook?.sourcesCount ?? notebook?.sourceCount ?? 0);
+  const hasSources = Boolean(notebook && (count > 0 || notebook.analyzedAt));
   if (!hasSources) return null;
 
   const hasUrl = isSafeHttpUrl(notebook?.notebookUrl);
@@ -49,7 +54,7 @@ export function SourcesSummaryBadge({ notebook }) {
     <div className="mt-3 inline-flex flex-wrap items-center gap-2 text-xs text-white/55">
       <span className="inline-flex items-center gap-1.5 rounded-full border border-white/10 bg-white/[0.04] px-2.5 py-1">
         <ShieldCheck size={12} className="text-brand-400" />
-        {notebook.sourcesCount > 0 ? `${notebook.sourcesCount} fuentes verificadas` : 'Fuentes verificadas'}
+        {count > 0 ? `${count} fuentes verificadas` : 'Fuentes verificadas'}
         {notebook.analyzedAt ? ` · ${formatDateEs(notebook.analyzedAt)}` : ''}
       </span>
       {hasUrl && (
@@ -79,34 +84,44 @@ function PlayClipButton({ statementId, onPlayStatement, label = 'Ver video' }) {
   );
 }
 
-/** Pestaña: Mapa de posturas por los 6 ejes temáticos */
+/** Pestaña: Mapa de posturas por los 6 ejes temáticos (con desarrollo extensible a demanda) */
 export function AxesPanel({ axes = [], statementsById = {}, onPlayStatement, audioByAxis = {} }) {
+  const [expanded, setExpanded] = useState({});
   const list = axes.length ? axes : STANDARD_AXES.map((a) => ({ axisId: a.id, label: a.label, clarity: 'Sin datos' }));
+  const toggleExpand = (key) => setExpanded((prev) => ({ ...prev, [key]: !prev[key] }));
+
   return (
     <section className="animate-fade-up grid grid-cols-1 gap-4 md:grid-cols-2">
       {list.map((ax) => {
-        const meta = AXIS_META[ax.axisId] ?? { label: ax.label || ax.axisId, color: '#38bdf8' };
-        const hasData = ax.clarity !== 'Sin datos' && (ax.summary || ax.quote);
+        const axisKey = ax.axisId || ax.id;
+        const meta = AXIS_META[axisKey] ?? { label: ax.label || axisKey, color: '#38bdf8' };
+        const summaryText = ax.summary || ax.stance || '';
+        const evidenceList = Array.isArray(ax.evidence) ? ax.evidence.filter(Boolean) : [];
+        const hasDeep = Boolean(ax.deepAnalysis || evidenceList.length > 0);
+        const isOpen = Boolean(expanded[axisKey]);
+        const hasData = ax.clarity !== 'Sin datos' && (summaryText || ax.quote);
         const linkedStmt = ax.statementId && statementsById[ax.statementId] ? ax.statementId : null;
-        const axisAudio = audioByAxis[ax.axisId];
+        const axisAudio = audioByAxis[axisKey];
         const axisAudioSrc = ax.audioUrl || axisAudio?.url || '';
         const axisAudioDur = ax.audioDurationSec || axisAudio?.durationSec || 0;
+        const clarityStyle = CLARITY_STYLE[ax.clarity] ?? (ax.clarity === 'Definida' ? CLARITY_STYLE.Clara : CLARITY_STYLE['Sin datos']);
+
         return (
-          <article key={ax.axisId} className={`card flex flex-col justify-between p-4 ${hasData ? '' : 'opacity-65'}`}>
+          <article key={axisKey} className={`card flex flex-col justify-between p-4 ${hasData ? '' : 'opacity-65'}`}>
             <div>
               <div className="flex items-center justify-between gap-2">
                 <div className="flex items-center gap-2">
                   <span className="h-2.5 w-2.5 rounded-full" style={{ background: meta.color }} />
                   <h3 className="text-sm font-bold text-white">{ax.label || meta.label}</h3>
                 </div>
-                <span className={`rounded-full border px-2 py-0.5 text-[10px] font-bold ${CLARITY_STYLE[ax.clarity] ?? CLARITY_STYLE['Sin datos']}`}>
+                <span className={`rounded-full border px-2 py-0.5 text-[10px] font-bold ${clarityStyle}`}>
                   {ax.clarity || 'Sin datos'}
                 </span>
               </div>
 
               {hasData ? (
                 <>
-                  {ax.summary && <p className="mt-2.5 text-sm leading-relaxed text-white/85">{ax.summary}</p>}
+                  {summaryText && <p className="mt-2.5 text-sm leading-relaxed text-white/85">{summaryText}</p>}
                   {ax.quote && (
                     <blockquote className="mt-3 rounded-xl border-l-2 border-white/25 bg-black/25 px-3 py-2 text-xs italic leading-relaxed text-white/75">
                       “{ax.quote}”
@@ -118,6 +133,48 @@ export function AxesPanel({ axes = [], statementsById = {}, onPlayStatement, aud
                       {ax.context}
                     </div>
                   )}
+
+                  {/* Texto extensible a demanda del usuario */}
+                  {hasDeep && (
+                    <div className="mt-3">
+                      <button
+                        type="button"
+                        onClick={() => toggleExpand(axisKey)}
+                        className="inline-flex items-center gap-1.5 rounded-lg border border-brand-400/30 bg-brand-400/10 px-2.5 py-1 text-[11px] font-bold text-brand-200 transition hover:bg-brand-400/20"
+                      >
+                        {isOpen ? (
+                          <>
+                            Ocultar desarrollo <ChevronUp size={13} />
+                          </>
+                        ) : (
+                          <>
+                            Profundizar análisis y datos <ChevronDown size={13} />
+                          </>
+                        )}
+                      </button>
+
+                      {isOpen && (
+                        <div className="mt-2.5 space-y-2.5 rounded-xl border border-white/10 bg-black/30 p-3 text-xs leading-relaxed text-white/80">
+                          {ax.deepAnalysis && (
+                            <p className="whitespace-pre-line">{ax.deepAnalysis}</p>
+                          )}
+                          {evidenceList.length > 0 && (
+                            <div className="space-y-1.5 border-t border-white/[0.07] pt-2">
+                              <p className="text-[10px] font-bold uppercase tracking-wider text-brand-300">
+                                Evidencia y datos verificables
+                              </p>
+                              <ul className="list-disc space-y-1 pl-4 text-[11px] text-white/75">
+                                {evidenceList.map((ev, i) => (
+                                  <li key={i}>{ev}</li>
+                                ))}
+                              </ul>
+                            </div>
+                          )}
+                        </div>
+                      )}
+                    </div>
+                  )}
+
                   {axisAudioSrc && (
                     <AudioSummaryPlayer
                       src={axisAudioSrc}
@@ -633,6 +690,139 @@ export function ArchetypeTimelinePanel({
             })}
           </ol>
         )}
+      </div>
+    </section>
+  );
+}
+
+const FALLACY_BADGE_STYLE = {
+  'Afirmación falsa': 'border-rose-400/40 bg-rose-500/15 text-rose-200',
+  Engañoso: 'border-rose-400/35 bg-rose-500/15 text-rose-200',
+  Contradicción: 'border-rose-400/35 bg-rose-500/15 text-rose-200',
+  'Dato incompleto': 'border-amber-400/35 bg-amber-400/15 text-amber-200',
+  'Contexto omitido': 'border-amber-400/35 bg-amber-400/15 text-amber-200',
+};
+
+/** Pestaña: Falacias y afirmaciones engañosas desmontadas con desarrollo extensible a demanda */
+export function FallaciesPanel({ fallacies = [], crossAccusations = [], politicianName = '' }) {
+  const [expanded, setExpanded] = useState({});
+  const toggle = (k) => setExpanded((prev) => ({ ...prev, [k]: !prev[k] }));
+
+  // Si aún no tiene `fallacies` cargadas, muestra las críticas contrastadas con datos duros como respaldo
+  const items =
+    fallacies.length > 0
+      ? fallacies
+      : crossAccusations.map((c, idx) => ({
+          id: c.id || `cr-${idx}`,
+          title: c.topic || 'Afirmación contrastada',
+          fallacyType: 'Dato incompleto',
+          claim: c.accusation || '',
+          shortDebunk: c.factCheck || '',
+          deepAnalysis: c.response ? `Respuesta del dirigente: ${c.response}` : '',
+          dataPoints: [],
+          source: c.factSource || c.accusationSource || '',
+        }));
+
+  if (items.length === 0) {
+    return (
+      <section className="animate-fade-up card p-8 text-center text-sm text-white/50">
+        Todavía no hay falacias o chequeos de datos cargados para {politicianName || 'este dirigente'}.
+      </section>
+    );
+  }
+
+  return (
+    <section className="animate-fade-up space-y-4">
+      <div className="space-y-1">
+        <div className="flex items-center gap-2">
+          <AlertTriangle size={17} className="text-rose-400" />
+          <h2 className="text-base font-bold text-white">Falacias y afirmaciones desmontadas con datos duros</h2>
+        </div>
+        <p className="text-xs text-white/50">
+          Tocá «Ver desarrollo completo» en cualquier punto para desplegar la metodología y las cifras oficiales.
+        </p>
+      </div>
+
+      <div className="grid grid-cols-1 gap-4">
+        {items.map((f, idx) => {
+          const key = f.id || `fal-${idx}`;
+          const isOpen = Boolean(expanded[key]);
+          const badgeCls = FALLACY_BADGE_STYLE[f.fallacyType] || FALLACY_BADGE_STYLE['Dato incompleto'];
+          const dataPoints = Array.isArray(f.dataPoints) ? f.dataPoints.filter(Boolean) : [];
+          const hasDeep = Boolean(f.deepAnalysis || dataPoints.length > 0);
+
+          return (
+            <article key={key} className="card space-y-3 p-4 sm:p-5">
+              <div className="flex flex-wrap items-start justify-between gap-2">
+                <h3 className="text-sm font-extrabold text-white sm:text-base">{f.title}</h3>
+                <span className={`shrink-0 rounded-full border px-2.5 py-0.5 text-[10px] font-bold ${badgeCls}`}>
+                  {f.fallacyType || 'Chequeo'}
+                </span>
+              </div>
+
+              {f.claim && (
+                <div className="rounded-xl border border-rose-500/20 bg-rose-500/[0.05] p-3 text-xs">
+                  <p className="text-[10px] font-bold uppercase tracking-wider text-rose-300">
+                    Lo que afirma / el relato
+                  </p>
+                  <p className="mt-1 leading-relaxed text-white/85">“{f.claim}”</p>
+                </div>
+              )}
+
+              {f.shortDebunk && (
+                <div className="rounded-xl border border-emerald-400/20 bg-emerald-400/[0.06] p-3 text-xs">
+                  <p className="text-[10px] font-bold uppercase tracking-wider text-emerald-300">
+                    Chequeo con datos duros
+                  </p>
+                  <p className="mt-1 leading-relaxed text-emerald-100/95">{f.shortDebunk}</p>
+                </div>
+              )}
+
+              {hasDeep && (
+                <div>
+                  <button
+                    type="button"
+                    onClick={() => toggle(key)}
+                    className="inline-flex items-center gap-1.5 rounded-lg border border-brand-400/35 bg-brand-400/10 px-3 py-1.5 text-xs font-bold text-brand-200 transition hover:bg-brand-400/20"
+                  >
+                    {isOpen ? (
+                      <>
+                        Ocultar desarrollo completo <ChevronUp size={14} />
+                      </>
+                    ) : (
+                      <>
+                        Ver desarrollo completo y datos oficiales <ChevronDown size={14} />
+                      </>
+                    )}
+                  </button>
+
+                  {isOpen && (
+                    <div className="mt-3 space-y-3 rounded-xl border border-white/10 bg-black/35 p-3.5 text-xs leading-relaxed text-white/85">
+                      {f.deepAnalysis && <p className="whitespace-pre-line">{f.deepAnalysis}</p>}
+                      {dataPoints.length > 0 && (
+                        <div className="space-y-1.5 border-t border-white/[0.07] pt-2.5">
+                          <p className="text-[10px] font-bold uppercase tracking-wider text-brand-300">
+                            Cifras y metodología oficial
+                          </p>
+                          <ul className="list-disc space-y-1 pl-4 text-white/80">
+                            {dataPoints.map((dp, i) => (
+                              <li key={i}>{dp}</li>
+                            ))}
+                          </ul>
+                        </div>
+                      )}
+                      {f.source && (
+                        <p className="border-t border-white/[0.06] pt-2 text-[11px] text-white/50">
+                          Fuentes: {f.source}
+                        </p>
+                      )}
+                    </div>
+                  )}
+                </div>
+              )}
+            </article>
+          );
+        })}
       </div>
     </section>
   );

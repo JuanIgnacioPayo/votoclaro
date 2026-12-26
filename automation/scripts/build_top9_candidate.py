@@ -14,6 +14,7 @@ import argparse
 import json
 import logging
 import re
+import time
 from pathlib import Path
 from typing import Any
 
@@ -85,15 +86,19 @@ def _strip_inline_cites(val: Any) -> Any:
     return val
 
 
-def _query_nlm_json(notebook_id: str, prompt: str, retries: int = 2) -> Any:
+def _query_nlm_json(notebook_id: str, prompt: str, retries: int = 3) -> Any:
     last_err: Exception | None = None
     for attempt in range(retries + 1):
         try:
             raw = _run_nlm(["notebook", "query", notebook_id, prompt, "--json"], timeout=180)
+            if not str(raw or "").strip():
+                raise ValueError("Respuesta vacía de nlm CLI")
             return _strip_inline_cites(_extract_json_clean(raw))
         except Exception as exc:
             last_err = exc
-            logger.warning("Query NLM intento %d falló (%s); reintentando...", attempt + 1, exc)
+            logger.warning("Query NLM intento %d falló (%s); reintentando en %ds...", attempt + 1, exc, 6 * (attempt + 1))
+            if attempt < retries:
+                time.sleep(6 * (attempt + 1))
     raise RuntimeError(f"No se pudo parsear JSON desde NotebookLM ({notebook_id}): {last_err}")
 
 
@@ -152,6 +157,7 @@ def main() -> None:
     parser.add_argument("--source-count", type=int, default=40)
     parser.add_argument("--cross-json", default="")
     parser.add_argument("--force-audio", action="store_true")
+    parser.add_argument("--skip-audio", action="store_true", help="Actualiza solo el análisis escrito ($0 en NotebookLM) sin regenerar audios TTS.")
     args = parser.parse_args()
 
     seed = json.loads(SEED_PATH.read_text(encoding="utf-8"))
@@ -162,7 +168,7 @@ def main() -> None:
     name = pol["name"]
     logger.info("Extrayendo análisis de %s desde cuaderno %s...", name, args.notebook_id)
 
-    # 1. Resumen ejecutivo + 6 ejes estándar (enfoque crítico + contraste con datos duros)
+    # 1. Resumen ejecutivo + 6 ejes estándar (con desarrollo extenso `deepAnalysis` extensible)
     prompt_axes = f"""Actuá como analista político independiente y extremadamente riguroso de VotoClaro.
 Con base EXCLUSIVA en las fuentes de este cuaderno sobre {name} (cubriendo TODA su trayectoria relevante, incluyendo cargos ejecutivos o presidencias previas si los tuvo), devolvé SOLO un objeto JSON válido (sin markdown, sin texto extra y SIN corchetes numéricos de cita como [1] o [2, 3]) con esta estructura exacta:
 {{
@@ -177,8 +183,9 @@ Con base EXCLUSIVA en las fuentes de este cuaderno sobre {name} (cubriendo TODA 
       "label": "Economía",
       "clarity": "Definida" | "Parcial" | "Ambigua",
       "specificity": "Alta" | "Media" | "Baja",
-      "stance": "Análisis crítico de 3 a 4 oraciones: qué sostiene o hizo {name}, cuál es el principal cuestionamiento de sus opositores y qué demuestran los datos duros oficiales (cifras concretas).",
-      "evidence": ["Dato duro verificable 1", "Dato duro verificable 2", "Dato duro verificable 3"]
+      "stance": "Resumen corto de 2 a 3 oraciones claras y directas con cifras verificables.",
+      "deepAnalysis": "Desarrollo extenso en 2 a 3 párrafos detallados (120-200 palabras) para el lector que quiere profundizar: contexto completo, metodología de los indicadores, qué muestra el oficialismo vs. qué muestran las auditorías y cifras oficiales, y qué impacto real tuvo.",
+      "evidence": ["Dato duro verificable 1", "Dato duro verificable 2", "Dato duro verificable 3", "Dato duro verificable 4"]
     }}
   ]
 }}
@@ -198,7 +205,8 @@ NO suavices críticas ni omitas hechos incómodos; atribuí siempre cada crític
                 "clarity": a.get("clarity") if a.get("clarity") in ("Definida", "Parcial", "Ambigua", "Sin datos") else "Definida",
                 "specificity": a.get("specificity") if a.get("specificity") in ("Alta", "Media", "Baja") else "Alta",
                 "stance": str(a.get("stance") or "").strip(),
-                "evidence": [str(x).strip() for x in (a.get("evidence") or []) if str(x).strip()][:4],
+                "deepAnalysis": str(a.get("deepAnalysis") or "").strip(),
+                "evidence": [str(x).strip() for x in (a.get("evidence") or []) if str(x).strip()][:5],
             }
         )
 
@@ -253,22 +261,56 @@ Generá exactamente 5 elementos en archiveComparisons y 6 elementos en promises.
         crosses_clean = crosses_raw if isinstance(crosses_raw, list) else (crosses_raw.get("crossAccusations") or [])
         crosses_clean = crosses_clean[:5]
 
+    # 3b. Falacias y afirmaciones engañosas desmontadas con datos duros (SIN límite artificial, acumulables)
+    prompt_fallacies = f"""Actuá como verificador de datos riguroso de VotoClaro.
+Con base EXCLUSIVA en las fuentes de este cuaderno sobre {name}, identificá TODAS las afirmaciones engañosas, medias verdades, falacias discursivas, recortes estadísticos o contradicciones relevantes y verificables en el discurso o gestión de {name} (apuntá a extraer entre 8 y 12 o más si las fuentes lo respaldan; no omitas ninguna relevante) y desmontá cada una con datos duros oficiales y explicación didáctica.
+Devolvé SOLO un array JSON válido (sin markdown ni corchetes numéricos como [1]):
+[
+  {{
+    "title": "Título breve y directo de la falacia o mito a desmontar",
+    "fallacyType": "Dato incompleto" | "Afirmación falsa" | "Contexto omitido" | "Contradicción" | "Engañoso",
+    "claim": "La frase, afirmación o relato que sostiene {name} o su espacio.",
+    "shortDebunk": "Desmentida o aclaración rápida en 2 oraciones claras con el dato central.",
+    "deepAnalysis": "Explicación extensa y didáctica (120-200 palabras) para quien quiera profundizar: cómo funciona la maniobra o recorte estadístico, qué dice la metodología oficial (INDEC, FMI, OPC, BCRA, SIPA, Justicia) y cuál es la película completa.",
+    "dataPoints": ["Dato oficial 1 con cifra y período", "Dato oficial 2 con cifra y período", "Dato oficial 3 con cifra y período"],
+    "source": "Organismos oficiales y medios verificadores citados"
+  }}
+]"""
+    fallacies_raw = _query_nlm_json(args.notebook_id, prompt_fallacies)
+    new_fallacies = fallacies_raw if isinstance(fallacies_raw, list) else (fallacies_raw.get("fallacies") or [])
+    # Acumula sin pisar falacias previas ya verificadas (dedup por título normalizado)
+    prev_fallacies = [f for f in ((pol.get("analysis") or {}).get("fallacies") or []) if isinstance(f, dict)]
+    seen_titles = {str(f.get("title") or "").strip().lower() for f in new_fallacies if isinstance(f, dict)}
+    fallacies_clean = [f for f in new_fallacies if isinstance(f, dict)]
+    for pf in prev_fallacies:
+        t = str(pf.get("title") or "").strip().lower()
+        if t and t not in seen_titles:
+            fallacies_clean.append(pf)
+            seen_titles.add(t)
+
     exec_summary = str(part1.get("executiveSummary") or "").strip()
     cross_perspective = part1.get("crossPerspective") if isinstance(part1.get("crossPerspective"), dict) else {}
 
-    # 4. Generar los 7 audios radiales broadcast (global 2 voces + 6 ejes)
-    global_chapters = _build_global_chapters(name, exec_summary, axes_clean, crosses_clean, cross_perspective)
-    axes_scripts = {}
-    for ax in axes_clean:
-        ev = " ".join(ax["evidence"][:2])
-        axes_scripts[ax["id"]] = f"{name} en {ax['label']}. {ax['stance']} Datos clave: {ev}".strip()
+    # 4. Generar audios radiales broadcast SOLO si no se pasó --skip-audio (si se omite, conserva los audios existentes)
+    prev_analysis = pol.get("analysis") or {}
+    if args.skip_audio:
+        audio_index_path = Path("public/audio/index.json")
+        idx_data = json.loads(audio_index_path.read_text(encoding="utf-8")) if audio_index_path.is_file() else {}
+        audio_entry = idx_data.get(args.slug) or {}
+        logger.info("[%s] --skip-audio activo: conservando audios existentes sin consumir cuota TTS.", args.slug)
+    else:
+        global_chapters = _build_global_chapters(name, exec_summary, axes_clean, crosses_clean, cross_perspective)
+        axes_scripts = {}
+        for ax in axes_clean:
+            ev = " ".join(ax["evidence"][:2])
+            axes_scripts[ax["id"]] = f"{name} en {ax['label']}. {ax['stance']} Datos clave: {ev}".strip()
 
-    audio_entry = generate_candidate_audio_summaries(
-        slug=args.slug,
-        global_chapters=global_chapters,
-        axes_scripts=axes_scripts,
-        force=args.force_audio,
-    )
+        audio_entry = generate_candidate_audio_summaries(
+            slug=args.slug,
+            global_chapters=global_chapters,
+            axes_scripts=axes_scripts,
+            force=args.force_audio,
+        )
 
     # Adjuntar URLs de audio a los ejes
     for ax in axes_clean:
@@ -281,6 +323,7 @@ Generá exactamente 5 elementos en archiveComparisons y 6 elementos en promises.
     pol["analysis"] = {
         "executiveSummary": exec_summary,
         "axes": axes_clean,
+        "fallacies": fallacies_clean,
         "archiveComparisons": archive_clean,
         "promises": promises_clean,
         "notebook": {
@@ -290,8 +333,8 @@ Generá exactamente 5 elementos en archiveComparisons y 6 elementos en promises.
         },
         "crossAccusations": crosses_clean,
         "crossPerspective": cross_perspective,
-        "summaryAudioUrl": (audio_entry.get("global") or {}).get("url", ""),
-        "summaryAudioDurationSec": (audio_entry.get("global") or {}).get("durationSec", 0),
+        "summaryAudioUrl": (audio_entry.get("global") or {}).get("url") or prev_analysis.get("summaryAudioUrl", ""),
+        "summaryAudioDurationSec": (audio_entry.get("global") or {}).get("durationSec") or prev_analysis.get("summaryAudioDurationSec", 0),
     }
 
     SEED_PATH.write_text(json.dumps(seed, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")

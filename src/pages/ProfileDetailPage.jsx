@@ -11,6 +11,7 @@ import {
   ArchivePromisesPanel,
   AxesPanel,
   DiscoursePanel,
+  FallaciesPanel,
   SourcesSummaryBadge,
 } from '../components/ProfileAnalysis';
 import { formatDateEs } from '../../shared/publishMeta';
@@ -34,6 +35,7 @@ function Thumb({ statement }) {
 
 const PROFILE_TABS = [
   { id: 'posturas', label: 'Posturas' },
+  { id: 'falacias', label: 'Falacias y chequeos' },
   { id: 'arquetipo', label: 'Arquetipo y cronología' },
   { id: 'archivo', label: 'Críticas y archivo' },
   { id: 'videos', label: 'Videos' },
@@ -304,6 +306,14 @@ export default function ProfileDetailPage() {
               )}
             </section>
           </div>
+        )}
+
+        {section === 'falacias' && (
+          <FallaciesPanel
+            fallacies={analysis?.fallacies ?? []}
+            crossAccusations={analysis?.crossAccusations ?? []}
+            politicianName={politician.name}
+          />
         )}
 
         {section === 'arquetipo' && (

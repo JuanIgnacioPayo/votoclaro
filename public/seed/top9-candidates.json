@@ -1641,7 +1641,7 @@
         "salud",
         "institucionalidad"
       ],
-      "preserveExistingAnalysis": true,
+      "preserveExistingAnalysis": false,
       "crossAccusationsPatch": [
         {
           "topic": "Señales de precios sagradas vs. administración de precios y controversia por el INDEC",
@@ -1654,7 +1654,419 @@
           "factCheck": "Las fuentes de este cuaderno señalan que el IPC del INDEC mantuvo una canasta anclada en 2004/2005 (CSIRA), pero no incluyen informes oficiales del INDEC del período 2007-2015 ni el texto completo de sentencias judiciales sobre el organismo.",
           "factSource": "Informe Mensual CSIRA"
         }
-      ]
+      ],
+      "analysis": {
+        "executiveSummary": "Guillermo Moreno fue secretario de Comunicaciones (2003-2006), secretario de Comercio Interior durante los gobiernos de Néstor y Cristina Kirchner (2006-2013) y es presidente del partido Principios y Valores. Reivindica haber sostenido los superávits gemelos fiscal y comercial, el crecimiento con inversión privada, el satélite argentino en órbita y la contención de corridas cambiarias mediante acuerdos de precios y administración del comercio exterior. Sus opositores libertarios, Mauricio Macri y fiscales federales lo acusan de haber intervenido el INDEC entre 2007 y 2015, distorsionar los precios relativos, trabar importaciones y emplear métodos intimidatorios en asambleas societarias (causa Moreno-Magnetto, en la que el propio Moreno reconoce haber sido condenado), mientras sectores peronistas le reprochan su ruptura frontal con el progresismo y Axel Kicillof. Aunque las fuentes no registran condena firme en la causa del INDEC ni series oficiales de 2007-2015, los datos actuales de OPC, FMI y CSIRA respaldan buena parte de sus objeciones al programa de Javier Milei al mostrar un déficit financiero base devengada de $1,6 billones en 2025, $11,7 billones en intereses capitalizados de LECAPs en 2024 y una caída de 294.384 empleos registrados.",
+        "axes": [
+          {
+            "id": "economia",
+            "label": "Economía",
+            "clarity": "Definida",
+            "specificity": "Alta",
+            "stance": "Moreno sostiene que la estabilidad exige superávits gemelos (fiscal financiero y comercial), administración del comercio exterior y ordenamiento de alimentos y energía mediante costos primos, Ley de Arrendamientos (tope del 2%) y retenciones solo en la zona núcleo. Sus opositores libertarios rechazan los controles por destruir el sistema de precios y defienden el superávit fiscal actual, pero la OPC registró en 2025 un déficit financiero base devengada de $1,6 billones y el FMI estimó un rojo de ~0,8% del PIB al sumar intereses reales capitalizados.",
+            "deepAnalysis": "Desde el debate de 2016 con Javier Milei hasta sus columnas de 2026 en BAE Negocios, Moreno define el equilibrio fiscal en términos financieros completos ('abajo de la raya') y no solo primarios o de caja. Sostiene que el gobierno libertario 'no tuvo, no tiene ni tendrá superávit fiscal' porque capitaliza los intereses de las LECAPs al vencimiento y posterga pagos mediante deuda flotante mientras la caída de la actividad deprime la recaudación tributaria en moneda homogénea.\n\nEl contraste metodológico explica la disputa: mientras Chequeado confirma como verdadero que las cuentas oficiales en base caja cerraron en positivo en 2024 (1,8% del PBI primario y 0,3% financiero) y 2025 (1,4% y 0,2%), la Oficina de Presupuesto del Congreso (base devengada) registró en 2025 un déficit financiero de $1,6 billones (+312,6% interanual) y computó $11,7 billones en intereses capitalizados de LECAPs entre abril y noviembre de 2024, revirtiendo el resultado de +0,6% a -1,6% del PBI. El FMI (mayo de 2026) coincidió en que al sumar el componente real de esos intereses el saldo de 2025 pasa a un déficit de ~0,8% del PIB, y CSIRA confirmó déficit de cuenta corriente cambiaria en enero de 2026 (-USD 919 millones) cubierto con endeudamiento.",
+            "evidence": [
+              "OPC (diciembre 2025): déficit financiero base devengada de $1,6 billones en 2025 (+312,6% i.a.) y $11,7 billones en intereses capitalizados de LECAPs entre abril y noviembre de 2024.",
+              "FMI (mayo 2026): el superávit base caja de +0,2% del PIB en 2025 se convierte en un déficit de ~0,8% del PIB al incluir el componente real de intereses capitalizados.",
+              "Chequeado (julio 2026): verifica superávit base caja en 2024 (0,3% financiero) y 2025 (0,2%), pero confirma un aumento del 7% en la deuda externa hasta marzo de 2026.",
+              "Informe CSIRA (BCRA): balanza comercial superavitaria en USD 1.987 millones en enero de 2026, pero cuenta corriente cambiaria deficitaria en -USD 919 millones."
+            ],
+            "audioUrl": "/audio/guillermo-moreno/axis_economia.mp3",
+            "audioDurationSec": 29.48
+          },
+          {
+            "id": "trabajo",
+            "label": "Trabajo",
+            "clarity": "Definida",
+            "specificity": "Alta",
+            "stance": "Propone un modelo trabajo-céntrico basado en la reindustrialización, paritarias libres y una distribución de 60% para el trabajo y 40% para el capital con desocupación inferior al 3%, denunciando un industricidio bajo la gestión libertaria. El oficialismo atribuye la desaceleración a ataques políticos en el Congreso, pero los datos de SIPA, SRT y CEPA confirman la pérdida de 294.384 empleos registrados, el cierre de 21.938 empleadores y una caída real del 16,5% en los salarios privados registrados.",
+            "deepAnalysis": "Para Moreno, la economía no se ordena desde la renta financiera sino desde la producción y el empleo urbano intensivo, donde la industria manufacturera y el comercio cumplen un rol irreemplazable frente a sectores de baja absorción laboral como la minería o el petróleo. En sus intervenciones de 2026 advierte sobre un 'mecanismo de pinzas' provocado por el desplome del consumo interno, tasas reales positivas, atraso cambiario y apertura importadora de bienes terminados, incluyendo automóviles y manufacturas chinas.\n\nLos registros oficiales y análisis sectoriales compilados en el Informe Mensual CSIRA corroboran el deterioro del mercado laboral formal entre noviembre de 2023 y noviembre de 2025: se destruyeron 294.384 puestos registrados (-2,9%, de los cuales 192.328 correspondieron al sector privado) y cerraron 21.938 unidades empleadoras, siendo el 98,3% PyMEs de menos de 50 trabajadores. Sectorialmente cayeron Construcción (-15,0%), Industria (-9,1%) y Comercio (-4,8%), mientras las importaciones de electrodomésticos crecieron 213,6% e indumentaria 88,9%. Ajustados por la canasta ENGHo 2017/18, los salarios registrados acumularon una merma real del 16,5% y los públicos nacionales del 35,2% a diciembre de 2025.",
+            "evidence": [
+              "SIPA / Informe CSIRA: pérdida de 294.384 empleos registrados (-2,9%) entre noviembre de 2023 y noviembre de 2025, con -192.328 en el sector privado.",
+              "SRT / Informe CSIRA: cierre de 21.938 empleadores en todo el país entre noviembre de 2023 y noviembre de 2025; el 98,3% (21.570 firmas) tenía menos de 50 trabajadores.",
+              "INDEC / Informe CSIRA: caídas del empleo privado 2023-2025 en Construcción (-15,0%), Industria manufacturera (-9,1%) y Comercio (-4,8%).",
+              "CEPA en base a INDEC (ENGHo 2017/18): caída real del 16,5% en salarios registrados privados y del 35,2% en salarios públicos nacionales (nov-23 a dic-25)."
+            ],
+            "audioUrl": "/audio/guillermo-moreno/axis_trabajo.mp3",
+            "audioDurationSec": 28.17
+          },
+          {
+            "id": "salud",
+            "label": "Salud",
+            "clarity": "Parcial",
+            "specificity": "Media",
+            "stance": "Moreno destaca el fallo de la Corte Suprema que obligó a la Superintendencia de Servicios de Salud a auditar costos de las prepagas frente al DNU 70/23 y denuncia recortes en medicamentos del PAMI, discapacidad y el Hospital Garrahan para sostener el superávit. El oficialismo defiende la desregulación y sostiene que el presupuesto contempla discapacidad, mientras Uno Santa Fe documenta que $2 billones de deuda flotante en marzo afectaron pagos a prestadores de salud.",
+            "deepAnalysis": "En materia sanitaria, el foco de Moreno no está en un plan integral de reforma hospitalaria sino en la regulación económica de los costos de las empresas de medicina prepaga y en la crítica al ajuste fiscal sobre prestaciones sociales. Reivindica el criterio de la Corte Suprema que declaró inconstitucionales artículos del DNU 70/23 y restituyó la facultad estatal de auditar estructuras de costos, oponiéndolo al enfoque desregulador libertario.\n\nDesde el ángulo opositor al peronismo, el oficialismo de Javier Milei argumenta que las leyes de emergencia en discapacidad votadas por el Congreso carecían de financiamiento genuino y asegura que el presupuesto finalmente sancionado garantiza su cumplimiento dentro del equilibrio fiscal, derivando a la justicia denuncias puntuales como presuntos sobreprecios en la ANDIS. En los datos duros disponibles en el cuaderno, Uno Santa Fe (abril de 2026) muestra que la deuda flotante creció $2 billones en marzo —explicando el 74% del ahorro fiscal del mes— mediante la postergación de pagos a proveedores y prestadores de salud, y la OPC registra aumentos en transferencias al PAMI en 2025, aunque faltan series oficiales desagregadas de ejecución del Ministerio de Salud.",
+            "evidence": [
+              "Uno Santa Fe (abril 2026): la deuda flotante aumentó $2 billones en marzo (totalizando $4 billones), explicando el 74% del ahorro fiscal mediante demoras de pago a prestadores de salud.",
+              "OPC (diciembre 2025): registra incrementos en transferencias corrientes al PAMI durante el ejercicio 2025 sin desglose de deuda flotante sectorial.",
+              "Fallo judicial citado en el cuaderno: la Corte Suprema declaró inconstitucionales artículos del DNU 70/23 restituyendo la auditoría de costos sobre prepagas.",
+              "Dato oficial faltante en el cuaderno: no figuran series de ejecución presupuestaria específica del Ministerio de Salud ni del Hospital Garrahan."
+            ],
+            "audioUrl": "/audio/guillermo-moreno/axis_salud.mp3",
+            "audioDurationSec": 21.23
+          },
+          {
+            "id": "educacion",
+            "label": "Educación",
+            "clarity": "Parcial",
+            "specificity": "Baja",
+            "stance": "En los actos y documentos de su espacio junto a Miguel Ángel Pichetto reivindica la creación de universidades nacionales en el ciclo kirchnerista y critica el veto presidencial al financiamiento universitario y la desinversión en ciencia y tecnología, aunque sin presentar un programa educativo propio detallado. Javier Milei sostiene que el presupuesto aprobado cumple con las partidas universitarias sin romper el equilibrio fiscal, pero el cuaderno carece de datos oficiales ejecutados del área educativa.",
+            "deepAnalysis": "La agenda educativa ocupa un lugar secundario en el discurso de Moreno frente a la política económica e industrial. Sus referencias más concretas aparecen en el frente compartido con Miguel Ángel Pichetto y en columnas de 2026, donde defiende el acceso popular a la universidad pública, cuestiona el veto presidencial a la ley de financiamiento universitario —incluso tras la ratificación legislativa y la judicialización— y vincula el recorte en ciencia y tecnología con la pérdida de capacidades productivas.\n\nEn el plano doctrinario, Moreno también critica la hegemonía académica de la escuela austríaca y propone impulsar cátedras de economía peronista. Por su parte, Javier Milei argumentó en Gelatina que los proyectos opositores sancionados en el Congreso violaban la Ley de Administración Financiera al incrementar el gasto sin contrapartida de ingresos, y afirmó que el presupuesto aprobado resolvió las partidas universitarias de manera responsable. No obstante, en las fuentes cargadas del cuaderno no existen informes oficiales de ejecución presupuestaria de la Secretaría de Educación ni estadísticas universitarias que permitan verificar la evolución real de esas partidas entre 2024 y 2026.",
+            "evidence": [
+              "Discurso en Gelatina (Milei): afirma que el presupuesto sancionado contempla el cumplimiento universitario sin vulnerar el equilibrio fiscal.",
+              "Acto en el Abasto (espacio Moreno-Pichetto): denuncia el veto presidencial y la judicialización de la ley de presupuesto universitario aprobada por el Congreso.",
+              "OPC (diciembre 2025): advierte que el ajuste de gastos corrientes y de capital en la APN se ejecutó mediante prórrogas presupuestarias y DNU, sin desglose universitario específico en los extractos.",
+              "Dato oficial faltante en el cuaderno: no hay series de ejecución presupuestaria de la Secretaría de Educación ni estadísticas educativas oficiales cargadas."
+            ],
+            "audioUrl": "/audio/guillermo-moreno/axis_educacion.mp3",
+            "audioDurationSec": 22.51
+          },
+          {
+            "id": "seguridad",
+            "label": "Seguridad",
+            "clarity": "Definida",
+            "specificity": "Media",
+            "stance": "Propone declarar la emergencia en seguridad con mando presidencial unificado sobre las policías provinciales, combatir el narcotráfico en barrios cerrados y reequipar a las Fuerzas Armadas, mientras rechaza bajar la imputabilidad a 13 años por falta de infraestructura carcelaria. Opositores le reprochan su polémica frase sobre 'robar con códigos' y Milei reivindica haber eliminado los piquetes a cero, pero Chequeado desmiente ese cero absoluto al registrar 3.893 piquetes en 2025.",
+            "deepAnalysis": "Moreno aborda la seguridad como un problema de orden territorial y defensa nacional, diferenciándose del progresismo al exigir presencia firme del Estado frente al narcotráfico —con la consigna simbólica de 'ir a Nordelta el primer día'— y al reivindicar el reequipamiento y salario digno de las Fuerzas Armadas como pilar estratégico junto a la industria y los sindicatos. Al mismo tiempo, se opone a la baja de la edad de imputabilidad a 13 años aprobada mediáticamente, argumentando que las provincias carecen de cárceles y dispositivos adecuados.\n\nSus críticos y entrevistadores le han cuestionado duramente expresiones pasadas como exigir a los delincuentes 'robar con códigos', calificándolas de irresponsables frente al delito común. En paralelo, el gobierno de Javier Milei presenta como uno de sus principales logros de orden público la reducción de piquetes 'de 9.000 a 0'. El chequeo oficial de Chequeado (10 de julio de 2026) califica esa afirmación como falsa: según Diagnóstico Político, en 2025 hubo 3.893 piquetes, lo que representa una baja significativa del 52,8% respecto de 2023, pero lejos del cero absoluto. El cuaderno no contiene estadísticas oficiales de delitos ni incautaciones del Ministerio de Seguridad.",
+            "evidence": [
+              "Chequeado (julio 2026): califica como Falso que los piquetes hayan bajado a 0; Diagnóstico Político contabilizó 3.893 piquetes en 2025 (-52,8% frente a 2023).",
+              "Propuesta programática registrada: rechazo a la baja de imputabilidad a 13 años por ausencia de infraestructura penitenciaria provincial.",
+              "Definición de defensa (Moreno-Pichetto): reclamo de recomposición salarial y reequipamiento para las Fuerzas Armadas.",
+              "Dato oficial faltante en el cuaderno: no hay estadísticas oficiales de criminalidad, homicidios ni narcotráfico del Ministerio de Seguridad."
+            ],
+            "audioUrl": "/audio/guillermo-moreno/axis_seguridad.mp3",
+            "audioDurationSec": 21.68
+          },
+          {
+            "id": "institucionalidad",
+            "label": "Institucionalidad",
+            "clarity": "Definida",
+            "specificity": "Alta",
+            "stance": "Moreno defiende la primacía del Congreso frente a vetos y DNU, cuestiona la falta de independencia real del Banco Central y sostiene que el juicio por el INDEC es una persecución académica sin violación del secreto estadístico. Sus opositores, Mauricio Macri y Patricia Bullrich lo señalan por haber intervenido el INDEC (2007-2015) y por hostigamiento en asambleas societarias (condenado en la causa Moreno-Magnetto), mientras la OPC confirma el uso de DNU para modificar el presupuesto 2025 y CSIRA documenta la postergación de la canasta ENGHo 2017/18 en el INDEC actual.",
+            "deepAnalysis": "El eje institucional concentra las mayores contradicciones y fricciones judiciales de Moreno. Por un lado, reivindica las instituciones republicanas al denunciar que el Ejecutivo actual gobierna vetando leyes sancionadas por dos tercios del Congreso, modificando partidas por decreto y manteniendo un BCRA subordinado al Ministerio de Economía. Por otro, carga con el pasivo de su propia gestión en la Secretaría de Comercio Interior: Mauricio Macri declaró la emergencia estadística en 2015 por la pérdida de credibilidad del INDEC entre 2007 y 2015, y Patricia Bullrich declaró como primera testigo de la acusación en la causa Moreno-Magnetto por métodos intimidatorios en asambleas.\n\nMoreno se defiende alegando que el propio Macri despidió a Graciela Bevacqua a los seis meses, que sus inspectores relevaban el universo de comercios y no la muestra estadística, y que la causa del INDEC no probó delitos tipificados (no consta condena firme por el INDEC en este cuaderno, aunque sí su condena en Moreno-Magnetto). En cuanto a los datos actuales, la OPC (diciembre 2025) confirma que el Ejecutivo modificó el presupuesto 2025 mediante DNU y decisiones administrativas (+54,3% recursos y +36,0% gastos), y el Informe CSIRA verifica que el INDEC mantuvo la canasta 2004/05 postergando la ENGHo 2017/18, subestimando la inflación acumulada a enero de 2026 en 11,1%.",
+            "evidence": [
+              "OPC (diciembre 2025): el Poder Ejecutivo modificó el presupuesto 2025 por DNU y decisiones administrativas (+54,3% en recursos y +36,0% en gastos).",
+              "Informe CSIRA (INDEC / CEPA): el INDEC mantuvo la canasta 2004/05 y postergó la ENGHo 2017/18; con la canasta actualizada, la inflación acumulada a enero de 2026 habría sido 11,1% mayor.",
+              "Causa Moreno-Magnetto (entrevista con Duka): el propio Moreno confirma que fue condenado en ese expediente tras el testimonio de Patricia Bullrich.",
+              "Causa INDEC (#OnTheRecord): juicio oral en curso en el fuero federal citado por Moreno sin sentencia firme registrada en las fuentes del cuaderno."
+            ],
+            "audioUrl": "/audio/guillermo-moreno/axis_institucionalidad.mp3",
+            "audioDurationSec": 22.53
+          }
+        ],
+        "fallacies": [
+          {
+            "title": "El mito de los diez años ininterrumpidos de superávits gemelos (2003–2013)",
+            "fallacyType": "Dato incompleto",
+            "claim": "Guillermo Moreno repite que entre 2003 y 2013 el gobierno peronista sostuvo ininterrumpidamente los 'superávits gemelos' (fiscal y comercial) como regla básica del modelo.",
+            "shortDebunk": "El propio Moreno admitió en 2016 que la gestión tuvo su primer déficit fiscal en 2009 producto de la crisis internacional. Además, reconoció posteriormente que hacia el final del ciclo kirchnerista regresaron el déficit fiscal y la restricción externa.",
+            "deepAnalysis": "La maniobra discursiva consiste en presentar la década 2003–2013 como un bloque homogéneo de solvencia fiscal y externa para contrastarlo con el presente. Sin embargo, los propios registros del archivo muestran fisuras relevantes: en el debate de A24 de diciembre de 2016, Moreno reconoció expresamente que en 2009 las cuentas públicas cayeron en déficit fiscal, y en entrevistas posteriores (2024 y 2026) admitió que en el tramo final del gobierno de Cristina Fernández de Kirchner se impuso la tesis de financiar el crecimiento con déficit fiscal y reapareció la falta de divisas. Al omitir esos quiebres internos y atribuir toda la reversión posterior a 'infiltrados progresistas', el relato idealiza una etapa que, según su propia evaluación en BAE Negocios de diciembre de 2026, derivó luego en una supercrisis fiscal y externa.",
+            "dataPoints": [
+              "Debate A24 (03/12/2016): Moreno admite textualmente haber tenido el primer déficit fiscal en 2009.",
+              "Duro de domar (15/09/2024): Moreno reconoce que la tesis del déficit fiscal se impuso al final del gobierno de Cristina Kirchner.",
+              "BAE Negocios (21/12/2026): Moreno reconoce que Milei heredó una supercrisis de 15% de déficit fiscal total y ~6% de déficit externo incubada en los dos períodos anteriores."
+            ],
+            "source": "Guillermo Moreno - Javier Milei. El debate en A24 (03/12/16); Duro de domar (15/09/24); BAE Negocios (21/12/26)"
+          },
+          {
+            "title": "El supuesto '14% o 15% de pobreza' dejado en 2015",
+            "fallacyType": "Contexto omitido",
+            "claim": "Moreno asegura que el peronismo dejó 14% o 15% de pobreza en 2015 (y 8% en 2013) y califica de mentira el 30% atribuido a ese año alegando un cambio metodológico de 14 puntos.",
+            "shortDebunk": "La serie histórica normalizada de Chequeado y Cedlas sobre datos del INDEC consigna al segundo semestre de 2015 directamente 'sin datos por intervención INDEC'. La cifra del 14%–15% carece de respaldo estadístico oficial confiable porque la canasta básica estaba valuada con un IPC cuestionado.",
+            "deepAnalysis": "Para sostener que su gestión dejó menos de la mitad de pobreza que la medida en 2016, Moreno atribuye toda la diferencia a un cambio de estándar en la canasta básica introducido por la administración de Mauricio Macri. Si bien un cambio metodológico modifica la línea de pobreza, el argumento omite el hecho central verificado por las series académicas y de Chequeado: entre 2007 y 2015 el INDEC atravesó una intervención que invalidó la medición oficial del IPC, al punto de que el organismo debió declarar la emergencia estadística en diciembre de 2015 y la serie normalizada de Cedlas/Chequeado marca un vacío oficial en el segundo semestre de 2015. Sin un índice de precios creíble para valorizar las canastas alimentaria y total, el 14%–15% reivindicado por Moreno no es un dato comparable ni auditado.",
+            "dataPoints": [
+              "Chequeado / Cedlas / INDEC (10/07/2026): serie histórica consigna '2015 II: sin datos por intervención INDEC' y '2016 I: semestre móvil por falta de datos'.",
+              "Chequeado / INDEC (10/07/2026): la pobreza oficial verificada fue del 41,7% en el 2° semestre de 2023 y del 28,2% en el 2° semestre de 2025.",
+              "#OnTheRecord (2024): se confirma la declaración oficial de emergencia estadística en diciembre de 2015."
+            ],
+            "source": "Chequeado (10/07/26) en base a Cedlas e INDEC; #OnTheRecord"
+          },
+          {
+            "title": "Doble vara estadística: defensa del INDEC 2007–2015 vs. crítica a la canasta 2004/2005",
+            "fallacyType": "Contradicción",
+            "claim": "Moreno defiende la transparencia del INDEC durante su gestión alegando que cumplió la meta del 9,8% en 2006 con Graciela Bevacqua y que sus inspectores miraban el universo de panaderías, mientras hoy acusa al INDEC de Milei de 'mentiroso' por usar la canasta 2004/2005.",
+            "shortDebunk": "En 2007 el gobierno removió a Bevacqua del IPC y mantuvo la canasta 2004/2005 durante toda su gestión, lo que derivó en la ruptura de la serie estadística oficial. Aunque CSIRA confirma que el INDEC actual también postergó la actualización a la ENGHo 2017/2018, resulta contradictorio exigir rigor muestral hoy tras relativizar la intervención de 2007–2015.",
+            "deepAnalysis": "El contraste deja en evidencia una doble vara metodológica. Por un lado, Moreno cuestiona con datos técnicos válidos en 2026 que el INDEC siga midiendo el IPC con la encuesta de gastos de 2004/2005 en lugar de aplicar la ENGHo 2017/2018, lo que según el Informe CSIRA subestimó la inflación acumulada a enero de 2026 en un 11,1%. Por otro lado, cuando responde por su propia etapa en Comercio Interior (2006–2013), reduce la intervención del organismo a un 'juicio académico' sin delito, argumenta que sus inspectores relevaban 'todo el universo' de comercios porteños y usa como aval a Graciela Bevacqua en 2006, omitiendo que fue apartada en 2007 al iniciarse el período cuestionado por fiscales y organismos.",
+            "dataPoints": [
+              "Informe Mensual CSIRA (INDEC / CEPA): mantener la canasta 2004/05 en 2024–2025 arrojó 117,8% y 31,5% de inflación, frente a 139,5% y 33,8% con la ENGHo 2017/18 (11,1% de brecha acumulada).",
+              "#OnTheRecord: Moreno confirma que fijó meta del 9,8% en 2006 y que Graciela Bevacqua fue separada del IPC en 2007.",
+              "Chequeado / Cedlas: registra interrupción oficial de datos válidos del INDEC hasta 2015."
+            ],
+            "source": "Informe Mensual CSIRA (INDEC / CEPA); Chequeado (10/07/26); #OnTheRecord"
+          },
+          {
+            "title": "La afirmación de no tener 'ninguna condena' judicial",
+            "fallacyType": "Afirmación falsa",
+            "claim": "En una entrevista de 2024 en #OnTheRecord, Moreno afirmó ante Iván Schargrodsky 'viste que no tengo ninguna condena' al referirse a su situación en el fuero federal.",
+            "shortDebunk": "En su entrevista posterior con Andrés 'Duka' Ducatenzeiler, el propio Moreno reconoció expresamente haber sido condenado en el expediente conocido como 'Moreno-Magnetto'. En ese juicio declaró como primera testigo de la acusación la entonces ministra Patricia Bullrich.",
+            "deepAnalysis": "La frase pronunciada por Moreno en #OnTheRecord al cerrar el bloque sobre su juicio oral por el INDEC induce a error al presentarlo como un dirigente sin condenas judiciales en su haber. Mientras en el caso por las estadísticas del INDEC el propio Moreno señala que se trataba de un juicio en curso sin sentencia firme registrada en las fuentes del cuaderno, en otra conversación del mismo archivo ('¡GUILLERMO MORENO Y DUKA DESTROZARON A MILEI EN ENTREVISTA HISTÓRICA!') admite sin rodeos que Patricia Bullrich fue la primera testigo 'del juicio que me condenaron que fue Moreno-Magnetto', vinculado a su irrupción y conductas en una asamblea societaria. Las fuentes del cuaderno no contienen el texto oficial de esa sentencia ni precisan si estaba firme, pero desmienten la afirmación absoluta de no haber recibido condenas.",
+            "dataPoints": [
+              "#OnTheRecord (2024): Moreno afirma textualmente 'viste que no tengo ninguna condena'.",
+              "Entrevista con Duka: Moreno declara textualmente sobre Patricia Bullrich que 'fue la primer testigo del juicio que me condenaron que fue Moreno-Magnetto'.",
+              "Fuentes del cuaderno: confirman la existencia del juicio oral por el INDEC sin fallo definitivo registrado en el archivo."
+            ],
+            "source": "#OnTheRecord; ¡GUILLERMO MORENO Y DUKA DESTROZARON A MILEI EN ENTREVISTA HISTÓRICA!"
+          },
+          {
+            "title": "Negación absoluta del superávit fiscal oficial sin distinguir base caja y devengado",
+            "fallacyType": "Dato incompleto",
+            "claim": "En sus columnas de BAE Negocios de 2026, Moreno afirma tajantemente que la gestión libertaria 'no tuvo, no tiene ni tendrá superávit fiscal' y tilda las cifras oficiales de amañadas.",
+            "shortDebunk": "Aunque en base devengada (OPC) y sumando intereses capitalizados de LECAPs (FMI e Invecq) las cuentas arrojan déficit financiero, es inexacto negar que exista superávit bajo el criterio oficial base caja. Chequeado y Hacienda verifican más de dos años consecutivos de superávit primario y financiero en caja entre 2024 y septiembre de 2026.",
+            "deepAnalysis": "El argumento de Moreno se apoya en un punto técnico real —que las LECAPs capitalizan intereses 'debajo de la línea' y no impactan en el gasto mensual en efectivo— pero lo extrema hasta negar toda validez al resultado fiscal oficial. Como explican GGM Data y Chequeado, no hay falsificación en la cifra de Hacienda, sino una diferencia de criterio contable: en base caja (lo que entra y sale de la Tesorería), 2024 cerró con +0,3% del PBI financiero, 2025 con +0,2% y enero–septiembre de 2026 con +$3,31 billones (~0,3% del PIB). En cambio, al pasar a base devengada o incorporar los intereses capitalizados, la OPC registró en 2025 un déficit financiero de $1,6 billones y el FMI calculó un rojo de ~0,8% del PIB. Presentar una sola de esas dos contabilidades como la única real oculta parte del cuadro.",
+            "dataPoints": [
+              "Chequeado (10/07/2026): califica como Verdadero el superávit oficial base caja en 2024 (1,8% primario; 0,3% financiero) y 2025 (1,4% primario; 0,2% financiero).",
+              "GGM Data / Hacienda (08/11/2026): enero–septiembre de 2026 acumuló +$13,71 billones primario y +$3,31 billones (~0,3% PIB) financiero base caja.",
+              "OPC (diciembre 2025) y FMI (mayo 2026): base devengada 2025 dio déficit financiero de $1,6 billones (OPC) y ~0,8% del PIB con intereses reales capitalizados (FMI)."
+            ],
+            "source": "Chequeado (10/07/26); Oficina de Presupuesto del Congreso (OPC); GGM Data / Hacienda; FMI"
+          },
+          {
+            "title": "La afirmación de que Milei 'emite más que Alberto Fernández'",
+            "fallacyType": "Afirmación falsa",
+            "claim": "En Duro de domar (15/09/2024), Moreno aseguró que el gobierno de Javier Milei 'viene emitiendo más que incluso el de Alberto'.",
+            "shortDebunk": "La afirmación no cuenta con respaldo en las series oficiales del cuaderno y omite que la gestión libertaria cerró el financiamiento monetario directo al Tesoro y trasladó los pasivos remunerados del BCRA. Solo se documenta una expansión puntual de $0,5 billones en la Base Monetaria en febrero de 2026 por un rollover parcial.",
+            "deepAnalysis": "Durante la entrevista televisiva, Moreno lanzó la comparación sin presentar cifras de Base Monetaria ni distinguir entre emisión para financiar déficit fiscal, compra de divisas o desarme de pasivos remunerados. En las fuentes técnicas del cuaderno, Chequeado y los datos consolidados muestran que el Tesoro dejó de financiarse con adelantos transitorios del Banco Central (que bajaron de USD 5.060 millones en dic-23 a USD 4.044 millones en nov-24 según InfoBaires24) y absorbió los pasivos cuasifiscales equivalentes al 10% del PBI mediante títulos del Tesoro. Si bien el Informe CSIRA documenta que el 25 de febrero de 2026 el Tesoro tuvo un rollover del 93,3% que expandió la Base Monetaria en $0,5 billones, no existe en el archivo ninguna estadística oficial del BCRA que pruebe una emisión superior a la del período 2019–2023.",
+            "dataPoints": [
+              "InfoBaires24 (Secretaría de Finanzas): los adelantos transitorios del BCRA bajaron 20,1% entre diciembre de 2023 (USD 5.060M) y noviembre de 2024 (USD 4.044M).",
+              "Informe Mensual CSIRA: registra una expansión monetaria puntual de $0,5 billones el 25/02/2026 tras un rollover del 93,3%.",
+              "Chequeado (10/07/2026): confirma superávit base caja en 2024 y 2025, eliminando la necesidad de emisión para cubrir déficit primario."
+            ],
+            "source": "InfoBaires24 (Secretaría de Finanzas); Informe Mensual CSIRA; Chequeado (10/07/26)"
+          },
+          {
+            "title": "'La economía se conversa, no se regula' frente a sus propias regulaciones",
+            "fallacyType": "Contradicción",
+            "claim": "En entrevistas de 2026, Moreno insiste en que 'la economía se conversa, no se regula', niega haber fijado precios o regulado el mercado y compara su método con las paritarias salariales.",
+            "shortDebunk": "En el debate de A24 de 2016 el propio Moreno sostuvo que alimentos y energía 'son dos elementos que tenés que regular' y defendió la administración estatal del comercio exterior. Además, su programa actual propone fijar por ley un tope del 2% anual al valor de la hectárea para alquileres rurales y aplicar retenciones compulsivas.",
+            "deepAnalysis": "El eslogan 'la economía se conversa, no se regula' busca suavizar el recuerdo de las intervenciones de la Secretaría de Comercio Interior (2006–2013) y sintonizar con el clima antiestatista. Sin embargo, entra en contradicción directa con sus propias definiciones programáticas y de gestión registradas en el cuaderno. En 2016 defendió ante Milei la regulación explícita de alimentos y energía; en Ep#31 admitió que exigía a las empresas listas de precios segmentadas en tres categorías (masivo, selectivo y premium) y auditaba toda la matriz de costos; y en 2024–2026 propone una Ley de Arrendamientos que impondría por coerción legal un tope máximo del 2% anual sobre el valor de la tierra en la zona núcleo junto con subas de retenciones y un fideicomiso obligatorio.",
+            "dataPoints": [
+              "Debate A24 (03/12/2016): 'hay dos precios, dos elementos que tenés que regular' (alimentos y energía) y defensa de administración de comercio.",
+              "Ep#31 (SabiduriaCast): reconoce que pedía listas de precios divididas en tres segmentos y negociaba toda la matriz de costos.",
+              "#OnTheRecord / Crónicas del Futuro: propone Ley de Arrendamientos con tope legal del 2% anual y suba de retenciones en la zona núcleo."
+            ],
+            "source": "Debate A24 (03/12/16); Ep#31; #OnTheRecord; Crónicas del Futuro"
+          },
+          {
+            "title": "El cálculo retórico del '68% de pobreza' y cifras sin sustento oficial para 2026",
+            "fallacyType": "Engañoso",
+            "claim": "En 2026 Moreno sostuvo que si la pobreza actual fuera igual a la de 2003 sería del '68%' sumando 14 puntos metodológicos, y en un acto del PJ afirmó que el INDEC reconoce un 32,3% de pobreza para el segundo semestre de 2026.",
+            "shortDebunk": "El último dato oficial del INDEC verificado por Chequeado corresponde al segundo semestre de 2025 y marcó un 28,2% de pobreza (por debajo del 41,7% de fines de 2023), no un escenario comparable al 54% de 2003. Asimismo, en las fuentes del cuaderno no consta ningún informe oficial del INDEC del segundo semestre de 2026 que avale el 32,3% citado.",
+            "deepAnalysis": "Moreno combina dos recursos engañosos al hablar de pobreza en 2026. Primero, en 'LOS PROGRES SON GORILAS' construye una analogía hipotética: toma el 54% de pobreza de 2003 y le suma 14 puntos porcentuales de brecha metodológica para sugerir un '68%' actual, a pesar de que el dato oficial más reciente verificado en el cuaderno (INDEC, 2° semestre de 2025) es de 28,2%, tras caer 13,5 puntos respecto del segundo semestre de 2023. Segundo, en su charla doctrinaria en el PJ afirma que el INDEC ya habría reconocido un 32,3% para el segundo semestre de 2026 (y un 44% infantil), una cifra que no figura en ningún informe oficial del INDEC cargado en el cuaderno y que el propio Moreno relativizó en Crónicas del Futuro al admitir que 'la última era 28'.",
+            "dataPoints": [
+              "Chequeado / INDEC (10/07/2026): último dato oficial verificado del INDEC es 28,2% en el 2° semestre de 2025 (vs. 41,7% en el 2° sem. de 2023).",
+              "Crónicas del Futuro: Moreno admite verbalmente que 'la última era 28' antes de especular con subas trimestrales.",
+              "PJ Doctrina y Estructura de costos: cita un 32,3% para el 2° semestre de 2026 sin documento oficial del INDEC que lo respalde en el cuaderno."
+            ],
+            "source": "Chequeado (10/07/26); Crónicas del Futuro; PJ Doctrina y Estructura de costos"
+          },
+          {
+            "title": "Crecimiento del 10% en seis meses y pago de la deuda externa solo con la Sociedad Rural",
+            "fallacyType": "Engañoso",
+            "claim": "Moreno promete que como ministro de Economía pondría al país a crecer al 10% en seis meses y sostiene que la Ley de Arrendamientos más retenciones a menos de 1.000 familias rurales alcanzaría para pagar la deuda externa.",
+            "shortDebunk": "La meta de crecer al 10% en seis meses carece de respaldo técnico en sus documentos, y sus propios números para el fideicomiso rural (USD 7.000 a USD 8.000 millones anuales) no cubren los vencimientos de deuda en moneda extranjera. Ante la repregunta en #OnTheRecord, Moreno debió admitir que los vencimientos excedentes tendrían que ser 'rolados' o renegociados.",
+            "deepAnalysis": "Al presentar su plan alternativo, Moreno simplifica la restricción externa asegurando que basta con extraer renta extraordinaria a menos de mil familias propietarias de la zona núcleo mediante un tope de arrendamientos del 2%, compensado con un bono a 25 años al 3%–4%. Sin embargo, cuando Iván Schargrodsky contrastó ese ingreso adicional estimado (USD 7.000 a USD 8.000 millones por año) contra vencimientos anuales superiores a USD 10.000 millones en dólares, el argumento se quebró y Moreno tuvo que aclarar que no se pagaría todo en efectivo sino mediante rollover y renegociación. Los datos oficiales de la Secretaría de Finanzas (InfoBaires24) muestran que solo en 2025 los vencimientos efectivos en moneda extranjera del Tesoro ascendían a USD 17.555 millones (USD 9.020 millones de capital y USD 8.533 millones de intereses), más del doble del plus proyectado por Moreno.",
+            "dataPoints": [
+              "#OnTheRecord: Moreno estima un plus de USD 7.000–8.000 millones anuales y admite que el excedente sobre los USD 10.000 millones debe ir a rollover.",
+              "InfoBaires24 (Secretaría de Finanzas): vencimientos efectivos en moneda extranjera del Tesoro en 2025 suman USD 17.555 millones (USD 29.632 millones brutos).",
+              "Entrevista con Duka: promesa sin modelización económica de crecer al 10% en seis meses."
+            ],
+            "source": "#OnTheRecord; InfoBaires24 (Secretaría de Finanzas); Entrevista con Duka"
+          },
+          {
+            "title": "De articulador de la unidad peronista a acusar al equipo de Kicillof de acompañar a Milei",
+            "fallacyType": "Contradicción",
+            "claim": "Tras presentarse en 2024 como el artífice del consenso técnico entre todas las tribus del peronismo, en 2026 Moreno acusó a Axel Kicillof de 'gorila', 'prochino' y afirmó que 'todo el equipo político y técnico de Kicillof acompaña a Milei'.",
+            "shortDebunk": "En las fuentes del cuaderno no existe evidencia alguna de que el equipo económico o político de Axel Kicillof acompañe el programa de Javier Milei. El giro discursivo contradice su convocatoria unitaria de 2024 con referentes del propio gobernador bonaerense.",
+            "deepAnalysis": "En #OnTheRecord (2024), Moreno destacó haber sentado en la misma mesa a los equipos técnicos de Principios y Valores, Máximo Kirchner, Sergio Massa, Miguel Ángel Pichetto y Axel Kicillof para sellar un acuerdo programático basado en la reindustrialización. Dos años después, en medio de la interna peronista, reemplazó aquel discurso conciliador por una descalificación frontal contra el gobernador bonaerense: lo responsabilizó por la devaluación de enero de 2014 y el índice siete provincias, lo tildó de socialdemócrata y llegó a afirmar ante Mariana Brey que el equipo de Kicillof acompaña conceptualmente a Milei. Ningún documento técnico ni declaración de las 50 fuentes del archivo respalda esa supuesta coincidencia programática entre Kicillof y la gestión libertaria.",
+            "dataPoints": [
+              "#OnTheRecord (2024): Moreno afirma haber reunido y saldado consenso con los equipos técnicos de Kicillof, Máximo Kirchner, Massa y Pichetto.",
+              "Guillermo Moreno con Mariana Brey (08/04/2026): afirma sin pruebas que 'todo el equipo político y técnico de Kicillof acompaña a Milei'.",
+              "LOS PROGRES SON GORILAS (2026): califica a Kicillof de 'prochino', socialdemócrata y responsable de destruir salarios en 2014."
+            ],
+            "source": "#OnTheRecord; Guillermo Moreno con Mariana Brey (08/04/26); GUILERMO MORENO CONTRA KICILLOF"
+          },
+          {
+            "title": "'Robar con códigos' y la propuesta de 'nación en armas' hasta los 50 años",
+            "fallacyType": "Engañoso",
+            "claim": "Moreno sostiene que 'robar un banco es robar con códigos' y que 'cuando vos robás con código la sociedad está tranquila', mientras promete terminar con el narcotráfico 'el primer día' en Nordelta y entrenar militarmente a civiles hasta los 50 años.",
+            "shortDebunk": "Validar delitos complejos bajo la idea de 'códigos' resulta incompatible con la aplicación estricta del Código Penal y un programa serio de orden público, como le señaló su entrevistador en Ep#31. Además, su plan de resolver el narcotráfico en un día mediante una reunión y militarizar a la población civil hasta los 50 años carece de sustento operativo o presupuestario en las fuentes.",
+            "deepAnalysis": "El discurso de seguridad de Moreno oscila entre el punitivismo de orden territorial y declaraciones informales que contradicen la legalidad institucional. En SabiduriaCast (Ep#31), ante el cuestionamiento directo por la irresponsabilidad de dar consejos sobre cómo delinquir, reiteró que si alguien vive de lo ajeno 'con códigos' la sociedad puede vivir sin rejas ni temor. En el extremo opuesto, en su entrevista con Duka planteó declarar la emergencia en seguridad, subordinar a todas las policías provinciales al Presidente, terminar con la venta de drogas 'yendo a Nordelta el primer día' y conformar una 'nación en armas' con hombres y mujeres entrenados en combate hasta los 45–50 años frente a eventuales conflictos con Chile o China. El cuaderno no contiene estadísticas oficiales de criminalidad ni estudios presupuestarios que respalden esas propuestas.",
+            "dataPoints": [
+              "Ep#31 (SabiduriaCast): declara 'robar un banco es robar con códigos' y 'cuando vos robás con código la sociedad está tranquila'.",
+              "Entrevista con Duka: propone terminar con los narcos en Nordelta 'el primer día' y entrenar militarmente a civiles hasta los 45–50 años.",
+              "Fuentes del cuaderno: ausencia total de estadísticas oficiales del Ministerio de Seguridad o partidas de Defensa que avalen la viabilidad del plan."
+            ],
+            "source": "Guillermo Moreno: Corrupción, Poder, Geopolitica y Guerras. Ep#31; Entrevista con Duka"
+          },
+          {
+            "title": "Pronóstico de 'déficit fiscal total mensual del 7% al 10% del PIB' a fin de 2026",
+            "fallacyType": "Dato incompleto",
+            "claim": "En su columna de balance del 21 de diciembre de 2026 en BAE Negocios, Moreno afirmó que al sumar intereses impagos y futuras partidas de universidades, jubilaciones y obra pública, el déficit fiscal total mensual oscilará entre el 7% y el 10% del PIB.",
+            "shortDebunk": "El rango del 7% al 10% del PIB mensual combina compromisos futuros hipotéticos con intereses capitalizados, superando ampliamente los cálculos de organismos técnicos independientes. El FMI estimó para todo 2025 un déficit ajustado de ~0,8% del PIB, la OPC registró un rojo devengado de $1,6 billones y no existen cifras oficiales de cierre 2026 en el cuaderno que convaliden esa magnitud.",
+            "deepAnalysis": "La afirmación de cierre de año mezcla flujos mensuales anualizados con partidas que aún no se devengaron ni ejecutaron para proyectar un colapso fiscal inminente de entre 7% y 10% del producto. Al contrastar esa estimación con las auditorías y reportes disponibles en el cuaderno, la brecha es marcada: la Oficina de Presupuesto del Congreso (OPC) registró para todo el ejercicio 2025 en base devengada un superávit primario de $9,6 billones y un déficit financiero de $1,6 billones; por su parte, el FMI indicó en mayo de 2026 que, aun incluyendo el componente real de los intereses capitalizados, el resultado financiero de 2025 equivalía a un déficit de ~0,8% del PIB (y ~1,2% en la revisión de mediados de 2025). Aunque Hacienda solo informó datos base caja hasta septiembre de 2026 (+0,3% del PIB), ningún organismo técnico respalda un déficit del 7% al 10%.",
+            "dataPoints": [
+              "BAE Negocios (21/12/2026): Moreno pronostica un déficit fiscal total mensual entre 7% y 10% del PIB.",
+              "FMI (mayo 2026, citado en GGM Data): estima un déficit financiero ajustado por intereses reales capitalizados de ~0,8% del PIB para 2025.",
+              "OPC (diciembre 2025): el déficit financiero base devengada de toda la APN en 2025 fue de $1,6 billones (con superávit primario de $9,6 billones)."
+            ],
+            "source": "BAE Negocios (21/12/26); FMI / GGM Data (08/11/26); Oficina de Presupuesto del Congreso (OPC, dic. 2025)"
+          }
+        ],
+        "archiveComparisons": [
+          {
+            "topic": "Superávit fiscal y equilibrios gemelos",
+            "pastDate": "Diciembre 2016",
+            "pastQuote": "En el debate de A24 reivindicó los 'superávits gemelos' (fiscal y comercial) como el ABC del modelo peronista, señalando que con superávit fiscal el Banco Central es neutro y no hay inflación, aunque admitió haber tenido el primer déficit fiscal en 2009 producto de la crisis.",
+            "presentDate": "2024–2026",
+            "presentQuote": "Sostiene que el superávit fiscal es innegociable como principio peronista, aunque matiza el balance de su propio espacio al reconocer que al final del gobierno de Cristina Kirchner se impuso la tesis del déficit fiscal impulsada por el progresismo.",
+            "verdict": "Consistente",
+            "source": "Guillermo Moreno - Javier Milei. El debate en A24 3/12/16; Guillermo Moreno en \"Duro de domar\" 15/9/24; BAE NEGOCIOS - Guillermo Moreno - ¡¡Supercrisis!! - 09/03/26"
+          },
+          {
+            "topic": "Rol de los precios, la energía y los alimentos",
+            "pastDate": "Diciembre 2016",
+            "pastQuote": "Sostuvo que en la Argentina hay dos vectores de competitividad que deben regularse —el precio de los alimentos y el precio de la energía— y defendió la recreación de la Secretaría de Comercio y la administración del comercio exterior.",
+            "presentDate": "2026",
+            "presentQuote": "Mantiene el objetivo de ordenar energía y alimentos mediante retenciones en la zona núcleo, Ley de Arrendamientos y auditoría de costos primos, pero rechaza la idea de precios fijos y repite que 'la economía se conversa, no se regula'.",
+            "verdict": "Matizó",
+            "source": "Guillermo Moreno - Javier Milei. El debate en A24 3/12/16; \"La economía se conversa, no se regula\": GUILLERMO MORENO a fondo en Crónicas del Futuro; Guillermo Moreno con Mariana Brey 8/4/26"
+          },
+          {
+            "topic": "Medición del INDEC y estadísticas oficiales",
+            "pastDate": "2006–2013",
+            "pastQuote": "Como secretario de Comercio Interior fijó en 2006 una meta de inflación de 9,8% con Néstor Kirchner mientras Graciela Bevacqua dirigía el IPC (separada en 2007), y sostuvo que durante su gestión nunca hubo 25% de inflación.",
+            "presentDate": "2026",
+            "presentQuote": "Defiende aquella etapa alegando que su causa penal es un 'juicio académico' sin pruebas de violación del secreto estadístico, mientras cuestiona la medición oficial de la gestión libertaria y denuncia distorsiones metodológicas en la pobreza.",
+            "verdict": "Matizó",
+            "source": "Guillermo Moreno con Iván Schargrodsky en #OnTheRecord; Moreno: \"Nos sacamos el lastre del progresismo de encima\"; 🔴 Guillermo Moreno en el PJ | Doctrina y Estructura de costos"
+          },
+          {
+            "topic": "Unidad del peronismo vs. ruptura con Kicillof",
+            "pastDate": "2024",
+            "pastQuote": "En #OnTheRecord destacó haber convocado a los equipos técnicos de todas las tribus del peronismo (incluidos representantes de Kicillof, Máximo Kirchner, Massa y Pichetto) para saldar el consenso en torno a la reindustrialización.",
+            "presentDate": "2026",
+            "presentQuote": "Profundizó su ruptura con el progresismo y con Axel Kicillof, acusándolo de 'prochino', socialdemócrata y responsable de la devaluación de 2014, y afirmó que 'cuando un industrial escucha a Kicillof cierra la empresa'.",
+            "verdict": "Contradicción",
+            "source": "Guillermo Moreno con Iván Schargrodsky en #OnTheRecord; ¡GUILLERMO MORENO Y DUKA DESTROZARON A MILEI EN ENTREVISTA HISTÓRICA!; GUILERMO MORENO CONTRA KICILLOF: “LOS PROGRES SON GORILAS”"
+          },
+          {
+            "topic": "Dolarización y viabilidad del programa de Milei",
+            "pastDate": "2023",
+            "pastQuote": "En La Cosa en Sí planteó la contradicción lógica de la dolarización ('si tenés equilibrio fiscal y no emitís más para financiar el déficit, ¿para qué querés la dolarización?') y cuestionó que desaparecería la inflación de un día para el otro.",
+            "presentDate": "Diciembre 2026",
+            "presentQuote": "Al cumplirse tres años de gobierno libertario, sentenció que aquel mensaje de dolarización y cierre del Banco Central 'por su notorio infantilismo quedó en el arcón de los recuerdos' y calificó al esquema económico como un fracaso.",
+            "verdict": "Consistente",
+            "source": "Guillermo Moreno con Alejandro Fantino | La Cosa en Sí - 18/09; BAE NEGOCIOS - Guillermo Moreno - «Tres años de Gobierno Libertario: de la [...] - 21/12/26"
+          }
+        ],
+        "promises": [
+          {
+            "title": "Sostener los superávits gemelos durante la gestión peronista (2003–2013)",
+            "status": "Parcial",
+            "detail": "Moreno reivindica haber gobernado con superávit fiscal y comercial entre 2003 y 2013, aunque en el debate de A24 (2016) admitió que en 2009 hubo déficit fiscal producto de la crisis y en entrevistas posteriores reconoció que regresaron la restricción externa y el déficit en el tramo final del ciclo.",
+            "source": "Guillermo Moreno - Javier Milei. El debate en A24 3/12/16; Moreno: \"Nos sacamos el lastre del progresismo de encima\""
+          },
+          {
+            "title": "Cumplir la meta de inflación del 9,8% en 2006 y contener precios en Comercio Interior",
+            "status": "Parcial",
+            "detail": "Sostiene que cumplió la meta de 2006 con Graciela Bevacqua al frente del IPC y niega que la inflación haya llegado al 25% durante su gestión; sin embargo, la separación de Bevacqua en 2007 y la causa judicial por el INDEC (sin condena firme registrada en este cuaderno) mantienen cuestionamientos sobre esas mediciones.",
+            "source": "Guillermo Moreno con Iván Schargrodsky en #OnTheRecord; Moreno: \"Nos sacamos el lastre del progresismo de encima\""
+          },
+          {
+            "title": "Consensuar un programa peronista común de reindustrialización con todos los sectores",
+            "status": "Parcial",
+            "detail": "En 2024 reunió a referentes técnicos de Principios y Valores, Máximo Kirchner, Axel Kicillof, Sergio Massa y Miguel Ángel Pichetto bajo el eje de la reindustrialización; no obstante, hacia 2026 mantuvo enfrentamientos abiertos con Kicillof y el progresismo, sin consolidar una conducción unificada.",
+            "source": "Guillermo Moreno con Iván Schargrodsky en #OnTheRecord; EL PERONISMO VUELVE | Guillermo Moreno y Miguel Ángel Pichetto en el Abasto"
+          },
+          {
+            "title": "Implementar la Ley de Arrendamientos (tope del 2%) y retenciones compensadas en la zona núcleo",
+            "status": "Sin datos",
+            "detail": "Es su propuesta central para bajar el precio de los alimentos y generar un plus de USD 7.000 a USD 8.000 millones anuales destinados a honrar la deuda mediante un bono compensador a 25 años; al no ejercer cargos ejecutivos en 2023–2026, no registra ejecución verificable.",
+            "source": "Guillermo Moreno con Iván Schargrodsky en #OnTheRecord; \"La economía se conversa, no se regula\": GUILLERMO MORENO a fondo en Crónicas del Futuro; 🔴 Guillermo Moreno en el PJ | Doctrina y Estructura de costos"
+          },
+          {
+            "title": "Poner al país a crecer al 10% en 6 meses y revertir la destrucción del empleo industrial",
+            "status": "Sin datos",
+            "detail": "Compromiso discursivo formulado ante una eventual conducción económica frente al cierre de 21.938 unidades productivas registrado por el Informe CSIRA entre noviembre de 2023 y noviembre de 2025; no es verificable en gestión al no ser gobierno.",
+            "source": "¡GUILLERMO MORENO Y DUKA DESTROZARON A MILEI EN ENTREVISTA HISTÓRICA!; INFORME MENSUAL - CSIRA"
+          },
+          {
+            "title": "Declarar la emergencia en seguridad, unificar el mando policial y combatir el narcotráfico desde el primer día",
+            "status": "Sin datos",
+            "detail": "Propuesta programática de Principios y Valores acompañada por el rechazo a bajar la edad de imputabilidad a 13 años y el reequipamiento de las Fuerzas Armadas; no cuenta con ejecución gubernamental ni estadísticas oficiales de delito o narcotráfico en las fuentes del cuaderno.",
+            "source": "¡GUILLERMO MORENO Y DUKA DESTROZARON A MILEI EN ENTREVISTA HISTÓRICA!; EL PERONISMO VUELVE | Guillermo Moreno y Miguel Ángel Pichetto en el Abasto"
+          }
+        ],
+        "notebook": {
+          "id": "b8beb0b0-2c4d-4f57-accd-412c9e1ebf7b",
+          "title": "VotoClaro · Guillermo Moreno (Archivo Completo 2023–2026)",
+          "sourceCount": 50
+        },
+        "crossAccusations": [
+          {
+            "topic": "Controles de precios, retenciones y estatismo frente al sistema de precios",
+            "fromId": "javier-milei",
+            "fromName": "Javier Milei",
+            "accusation": "Critica frontalmente el esquema de intervención estatal, controles de precios y retenciones defendido por Guillermo Moreno, afirmando que 'las señales de precios son sagradas' porque coordinan a todos los agentes económicos, y exige 'sacar a los estatistas' para erradicar el déficit fiscal al que define como 'el cáncer de este país'.",
+            "accusationSource": "Guillermo Moreno - Javier Milei. El debate en A24 3/12/16",
+            "response": "Moreno replica que en la Argentina existen dos vectores de competitividad —alimentos y energía— donde las retenciones son indispensables para disociar los precios internos de la paridad internacional, y sostiene que 'la economía se conversa, no se regula' mediante acuerdos sobre toda la matriz de costos.",
+            "responseSource": "Guillermo Moreno - Javier Milei. El debate en A24 3/12/16; \"La economía se conversa, no se regula\": GUILLERMO MORENO a fondo en Crónicas del Futuro",
+            "factCheck": "En las fuentes del cuaderno no hay series oficiales del INDEC de 2006-2013 para medir el impacto de aquella administración de precios. Para el ciclo posterior de liberación de precios bajo Milei, el Informe CSIRA (en base a INDEC y CEPA) confirma un salto inflacionario inicial (25,5% en diciembre de 2023 y 20,6% en enero de 2024), una desaceleración posterior (2,9% en enero de 2026) y una caída real del 16,5% en los salarios registrados entre noviembre de 2023 y diciembre de 2025.",
+            "factSource": "Informe Mensual CSIRA (INDEC / CEPA)"
+          },
+          {
+            "topic": "Subsidios energéticos y tarifas pisadas",
+            "fromId": "javier-milei",
+            "fromName": "Javier Milei",
+            "accusation": "Cuestiona la política de tarifas reguladas y subsidios energéticos del ciclo en el que participó Moreno, señalando en 2016 que esos subsidios 'los pagaban los más vulnerables y beneficiaban a los que más tenían', y sosteniendo luego en Gelatina que las tarifas pisadas provocaron que el país se quedara 'sin gas en invierno, sin luz en verano y sin nafta durante el año'.",
+            "accusationSource": "Guillermo Moreno - Javier Milei. El debate en A24 3/12/16; Javier MILEI con Pedro ROSEMBLAT en GELATINA",
+            "response": "Moreno defiende la administración de la energía como insumo estratégico de competitividad industrial basado en costos primos de producción, y acusa al gobierno libertario de aplicar tarifazos sin auditar costos y de sostener en los hechos un 'barril criollo' de 80 dólares sin respaldo jurídico.",
+            "responseSource": "Guillermo Moreno - Javier Milei. El debate en A24 3/12/16; Guillermo Moreno con Mariana Brey 8/4/26",
+            "factCheck": "La OPC (diciembre 2025) confirma que la reducción de subsidios a la energía lideró el recorte del gasto público en 2025, y el Informe CSIRA verifica que, si se utilizara la canasta ENGHo 2017/18 (donde los servicios públicos tienen mayor peso), la inflación acumulada a enero de 2026 habría sido 11,1% mayor que la publicada (139,5% frente a 117,8% en 2024 y 33,8% frente a 31,5% en 2025). No constan en el cuaderno series oficiales de cortes de suministro energético de 2006-2013 ni de 2024-2026.",
+            "factSource": "Oficina de Presupuesto del Congreso (OPC, diciembre 2025); Informe Mensual CSIRA (INDEC / CEPA)"
+          },
+          {
+            "topic": "Intervención del INDEC, emergencia estadística y medición de pobreza",
+            "fromId": "mauricio-macri",
+            "fromName": "Mauricio Macri",
+            "accusation": "Al asumir en diciembre de 2015, Mauricio Macri declaró la emergencia estadística por la pérdida de confiabilidad del INDEC durante la gestión de Moreno (2007-2015), reincorporó a Graciela Bevacqua al frente del IPC y sostuvo —apoyado en mediciones privadas— que el gobierno anterior había dejado cerca de 30% de pobreza.",
+            "accusationSource": "Guillermo Moreno con Iván Schargrodsky en #OnTheRecord; GUILERMO MORENO CONTRA KICILLOF: “LOS PROGRES SON GORILAS” y palos a Agustín Salvia",
+            "response": "Moreno sostiene que Macri despidió a Bevacqua a los seis meses 'por inútil', que su causa penal es un 'juicio académico' sin pruebas de violación del secreto estadístico (alegando que sus inspectores relevaban 'el universo' de panaderías de Capital y no la muestra), y que la brecha entre el 14%-16% que reivindica y el 30% citado por Macri responde a 14 puntos porcentuales de cambio metodológico.",
+            "responseSource": "Guillermo Moreno con Iván Schargrodsky en #OnTheRecord; GUILERMO MORENO CONTRA KICILLOF: “LOS PROGRES SON GORILAS” y palos a Agustín Salvia",
+            "factCheck": "La serie histórica de Chequeado (en base a Cedlas e INDEC) consigna expresamente al segundo semestre de 2015 'sin datos por intervención INDEC', confirmando la ruptura estadística oficial, aunque en el cuaderno no figura el fallo definitivo de la causa penal por el INDEC. Para el período reciente, Chequeado verifica una caída de la pobreza oficial de 41,7% (2° sem. 2023) a 28,2% (2° sem. 2025), mientras CSIRA documenta que el INDEC actual postergó la canasta ENGHo 2017/18 manteniendo la de 2004/05.",
+            "factSource": "Chequeado (10/07/26); Informe Mensual CSIRA (INDEC / CEPA)"
+          },
+          {
+            "topic": "Desautorización de su esquema económico en 2012-2013 y giro hacia Kicillof",
+            "fromId": "cristina-fernandez-de-kirchner",
+            "fromName": "Cristina Fernández de Kirchner",
+            "accusation": "Hacia fines de 2012 y 2013, Cristina Fernández de Kirchner desautorizó la continuidad del esquema económico que proponía Guillermo Moreno ('Cristina me autorizó y después me desautorizó', según relata el propio exsecretario), desplazándolo de Comercio Interior para adoptar la orientación de Jorge Capitanich y Axel Kicillof.",
+            "accusationSource": "Moreno: \"Nos sacamos el lastre del progresismo de encima\"",
+            "response": "Moreno afirma que en 2012 el modelo peronista estaba 'completado, no agotado' y requería pasar a una nueva etapa productiva, y responsabiliza a la decisión presidencial de elegir 'un esquema socialdemócrata' con Kicillof —y su devaluación de enero de 2014— por haber destruido los salarios y reinstalado el déficit.",
+            "responseSource": "Moreno: \"Nos sacamos el lastre del progresismo de encima\"; GUILERMO MORENO CONTRA KICILLOF: “LOS PROGRES SON GORILAS” y palos a Agustín Salvia",
+            "factCheck": "Las fuentes del cuaderno confirman el desplazamiento de Moreno en 2013 y recogen su propio reconocimiento en A24 (2016) de que ya en 2009 habían tenido déficit fiscal por la crisis internacional, así como su admisión posterior de que hacia el final del ciclo habían reaparecido la restricción externa y las tensiones de precios. No hay en este cuaderno series oficiales de INDEC o BCRA de 2013-2014 para cuantificar ambos tramos.",
+            "factSource": "Guillermo Moreno - Javier Milei. El debate en A24 3/12/16; Moreno: \"Nos sacamos el lastre del progresismo de encima\""
+          },
+          {
+            "topic": "Métodos intimidatorios en asambleas privadas (causa Moreno-Magnetto)",
+            "fromId": "patricia-bullrich",
+            "fromName": "Patricia Bullrich",
+            "accusation": "Siendo ministra de Seguridad del gobierno de Mauricio Macri, Patricia Bullrich declaró como primera testigo de la parte acusadora en el juicio contra Moreno (causa conocida como Moreno-Magnetto), señalándolo por conductas intimidatorias y por haber arrojado alfajores durante una asamblea societaria.",
+            "accusationSource": "¡GUILLERMO MORENO Y DUKA DESTROZARON A MILEI EN ENTREVISTA HISTÓRICA!",
+            "response": "Moreno descalifica su testimonio calificándola de 'botona', relata que ante la pregunta del juez sobre qué había hecho con los alfajores Bullrich respondió 'me los comí', y defiende su actuación en asambleas como parte de la defensa de la representación estatal frente a grupos empresarios.",
+            "responseSource": "¡GUILLERMO MORENO Y DUKA DESTROZARON A MILEI EN ENTREVISTA HISTÓRICA!",
+            "factCheck": "El propio Moreno confirma en entrevista la existencia del proceso judicial, la declaración testimonial de Bullrich y el resultado condenatorio en su contra ('el juicio que me condenaron que fue Moreno-Magnetto'), validando el hecho judicial más allá de las chicanas. Las fuentes del cuaderno no incluyen el texto oficial de la sentencia ni el detalle de la pena.",
+            "factSource": "¡GUILLERMO MORENO Y DUKA DESTROZARON A MILEI EN ENTREVISTA HISTÓRICA!"
+          }
+        ],
+        "crossPerspective": {
+          "oppositionPositive": "Dirigentes, panelistas libertarios y comunicadores no peronistas suelen reconocerle coherencia doctrinaria, lealtad política y honestidad personal al señalar que ningún empresario ni opositor lo acusó de enriquecimiento ilícito. También destacan que, a diferencia de otros referentes de su espacio, planteó de frente la agenda del trabajo, la industria y el narcotráfico.",
+          "alliesNegative": "Dentro del peronismo y del campo progresista se le cuestiona su dogmatismo, su estilo confrontativo y su ataque abierto al progresismo y a Axel Kicillof, a quien acusa de socialdemócrata, prochino y responsable de la devaluación de 2014. Además, sectores aliados le señalan el alto costo político, judicial y económico que dejó su gestión en el INDEC y en la Secretaría de Comercio."
+        },
+        "summaryAudioUrl": "/audio/guillermo-moreno/global.mp3",
+        "summaryAudioDurationSec": 67.01
+      }
     },
     {
       "id": "juan-grabois",
