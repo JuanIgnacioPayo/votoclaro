@@ -73,12 +73,24 @@ def _extract_json_clean(raw: str) -> Any:
     return json.loads(txt)
 
 
+def _strip_inline_cites(val: Any) -> Any:
+    """Elimina citas numéricas [1], [2, 3], [cite: 1] de strings/dicts/listas extraídos de NotebookLM."""
+    if isinstance(val, str):
+        s = re.sub(r"\s*\[(?:cite:\s*)?[\d,\s–\-]+\]", "", val, flags=re.IGNORECASE)
+        return re.sub(r"\s+([.,;:!?])", r"\1", s).strip()
+    if isinstance(val, list):
+        return [_strip_inline_cites(x) for x in val]
+    if isinstance(val, dict):
+        return {k: _strip_inline_cites(v) for k, v in val.items()}
+    return val
+
+
 def _query_nlm_json(notebook_id: str, prompt: str, retries: int = 2) -> Any:
     last_err: Exception | None = None
     for attempt in range(retries + 1):
         try:
             raw = _run_nlm(["notebook", "query", notebook_id, prompt, "--json"], timeout=180)
-            return _extract_json_clean(raw)
+            return _strip_inline_cites(_extract_json_clean(raw))
         except Exception as exc:
             last_err = exc
             logger.warning("Query NLM intento %d falló (%s); reintentando...", attempt + 1, exc)

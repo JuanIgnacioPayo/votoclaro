@@ -69,12 +69,22 @@ function formatArtHour(isoUtc) {
   }
 }
 
+function formatMmSs(sec) {
+  const s = Number(sec);
+  if (!Number.isFinite(s) || s < 0) return '0:00';
+  const m = Math.floor(s / 60);
+  const r = Math.floor(s % 60);
+  return `${m}:${String(r).padStart(2, '0')}`;
+}
+
 /** Home ultra minimalista: grilla 3×3 siempre completa + Play de audio en esquina + fila scrolleable de videos. */
 export default function HomePage() {
   const { politicians, politiciansById, statements, loading } = useData();
   const [player, setPlayer] = useState(null);
   const [audioIndex, setAudioIndex] = useState({});
   const [playingId, setPlayingId] = useState('');
+  const [activeAudioId, setActiveAudioId] = useState('');
+  const [audioProgress, setAudioProgress] = useState({ current: 0, duration: 0 });
   const [toastMsg, setToastMsg] = useState('');
   const audioRef = useRef(null);
 
@@ -94,13 +104,28 @@ export default function HomePage() {
     };
   }, []);
 
-  const toggleCandidateAudio = async (e, polId, audioUrl) => {
+  const toggleCandidateAudio = async (e, polId, audioUrl, fallbackDuration = 0) => {
     e.preventDefault();
     e.stopPropagation();
     if (!audioUrl) return;
     if (!audioRef.current) {
-      audioRef.current = new Audio();
-      audioRef.current.addEventListener('ended', () => setPlayingId(''));
+      const a = new Audio();
+      a.addEventListener('timeupdate', () => {
+        setAudioProgress((prev) => ({
+          current: a.currentTime || 0,
+          duration: Number.isFinite(a.duration) && a.duration > 0 ? a.duration : prev.duration,
+        }));
+      });
+      a.addEventListener('loadedmetadata', () => {
+        if (Number.isFinite(a.duration) && a.duration > 0) {
+          setAudioProgress((prev) => ({ ...prev, duration: a.duration }));
+        }
+      });
+      a.addEventListener('ended', () => {
+        setPlayingId('');
+        setAudioProgress((prev) => ({ current: 0, duration: prev.duration }));
+      });
+      audioRef.current = a;
     }
     const el = audioRef.current;
     if (playingId === polId && !el.paused) {
@@ -108,9 +133,12 @@ export default function HomePage() {
       setPlayingId('');
       return;
     }
-    if (el.src !== new URL(audioUrl, window.location.origin).href) {
+    const targetHref = new URL(audioUrl, window.location.origin).href;
+    if (el.src !== targetHref) {
       el.src = audioUrl;
+      setAudioProgress({ current: 0, duration: Number(fallbackDuration) || 0 });
     }
+    setActiveAudioId(polId);
     try {
       await el.play();
       setPlayingId(polId);
@@ -222,7 +250,18 @@ export default function HomePage() {
             const hasFullMaterial = definedAxes >= 3;
             const imgSrc = `/avatars/${pol.id}.jpg`;
             const globalAudioUrl = pol?.analysis?.summaryAudioUrl || audioIndex?.[pol.id]?.global?.url || '';
+            const globalDurationSec =
+              Number(pol?.analysis?.summaryAudioDurationSec) ||
+              Number(audioIndex?.[pol.id]?.global?.durationSec) ||
+              0;
             const isPlaying = playingId === pol.id;
+            const isActiveAudio = activeAudioId === pol.id;
+            const effDuration = isActiveAudio && audioProgress.duration > 0 ? audioProgress.duration : globalDurationSec;
+            const effCurrent = isActiveAudio ? audioProgress.current : 0;
+            const pct = effDuration > 0 ? Math.min(1, Math.max(0, effCurrent / effDuration)) : 0;
+            const ringRadius = 15;
+            const ringCirc = 2 * Math.PI * ringRadius;
+            const ringOffset = ringCirc * (1 - pct);
 
             const cardInner = (
               <>
@@ -277,25 +316,66 @@ export default function HomePage() {
                   )}
                 </div>
 
-                {/* Botón Play de resumen de audio en esquina inferior derecha */}
+                {/* Botón Play de resumen de audio en esquina inferior derecha con anillo de progreso circular */}
                 {globalAudioUrl && (
-                  <button
-                    type="button"
-                    onClick={(e) => toggleCandidateAudio(e, pol.id, globalAudioUrl)}
-                    aria-label={isPlaying ? `Pausar resumen de ${pol.name}` : `Escuchar resumen de ${pol.name}`}
-                    title={isPlaying ? 'Pausar resumen' : 'Escuchar resumen de audio'}
-                    className={`absolute bottom-2 right-2 z-10 grid h-7 w-7 place-items-center rounded-full border shadow-lg backdrop-blur-md transition active:scale-95 sm:bottom-3 sm:right-3 sm:h-8 sm:w-8 ${
-                      isPlaying
-                        ? 'border-brand-300 bg-brand-400 text-ink-950 ring-2 ring-brand-400/50'
-                        : 'border-white/25 bg-black/65 text-white hover:border-brand-400 hover:bg-brand-400 hover:text-ink-950'
-                    }`}
-                  >
-                    {isPlaying ? (
-                      <Pause size={12} className="fill-current sm:h-3.5 sm:w-3.5" />
-                    ) : (
-                      <Play size={12} className="ml-0.5 fill-current sm:h-3.5 sm:w-3.5" />
+                  <div className="absolute bottom-2 right-2 z-10 flex items-center gap-1.5 sm:bottom-3 sm:right-3">
+                    {isActiveAudio && effDuration > 0 && (
+                      <span className="hidden rounded-full border border-brand-400/35 bg-black/80 px-2 py-0.5 text-[10px] font-bold tabular-nums text-brand-200 backdrop-blur-md sm:inline-block">
+                        {formatMmSs(effCurrent)} / {formatMmSs(effDuration)}
+                      </span>
                     )}
-                  </button>
+                    <button
+                      type="button"
+                      onClick={(e) => toggleCandidateAudio(e, pol.id, globalAudioUrl, globalDurationSec)}
+                      aria-label={isPlaying ? `Pausar resumen de ${pol.name}` : `Escuchar resumen de ${pol.name}`}
+                      title={
+                        effDuration > 0
+                          ? `${isPlaying ? 'Pausar' : 'Escuchar'} resumen (${formatMmSs(effCurrent)} / ${formatMmSs(effDuration)})`
+                          : isPlaying
+                            ? 'Pausar resumen'
+                            : 'Escuchar resumen de audio'
+                      }
+                      className={`relative grid h-8 w-8 place-items-center rounded-full shadow-lg backdrop-blur-md transition active:scale-95 sm:h-9 sm:w-9 ${
+                        isPlaying
+                          ? 'bg-brand-400/20 text-white'
+                          : 'bg-black/70 text-white hover:bg-brand-400/25'
+                      }`}
+                    >
+                      <svg
+                        viewBox="0 0 36 36"
+                        className="pointer-events-none absolute inset-0 h-full w-full -rotate-90"
+                        aria-hidden="true"
+                      >
+                        <circle
+                          cx="18"
+                          cy="18"
+                          r={ringRadius}
+                          fill="none"
+                          stroke={isPlaying ? 'rgba(255,255,255,0.22)' : 'rgba(255,255,255,0.28)'}
+                          strokeWidth="2.5"
+                        />
+                        {pct > 0 && (
+                          <circle
+                            cx="18"
+                            cy="18"
+                            r={ringRadius}
+                            fill="none"
+                            stroke="#38bdf8"
+                            strokeWidth="2.8"
+                            strokeLinecap="round"
+                            strokeDasharray={ringCirc}
+                            strokeDashoffset={ringOffset}
+                            className="transition-[stroke-dashoffset] duration-200"
+                          />
+                        )}
+                      </svg>
+                      {isPlaying ? (
+                        <Pause size={12} className="relative z-10 fill-current text-brand-200 sm:h-3.5 sm:w-3.5" />
+                      ) : (
+                        <Play size={12} className="relative z-10 ml-0.5 fill-current sm:h-3.5 sm:w-3.5" />
+                      )}
+                    </button>
+                  </div>
                 )}
               </>
             );
@@ -320,19 +400,24 @@ export default function HomePage() {
         </section>
       )}
 
-      {/* Indicador discreto cuando está sonando un resumen de audio */}
+      {/* Indicador discreto con barra de progreso y tiempo cuando está sonando un resumen de audio */}
       {playingId && (
         <div className="mt-4 flex items-center justify-center">
-          <div className="inline-flex items-center gap-2 rounded-full border border-brand-400/35 bg-brand-400/10 px-3.5 py-1.5 text-xs font-semibold text-brand-200">
+          <div className="inline-flex flex-wrap items-center justify-center gap-2.5 rounded-full border border-brand-400/35 bg-brand-400/10 px-4 py-1.5 text-xs font-semibold text-brand-200">
             <Volume2 size={14} className="animate-pulse text-brand-300" />
-            Escuchando resumen de {ordered.find((p) => p.id === playingId)?.name || 'dirigente'}
+            <span>{ordered.find((p) => p.id === playingId)?.name || 'Dirigente'}</span>
+            {audioProgress.duration > 0 && (
+              <span className="tabular-nums text-[11px] text-white/75">
+                {formatMmSs(audioProgress.current)} / {formatMmSs(audioProgress.duration)}
+              </span>
+            )}
             <button
               type="button"
               onClick={() => {
                 audioRef.current?.pause();
                 setPlayingId('');
               }}
-              className="ml-1 rounded-full bg-white/10 px-2 py-0.5 text-[10px] font-bold text-white hover:bg-white/20"
+              className="rounded-full bg-white/10 px-2 py-0.5 text-[10px] font-bold text-white hover:bg-white/20"
             >
               Pausar
             </button>

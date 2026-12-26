@@ -14,6 +14,7 @@ from __future__ import annotations
 import hashlib
 import json
 import logging
+import re
 import subprocess
 import tempfile
 from pathlib import Path
@@ -39,6 +40,23 @@ RADIAL_AUDIO_FILTER = (
     "acompressor=threshold=-18dB:ratio=3.2:attack=10:release=140:makeup=2.2,"
     "loudnorm=I=-14:TP=-1.5:LRA=9"
 )
+
+
+def clean_text_for_speech(text: str) -> str:
+    """Limpia citas numéricas [1], [2, 3], [cite: 1], URLs y fuentes entre paréntesis para locución radial limpia."""
+    s = str(text or "")
+    # Quita URLs
+    s = re.sub(r"https?://\S+", "", s)
+    # Quita citas entre corchetes tipo [1], [1, 2], [1-3], [cite: 1, 2]
+    s = re.sub(r"\s*\[(?:cite:\s*)?[\d,\s–\-]+\]", "", s, flags=re.IGNORECASE)
+    # Quita referencias numéricas sueltas entre paréntesis tipo (1) o (1, 2)
+    s = re.sub(r"\s*\([\d,\s–\-]+\)", "", s)
+    # Quita etiquetas de fuente al final de oración o entre paréntesis tipo (Chequeado), (Infobae, 2026), (Fuente: ...)
+    s = re.sub(r"\s*\((?:Fuente:[^)]*|[^()]{1,60}(?:Chequeado|Infobae|Clarín|La Nación|Página/12|Perfil|Ámbito|Cronista|Wikipedia|CNN|TN|C5N|Letra P|Cenital|Datulis|Mandatos|INDEC|BCRA|OPC|SIPA|FMI|CEPA|CIFRA)[^()]*)\)", "", s, flags=re.IGNORECASE)
+    # Limpia espacios sobrantes y puntuación duplicada
+    s = re.sub(r"\s+([.,;:!?])", r"\1", s)
+    s = re.sub(r"\s{2,}", " ", s)
+    return s.strip()
 
 
 def _text_hash(text: str) -> str:
@@ -116,7 +134,8 @@ def generate_candidate_audio_summaries(
     out_dir.mkdir(parents=True, exist_ok=True)
 
     # 1. Resumen global (a dos voces alternadas Charon ↔ Kore)
-    global_text = " ".join(c.strip() for c in global_chapters if c.strip())
+    cleaned_chapters = [clean_text_for_speech(c) for c in global_chapters if clean_text_for_speech(c)]
+    global_text = " ".join(cleaned_chapters)
     if global_text:
         ghash = _text_hash(global_text)
         g_mp3 = out_dir / "global.mp3"
@@ -131,7 +150,7 @@ def generate_candidate_audio_summaries(
                     text=global_text,
                     audio_path=raw_wav,
                     ass_path=ass_tmp,
-                    chapters=global_chapters,
+                    chapters=cleaned_chapters,
                     alternate_gender=True,
                 )
                 dur = _master_to_mp3(raw_wav, g_mp3)
@@ -146,7 +165,7 @@ def generate_candidate_audio_summaries(
     axes_map = entry.get("axes") or {}
     voice_order = ("Charon", "Kore")
     for idx_ax, (axis_id, script_text) in enumerate(axes_scripts.items()):
-        clean = " ".join(str(script_text or "").split()).strip()
+        clean = clean_text_for_speech(script_text)
         if not clean:
             continue
         ahash = _text_hash(clean)
