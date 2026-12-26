@@ -183,9 +183,14 @@ export function ArchivePromisesPanel({
     <section className="animate-fade-up space-y-8">
       {crossAccusations.length > 0 && (
         <div className="space-y-3">
-          <div className="flex items-center gap-2">
-            <Scale size={17} className="text-brand-400" />
-            <h2 className="text-base font-bold text-white">Cruces con otros dirigentes</h2>
+          <div className="space-y-1">
+            <div className="flex items-center gap-2">
+              <Scale size={17} className="text-brand-400" />
+              <h2 className="text-base font-bold text-white">Críticas opositoras contrastadas con datos duros</h2>
+            </div>
+            <p className="text-xs text-white/50">
+              Qué le cuestionan sus rivales políticos, cuál es su respuesta y qué prueban los datos oficiales.
+            </p>
           </div>
 
           <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
@@ -212,7 +217,7 @@ export function ArchivePromisesPanel({
                 {item.accusation && (
                   <div className="rounded-xl border border-rose-500/20 bg-rose-500/[0.05] p-3 text-xs">
                     <p className="text-[10px] font-bold uppercase tracking-wider text-rose-300">
-                      Qué señala {item.fromName || 'el otro dirigente'}
+                      Crítica opositora · {item.fromName || 'Rival político'}
                     </p>
                     <p className="mt-1 leading-relaxed text-white/85">{item.accusation}</p>
                     {item.accusationSource && (
@@ -224,7 +229,7 @@ export function ArchivePromisesPanel({
                 {item.response && (
                   <div className="rounded-xl border border-white/10 bg-black/25 p-3 text-xs">
                     <p className="text-[10px] font-bold uppercase tracking-wider text-white/55">
-                      Qué responde / sostiene
+                      Respuesta / Defensa
                     </p>
                     <p className="mt-1 leading-relaxed text-white/80">{item.response}</p>
                     {item.responseSource && (
@@ -236,7 +241,7 @@ export function ArchivePromisesPanel({
                 {item.factCheck && (
                   <div className="rounded-xl border border-emerald-400/20 bg-emerald-400/[0.06] p-3 text-xs">
                     <p className="text-[10px] font-bold uppercase tracking-wider text-emerald-300">
-                      Dato oficial verificable
+                      Contraste con datos duros
                     </p>
                     <p className="mt-1 leading-relaxed text-emerald-100/90">{item.factCheck}</p>
                     {item.factSource && (

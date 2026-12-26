@@ -97,7 +97,13 @@ def _query_nlm_json(notebook_id: str, prompt: str, retries: int = 2) -> Any:
     raise RuntimeError(f"No se pudo parsear JSON desde NotebookLM ({notebook_id}): {last_err}")
 
 
-def _build_global_chapters(name: str, summary: str, axes: list[dict[str, Any]], crosses: list[dict[str, Any]]) -> list[str]:
+def _build_global_chapters(
+    name: str,
+    summary: str,
+    axes: list[dict[str, Any]],
+    crosses: list[dict[str, Any]],
+    cross_perspective: dict[str, Any] | None = None,
+) -> list[str]:
     chapters: list[str] = [
         f"Expediente VotoClaro: {name}. {summary.strip()}",
     ]
@@ -110,11 +116,31 @@ def _build_global_chapters(name: str, summary: str, axes: list[dict[str, Any]], 
         if stance:
             chapters.append(f"En {ax.get('label', ax.get('id', 'este eje'))}: {stance}")
     if crosses:
-        c0 = crosses[0]
-        chapters.append(
-            f"Cruce destacado con {c0.get('fromName', 'otro dirigente')} sobre {c0.get('topic', 'gestión')}: "
-            f"{c0.get('factCheck', '')}"
-        )
+        crit_parts: list[str] = []
+        for c in crosses[:3]:
+            rival = c.get("fromName", "la oposición")
+            topic = c.get("topic", "gestión")
+            acc = str(c.get("accusation") or "").strip()
+            fc = str(c.get("factCheck") or "").strip()
+            if acc and fc:
+                crit_parts.append(
+                    f"Sobre {topic}, {rival} cuestiona lo siguiente: {acc} "
+                    f"Sin embargo, al contrastarlo con datos duros: {fc}"
+                )
+        if crit_parts:
+            chapters.append(f"Ahora, las críticas opositoras más fuertes contra {name} contrastadas con datos duros. " + crit_parts[0])
+            for extra in crit_parts[1:]:
+                chapters.append(extra)
+    cp = cross_perspective or {}
+    opp_pos = str(cp.get("oppositionPositive") or "").strip()
+    own_neg = str(cp.get("alliesNegative") or "").strip()
+    if opp_pos or own_neg:
+        closing = f"Para cerrar, dos miradas cruzadas sobre {name}."
+        if opp_pos:
+            closing += f" Lo positivo que le reconocen sectores de su oposición: {opp_pos}"
+        if own_neg:
+            closing += f" Y las críticas o puntos negativos que le señalan dentro de su propio espacio: {own_neg}"
+        chapters.append(closing)
     return chapters
 
 
@@ -136,24 +162,28 @@ def main() -> None:
     name = pol["name"]
     logger.info("Extrayendo análisis de %s desde cuaderno %s...", name, args.notebook_id)
 
-    # 1. Resumen ejecutivo + 6 ejes estándar
-    prompt_axes = f"""Actuá como analista político independiente y riguroso de VotoClaro.
-Con base EXCLUSIVA en las fuentes de este cuaderno sobre {name}, devolvé SOLO un objeto JSON válido (sin markdown ni texto extra) con esta estructura exacta:
+    # 1. Resumen ejecutivo + 6 ejes estándar (enfoque crítico + contraste con datos duros)
+    prompt_axes = f"""Actuá como analista político independiente y extremadamente riguroso de VotoClaro.
+Con base EXCLUSIVA en las fuentes de este cuaderno sobre {name} (cubriendo TODA su trayectoria relevante, incluyendo cargos ejecutivos o presidencias previas si los tuvo), devolvé SOLO un objeto JSON válido (sin markdown, sin texto extra y SIN corchetes numéricos de cita como [1] o [2, 3]) con esta estructura exacta:
 {{
-  "executiveSummary": "Resumen neutral, verificable y equilibrado de 3 a 4 oraciones cubriendo gestión/postura actual, datos oficiales clave a favor y críticas verificadas.",
+  "executiveSummary": "Resumen crítico, incisivo y verificable de 4 a 5 oraciones: trayectoria completa (incluyendo presidencias o gestiones clave), los resultados verificables que reivindica, y las críticas más duras de sus opositores contrastadas con datos oficiales.",
+  "crossPerspective": {{
+    "oppositionPositive": "Síntesis breve y concreta (2-3 oraciones) de lo positivo que suelen reconocerle dirigentes o analistas de su oposición según las fuentes.",
+    "alliesNegative": "Síntesis breve y concreta (2-3 oraciones) de las críticas internas, tensiones o puntos negativos que le señalan dentro de su propio espacio político o aliados según las fuentes."
+  }},
   "axes": [
     {{
       "id": "economia",
       "label": "Economía",
       "clarity": "Definida" | "Parcial" | "Ambigua",
       "specificity": "Alta" | "Media" | "Baja",
-      "stance": "Postura concreta en 2-3 oraciones con cifras verificables de las fuentes.",
-      "evidence": ["Dato o cita verificable 1 (Fuente)", "Dato o cita verificable 2 (Fuente)", "Dato o cita verificable 3 (Fuente)"]
+      "stance": "Análisis crítico de 3 a 4 oraciones: qué sostiene o hizo {name}, cuál es el principal cuestionamiento de sus opositores y qué demuestran los datos duros oficiales (cifras concretas).",
+      "evidence": ["Dato duro verificable 1", "Dato duro verificable 2", "Dato duro verificable 3"]
     }}
   ]
 }}
 Incluí exactamente estos 6 ejes en orden: economia, trabajo, salud, educacion, seguridad, institucionalidad.
-Mantené neutralidad periodística absoluta, citando datos oficiales (INDEC, BCRA, Chequeado, Congreso, fallos) y atribuyendo acusaciones a quien las emite."""
+NO suavices críticas ni omitas hechos incómodos; atribuí siempre cada crítica al sector opositor que la formula y contrarrestala con cifras oficiales (INDEC, BCRA, OPC, SIPA, FMI, fallos judiciales, presupuestos ejecutados, Chequeado)."""
 
     part1 = _query_nlm_json(args.notebook_id, prompt_axes)
     axes_raw = part1.get("axes") or []
@@ -205,28 +235,29 @@ Generá exactamente 5 elementos en archiveComparisons y 6 elementos en promises.
     if args.cross_json and Path(args.cross_json).is_file():
         crosses_clean = json.loads(Path(args.cross_json).read_text(encoding="utf-8"))
     else:
-        prompt_cross = f"""Con base EXCLUSIVA en las fuentes de este cuaderno sobre {name}, devolvé SOLO un array JSON válido (sin markdown) de exactamente 4 cruces o acusaciones concretas entre {name} y otros dirigentes argentinos del Top 9 (Javier Milei, Axel Kicillof, Cristina Fernández de Kirchner, Mauricio Macri, Victoria Villarruel, Patricia Bullrich, Guillermo Moreno, Juan Grabois, Myriam Bregman):
+        prompt_cross = f"""Con base EXCLUSIVA en las fuentes de este cuaderno sobre {name}, devolvé SOLO un array JSON válido (sin markdown y SIN corchetes numéricos como [1]) con exactamente 5 críticas opositoras fuertes y concretas contra {name} formuladas por otros dirigentes del Top 9 (Javier Milei, Axel Kicillof, Cristina Fernández de Kirchner, Mauricio Macri, Victoria Villarruel, Patricia Bullrich, Guillermo Moreno, Juan Grabois, Myriam Bregman), cada una contrastada rigurosamente con datos duros para que no quede en opinión subjetiva:
 [
   {{
-    "topic": "Tema del cruce",
-    "fromId": "slug-del-otro-dirigente (ej: javier-milei, cristina-fernandez-de-kirchner, mauricio-macri, axel-kicillof, patricia-bullrich, victoria-villarruel, guillermo-moreno, juan-grabois, myriam-bregman)",
-    "fromName": "Nombre completo del otro dirigente",
-    "accusation": "Qué acusa o señala el otro dirigente (o {name} hacia él/ella), atribuido con precisión.",
+    "topic": "Tema central de la crítica opositora",
+    "fromId": "slug-del-opositor (ej: javier-milei, cristina-fernandez-de-kirchner, mauricio-macri, axel-kicillof, patricia-bullrich, victoria-villarruel, guillermo-moreno, juan-grabois, myriam-bregman)",
+    "fromName": "Nombre completo del dirigente que formula la crítica",
+    "accusation": "Explicación clara y directa de la crítica o acusación opositora contra {name}, atribuida con precisión.",
     "accusationSource": "Fuente verificable",
-    "response": "Cuál es la respuesta o defensa de la contraparte según las fuentes.",
+    "response": "Respuesta, defensa o argumento de {name} o su espacio frente a esa crítica.",
     "responseSource": "Fuente verificable",
-    "factCheck": "Qué muestran los datos oficiales o verificaciones independientes sobre ese cruce.",
-    "factSource": "Organismo oficial o medio verificador"
+    "factCheck": "Contraste con información y datos duros (cifras oficiales, indicadores, fallos judiciales o auditorías) indicando con precisión qué parte de la crítica se confirma en los hechos, qué parte es parcial y qué se desmiente.",
+    "factSource": "Organismo oficial o verificador independiente"
   }}
 ]"""
         crosses_raw = _query_nlm_json(args.notebook_id, prompt_cross)
         crosses_clean = crosses_raw if isinstance(crosses_raw, list) else (crosses_raw.get("crossAccusations") or [])
-        crosses_clean = crosses_clean[:4]
+        crosses_clean = crosses_clean[:5]
 
     exec_summary = str(part1.get("executiveSummary") or "").strip()
+    cross_perspective = part1.get("crossPerspective") if isinstance(part1.get("crossPerspective"), dict) else {}
 
     # 4. Generar los 7 audios radiales broadcast (global 2 voces + 6 ejes)
-    global_chapters = _build_global_chapters(name, exec_summary, axes_clean, crosses_clean)
+    global_chapters = _build_global_chapters(name, exec_summary, axes_clean, crosses_clean, cross_perspective)
     axes_scripts = {}
     for ax in axes_clean:
         ev = " ".join(ax["evidence"][:2])
@@ -258,6 +289,7 @@ Generá exactamente 5 elementos en archiveComparisons y 6 elementos en promises.
             "sourceCount": args.source_count,
         },
         "crossAccusations": crosses_clean,
+        "crossPerspective": cross_perspective,
         "summaryAudioUrl": (audio_entry.get("global") or {}).get("url", ""),
         "summaryAudioDurationSec": (audio_entry.get("global") or {}).get("durationSec", 0),
     }
