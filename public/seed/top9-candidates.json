@@ -3375,18 +3375,20 @@
       ],
       "preserveExistingAnalysis": false,
       "analysis": {
-        "executiveSummary": "Abogada por la UBA, fundadora del CEPRODH en 1997 y querellante en juicios de lesa humanidad, Myriam Bregman no ejerció cargos ejecutivos previos —fue candidata a jefa de Gobierno porteño en 2011 y 2015, a vicepresidenta en 2015 y a presidenta en 2023—, desarrollando su carrera pública exclusivamente en el Poder Legislativo como diputada nacional por Buenos Aires (2015–2016), legisladora porteña (2017–2021, donde presidió la Comisión de Derechos Humanos, Garantías y Antidiscriminación) y diputada nacional por CABA (2021–2024 y desde diciembre de 2025). Reivindica un 100% de presentismo (72/72 sesiones) en su mandato actual según Data CP, una activa producción parlamentaria (59 proyectos de ley y 80 de resolución en el Congreso, además de 64 en CABA), el cumplimiento estricto de la rotación de bancas del FIT-U y fallos judiciales adversos al protocolo antiprotestas de Patricia Bullrich. Desde La Libertad Avanza y Juntos por el Cambio (Javier Milei, José Luis Espert, Lilia Lemoine, Patricia Bullrich) la acusan de representar una izquierda minoritaria sin viabilidad legislativa, de obstaculizar reformas económicas y de defender a delincuentes, además de haber sido blanco de campañas de desinformación como el falso proyecto sobre enchufes 'macho' y 'hembra'. A su vez, verificaciones de Chequeado contrastaron sus discursos con datos oficiales, calificando como 'exageradas' o 'insostenibles' cifras concretas que citó sobre población carcelaria (72% real del SNEEP frente al 97% mencionado) y precarización laboral femenina en CABA (47,6% real de la EPH-INDEC frente al 56% afirmado).",
+        "executiveSummary": "Abogada por la UBA, fundadora del CEPRODH en 1997 y querellante en juicios de lesa humanidad, Myriam Bregman no ocupó cargos ejecutivos previos —fue candidata a jefa de Gobierno porteño en 2011 y 2015, a vicepresidenta en 2015 y a presidenta en 2023—, desarrollando toda su gestión pública en el Poder Legislativo como diputada nacional por Buenos Aires (2015–2016), legisladora porteña (2017–2021, donde presidió la Comisión de Derechos Humanos, Garantías y Antidiscriminación) y diputada nacional por CABA (2021–2024 y desde diciembre de 2025, presidiendo el bloque del FIT-U). Reivindica un 100% de presentismo en su mandato actual según Data CP (72 de 72 sesiones), 59 proyectos de ley y 80 de resolución en el Congreso Nacional (además de 64 en CABA), el cumplimiento estricto de la rotación de bancas y la nulidad judicial del protocolo antiprotestas de Patricia Bullrich en diciembre de 2025. Desde La Libertad Avanza y el PRO (Javier Milei, Victoria Villarruel, Patricia Bullrich, José Luis Espert) la acusan de representar una izquierda minoritaria sin viabilidad parlamentaria, de obstruir reformas económicas y de defender a delincuentes, además de haber sido blanco de campañas de desinformación como el falso proyecto sobre enchufes 'macho' y 'hembra'. A su vez, verificaciones de Chequeado contrastaron sus discursos con estadísticas oficiales, calificando como 'Exageradas' o 'Insostenibles' cifras que citó sobre población carcelaria (72% real del SNEEP frente al 97% afirmado), precarización laboral femenina porteña (47,6% real de la EPH-INDEC frente al 56% mencionado) y comparaciones históricas de pobreza entre 1974 y 2021.",
         "axes": [
           {
             "id": "economia",
             "label": "Economía",
             "clarity": "Definida",
             "specificity": "Alta",
-            "stance": "Bregman rechaza los acuerdos con el FMI, el pago de la deuda externa —a la que califica de fraudulenta— y el ajuste fiscal de la gestión de Javier Milei (Ley Bases, DNU 70/23 y derogación de la moratoria previsional), proponiendo recomponer salarios y jubilaciones mínimas al valor de la canasta básica. Desde el oficialismo libertario y sectores de Juntos por el Cambio (Milei, Lilia Lemoine, Ricardo López Murphy) cuestionan que las moratorias y la expansión del gasto previsional generan déficit fiscal, inflación y 'multiplican pobres' sin resolver la informalidad. Sin embargo, los datos oficiales del INDEC y del Informe sobre Movilidad Jubilatoria (2023–2025) muestran que los haberes previsionales perdieron poder de compra frente a la inflación y no lograron recuperarlo, con un bono congelado en $70.000 desde marzo de 2024 y una jubilación mínima de $429.000 (con bono) en enero de 2026 frente a una Canasta Básica Total que mantiene a la mitad de quienes cobran la mínima cerca de la pobreza.",
+            "stance": "Rechaza los acuerdos con el FMI, el pago de la deuda externa y el ajuste fiscal de Javier Milei (Ley Bases, DNU 70/23 y fin de la moratoria previsional), exigiendo recomponer jubilaciones mínimas y salarios a la canasta básica. Desde La Libertad Avanza y el PRO sostienen que el superávit fiscal redujo la inflación mensual al 2,85% en diciembre de 2025 y que las moratorias quiebran el sistema previsional.",
+            "deepAnalysis": "El eje económico de Bregman parte de impugnar la sustentabilidad social del programa de estabilización libertario. Mientras el oficialismo destaca la desaceleración inflacionaria medida por el IPC-INDEC (2,85% en diciembre de 2025) y cuestiona el costo fiscal de las moratorias y del aumento previsional vetado (que según la OPC representaba 0,165% del PBI en dos años para la prórroga de la Ley 27.805 y entre 0,23% y 0,30% del PBI para elevar el bono a $105.000 o $115.000), los datos oficiales confirman un deterioro sostenido de los ingresos pasivos.\n\nSegún el Informe sobre Movilidad Jubilatoria (2023–2025) elaborado con series de INDEC, ANSES y REM del BCRA, el cambio de fórmula por DNU 274/24 detuvo la caída frente a precios desde abril de 2024, pero consolidó la pérdida previa sin mecanismo de recuperación salarial y mantuvo congelado el bono de refuerzo en $70.000 desde marzo de 2024 (cuando ajustado por IPC debería ser de $109.128). En diciembre de 2024, el 82% de los 7.214.099 beneficiarios percibía menos de dos haberes mínimos, y en enero de 2026 la mínima más bono ($429.000) dejó a la mitad de quienes la cobran al borde de la Canasta Básica Total. En paralelo, Chequeado validó su denuncia de 4 años de caída salarial con 50% de inflación en 2021, pero calificó como Insostenible su comparación de pobreza entre 1974 (4,6% de hogares en GBA) y 2021 (40,6% de personas) por incompatibilidad metodológica.",
             "evidence": [
-              "Chequeado calificó como Verdadera su afirmación de 2021 sobre 4 años consecutivos de caída salarial y 50% de inflación, pero Insostenible su comparación de pobreza entre 1974 (4,6% de hogares en GBA) y 2021 (40,6% de personas según INDEC) por diferencias metodológicas.",
-              "El Informe sobre Movilidad Jubilatoria (2023–2025) basado en datos de INDEC y REM del BCRA concluyó que la fórmula previsional quedó rezagada frente a los precios; según ANSES y Fundación Éforo, el haber mínimo más bono fue de $429.000 en enero de 2026 tras una inflación de 2,85% en diciembre de 2025.",
-              "Según registros oficiales de ANSES y SIPA citados en el Congreso, el 59% de los 7.278.830 beneficios previsionales otorgados en 2024 y el 74% de las nuevas jubilaciones de 2025 dependieron de moratorias previsionales."
+              "La Oficina de Presupuesto del Congreso (OPC) estimó en mayo de 2025 que prorrogar dos años la moratoria previsional costaría 0,165% del PBI acumulado (441.226 nuevos beneficiarios) y elevar el bono de $70.000 a $105.000-$115.000 demandaría entre 0,23% y 0,30% del PBI anual.",
+              "El Informe sobre Movilidad Jubilatoria (2023–2025) verificó que el bono previsional quedó congelado en $70.000 desde marzo de 2024 (frente a $109.128 ajustado por IPC) y que el 82% de los 7.214.099 beneficiarios en diciembre de 2024 cobraba menos de dos haberes mínimos.",
+              "Según ANSES y Fundación Éforo, en enero de 2026 la jubilación mínima más el bono alcanzó $429.000 tras una inflación de 2,85% en diciembre de 2025, dejando a la mitad de los beneficiarios de la mínima próximos a la línea de pobreza.",
+              "Chequeado calificó como Verdadera su afirmación sobre 4 años consecutivos de caída salarial y 50% de inflación en 2021, pero Insostenible su comparación de pobreza entre 1974 (hogares en GBA) y 2021 (personas en todo el país)."
             ],
             "audioUrl": "/audio/myriam-bregman/axis_economia.mp3",
             "audioDurationSec": 114.49
@@ -3396,11 +3398,13 @@
             "label": "Trabajo",
             "clarity": "Definida",
             "specificity": "Alta",
-            "stance": "Propone reducir la jornada laboral a 6 horas diarias y 5 días semanales con reparto de horas sin rebaja salarial —estimando la creación de 1.200.000 puestos en grandes empresas—, presentó en diciembre de 2026 el proyecto 6561-D-2026 para derogar la Ley 27.802 de Modernización Laboral y acusa a la conducción de la CGT de 'pasividad' frente al ajuste. Desde La Libertad Avanza y sectores empresariales argumentan que la flexibilización contractual e indemnizatoria reduce costos laborales y promueve el empleo formal, criticando que la izquierda defiende un esquema sindical obsoleto que perjudica a los no registrados. En los hechos, los datos recopilados muestran una informalidad laboral estructural de entre el 42% y más del 50%, y un blanqueo laboral de la Ley Bases considerado insuficiente, mientras Chequeado validó su cifra de más del 70% de precarización juvenil pero calificó como Exagerada su afirmación de un 56% de mujeres precarizadas en CABA.",
+            "stance": "Impulsa la reducción de la jornada laboral a 6 horas diarias y 5 días semanales sin rebaja salarial —estimando 1.200.000 nuevos puestos en grandes empresas— y presentó en diciembre de 2026 el proyecto 6561-D-2026 para derogar la Ley 27.802 de Modernización Laboral. El oficialismo argumenta que la flexibilización contractual reduce la informalidad, aunque las cifras del INDEC muestran un 42% de trabajo no registrado y un blanqueo de apenas 0,2%.",
+            "deepAnalysis": "La agenda laboral concentra la mayor densidad técnica de Bregman, enfrentada directamente al paradigma desregulador de La Libertad Avanza y sectores empresariales. El Gobierno nacional sancionó en febrero de 2026 la Ley 27.802 de Modernización Laboral y defendió previamente el blanqueo de la Ley Bases 27.742 como herramientas para bajar costos indemnizatorios y fomentar el empleo formal. Sin embargo, los datos oficiales recopilados en el archivo muestran resultados magros: según la EPH del INDEC (cuarto trimestre 2023 a cuarto trimestre 2024), la informalidad laboral alcanzó el 42% (y hasta 50% en mediciones económicas más amplias), mientras el blanqueo laboral de Milei regularizó en dos meses solo 13.218 puestos, equivalente al 0,2% del total de trabajadores privados registrados.\n\nEn este contexto, Bregman presentó el proyecto 6561-D-2026 el 3 de diciembre de 2026 para anular la reforma laboral y el 3372-D-2026 para modificar la Ley de Contrato de Trabajo 20.744, acusando a la conducción de la CGT de 'pasividad'. No obstante, el contraste de sus discursos con estadísticas oficiales arroja matices: Chequeado validó como Verdadera su afirmación de que más del 70% de la juventud tiene empleos precarizados y sin derechos, pero calificó como Exagerada su frase de que el 56% de las mujeres porteñas están precarizadas, al verificar que la EPH-INDEC midió un 47,6% (frente a 34,8% en varones) y la Dirección de Estadística de CABA registró un 28,7% de asalariadas sin descuentos jubilatorios.",
             "evidence": [
-              "Chequeado calificó como Exagerada su frase de que el 56% de las mujeres de CABA están precarizadas: la EPH del INDEC midió un 47,6% (frente a 34,8% en varones) y la Dirección de Estadística porteña registró un 28,7% de asalariadas sin descuentos jubilatorios.",
+              "Según la EPH del INDEC (4° trim. 2023 – 4° trim. 2024), la informalidad laboral se ubicó en 42%, mientras que el blanqueo de la Ley Bases regularizó en dos meses solo 13.218 puestos (0,2% del empleo privado registrado, según Chequeado).",
+              "Chequeado calificó como Exagerada su afirmación de un 56% de mujeres precarizadas en CABA: la EPH-INDEC registró un 47,6% en mujeres (contra 34,8% en varones) y la estadística porteña midió un 28,7% sin aportes jubilatorios.",
               "Chequeado verificó como Verdadera su afirmación de que más del 70% de la juventud tiene trabajos precarizados y sin derechos.",
-              "Presentó el proyecto de ley 6561-D-2026 (03/12/2026) para derogar la Ley 27.802 de Modernización Laboral y el proyecto 3372-D-2026 para modificar la Ley de Contrato de Trabajo 20.744."
+              "Presentó el proyecto 6561-D-2026 (03/12/2026) para derogar la Ley 27.802 de Modernización Laboral y el proyecto 3372-D-2026 para reformar la Ley de Contrato de Trabajo 20.744."
             ],
             "audioUrl": "/audio/myriam-bregman/axis_trabajo.mp3",
             "audioDurationSec": 101.93
@@ -3410,11 +3414,13 @@
             "label": "Salud",
             "clarity": "Parcial",
             "specificity": "Media",
-            "stance": "Bregman respaldó activamente la legalización del aborto (2018), denunció el recorte del presupuesto COVID y la eliminación del IFE, y cuestionó la pérdida de cobertura del 100% de medicamentos para jubilados, exigiendo además informes al Ejecutivo por la subejecución de programas de violencia de género y articulando reclamos con trabajadores del Hospital Garrahan. Sectores conservadores, la Iglesia Católica y el oficialismo libertario objetan su agenda sobre interrupción voluntaria del embarazo y sostienen que el esquema de coberturas universales sin restricción fiscal agrava el déficit estatal. Chequeado verificó como Verdaderas sus denuncias sobre el recorte del presupuesto COVID, la eliminación del IFE y el caso de la niña de 11 años obligada a parir en Tucumán, aunque la agenda legislativa registrada en el archivo evidencia menor densidad de proyectos técnicos propios en gestión sanitaria frente a sus iniciativas laborales y previsionales.",
+            "stance": "Respaldó la legalización del aborto en 2018, denunció el recorte del presupuesto COVID y la eliminación del IFE, y cuestionó la pérdida de cobertura del 100% de medicamentos en el PAMI junto con trabajadores del Hospital Garrahan. Sectores conservadores y el oficialismo objetan el gasto sin restricción fiscal, aunque Chequeado validó sus denuncias sobre el recorte sanitario y la violencia de género.",
+            "deepAnalysis": "En materia sanitaria, el perfil de Bregman combina la defensa de la salud pública estatal, los derechos sexuales y reproductivos y la asistencia a sectores vulnerables, aunque con menor cantidad de proyectos técnicos de gestión hospitalaria propios en comparación con su producción laboral o previsional. En 2018 respaldó activamente la interrupción voluntaria del embarazo enfrentando a la Iglesia Católica, y en 2023 Chequeado verificó como Verdaderas sus denuncias sobre el recorte del presupuesto COVID, la quita del IFE y el caso de la niña de 11 años violada y obligada a parir en Tucumán durante la gestión de Juan Manzur.\n\nDurante el gobierno de Javier Milei, su bancada denunció los efectos de las resoluciones 2431/2024 y 2537/2024 del INSSJP-PAMI, que restringieron los filtros de acceso a la cobertura gratuita del 100% de medicamentos para jubilados, y acompañó los reclamos salariales del Hospital Garrahan en diciembre de 2026. Asimismo, exigió explicaciones al Poder Ejecutivo mediante el proyecto 2757-D-2026 por la subejecución de políticas de género y respaldó la Ley 27.793 de Emergencia en Discapacidad (aprobada por unanimidad en el Senado con 56 votos antes de su veto presidencial), mientras Chequeado confirmó que en 2022 hubo 226 femicidios (uno cada 39 horas), validando su denuncia sobre la falta de recursos de prevención.",
             "evidence": [
               "Chequeado calificó como Verdadera su afirmación 'Recortaron el presupuesto COVID. Sacaron el IFE' y también como Verdadera su denuncia de que 'Manzur obligó a una niña de 11 años violada a parir'.",
-              "Su bancada denunció el recorte de la cobertura del 100% de medicamentos en el PAMI y acompañó en diciembre de 2026 los reclamos de trabajadores del Hospital Garrahan.",
-              "Mediante el proyecto de resolución 2757-D-2026 y planteos en la Ley Bases, exigió explicaciones al Poder Ejecutivo por la subejecución presupuestaria en programas de atención de violencia de género y discapacidad."
+              "Chequeado validó como Verdadera su cifra de 'casi un femicidio por día': en 2022 se registraron 226 femicidios (uno cada 39 horas), con 38 víctimas que ya habían denunciado previamente.",
+              "Las resoluciones 2431/2024 y 2537/2024 del INSSJP-PAMI recortaron los porcentajes de cobertura gratuita del 100% de medicamentos y ampliaron los requisitos de acceso para jubilados.",
+              "Acompañó en diciembre de 2026 los reclamos de trabajadores del Hospital Garrahan y presentó el proyecto 2757-D-2026 para interpelar al Ejecutivo por políticas de género."
             ],
             "audioUrl": "/audio/myriam-bregman/axis_salud.mp3",
             "audioDurationSec": 92.31
@@ -3424,11 +3430,13 @@
             "label": "Educación",
             "clarity": "Parcial",
             "specificity": "Media",
-            "stance": "Rechaza declarar la educación como 'servicio esencial' en la Ley Bases al considerar que vulnera el derecho a huelga sin resolver la infraestructura escolar, y exige financiamiento garantizado para universidades nacionales, salarios docentes, investigadores y personal no docente, oponiéndose al arancelamiento. Desde La Libertad Avanza defienden la esencialidad educativa para evitar la pérdida de días de clase, proponen arancelar a extranjeros no residentes y buscan reformar la Ley 27.795 de Financiamiento Universitario condicionando las actualizaciones a que la inflación supere el 14,3% proyectado en el Presupuesto 2026. En sede judicial, un fallo cautelar ordenó al Ejecutivo actualizar salarios docentes y partidas universitarias conforme a la ley vigente, decisión que Casa Rosada apeló con efecto suspensivo.",
+            "stance": "Se opone a declarar la educación como 'servicio esencial' en la Ley Bases porque restringe el derecho a huelga y exige financiamiento garantizado para universidades nacionales y salarios docentes. El Gobierno vetó las leyes universitarias opositoras en 2024 y 2025, pero un fallo federal declaró inconstitucional el decreto 759/2025 que frenaba la Ley 27.795.",
+            "deepAnalysis": "La postura educativa de Bregman se centra en la defensa del presupuesto universitario, la paritaria docente y el rechazo a la declaración de la educación como servicio esencial, argumentando que esa figura limita las medidas de fuerza sindicales sin resolver el deterioro edilicio ni salarial. Durante el debate de la Ley Bases en 2024, su bloque propuso incorporar un capítulo específico para blindar los recursos universitarios y las remuneraciones docentes, iniciativa que fue rechazada por el oficialismo.\n\nPor su parte, el Poder Ejecutivo vetó en 2024 y 2025 las leyes de financiamiento impulsadas por la oposición (incluyendo la Ley 27.795, cuya insistencia legislativa superó el veto pero quedó sin aplicación efectiva tras el decreto 759/2025). En octubre de 2025, el juez federal Martín Cormick declaró inconstitucional el decreto 759/2025 por condicionar la ejecución de la Ley 27.795, fallo que el Gobierno apeló; y en febrero de 2026 el Ejecutivo envió una reforma en extraordinarias que fija un 12,3% de recomposición salarial en tres tramos sobre básicos de diciembre de 2025, suma $80.072 millones para hospitales universitarios y condiciona la actualización de gastos de funcionamiento (Programa 26) a que la inflación del IPC-INDEC supere el 14,3% proyectado en el Presupuesto 2026.",
             "evidence": [
-              "Durante el tratamiento de la Ley Bases (2024), el bloque de Bregman propuso incorporar un capítulo específico para garantizar el financiamiento universitario y los salarios docentes, iniciativa rechazada por el oficialismo.",
-              "En febrero de 2026, el Poder Ejecutivo envió una reforma a la Ley 27.795 que ata la actualización de gastos de funcionamiento universitarios (Programa 26) a que la inflación del IPC-INDEC supere el 14,3% anual.",
-              "La Justicia Federal dictó una medida cautelar ordenando actualizar partidas universitarias y salarios docentes, la cual fue apelada por el Gobierno nacional ante la Cámara en lo Contencioso Administrativo Federal."
+              "El juez federal Martín Cormick (Juzgado Contencioso Administrativo Federal N° 11) declaró inconstitucional el decreto 759/2025 que suspendía la aplicación de la Ley 27.795 de Financiamiento Universitario.",
+              "El Poder Ejecutivo vetó en 2024 y 2025 las leyes de financiamiento universitario sancionadas por el Congreso y apeló las cautelares judiciales que ordenaban actualizar partidas y salarios docentes.",
+              "El proyecto oficial enviado en febrero de 2026 para reformar la Ley 27.795 fija un 12,3% de suba salarial en tres cuotas, asigna $80.072 millones a hospitales escuela y solo ajusta gastos de funcionamiento si el IPC supera el 14,3% anual.",
+              "Durante el tratamiento de la Ley Bases (2024), el bloque de Bregman rechazó la esencialidad educativa y propuso sin éxito un capítulo de garantía presupuestaria universitaria."
             ],
             "audioUrl": "/audio/myriam-bregman/axis_educacion.mp3",
             "audioDurationSec": 85.5
@@ -3438,11 +3446,13 @@
             "label": "Seguridad",
             "clarity": "Definida",
             "specificity": "Alta",
-            "stance": "Se opone frontalmente a la doctrina de 'mano dura', a la baja de la edad de imputabilidad a 14 años, al reglamento de uso de armas de fuego y al protocolo 'antipiquetes' (Resolución 943/23) de Patricia Bullrich, a quien acusa de legalizar el 'gatillo fácil' y criminalizar la protesta; además denunció penalmente a José Luis Espert por amenazas tras pedir 'cárcel o bala'. Desde el Ministerio de Seguridad, Juntos por el Cambio y La Libertad Avanza la acusan de 'defender delincuentes', avalar cortes ilegales y oponerse al orden público. Judicial y estadísticamente, el balance es mixto: la Cámara en lo Contencioso porteña rechazó en 2019 su amparo contra el protocolo de armas de Bullrich, pero en diciembre de 2025 la Justicia Federal declaró nulo el protocolo antiprotestas por vulnerar derechos constitucionales, mientras Chequeado calificó como Exagerada su afirmación de un alza del 97% en la población carcelaria al comprobar que el SNEEP registró un 72%.",
+            "stance": "Rechaza la doctrina de 'mano dura', la baja de imputabilidad a 14 años y los protocolos de Patricia Bullrich, a quien acusa de criminalizar la protesta y habilitar el 'gatillo fácil'. Desde el oficialismo la acusan de 'defender delincuentes', pero en diciembre de 2025 la Justicia Federal declaró nulo el Protocolo Antipiquetes por inconstitucional.",
+            "deepAnalysis": "El enfrentamiento con Patricia Bullrich y José Luis Espert (a quien Bregman y Del Caño denunciaron penalmente en diciembre de 2023 tras pedir 'cárcel o bala') estructura la agenda de seguridad de la diputada. Desde 2018 impugnó el reglamento de uso de armas de fuego y desde diciembre de 2023 combatió la Resolución 943/23 (Protocolo Antipiquetes), sosteniendo que la baja de la edad de imputabilidad a 14 años impulsada por el Gobierno en 2026 apunta a 'la persecución penal de los pibes' de sectores populares sin resolver el delito complejo.\n\nEl contraste judicial y estadístico muestra resultados divididos. En marzo de 2019 la Cámara en lo Contencioso Administrativo de CABA rechazó el amparo de Bregman y convalidó el protocolo de armas de Bullrich; sin embargo, en diciembre de 2025 el juez federal Martín Cormick declaró la nulidad del Protocolo Antipiquetes (Resolución 943/23) al hacer lugar a un amparo del CELS por vulnerar las libertades de expresión y reunión, tras operativos donde resultó herido Matías Aufieri, asesor de la bancada del FIT. En el plano estadístico, mientras el oficialismo destaca una baja del 17% en homicidios nacionales y del 65% en Rosario, Chequeado calificó como Exagerada la frase de Bregman en el debate 2023 sobre un alza del 97% en la población carcelaria en una década, verificando que el SNEEP registró un 72% (de 61.192 internos en 2012 a 105.053 en 2022).",
             "evidence": [
-              "Chequeado calificó como Exagerada su afirmación del segundo debate presidencial 2023 sobre un incremento del 97% de la población carcelaria: el SNEEP registró un aumento del 72% entre 2012 (61.192 internos) y 2022 (105.053 internos), y del 31% en la tasa cada 100.000 habitantes.",
-              "En diciembre de 2025, el juez federal Martín Cormick declaró la nulidad del Protocolo antiprotestas (Resolución 943/23) por afectar las libertades de expresión y reunión, tras operativos en los que resultó herido Matías Aufieri, asesor de la bancada de Bregman.",
-              "En marzo de 2019, la Cámara en lo Contencioso Administrativo de CABA desestimó el planteo de nulidad presentado por Bregman y convalidó el protocolo de uso de armas de fuego de Patricia Bullrich."
+              "En diciembre de 2025, el juez federal Martín Cormick declaró nulo el Protocolo Antipiquetes (Resolución 943/23) por afectar derechos constitucionales, tras operativos con heridos como el asesor del FIT Matías Aufieri.",
+              "En marzo de 2019, la Cámara en lo Contencioso Administrativo de CABA desestimó el planteo de nulidad de Bregman y convalidó el protocolo de uso de armas de fuego de Patricia Bullrich.",
+              "Chequeado calificó como Exagerada su afirmación de un 97% de aumento de la población carcelaria en una década: según el SNEEP, subió un 72% entre 2012 (61.192 internos) y 2022 (105.053 internos).",
+              "Denunció penalmente a José Luis Espert en diciembre de 2023 por amenazas, incitación a la violencia y apología del delito tras sus dichos de 'cárcel o bala'."
             ],
             "audioUrl": "/audio/myriam-bregman/axis_seguridad.mp3",
             "audioDurationSec": 107.11
@@ -3452,21 +3462,155 @@
             "label": "Institucionalidad",
             "clarity": "Definida",
             "specificity": "Alta",
-            "stance": "Defiende la rotación de bancas del FIT-U, impugna las facultades delegadas de la Ley Bases y la vigencia del DNU 70/23 por considerarlos inconstitucionales, y denuncia presuntos hechos de corrupción y 'devolución de favores' judiciales —como el caso del juez laboral Víctor Pesino— junto con la exclusión de bloques minoritarios en el reparto de comisiones bajo la presidencia de Martín Menem. Sus adversarios en La Libertad Avanza y sectores conservadores la cuestionan por representar una minoría parlamentaria, critican sus interrupciones en la Asamblea Legislativa y difundieron bulos atribuyéndole proyectos falsos como el de los enchufes 'macho' y 'hembra'. Los registros oficiales confirman que cumplió sus rotaciones en 2016 y 2024 (recibiendo un reconocimiento transversal en Diputados), mantiene un 100% de presentismo en su mandato actual y Chequeado desmintió como Falso el rumor de los enchufes, aunque calificó como Engañosa su afirmación de 2023 sobre la reducción de espacios gratuitos electorales en medios.",
+            "stance": "Cumplió estrictamente la rotación de bancas del FIT-U en 2016 y 2024, mantiene un 100% de presentismo (72/72 sesiones) según Data CP e impugna la constitucionalidad del DNU 70/23 y las facultades delegadas. Fue víctima de bulos como el falso proyecto de enchufes 'macho' y 'hembra', aunque Chequeado calificó como Engañosa su denuncia sobre la reducción de espacios gratuitos electorales.",
+            "deepAnalysis": "Institucionalmente, Bregman ha hecho de la transparencia parlamentaria y la defensa de las minorías su principal activo. Según registros de Data CP y la Legislatura porteña, suma 59 proyectos de ley y 80 de resolución en el Congreso Nacional, 64 proyectos en CABA, un 100% de presentismo (72/72 sesiones) y la presidencia de la Comisión de Derechos Humanos, Garantías y Antidiscriminación porteña (2017–2021). Asimismo, cofirmó el proyecto 3609-D-2026 para equiparar las dietas legislativas al salario docente y denunció la exclusión de bloques minoritarios en el reparto de comisiones bajo la presidencia de Martín Menem, así como presuntos favores judiciales vinculados al juez laboral Víctor Pesino.\n\nEn el plano judicial, la Justicia Laboral suspendió el capítulo laboral del DNU 70/23 que Bregman impugnó desde el inicio, y en CABA el juez Roberto Gallardo suspendió el Sistema de Reconocimiento Facial de Prófugos (SRFP) por vulnerar derechos constitucionales. Por otro lado, si bien Chequeado desmintió como Falso el rumor viral que le atribuía un proyecto sobre enchufes 'macho' y 'hembra' (revisando sus 64 proyectos porteños y 69 nacionales) y la CNE recibió su reclamo frente a la falsa acusación de Bullrich sobre el minuto de silencio por Israel, el mismo verificador calificó como Engañosa su afirmación de 2023 sobre un recorte de espacios gratuitos de campaña en medios.",
             "evidence": [
-              "Según Data CP, registra 100% de presentismo (72/72 sesiones), 59 proyectos de ley y 80 de resolución en el Congreso Nacional, además de haber presidido la Comisión de DD.HH., Garantías y Antidiscriminación en la Legislatura porteña (2017–2021).",
-              "Chequeado verificó como Falso el bulo viral sobre enchufes 'macho' y 'hembra' tras revisar 64 proyectos en CABA y 69 en Diputados, pero calificó como Engañosa su denuncia sobre la reducción de espacios gratuitos de campaña en medios.",
-              "La Justicia Laboral suspendió el capítulo laboral del DNU 70/23 y, en la Ciudad de Buenos Aires, el juez Roberto Gallardo suspendió el Sistema de Reconocimiento Facial de Prófugos (SRFP) tras un amparo del ODIA."
+              "Data CP registra un 100% de presentismo (72 de 72 sesiones), 59 proyectos de ley y 80 de resolución en el Congreso Nacional, además de 64 proyectos presentados en la Legislatura porteña.",
+              "Renunció a su banca por rotación del FIT-U en diciembre de 2016 (cediéndola a Juan Carlos Giordano) y en junio de 2024 (cediéndola a Vanina Biasi), recibiendo aplausos transversales en Diputados.",
+              "Chequeado verificó como Falso el bulo sobre enchufes 'macho' y 'hembra', pero calificó como Engañosa su denuncia de 2023 sobre la reducción de espacios gratuitos electorales en medios.",
+              "La Justicia Laboral suspendió el capítulo laboral del DNU 70/23 y el juez porteño Roberto Gallardo suspendió el Sistema de Reconocimiento Facial de Prófugos (SRFP) en CABA."
             ],
             "audioUrl": "/audio/myriam-bregman/axis_institucionalidad.mp3",
             "audioDurationSec": 101.56
+          }
+        ],
+        "fallacies": [
+          {
+            "title": "Aumento del 97% en la población carcelaria en una década",
+            "fallacyType": "Dato incompleto",
+            "claim": "Durante el segundo debate presidencial de 2023, Myriam Bregman le dijo a Patricia Bullrich: 'En una década incrementaron en un 97% la población carcelaria'.",
+            "shortDebunk": "Chequeado calificó la frase como Exagerada porque la población penitenciaria creció un 72% entre 2012 y 2022 según el SNEEP, no un 97%. Además, la tasa de encarcelamiento cada 100.000 habitantes subió un 31%.",
+            "deepAnalysis": "La afirmación omite precisar qué período exacto y qué sistema penitenciario se estaba midiendo, y su equipo de prensa no respondió a la consulta de Chequeado para aclararlo. De acuerdo con los registros oficiales del Sistema Nacional de Estadísticas sobre Ejecución de la Pena (SNEEP), entre el 31 de diciembre de 2012 y el 31 de diciembre de 2022 la población alojada en el Servicio Penitenciario Federal y los servicios provinciales pasó de 61.192 a 105.053 internos, lo que equivale a un incremento del 72%.\n\nIncluso si se suman los detenidos en comisarías —aunque faltan datos de siete provincias como Córdoba, Mendoza y Río Negro—, la cifra pasa de 66.079 en 2012 a 117.810 en 2022, un alza del 78% que sigue lejos del 97% afirmado. Al ajustar por crecimiento demográfico, la tasa de encarcelamiento pasó de 149 personas cada 100.000 habitantes en 2012 a 196 en 2021 (+31%), confirmando una tendencia ascendente pero sobredimensionada en el discurso.",
+            "dataPoints": [
+              "SNEEP (2012–2022): población en unidades penitenciarias pasó de 61.192 a 105.053 internos (+72%).",
+              "SNEEP con comisarías (2012–2022): subió de 66.079 a 117.810 detenidos (+78%, con datos faltantes en 7 provincias).",
+              "Tasa de encarcelamiento nacional (2012–2021): pasó de 149 a 196 personas cada 100.000 habitantes (+31%)."
+            ],
+            "source": "Sistema Nacional de Estadísticas sobre Ejecución de la Pena (SNEEP); Chequeado"
+          },
+          {
+            "title": "Comparación de pobreza histórica entre 1974 (4%) y 2021 (40%)",
+            "fallacyType": "Engañoso",
+            "claim": "En el debate de diputados por CABA de octubre de 2021, Myriam Bregman afirmó: 'La pobreza de la dictadura para acá pasó del 4 al 40%'.",
+            "shortDebunk": "Chequeado calificó la comparación como Insostenible porque mezcla metodologías, unidades de análisis y coberturas geográficas incompatibles. El 4,6% de 1974 medía hogares en el Gran Buenos Aires, mientras que el 40,6% de 2021 medía personas en todo el país.",
+            "deepAnalysis": "Comparar series de pobreza separadas por casi cinco décadas induce a error técnico cuando no se aclara que las canastas básicas, los universos geográficos y las unidades de conteo cambiaron por completo. En 1974, las estimaciones citadas correspondían al 4,6% de los hogares únicamente en el aglomerado del Gran Buenos Aires, con una canasta de consumo de aquella época.\n\nEn contraste, la medición oficial del INDEC de 2021 registró un 31,2% de hogares pobres y un 40,6% de personas por debajo de la línea de pobreza en el total de aglomerados urbanos del país. Al contrastar el porcentaje de hogares de una sola región (4,6%) contra el porcentaje de individuos de todo el país (40,6%), el salto numérico resulta metodológicamente inválido según coinciden los especialistas citados por Chequeado.",
+            "dataPoints": [
+              "Estimación 1974: 4,6% de los hogares en situación de pobreza únicamente en el Gran Buenos Aires.",
+              "INDEC (2021): 31,2% de los hogares y 40,6% de las personas bajo la línea de pobreza a nivel nacional.",
+              "Chequeado (octubre 2021 y 2023): calificó la comparación intertemporal como Insostenible por diferencias metodológicas."
+            ],
+            "source": "INDEC; Chequeado"
+          },
+          {
+            "title": "Afirmación de que el 56% de las mujeres porteñas están precarizadas",
+            "fallacyType": "Dato incompleto",
+            "claim": "Durante la campaña legislativa en la Ciudad de Buenos Aires, Myriam Bregman sostuvo: 'El 56% de las mujeres de la Ciudad están precarizadas'.",
+            "shortDebunk": "Chequeado calificó el dato como Exagerado: con una definición amplia sobre la EPH del INDEC, la precariedad laboral femenina en CABA era del 47,6%, y según la estadística porteña de asalariadas sin aportes llegaba al 28,7%.",
+            "deepAnalysis": "Si bien la brecha de género en el mercado de trabajo porteño es real y perjudica de manera desproporcionada a las mujeres —impulsada en gran medida por el trabajo doméstico, donde el 97% son mujeres y el 76% es informal—, el porcentaje citado por Bregman supera en más de ocho puntos la medición amplia oficial. Con base en la Encuesta Permanente de Hogares (EPH) del INDEC, considerando precarios a quienes no tienen cobertura jubilatoria, aguinaldo, vacaciones pagas, días pagos por enfermedad o ganan menos que el Salario Mínimo, Vital y Móvil, la precariedad femenina en CABA alcanza el 47,6% frente al 34,8% en varones.\n\nPor su parte, la Dirección General de Estadística y Censos de la Ciudad de Buenos Aires midió en el primer trimestre de 2017 un 28,7% de mujeres asalariadas precarias (contra 21,1% de varones), tomando únicamente a quienes no reciben descuentos jubilatorios. Ninguna de las dos metodologías oficiales respalda el 56%.",
+            "dataPoints": [
+              "EPH-INDEC (2016–2017): precariedad laboral amplia en CABA fue del 47,6% en mujeres frente a 34,8% en varones.",
+              "Dirección General de Estadística y Censos de CABA (1° trim. 2017): 28,7% de asalariadas sin descuentos jubilatorios frente a 21,1% de varones.",
+              "Trabajo doméstico (datos citados por Chequeado): 97% de trabajadoras son mujeres y 76% se desempeña en la informalidad."
+            ],
+            "source": "INDEC (EPH); Dirección General de Estadística y Censos de CABA; Chequeado"
+          },
+          {
+            "title": "Los '4 mil terratenientes' como poseedores de todas las tierras",
+            "fallacyType": "Afirmación falsa",
+            "claim": "Myriam Bregman afirmó en campaña: 'No puede ser que 4 mil terratenientes sean los grandes poseedores de todas las tierras'.",
+            "shortDebunk": "Chequeado calificó la frase como Insostenible tras comprobar que surge de investigaciones con falta de sustento o graves errores metodológicos y no se condice con los datos censales oficiales.",
+            "deepAnalysis": "La concentración de la tierra es un eje recurrente del programa agrario del Frente de Izquierda, pero la cifra puntual de '4 mil terratenientes' poseyendo 'todas las tierras' carece de respaldo en los relevamientos oficiales del sector agropecuario. Chequeado aplicó su máxima categoría de invalidez metodológica ('Insostenible') al verificar que el número provenía de estimaciones sin sustento estadístico riguroso ni correspondencia con la estructura real de explotaciones agropecuarias del país.\n\nAl presentar una cifra categórica sin base censal verificable, el argumento transforma un debate legítimo sobre tenencia de la tierra y renta agraria en una consigna cuantitativamente indemostrable frente a los registros oficiales.",
+            "dataPoints": [
+              "Chequeado (septiembre 2021 y agosto 2023): calificó la frase sobre los '4 mil terratenientes' como Insostenible.",
+              "Criterio metodológico aplicado: afirmación basada en investigaciones con falta de sustento o graves errores metodológicos.",
+              "Perfil de Chequeado (2023): contrastó este dato Insostenible frente a su acierto Verdadero en precarización juvenil (>70%)."
+            ],
+            "source": "Chequeado"
+          },
+          {
+            "title": "Recorte de espacios gratuitos en medios tras convocar a elecciones",
+            "fallacyType": "Engañoso",
+            "claim": "Myriam Bregman denunció en 2023: 'Después de convocar a elecciones, el Gobierno cambió el financiamiento de los partidos y redujo los espacios gratuitos en los medios'.",
+            "shortDebunk": "Chequeado calificó esta afirmación como Engañosa al verificar que la descripción realizada por la candidata no reflejaba con precisión el cambio normativo ni el reparto efectivo de los espacios electorales gratuitos.",
+            "deepAnalysis": "La distribución de espacios gratuitos de publicidad electoral en radio y televisión es un recurso central para fuerzas minoritarias como el Frente de Izquierda, que no cuentan con financiamiento empresarial. Sin embargo, al denunciar que el Poder Ejecutivo había reducido dichos espacios después de convocar a las elecciones, Bregman presentó de manera parcial e imprecisa el alcance de las modificaciones reglamentarias sobre financiamiento partidario y pauta audiovisual.\n\nChequeado evaluó el planteo como Engañoso —categoría reservada para afirmaciones que pueden contener un elemento real pero que, por cómo se formulan u omiten contexto normativo, inducen a una conclusión errónea sobre la disponibilidad real de espacios gratuitos en campaña.",
+            "dataPoints": [
+              "Chequeado (agosto 2023): calificó la afirmación sobre la reducción de espacios gratuitos en medios como Engañosa.",
+              "Chequeo comparativo electoral 2023: contrasta con el falso rumor de los enchufes, donde Bregman fue víctima de desinformación.",
+              "Registro oficial de campaña: la asignación de espacios gratuitos mantuvo vigencia legal para las fuerzas en competencia."
+            ],
+            "source": "Chequeado"
+          },
+          {
+            "title": "Afirmación de que '9 de cada 10 mujeres no podrán jubilarse' sin moratoria",
+            "fallacyType": "Contexto omitido",
+            "claim": "Al dejar su banca en junio de 2024, Bregman advirtió: 'Si se aprueba el proyecto Bases 9 de cada 10 mujeres no podrán jubilarse' por la derogación de la moratoria previsional.",
+            "shortDebunk": "Aunque el 74% de las nuevas jubilaciones de 2025 requirió moratoria y Fundación Éforo proyecta que 8 de cada 10 mujeres no reúnen 30 años de aportes, la frase omite que sigue vigente la PUAM como cobertura no contributiva a los 65 años.",
+            "deepAnalysis": "El dato apunta a un problema estructural real: según registros de ANSES y SIPA, el 59% de los 7.278.830 beneficios otorgados en 2024 y el 74% de las 315.166 nuevas jubilaciones de los primeros nueve meses de 2025 dependieron de moratorias, y Fundación Éforo advierte que sin ellas 8 de cada 10 mujeres y 7 de cada 10 varones no alcanzan los 30 años de aportes. Sin embargo, afirmar en términos absolutos que '9 de cada 10 mujeres no podrán jubilarse' omite dos matices clave.\n\nEn primer lugar, la proporción proyectada por organismos técnicos es de 8 de cada 10 mujeres sin 30 años de aportes (no 9 de cada 10, aunque el dato de 9 de cada 10 se refiere a quienes venían accediendo vía moratoria). En segundo lugar, quienes no reúnen aportes no quedan totalmente fuera del sistema, sino que acceden a los 65 años a la Pensión Universal para el Adulto Mayor (PUAM), equivalente al 80% del haber mínimo, como la propia Bregman había reconocido en febrero de 2023 al criticar la caída hacia la PUAM.",
+            "dataPoints": [
+              "ANSES (2024): de 7.278.830 jubilaciones y pensiones otorgadas, el 59% correspondió a moratorias previsionales.",
+              "SIPA (primeros 9 meses de 2025): el 74% de las 315.166 nuevas jubilaciones incluyó moratoria.",
+              "Fundación Éforo (2025): proyecta que sin moratoria 8 de cada 10 mujeres y 7 de cada 10 varones no cumplen los 30 años de aportes, quedando sujetos a la PUAM a los 65 años."
+            ],
+            "source": "ANSES; SIPA; Fundación Éforo; Parlamentario; La Noticia Web"
+          },
+          {
+            "title": "Creación directa de 1.200.000 empleos genuinos con la jornada de 6 horas",
+            "fallacyType": "Dato incompleto",
+            "claim": "Bregman sostuvo en el debate presidencial de 2023 y en el Congreso que reducir la jornada laboral a 6 horas y 5 días semanales 'aplicado solo a las grandes empresas, podría generar 1.200.000 puestos de trabajo genuino' sin rebaja salarial.",
+            "shortDebunk": "La cifra parte de un cálculo aritmético teórico de reparto de horas que omite las restricciones de productividad, costos laborales y la informalidad estructural del 42% al 50% medida por el INDEC.",
+            "deepAnalysis": "La propuesta presenta la creación de 1.200.000 empleos formales como una consecuencia automática de bajar la jornada semanal de 48 a 30 horas manteniendo intactos los salarios mensuales y sin aumentar los ritmos de producción. Desde el punto de vista económico, eso implica elevar el costo laboral por hora trabajada en aproximadamente un 60% en las grandes firmas sin detallar cómo absorberían ese sobrecosto sin trasladarlo a precios, frenar contrataciones o acelerar la automatización.\n\nLos indicadores oficiales muestran la rigidez real del mercado laboral argentino: según la EPH del INDEC (4° trimestre de 2023 al 4° trimestre de 2024), el 42% de los trabajadores está en la informalidad (y estudios citados en el Congreso la ubican cerca del 50%), mientras que el blanqueo laboral de la Ley Bases apenas formalizó 13.218 puestos en dos meses (0,2% del empleo privado registrado). En ese marco, el cálculo de 1.200.000 puestos funciona como una proyección programática incompleta más que como un resultado empírico garantizado.",
+            "dataPoints": [
+              "EPH-INDEC (4° trim. 2023 – 4° trim. 2024): la informalidad laboral estructural se ubicó en el 42%.",
+              "Blanqueo laboral Ley Bases (2024): regularizó 13.218 puestos en dos meses, apenas el 0,2% del empleo privado registrado.",
+              "Cálculo de campaña FIT-U (2023): proyecta 1.200.000 empleos reduciendo de 48 a 30 horas semanales sin rebaja salarial."
+            ],
+            "source": "INDEC (EPH); Chequeado; Parlamentario"
+          },
+          {
+            "title": "Presentación del rechazo a protocolos de seguridad omitiendo el fallo adverso de 2019",
+            "fallacyType": "Contexto omitido",
+            "claim": "Bregman suele presentar su ofensiva judicial contra Patricia Bullrich como una demostración lineal de que sus protocolos son 'totalmente ilegales' e inconstitucionales.",
+            "shortDebunk": "Si bien la Justicia Federal declaró nulo el Protocolo Antipiquetes en diciembre de 2025, en marzo de 2019 la Cámara en lo Contencioso Administrativo de CABA rechazó el amparo de Bregman y convalidó el protocolo de uso de armas de fuego.",
+            "deepAnalysis": "El historial judicial entre Bregman y la ministra Patricia Bullrich exhibe dos fallos de signo opuesto que suelen quedar desdibujados cuando se presenta únicamente la victoria judicial de 2025. A fines de 2018, Bregman presentó una acción de nulidad contra el Reglamento General para el empleo de armas de fuego; aunque en diciembre el juez porteño Roberto Gallardo hizo lugar inicialmente, el 26 de marzo de 2019 la Cámara en lo Contencioso Administrativo de CABA (integrada por los jueces Zuleta, Seijas y Centanaro) revocó esa decisión por incompetencia y convalidó el protocolo.\n\nRecién en diciembre de 2025, frente a una norma distinta —la Resolución 943/23 o Protocolo Antipiquetes— y ante un amparo colectivo del CELS, el juez federal Martín Cormick declaró su nulidad por afectar las libertades de expresión y reunión. Omitir la derrota judicial de 2019 simplifica un recorrido procesal mucho más complejo.",
+            "dataPoints": [
+              "Cámara en lo Contencioso Administrativo de CABA (26/03/2019): rechazó el amparo de Bregman y convalidó el protocolo de uso de armas de fuego de Bullrich.",
+              "Juzgado Federal de Martín Cormick (diciembre 2025): declaró la nulidad del Protocolo Antipiquetes (Resolución 943/23) tras un amparo del CELS.",
+              "Estadística oficial citada en el Congreso (2025–2026): el oficialismo reportó bajas del 17% en homicidios nacionales y 65% en Rosario."
+            ],
+            "source": "Nueva Ciudad; La Izquierda Diario; Parlamentario"
+          },
+          {
+            "title": "Discurso de bloque unificado del FIT-U frente a la 'usurpación política' en Diputados",
+            "fallacyType": "Contradicción",
+            "claim": "Bregman reivindica al Frente de Izquierda Unidad como un bloque cohesivo que cumple ejemplarmente sus acuerdos internos frente a las disputas de la 'casta'.",
+            "shortDebunk": "Pese a cumplir la rotación formal de bancas en 2016 y 2024, el Partido Obrero denunció como 'usurpación política' que el PTS inscribiera bancas a nombre propio tras la renuncia de Néstor Pitrola para ceder su lugar a Bregman.",
+            "deepAnalysis": "La rotación de bancas es uno de los sellos distintivos que Bregman exhibe con respaldo documental (renunció en diciembre de 2016 para dar paso a Juan Carlos Giordano y en junio de 2024 para ceder su escaño a Vanina Biasi). No obstante, la convivencia interna del frente distó de ser armónica en la administración parlamentaria de esos espacios.\n\nSegún la documentación histórica del FIT-U, cuando el Partido Obrero intentó conformar un único bloque legislativo denominado 'Frente de Izquierda' con Néstor Pitrola y Pablo López, el PTS de Bregman y Nicolás del Caño inscribió su banca bajo sello propio, una maniobra que el PO calificó públicamente como 'usurpación política' y que se repitió cuando Pitrola renunció para dejar su lugar a Bregman. A ello se sumó la ruptura de lista única en las PASO presidenciales de 2023 entre Bregman-Del Caño (PTS-IS) y Solano-Ripoll (PO-MST).",
+            "dataPoints": [
+              "Rotación en Diputados (2015–2016): tras la renuncia de Néstor Pitrola (PO) asumió Bregman (PTS), replicándose el conflicto por la inscripción separada del bloque.",
+              "Rotaciones cumplidas por Bregman: diciembre de 2016 (cedió a Juan Carlos Giordano) y junio de 2024 (cedió a Vanina Biasi).",
+              "PASO presidenciales 2023: el FIT-U fue a internas abiertas entre la fórmula Bregman-Del Caño y la lista opositora interna de Gabriel Solano y Vilma Ripoll."
+            ],
+            "source": "Wikipedia (Frente de Izquierda y de Trabajadores - Unidad); Parlamentario; iProfesional"
+          },
+          {
+            "title": "Abstención inicial en movilidad jubilatoria frente al compromiso contra el veto",
+            "fallacyType": "Contradicción",
+            "claim": "Bregman sostiene que su bancada defiende sin concesiones cualquier mejora jubilatoria frente al ajuste de Javier Milei, prometiendo votar contra el veto presidencial.",
+            "shortDebunk": "En la votación original de la reforma de movilidad jubilatoria en Diputados (junio de 2024), aprobada con 160 votos afirmativos, los 5 diputados de la izquierda se abstuvieron, aunque al día siguiente Bregman prometió votar a favor si Milei la vetaba.",
+            "deepAnalysis": "El episodio de junio de 2024 expone una tensión recurrente entre la pureza programática del FIT-U y la aritmética parlamentaria. Al tratarse en Diputados la fórmula de movilidad jubilatoria consensuada por Unión por la Patria, la UCR y Hacemos Coalición Federal (que obtuvo 160 votos afirmativos frente a los 171 necesarios para insistir ante un eventual veto), los cinco legisladores de la izquierda optaron por abstenerse porque consideraban insuficiente el aumento frente a su propio dictamen.\n\nSin embargo, apenas un día después, ante la amenaza de veto presidencial, Bregman escribió en sus redes sociales: 'Si el presidente intenta vetar la ley, nuestros votos se transformarán en un voto contra el veto presidencial'. El giro evidenció que la abstención inicial fue una toma de posición testimonial cuando la media sanción ya estaba asegurada, para luego convalidar el mismo texto ante la instancia de veto.",
+            "dataPoints": [
+              "Sesión Diputados (junio 2024): la movilidad jubilatoria se aprobó con 160 votos positivos y la abstención de los 5 diputados del FIT-U.",
+              "Artículo 83 CN: la insistencia ante un veto presidencial exige dos tercios (171 votos en Diputados).",
+              "Declaración pública de Bregman (junio 2024): comprometió los 5 votos del bloque contra el veto tras haberse abstenido en la sanción inicial."
+            ],
+            "source": "Página|12; Parlamentario"
           }
         ],
         "archiveComparisons": [
           {
             "topic": "Protocolo de seguridad y derecho a la protesta",
             "pastDate": "Noviembre 2018 – Marzo 2019",
-            "pastQuote": "Presentó un planteo de nulidad contra el reglamento de uso de armas de fuego dictado por Patricia Bullrich, advirtiendo que buscaba 'legalizar el gatillo fácil', aunque la Cámara en lo Contencioso de CABA lo rechazó en marzo de 2019.",
+            "pastQuote": "Presentó un planteo de nulidad contra el reglamento de uso de armas de fuego dictado por Patricia Bullrich, advirtiendo que buscaba 'legalizar el gatillo fácil', aunque la Cámara en lo Contencioso Administrativo de CABA lo rechazó en marzo de 2019.",
             "presentDate": "Diciembre 2023 – Diciembre 2025",
             "presentQuote": "Calificó el protocolo 'antipiquetes' (Resolución 943/23) de Bullrich como 'absolutamente inconstitucional' e 'ilegal' y sostuvo que 'el derecho a la protesta es el primero de los derechos'; en diciembre de 2025 la Justicia Federal declaró nulo dicho protocolo.",
             "verdict": "Consistente",
@@ -3477,7 +3621,7 @@
             "pastDate": "Octubre 2023",
             "pastQuote": "En el segundo debate presidencial propuso reducir la jornada laboral a 6 horas diarias y 5 días semanales con reparto de horas sin rebaja salarial, estimando la creación de 1.200.000 puestos genuinos en grandes empresas.",
             "presentDate": "Diciembre 2026",
-            "presentQuote": "Presentó como autora el proyecto de ley 6561-D-2026 para derogar completamente la Ley 27.802 de Modernización Laboral y encabezó una campaña nacional contra la flexibilización de contratos y el banco de horas.",
+            "presentQuote": "Presentó como autora el proyecto de ley 6561-D-2026 (03/12/2026) para derogar completamente la Ley 27.802 de Modernización Laboral y encabezó una campaña nacional contra la flexibilización contractual.",
             "verdict": "Consistente",
             "source": "Chequeado; Parlamentario; Data CP; Diario Mendoza Today"
           },
@@ -3486,24 +3630,24 @@
             "pastDate": "Diciembre 2023 – Enero 2024",
             "pastQuote": "Exigió desde el inicio el rechazo al DNU 70/2023 y se negó a dar quórum para la Ley Ómnibus/Bases, declarando: 'No pensamos votar ninguna de estas aberraciones'.",
             "presentDate": "2025 – 2026",
-            "presentQuote": "Mantuvo su rechazo frontal al DNU 70/23 y cuestionó a Unión por la Patria por haber dejado fuera del debate parlamentario su derogación durante casi dos años mediante acuerdos con el oficialismo.",
+            "presentQuote": "Mantuvo su rechazo frontal al DNU 70/23 y cuestionó la pasividad de bloques opositores por haber dejado fuera del debate parlamentario su derogación durante dos años.",
             "verdict": "Consistente",
-            "source": "Parlamentario; La Izquierda Diario"
+            "source": "Parlamentario; El Economista; La Izquierda Diario"
           },
           {
             "topic": "Rotación de bancas en el Frente de Izquierda (FIT-U)",
             "pastDate": "Diciembre 2016",
             "pastQuote": "Renunció a su banca de diputada nacional por la provincia de Buenos Aires tras un año de mandato para cederle su lugar a Juan Carlos Giordano (Izquierda Socialista), cumpliendo el acuerdo de rotación del FIT.",
             "presentDate": "Junio 2024",
-            "presentQuote": "Volvió a renunciar a su banca de diputada nacional por CABA a mitad de mandato para ceder el escaño a Vanina Biasi (Partido Obrero), antes de asumir un nuevo período en diciembre de 2025.",
+            "presentQuote": "Volvió a renunciar a su banca de diputada nacional por CABA a mitad de mandato para ceder el escaño a Vanina Biasi (Partido Obrero), recibiendo aplausos transversales en el recinto.",
             "verdict": "Consistente",
             "source": "Política Argentina; La Noticia Web; iProfesional; Parlamentario"
           },
           {
             "topic": "Uso de estadísticas oficiales en declaraciones públicas",
-            "pastDate": "Agosto – Octubre 2023",
-            "pastQuote": "Afirmó en campaña que el 56% de las mujeres porteñas estaban precarizadas y en el debate presidencial que la población carcelaria creció 97% en una década; Chequeado calificó ambas cifras como Exageradas (47,6% según EPH-INDEC y 72% según SNEEP).",
-            "presentDate": "2025 – 2026",
+            "pastDate": "Julio 2017 – Octubre 2023",
+            "pastQuote": "Afirmó en 2017 que el 56% de las mujeres porteñas estaban precarizadas y en el debate presidencial 2023 que la población carcelaria creció 97% en una década; Chequeado calificó ambas cifras como Exageradas (47,6% según EPH-INDEC y 72% según SNEEP).",
+            "presentDate": "2023 – 2026",
             "presentQuote": "Mantuvo sus denuncias sobre la caída salarial, la precarización juvenil (verificada como Verdadera por Chequeado en más del 70%) y la crisis previsional, sin responder a Chequeado sobre el período exacto del dato carcelario.",
             "verdict": "Matizó",
             "source": "Chequeado; ¿Quién es Myriam Bregman?"
@@ -3517,34 +3661,34 @@
             "source": "Política Argentina; La Noticia Web; iProfesional; Parlamentario"
           },
           {
-            "title": "Que legisladores y funcionarios cobren lo mismo que una maestra o docente",
+            "title": "Equiparar las dietas de legisladores y funcionarios al salario docente",
             "status": "En curso",
-            "detail": "Cofirmó el 31/07/2026 el proyecto de ley 3609-D-2026 para igualar las dietas de legisladores nacionales y funcionarios de los poderes Ejecutivo y Legislativo al salario mensual docente; la iniciativa aún no fue aprobada por el Congreso.",
-            "source": "Wikipedia (Diez Puntos Programáticos FIT-U); Data CP"
+            "detail": "Cofirmó el 31/07/2026 el proyecto de ley 3609-D-2026 para igualar las dietas de legisladores nacionales y funcionarios de los poderes Ejecutivo y Legislativo al salario mensual de un docente; la iniciativa aún no fue sancionada por el Congreso.",
+            "source": "Data CP; Parlamentario"
           },
           {
             "title": "Reducir la jornada laboral a 6 horas diarias y 5 días semanales sin rebaja salarial",
             "status": "Incumplida",
             "detail": "Impulsó el proyecto de 30 horas semanales sin reducción salarial (junto a Nicolás del Caño) y en diciembre de 2026 presentó el proyecto 6561-D-2026 para derogar la Ley 27.802 de Modernización Laboral; ninguna iniciativa obtuvo sanción legislativa.",
-            "source": "ANCCOM - UBA; Parlamentario; Data CP; Diario Mendoza Today"
+            "source": "Parlamentario; Data CP; Diario Mendoza Today"
           },
           {
             "title": "Recomponer haberes jubilatorios a la canasta básica y sostener la moratoria previsional",
             "status": "Incumplida",
-            "detail": "Exigió la prórroga de la moratoria (Ley 27.705) y un mínimo igual a la canasta básica, pero la Ley Bases impulsó el fin de la moratoria y, según el Informe sobre Movilidad Jubilatoria (2023–2025) y ANSES, el bono quedó congelado en $70.000 y la mínima alcanzó $429.000 en enero de 2026.",
-            "source": "Wikipedia; Parlamentario; Informe sobre Movilidad Jubilatoria (2023-2025)"
+            "detail": "Exigió la prórroga de la moratoria (Ley 27.705) y un haber mínimo igual a la canasta básica, pero el capítulo II de la moratoria venció, la Ley Bases promovió su derogación y, según el Informe sobre Movilidad Jubilatoria (2023-2025) y Fundación Éforo, el bono siguió congelado en $70.000 y la mínima alcanzó $429.000 en enero de 2026 (y $439.600 en febrero, por debajo de la Canasta Básica Total).",
+            "source": "Parlamentario; El Auditor (Fundación Éforo); Informe sobre Movilidad Jubilatoria (2023-2025)"
           },
           {
             "title": "Frenar la aplicación del protocolo 'antipiquetes' de Patricia Bullrich",
             "status": "Cumplida",
-            "detail": "Impugnó política y judicialmente la Resolución 943/23 desde diciembre de 2023; en diciembre de 2025 el juez federal Martín Cormick hizo lugar a un amparo colectivo del CELS y declaró nulo el protocolo antiprotestas por vulnerar derechos constitucionales.",
+            "detail": "Impugnó política y judicialmente la Resolución 943/23 desde diciembre de 2023; en diciembre de 2025 el protocolo antiprotestas fue declarado nulo por la Justicia Federal por vulnerar derechos constitucionales.",
             "source": "Perfil; Parlamentario; La Izquierda Diario"
           },
           {
             "title": "Anular los acuerdos con el FMI y garantizar el financiamiento universitario",
             "status": "Incumplida",
-            "detail": "Rechazó el pago al FMI y propuso en 2024 incorporar un capítulo de financiamiento universitario y salarial docente a la Ley Bases, pero el oficialismo rechazó la propuesta, mantuvo el acuerdo con el FMI y en febrero de 2026 envió una reforma a la Ley 27.795.",
-            "source": "Wikipedia; Parlamentario; Informe sobre Movilidad Jubilatoria (2023-2025)"
+            "detail": "Rechazó el pago al FMI y propuso sin éxito blindar el presupuesto universitario en la Ley Bases; el Gobierno mantuvo el acuerdo con el FMI (que incluye el compromiso de una reforma previsional hacia fines de 2026) y en febrero de 2026 envió una reforma a la Ley 27.795 que condiciona la actualización de gastos universitarios a que la inflación supere el 14,3% anual.",
+            "source": "Parlamentario; Informe sobre Movilidad Jubilatoria (2023-2025)"
           }
         ],
         "notebook": {
@@ -3561,7 +3705,7 @@
             "accusationSource": "Parlamentario (Asamblea Legislativa archivos)",
             "response": "Bregman sostuvo que el ajuste libertario no recae sobre la 'casta' sino sobre trabajadores y jubilados, calificó a Milei de 'gatito mimoso del poder económico' y reivindicó que el Frente de Izquierda es la única fuerza que no le votó ninguna ley ni facultades delegadas al Gobierno.",
             "responseSource": "Página|12; Parlamentario",
-            "factCheck": "Los registros de la Cámara de Diputados y Data CP confirman que el FIT-U es un bloque minoritario y que Bregman mantiene un 100% de presentismo (72/72 sesiones) con voto negativo frente a la Ley Bases. En el plano electoral y económico, una encuesta de Tendencias (agosto de 2026) registró a Bregman con 40,4% de imagen positiva y 10,2% de intención de voto, mientras el Informe sobre Movilidad Jubilatoria (2023–2025) basado en datos de INDEC y BCRA muestra que la inflación mensual bajó al 2,85% en diciembre de 2025 pero los haberes jubilatorios mínimos ($429.000 con bono en enero de 2026) perdieron poder adquisitivo.",
+            "factCheck": "Los registros de la Cámara de Diputados y Data CP confirman que el FIT-U es un bloque minoritario y que Bregman mantiene un 100% de presentismo (72/72 sesiones) con voto negativo frente a la Ley Bases. En el plano electoral y económico, una encuesta de Tendencias registró a Bregman con 40,4% de imagen positiva y 10,2% de intención de voto, mientras el Informe sobre Movilidad Jubilatoria (2023–2025) basado en datos de INDEC y BCRA muestra que la inflación mensual bajó al 2,85% en diciembre de 2025 pero los haberes jubilatorios mínimos ($429.000 con bono en enero de 2026) perdieron poder adquisitivo.",
             "factSource": "Data CP; Consultora Tendencias (Parlamentario); INDEC y BCRA (Informe sobre Movilidad Jubilatoria 2023–2025)"
           },
           {
@@ -3605,10 +3749,14 @@
             "accusationSource": "Chequeado (Debate Presidencial 2023); Parlamentario",
             "response": "Bregman replicó que el modelo de ajuste y flexibilización laboral profundiza la caída salarial y los despidos —presentando en diciembre de 2026 el proyecto 6561-D-2026 para derogar la Ley 27.802 de Modernización Laboral— y defendió que repartir las horas de trabajo en grandes empresas crearía 1.200.000 puestos genuinos.",
             "responseSource": "Data CP; Diario Mendoza Today; Chequeado",
-            "factCheck": "Las verificaciones de Chequeado y los datos oficiales muestran aciertos y exageraciones en el diagnóstico de Bregman: Chequeado calificó como 'Verdadera' su afirmación sobre más del 70% de precarización juvenil y sobre 4 años consecutivos de caída salarial con 50% de inflación en 2021, pero calificó como 'Exagerada' su cifra de 56% de mujeres precarizadas en CABA (la EPH del INDEC midió 47,6%) e 'Insostenible' su comparación de pobreza entre 1974 y 2021 por diferencias metodológicas. En paralelo, los registros de SIPA y ANSES confirman una informalidad laboral estructural de entre el 42% y más del 50% y muestran que el 59% de los beneficios previsionales de 2024 y el 74% de las nuevas jubilaciones de 2025 dependieron de moratorias.",
+            "factCheck": "Las verificaciones de Chequeado y los datos oficiales muestran aciertos y exageraciones en el diagnóstico de Bregman: Chequeado calificó como 'Verdadera' su afirmación sobre más del 70% de precarización juvenil y sobre 4 años consecutivos de caída salarial con 50% de inflación en 2021, pero calificó como 'Exagerada' su cifra de 56% de mujeres precarizadas en CABA (la EPH del INDEC midió 47,6%) e 'Insostenible' su comparación de pobreza entre 1974 y 2021 por diferencias metodológicas. En paralelo, los registros de SIPA y ANSES confirman una informalidad laboral del 42% (EPH-INDEC) y muestran que el 59% de los beneficios previsionales de 2024 y el 74% de las nuevas jubilaciones de 2025 dependieron de moratorias.",
             "factSource": "Chequeado; INDEC (EPH); ANSES y SIPA"
           }
         ],
+        "crossPerspective": {
+          "oppositionPositive": "Al dejar su banca por rotación en junio de 2024 y en diciembre de 2016, legisladores de bloques adversarios —incluidos diputados de La Libertad Avanza y Unión por la Patria— le dedicaron un aplauso transversal en el recinto, y la diputada Cecilia Moreau la definió como 'una diputada lúcida, honesta intelectualmente, gran compañera trabajadora'. Incluso rivales ideológicos y analistas parlamentarios le reconocen coherencia en el cumplimiento de la rotación de bancas, dedicación en comisiones y firmeza para sostener sus convicciones sin transacciones.",
+          "alliesNegative": "Dentro del propio Frente de Izquierda (FIT-U) existieron fricciones abiertas entre el PTS de Bregman y el Partido Obrero (PO), que llegó a calificar como 'usurpación política' la inscripción de bancas separadas tras la rotación con Néstor Pitrola y compitió en las PASO 2023 con la lista de Gabriel Solano y Vilma Ripoll frente a la fórmula Bregman-Del Caño. A su vez, su estrategia de oposición frontal genera tensiones con sectores del peronismo y la CGT, a quienes Bregman acusa de 'pasividad' por no frenar la reforma laboral ni forzar la derogación del DNU 70/23."
+        },
         "summaryAudioUrl": "/audio/myriam-bregman/global.mp3",
         "summaryAudioDurationSec": 828.9
       }
