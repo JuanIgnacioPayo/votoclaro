@@ -216,6 +216,7 @@ export default function StudioPage() {
   const [seedingMilei, setSeedingMilei] = useState(false);
   const [pendingVideos, setPendingVideos] = useState([]);
   const [videoRequests, setVideoRequests] = useState([]);
+  const [revisions, setRevisions] = useState([]);
   const [adminTab, setAdminTab] = useState('assistant');
 
   useEffect(() => {
@@ -250,13 +251,35 @@ export default function StudioPage() {
       },
       () => {},
     );
+    const qRev = query(collection(db, 'revision_requests'), orderBy('createdAt', 'desc'));
+    const unsubRev = onSnapshot(
+      qRev,
+      (snap) => setRevisions(snap.docs.map((d) => ({ id: d.id, ...d.data() }))),
+      () => {},
+    );
     return () => {
       unsubReq();
       unsubVidReq();
       unsubSettings();
       unsubQueue();
+      unsubRev();
     };
   }, [user, isAdmin]);
+
+  const pendingHumanRevisions = revisions.filter((r) => r.status === 'needs_human_review');
+
+  const updateRevisionStatus = async (revId, nextStatus) => {
+    if (!db || !revId) return;
+    try {
+      await setDoc(
+        doc(db, 'revision_requests', revId),
+        { status: nextStatus, humanReviewedAt: serverTimestamp() },
+        { merge: true },
+      );
+    } catch (err) {
+      setFeedback({ type: 'error', text: err?.message ?? 'No se pudo actualizar la revisión.' });
+    }
+  };
 
   const requestVideoForPolitician = async (pol) => {
     if (!db || !pol?.id) return;
@@ -529,6 +552,22 @@ export default function StudioPage() {
               </button>
               <button
                 type="button"
+                onClick={() => setAdminTab('revisions')}
+                className={`inline-flex items-center gap-2 rounded-xl px-4 py-2 text-xs font-bold transition ${
+                  adminTab === 'revisions'
+                    ? 'bg-brand-400 text-ink-950 shadow-sm'
+                    : 'border border-white/10 bg-white/5 text-white/75 hover:bg-white/10 hover:text-white'
+                }`}
+              >
+                <ShieldCheck size={15} /> Revisiones
+                {pendingHumanRevisions.length > 0 && (
+                  <span className="rounded-full bg-rose-500 px-1.5 py-0.5 text-[10px] font-extrabold text-white">
+                    {pendingHumanRevisions.length}
+                  </span>
+                )}
+              </button>
+              <button
+                type="button"
                 onClick={() => setAdminTab('panel')}
                 className={`inline-flex items-center gap-2 rounded-xl px-4 py-2 text-xs font-bold transition ${
                   adminTab === 'panel'
@@ -549,6 +588,107 @@ export default function StudioPage() {
               <AssistantChatTab user={user} />
             ) : adminTab === 'social' ? (
               <SocialHubTab user={user} politicians={politicians} onAskAssistant={askAssistantFromHub} />
+            ) : adminTab === 'revisions' ? (
+              <section className="space-y-4">
+                <div className="card p-5">
+                  <h2 className="text-base font-extrabold text-white">
+                    Solicitudes de revisión validadas por la IA ({pendingHumanRevisions.length} pendientes)
+                  </h2>
+                  <p className="mt-1 text-xs text-white/55">
+                    El filtro automático del VPS evalúa cada objeción contra el cuaderno oficial del dirigente.
+                    Aquí aparecen las que superaron el filtro técnico para tu revisión humana.
+                  </p>
+                </div>
+
+                {revisions.length === 0 ? (
+                  <div className="card p-8 text-center text-sm text-white/50">
+                    Todavía no hay solicitudes de revisión registradas.
+                  </div>
+                ) : (
+                  <div className="space-y-3">
+                    {revisions.map((r) => (
+                      <article
+                        key={r.id}
+                        className={`card space-y-2.5 p-4 ${
+                          r.status === 'needs_human_review' ? 'border-rose-400/35 bg-rose-500/[0.04]' : ''
+                        }`}
+                      >
+                        <div className="flex flex-wrap items-center justify-between gap-2">
+                          <div>
+                            <p className="text-sm font-bold text-white">
+                              {r.politicianName || r.politicianId} · {r.claimTitle}
+                            </p>
+                            <p className="text-[11px] text-white/45">Sección: {r.kind || 'análisis'}</p>
+                          </div>
+                          <span
+                            className={`rounded-full border px-2.5 py-0.5 text-[10px] font-bold ${
+                              r.status === 'needs_human_review'
+                                ? 'border-rose-400/40 bg-rose-500/20 text-rose-200'
+                                : r.status === 'resolved'
+                                  ? 'border-emerald-400/35 bg-emerald-400/15 text-emerald-200'
+                                  : r.status === 'pending_ai'
+                                    ? 'border-sky-400/35 bg-sky-400/15 text-sky-200'
+                                    : 'border-white/15 bg-white/5 text-white/55'
+                            }`}
+                          >
+                            {r.status === 'needs_human_review'
+                              ? 'Requiere revisión humana'
+                              : r.status === 'pending_ai'
+                                ? 'Analizando IA…'
+                                : r.status === 'resolved'
+                                  ? 'Revisada'
+                                  : r.status === 'rejected_ai'
+                                    ? 'Desestimada por IA'
+                                    : 'Descartada'}
+                          </span>
+                        </div>
+
+                        <div className="rounded-xl border border-white/10 bg-black/30 p-3 text-xs text-white/85">
+                          <p className="text-[10px] font-bold uppercase tracking-wider text-amber-300">
+                            Argumento del usuario
+                          </p>
+                          <p className="mt-1 whitespace-pre-line leading-relaxed">{r.argument}</p>
+                          {r.sourceUrl && (
+                            <a
+                              href={r.sourceUrl}
+                              target="_blank"
+                              rel="noreferrer noopener"
+                              className="mt-1.5 inline-block text-[11px] text-brand-300 underline hover:text-brand-200"
+                            >
+                              {r.sourceUrl}
+                            </a>
+                          )}
+                        </div>
+
+                        {r.aiReason && (
+                          <div className="rounded-xl border border-brand-400/20 bg-brand-400/[0.06] p-2.5 text-xs text-brand-100/90">
+                            <strong>Filtro IA:</strong> {r.aiReason}
+                          </div>
+                        )}
+
+                        {r.status === 'needs_human_review' && (
+                          <div className="flex flex-wrap items-center gap-2 pt-1">
+                            <button
+                              type="button"
+                              onClick={() => updateRevisionStatus(r.id, 'resolved')}
+                              className="btn-primary py-1.5 text-xs"
+                            >
+                              Marcar como revisada
+                            </button>
+                            <button
+                              type="button"
+                              onClick={() => updateRevisionStatus(r.id, 'dismissed')}
+                              className="btn-ghost py-1.5 text-xs"
+                            >
+                              Descartar
+                            </button>
+                          </div>
+                        )}
+                      </article>
+                    ))}
+                  </div>
+                )}
+              </section>
             ) : (
               <>
             {/* 0. Publicación en 1 clic de la grilla 3×3 (9 dirigentes + Milei 50 fuentes + 5 Shorts) */}
