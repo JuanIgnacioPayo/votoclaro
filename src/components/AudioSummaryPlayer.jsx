@@ -86,7 +86,7 @@ export default function AudioSummaryPlayer({
 
   if (variant === 'hero') {
     return (
-      <div className="mt-4 rounded-2xl border border-brand-400/30 bg-gradient-to-r from-brand-400/[0.10] via-white/[0.04] to-transparent p-3.5 text-left">
+      <div className="mt-4 w-full min-w-0 rounded-2xl border border-brand-400/30 bg-gradient-to-r from-brand-400/[0.10] via-white/[0.04] to-transparent p-3 text-left sm:p-3.5">
         <audio
           ref={audioRef}
           src={src}

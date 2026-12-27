@@ -171,12 +171,12 @@ export default function ProfileDetailPage() {
       </div>
 
       {/* Hero PC-first responsive */}
-      <section className="card relative overflow-hidden p-6 md:p-8">
+      <section className="card relative overflow-hidden p-4 sm:p-6 md:p-8">
         <div className="pointer-events-none absolute -top-24 left-1/2 h-64 w-[120%] -translate-x-1/2 rounded-full bg-gradient-to-br from-brand-500/20 via-violet-500/15 to-transparent blur-3xl" />
 
-        <div className="relative flex flex-col items-center gap-6 text-center md:flex-row md:items-start md:text-left">
+        <div className="relative flex flex-col items-center gap-5 text-center md:flex-row md:items-start md:gap-6 md:text-left">
           <Avatar name={politician.name} src={politician.photoUrl} size={96} ring />
-          <div className="min-w-0 flex-1">
+          <div className="w-full min-w-0 flex-1">
             <h1 className="text-2xl font-extrabold tracking-tight text-white md:text-3xl">{politician.name}</h1>
             {(politician.role || politician.party) && (
               <p className="mt-1 text-sm text-white/65 md:text-base">
@@ -188,14 +188,14 @@ export default function ProfileDetailPage() {
                 <MapPin size={12} /> {politician.district}
               </p>
             )}
-            {politician.bio && <p className="mt-3 max-w-2xl text-sm leading-relaxed text-white/75">{politician.bio}</p>}
+            {politician.bio && <p className="mx-auto mt-3 max-w-2xl text-sm leading-relaxed text-white/75 md:mx-0">{politician.bio}</p>}
             {analysis?.executiveSummary && (
-              <p className="mt-3 max-w-2xl rounded-xl border border-white/[0.07] bg-black/25 px-3.5 py-2.5 text-xs leading-relaxed text-white/75">
+              <p className="mx-auto mt-3 max-w-2xl rounded-xl border border-white/[0.07] bg-black/25 px-3.5 py-2.5 text-left text-xs leading-relaxed text-white/80 md:mx-0">
                 {analysis.executiveSummary}
               </p>
             )}
             {(analysis?.summaryAudioUrl || audioEntry?.global?.url) && (
-              <div className="max-w-2xl">
+              <div className="mx-auto w-full max-w-2xl md:mx-0">
                 <AudioSummaryPlayer
                   src={analysis?.summaryAudioUrl || audioEntry?.global?.url}
                   durationHint={analysis?.summaryAudioDurationSec || audioEntry?.global?.durationSec || 0}
@@ -205,7 +205,9 @@ export default function ProfileDetailPage() {
                 />
               </div>
             )}
-            <SourcesSummaryBadge notebook={analysis?.notebook} />
+            <div className="flex justify-center md:justify-start">
+              <SourcesSummaryBadge notebook={analysis?.notebook} />
+            </div>
           </div>
 
           <div className="grid w-full shrink-0 grid-cols-3 gap-2 md:w-56 md:grid-cols-1">
