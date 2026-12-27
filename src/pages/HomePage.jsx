@@ -1,11 +1,12 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
-import { ChevronLeft, ChevronRight, Clock, Compass, ExternalLink, Eye, Film, Landmark, Map as MapIcon, Pause, Play, Scale, Volume2, X } from 'lucide-react';
+import { ChevronLeft, ChevronRight, Clock, Compass, ExternalLink, Eye, EyeOff, Film, Landmark, Map as MapIcon, Pause, Play, Scale, Volume2, X } from 'lucide-react';
 import { useData } from '../lib/DataContext';
 import { detectVideo, youTubeThumb } from '../lib/video';
 import { useModalBackClose } from '../lib/useModalBackClose';
 import { usePageMeta } from '../lib/usePageMeta';
 import { CURRENT_GESTION } from '../data/gestiones';
+import TopicSearchBar from '../components/TopicSearchBar';
 
 const BASE_TOP9 = [
   { id: 'javier-milei', displayOrder: 1, name: 'Javier Milei', role: 'Presidente de la Nación' },
@@ -438,40 +439,53 @@ export default function HomePage() {
           </span>
         </Link>
 
-        {/* Accesos rápidos de alto valor: Brújula, Mapa Ideológico y Comparador */}
-        <div className="mt-2.5 grid grid-cols-1 gap-2 sm:grid-cols-3 sm:gap-2.5">
+        {/* Accesos rápidos de alto valor: Brújula, Espectro/Votos, Punto Ciego y Comparador */}
+        <div className="mt-2.5 grid grid-cols-2 gap-2 sm:grid-cols-4 sm:gap-2.5">
           <Link
             to="/brujula"
-            className="flex items-center justify-between gap-2 rounded-2xl border border-white/10 bg-white/[0.03] px-3.5 py-2.5 text-xs font-bold text-white/85 transition hover:border-brand-400/45 hover:bg-brand-400/10 hover:text-white"
+            className="flex items-center justify-between gap-1.5 rounded-2xl border border-white/10 bg-white/[0.03] px-3 py-2.5 text-xs font-bold text-white/85 transition hover:border-brand-400/45 hover:bg-brand-400/10 hover:text-white"
           >
-            <span className="inline-flex items-center gap-2 truncate">
-              <Compass size={15} className="shrink-0 text-brand-300" />
-              <span className="truncate">Brújula: ¿A quién voto?</span>
+            <span className="inline-flex items-center gap-1.5 truncate">
+              <Compass size={14} className="shrink-0 text-brand-300" />
+              <span className="truncate">Brújula</span>
             </span>
-            <ChevronRight size={14} className="shrink-0 text-white/40" />
+            <ChevronRight size={13} className="shrink-0 text-white/40" />
           </Link>
           <Link
             to="/mapa"
-            className="flex items-center justify-between gap-2 rounded-2xl border border-white/10 bg-white/[0.03] px-3.5 py-2.5 text-xs font-bold text-white/85 transition hover:border-emerald-400/45 hover:bg-emerald-400/10 hover:text-white"
+            className="flex items-center justify-between gap-1.5 rounded-2xl border border-white/10 bg-white/[0.03] px-3 py-2.5 text-xs font-bold text-white/85 transition hover:border-emerald-400/45 hover:bg-emerald-400/10 hover:text-white"
           >
-            <span className="inline-flex items-center gap-2 truncate">
-              <MapIcon size={15} className="shrink-0 text-emerald-300" />
-              <span className="truncate">Mapa ideológico y votos</span>
+            <span className="inline-flex items-center gap-1.5 truncate">
+              <MapIcon size={14} className="shrink-0 text-emerald-300" />
+              <span className="truncate">Espectro y votos</span>
             </span>
-            <ChevronRight size={14} className="shrink-0 text-white/40" />
+            <ChevronRight size={13} className="shrink-0 text-white/40" />
+          </Link>
+          <Link
+            to="/punto-ciego"
+            className="flex items-center justify-between gap-1.5 rounded-2xl border border-white/10 bg-white/[0.03] px-3 py-2.5 text-xs font-bold text-white/85 transition hover:border-amber-400/45 hover:bg-amber-400/10 hover:text-white"
+          >
+            <span className="inline-flex items-center gap-1.5 truncate">
+              <EyeOff size={14} className="shrink-0 text-amber-300" />
+              <span className="truncate">Punto Ciego</span>
+            </span>
+            <ChevronRight size={13} className="shrink-0 text-white/40" />
           </Link>
           <Link
             to="/comparar/javier-milei-vs-axel-kicillof"
-            className="flex items-center justify-between gap-2 rounded-2xl border border-white/10 bg-white/[0.03] px-3.5 py-2.5 text-xs font-bold text-white/85 transition hover:border-brand-400/45 hover:bg-brand-400/10 hover:text-white"
+            className="flex items-center justify-between gap-1.5 rounded-2xl border border-white/10 bg-white/[0.03] px-3 py-2.5 text-xs font-bold text-white/85 transition hover:border-brand-400/45 hover:bg-brand-400/10 hover:text-white"
           >
-            <span className="inline-flex items-center gap-2 truncate">
-              <Scale size={15} className="shrink-0 text-violet-300" />
-              <span className="truncate">Comparar cara a cara</span>
+            <span className="inline-flex items-center gap-1.5 truncate">
+              <Scale size={14} className="shrink-0 text-violet-300" />
+              <span className="truncate">Comparar</span>
             </span>
-            <ChevronRight size={14} className="shrink-0 text-white/40" />
+            <ChevronRight size={13} className="shrink-0 text-white/40" />
           </Link>
         </div>
       </section>
+
+      {/* Buscador instantáneo por tema */}
+      <TopicSearchBar politicians={ordered} />
 
       {/* 1. Grilla 3×3 de dirigentes */}
       <div className="mb-5 text-center sm:mb-7">

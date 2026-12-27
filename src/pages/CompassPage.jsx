@@ -5,11 +5,14 @@ import {
   ArrowRight,
   Check,
   Compass,
+  Download,
   RotateCcw,
   Scale,
   Share2,
+  SlidersHorizontal,
 } from 'lucide-react';
 import { COMPASS_QUESTIONS, computeCompassMatches } from '../data/compassData';
+import { generateCompassCardBlob } from '../lib/compassShareCard';
 import { useData } from '../lib/DataContext';
 import { useIdeologyOverrides } from '../lib/useIdeologyOverrides';
 import { usePageMeta } from '../lib/usePageMeta';
@@ -32,17 +35,20 @@ export default function CompassPage() {
   const [done, setDone] = useState(false);
   const [copied, setCopied] = useState(false);
   const [showAll, setShowAll] = useState(false);
+  const [weights, setWeights] = useState({});
+  const [showWeights, setShowWeights] = useState(false);
+  const [downloadingCard, setDownloadingCard] = useState(false);
 
   const current = COMPASS_QUESTIONS[step];
   const answeredCount = Object.keys(answers).filter((k) => typeof answers[k] === 'number').length;
 
   const matches = useMemo(() => {
     if (!done) return [];
-    return computeCompassMatches(answers, overrides).map((m) => ({
+    return computeCompassMatches(answers, overrides, weights).map((m) => ({
       ...m,
       pol: politiciansById?.[m.id] || { id: m.id, name: m.id, role: '' },
     }));
-  }, [done, answers, overrides, politiciansById]);
+  }, [done, answers, overrides, weights, politiciansById]);
 
   const handleChoose = (val) => {
     const nextAnswers = { ...answers, [current.id]: val };
@@ -72,10 +78,46 @@ export default function CompassPage() {
 
   const reset = () => {
     setAnswers({});
+    setWeights({});
     setStep(0);
     setDone(false);
     setShowAll(false);
+    setShowWeights(false);
     setCopied(false);
+  };
+
+  const handleDownloadCard = async () => {
+    if (downloadingCard || matches.length === 0) return;
+    setDownloadingCard(true);
+    try {
+      const blob = await generateCompassCardBlob({
+        matches,
+        answeredCount,
+        axisLabels: AXIS_LABEL,
+      });
+      if (!blob) return;
+      const file = new File([blob], 'mi-brujula-aquienvoto.png', { type: 'image/png' });
+      if (navigator.canShare && navigator.canShare({ files: [file] })) {
+        try {
+          await navigator.share({
+            files: [file],
+            title: 'Mi resultado en aquienvoto.com.ar',
+            text: shareText,
+          });
+          return;
+        } catch {
+          // fallback a descarga directa
+        }
+      }
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = 'mi-brujula-aquienvoto.png';
+      a.click();
+      setTimeout(() => URL.revokeObjectURL(url), 1500);
+    } finally {
+      setDownloadingCard(false);
+    }
   };
 
   const top1 = matches[0];
@@ -223,15 +265,73 @@ export default function CompassPage() {
                     </h2>
                   </div>
                   <div className="flex flex-wrap items-center gap-2">
-                    <button type="button" onClick={handleShare} className="btn-primary py-2 text-xs">
+                    <button
+                      type="button"
+                      onClick={handleDownloadCard}
+                      disabled={downloadingCard}
+                      className="btn-primary py-2 text-xs"
+                    >
+                      <Download size={13} />
+                      {downloadingCard ? 'Generando…' : 'Tarjeta PNG'}
+                    </button>
+                    <button type="button" onClick={handleShare} className="btn-ghost py-2 text-xs">
                       {copied ? <Check size={13} /> : <Share2 size={13} />}
-                      {copied ? 'Copiado para compartir' : 'Compartir resultado'}
+                      {copied ? 'Copiado' : 'Compartir texto'}
+                    </button>
+                    <button
+                      type="button"
+                      onClick={() => setShowWeights((v) => !v)}
+                      className={`btn-ghost py-2 text-xs ${showWeights ? 'border-brand-400/50 text-brand-200' : ''}`}
+                    >
+                      <SlidersHorizontal size={13} /> Prioridades
                     </button>
                     <button type="button" onClick={reset} className="btn-ghost py-2 text-xs">
                       <RotateCcw size={13} /> Rehacer
                     </button>
                   </div>
                 </div>
+
+                {/* Peso temático opcional (metodología Vote Compass) */}
+                {showWeights && (
+                  <div className="mt-4 rounded-2xl border border-white/10 bg-black/35 p-3.5">
+                    <p className="text-[11px] font-bold text-brand-200">
+                      ¿Qué temas pesan más en tu voto? (recalcula tu afinidad al instante)
+                    </p>
+                    <div className="mt-2.5 grid grid-cols-1 gap-2 sm:grid-cols-2">
+                      {COMPASS_QUESTIONS.filter((q) => typeof answers[q.id] === 'number').map((q) => {
+                        const w = weights[q.id] ?? 1;
+                        return (
+                          <div
+                            key={q.id}
+                            className="flex items-center justify-between gap-2 rounded-xl border border-white/[0.06] bg-white/[0.03] px-2.5 py-1.5"
+                          >
+                            <span className="truncate text-[11px] font-semibold text-white/80">{q.axis}</span>
+                            <div className="flex shrink-0 items-center gap-1">
+                              {[
+                                { v: 0.5, l: 'Poco' },
+                                { v: 1, l: 'Normal' },
+                                { v: 2, l: 'Clave' },
+                              ].map((opt) => (
+                                <button
+                                  key={opt.v}
+                                  type="button"
+                                  onClick={() => setWeights((prev) => ({ ...prev, [q.id]: opt.v }))}
+                                  className={`rounded-md px-2 py-0.5 text-[10px] font-bold transition ${
+                                    w === opt.v
+                                      ? 'bg-brand-400 text-ink-950'
+                                      : 'bg-white/[0.05] text-white/55 hover:text-white'
+                                  }`}
+                                >
+                                  {opt.l}
+                                </button>
+                              ))}
+                            </div>
+                          </div>
+                        );
+                      })}
+                    </div>
+                  </div>
+                )}
 
                 <div className="mt-5 space-y-3">
                   {(showAll ? matches : matches.slice(0, 3)).map((m, idx) => (

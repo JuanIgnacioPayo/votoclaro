@@ -16,6 +16,7 @@ import GestionPage from './pages/GestionPage';
 import CompassPage from './pages/CompassPage';
 import ComparePage from './pages/ComparePage';
 import IdeologyMapPage from './pages/IdeologyMapPage';
+import BlindspotPage from './pages/BlindspotPage';
 
 const StudioPage = lazy(() => import('./pages/StudioPage'));
 
@@ -88,6 +89,7 @@ function AppShell() {
           <Route path="/gestion/:period" element={<GestionPage />} />
           <Route path="/brujula" element={<CompassPage />} />
           <Route path="/mapa" element={<IdeologyMapPage />} />
+          <Route path="/punto-ciego" element={<BlindspotPage />} />
           <Route path="/comparar" element={<ComparePage />} />
           <Route path="/comparar/:slug" element={<ComparePage />} />
           <Route

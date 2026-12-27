@@ -167,7 +167,7 @@ import { IDEOLOGY_MODEL } from './ideologyModel.generated.js';
  * usando el modelo calibrado (votos reales en leyes clave + expedientes de 38–71 fuentes)
  * y aplicando cualquier curación editorial en vivo (`overrides` desde Firestore).
  */
-export function computeCompassMatches(answers, overrides = {}) {
+export function computeCompassMatches(answers, overrides = {}, weights = {}) {
   const answeredKeys = Object.keys(answers).filter((k) => typeof answers[k] === 'number');
   if (answeredKeys.length === 0) return [];
 
@@ -177,15 +177,18 @@ export function computeCompassMatches(answers, overrides = {}) {
     const baseVec = modelEntry?.scores || CANDIDATE_STANCES[id] || {};
     const ov = overrides?.[id] || {};
     let totalDiff = 0;
+    let totalWeight = 0;
     const perAxis = [];
     for (const qId of answeredKeys) {
+      const w = typeof weights[qId] === 'number' && weights[qId] > 0 ? weights[qId] : 1;
       const userVal = answers[qId];
       const candVal = typeof ov[qId] === 'number' ? ov[qId] : typeof baseVec[qId] === 'number' ? baseVec[qId] : 0;
       const diff = Math.abs(userVal - candVal);
-      totalDiff += diff;
+      totalDiff += diff * w;
+      totalWeight += w;
       perAxis.push({ qId, diff, userVal, candVal });
     }
-    const maxTotal = answeredKeys.length * maxDiffPerQ;
+    const maxTotal = totalWeight * maxDiffPerQ;
     const pct = Math.round(Math.max(0, Math.min(100, (1 - totalDiff / maxTotal) * 100)));
     perAxis.sort((a, b) => a.diff - b.diff);
     return {
