@@ -164,12 +164,12 @@ function shortLeaderName(name) {
   return parts.length <= 2 ? name : `${parts[0]} ${parts[parts.length - 1]}`;
 }
 
-/** Mapea un valor (-2..+2) a índice de zona 0..4 */
+/** Mapea un valor (-2..+2) a índice de zona 0..4 (extremos reservados a |val| >= 1.55) */
 function scoreToZone(val) {
-  if (val <= -1.25) return 0;
-  if (val <= -0.35) return 1;
-  if (val < 0.35) return 2;
-  if (val < 1.25) return 3;
+  if (val <= -1.55) return 0;
+  if (val <= -0.45) return 1;
+  if (val < 0.45) return 2;
+  if (val < 1.55) return 3;
   return 4;
 }
 

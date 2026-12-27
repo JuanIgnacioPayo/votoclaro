@@ -25,12 +25,18 @@ function clamp(v, lo = -2, hi = 2) {
   return Math.round(Math.max(lo, Math.min(hi, v)) * 100) / 100;
 }
 
+/**
+ * Convierte un voto binario en puntaje moderado (-1.25..+1.25).
+ * SALVAGUARDA ANTI-EXTREMIZACIÓN: rechazar o apoyar una mega-ley (ej. Ley Bases o DNU 70)
+ * es un voto binario (Sí/No) y por sí solo NUNCA debe empujar a un dirigente a la columna extrema
+ * (±2.0, reservada para posturas estructurales extremas como nacionalización plena o Estado mínimo).
+ */
 function votePolarity(code, invert = false) {
   const base =
-    code === 'favor' ? 1.0
-      : code === 'apoyo' ? 0.8
-        : code === 'contra' ? -1.0
-          : code === 'rechazo' ? -0.8
+    code === 'favor' ? 1.25
+      : code === 'apoyo' ? 1.0
+        : code === 'contra' ? -1.25
+          : code === 'rechazo' ? -1.0
             : 0;
   return invert ? -base : base;
 }
@@ -127,7 +133,7 @@ function main() {
         const entry = votes[lawCfg.id];
         if (!entry) continue;
         const p = votePolarity(entry.code, lawCfg.invert);
-        voteWeightedSum += p * 2 * lawCfg.weight;
+        voteWeightedSum += p * lawCfg.weight;
         voteWeightTotal += lawCfg.weight;
         const law = LAW_BY_ID[lawCfg.id];
         voteEvidence.push({
@@ -142,10 +148,16 @@ function main() {
       const voteScore = voteWeightTotal > 0 ? clamp(voteWeightedSum / voteWeightTotal) : null;
       const dossierScore = typeof dossierVec[axisKey] === 'number' ? dossierVec[axisKey] : 0;
 
-      const finalScore =
+      let finalScore =
         voteScore !== null && cfg.voteWeight > 0
           ? clamp(voteScore * cfg.voteWeight + dossierScore * (1 - cfg.voteWeight))
           : clamp(dossierScore);
+
+      // Salvaguarda de coherencia: si el expediente no es extremo (|dossierScore| <= 1.3),
+      // un voto binario nunca puede empujar al dirigente a una columna extrema (|score| >= 1.55).
+      if (Math.abs(dossierScore) <= 1.3) {
+        finalScore = clamp(finalScore, -1.45, 1.45);
+      }
 
       scores[axisKey] = finalScore;
       breakdown[axisKey] = {

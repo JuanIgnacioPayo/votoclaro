@@ -138,7 +138,7 @@ export const CANDIDATE_STANCES = {
     estado: -0.4, industria: -0.6, trabajo: -0.5, tarifas: -0.3, educacion: -1, seguridad: 0.8, exterior: -0.2, deuda: -0.2,
   },
   'guillermo-moreno': {
-    estado: -1, industria: -2, trabajo: -1.2, tarifas: -1.3, educacion: -1, seguridad: 0.8, exterior: -1.2, deuda: -1.2,
+    estado: -0.7, industria: -2, trabajo: -1.1, tarifas: -1.2, educacion: -1, seguridad: 0.8, exterior: -1.2, deuda: -1.1,
   },
   'cesar-biondini': {
     estado: -0.8, industria: -1.6, trabajo: -0.8, tarifas: -1, educacion: -0.5, seguridad: 2, exterior: -1.5, deuda: -1.3,

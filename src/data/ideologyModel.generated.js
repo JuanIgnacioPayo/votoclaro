@@ -7,19 +7,19 @@ export const IDEOLOGY_MODEL = {
     "sourcesCount": 50,
     "confidence": "Alta",
     "scores": {
-      "estado": 2,
-      "industria": 2,
-      "trabajo": 2,
-      "tarifas": 2,
-      "educacion": 2,
+      "estado": 1.66,
+      "industria": 1.78,
+      "trabajo": 1.7,
+      "tarifas": 1.66,
+      "educacion": 1.66,
       "seguridad": 2,
       "exterior": 2,
-      "deuda": 2
+      "deuda": 1.81
     },
     "breakdown": {
       "estado": {
-        "score": 2,
-        "voteScore": 2,
+        "score": 1.66,
+        "voteScore": 1.25,
         "dossierScore": 2,
         "voteEvidence": [
           {
@@ -40,8 +40,8 @@ export const IDEOLOGY_MODEL = {
         "excerpt": "La gestión priorizó el equilibrio fiscal y la restricción monetaria mediante un recorte del 30% real del gasto primario en 2024 y el dictado de 437 normas desregulatorias hasta septiembre de 2025, lo…"
       },
       "industria": {
-        "score": 2,
-        "voteScore": 2,
+        "score": 1.78,
+        "voteScore": 1.25,
         "dossierScore": 2,
         "voteEvidence": [
           {
@@ -55,8 +55,8 @@ export const IDEOLOGY_MODEL = {
         "excerpt": "La gestión priorizó el equilibrio fiscal y la restricción monetaria mediante un recorte del 30% real del gasto primario en 2024 y el dictado de 437 normas desregulatorias hasta septiembre de 2025, lo…"
       },
       "trabajo": {
-        "score": 2,
-        "voteScore": 2,
+        "score": 1.7,
+        "voteScore": 1.25,
         "dossierScore": 2,
         "voteEvidence": [
           {
@@ -77,8 +77,8 @@ export const IDEOLOGY_MODEL = {
         "excerpt": "La gestión priorizó el equilibrio fiscal y la restricción monetaria mediante un recorte del 30% real del gasto primario en 2024 y el dictado de 437 normas desregulatorias hasta septiembre de 2025, lo…"
       },
       "tarifas": {
-        "score": 2,
-        "voteScore": 2,
+        "score": 1.66,
+        "voteScore": 1.25,
         "dossierScore": 2,
         "voteEvidence": [
           {
@@ -99,8 +99,8 @@ export const IDEOLOGY_MODEL = {
         "excerpt": "La gestión priorizó el equilibrio fiscal y la restricción monetaria mediante un recorte del 30% real del gasto primario en 2024 y el dictado de 437 normas desregulatorias hasta septiembre de 2025, lo…"
       },
       "educacion": {
-        "score": 2,
-        "voteScore": 2,
+        "score": 1.66,
+        "voteScore": 1.25,
         "dossierScore": 2,
         "voteEvidence": [
           {
@@ -128,8 +128,8 @@ export const IDEOLOGY_MODEL = {
         "excerpt": "La gestión priorizó el equilibrio fiscal y la restricción monetaria mediante un recorte del 30% real del gasto primario en 2024 y el dictado de 437 normas desregulatorias hasta septiembre de 2025, lo…"
       },
       "deuda": {
-        "score": 2,
-        "voteScore": 2,
+        "score": 1.81,
+        "voteScore": 1.25,
         "dossierScore": 2,
         "voteEvidence": [
           {
@@ -149,19 +149,19 @@ export const IDEOLOGY_MODEL = {
     "sourcesCount": 50,
     "confidence": "Alta",
     "scores": {
-      "estado": -1.55,
-      "industria": -1.53,
-      "trabajo": -1.54,
-      "tarifas": -1.55,
-      "educacion": -1.6,
+      "estado": -1.28,
+      "industria": -1.35,
+      "trabajo": -1.3,
+      "tarifas": -1.28,
+      "educacion": -1.33,
       "seguridad": -0.7,
       "exterior": -1.3,
-      "deuda": -1.37
+      "deuda": -1.23
     },
     "breakdown": {
       "estado": {
-        "score": -1.55,
-        "voteScore": -1.6,
+        "score": -1.28,
+        "voteScore": -1,
         "dossierScore": -1.5,
         "voteEvidence": [
           {
@@ -182,8 +182,8 @@ export const IDEOLOGY_MODEL = {
         "excerpt": "Sostiene que la inflación argentina responde a la escasez estructural de dólares de una economía bimonetaria y no solo al déficit fiscal, por lo que rechaza la dolarización y el endeudamiento externo…"
       },
       "industria": {
-        "score": -1.53,
-        "voteScore": -1.6,
+        "score": -1.35,
+        "voteScore": -1,
         "dossierScore": -1.5,
         "voteEvidence": [
           {
@@ -197,8 +197,8 @@ export const IDEOLOGY_MODEL = {
         "excerpt": "Sostiene que la inflación argentina responde a la escasez estructural de dólares de una economía bimonetaria y no solo al déficit fiscal, por lo que rechaza la dolarización y el endeudamiento externo…"
       },
       "trabajo": {
-        "score": -1.54,
-        "voteScore": -1.6,
+        "score": -1.3,
+        "voteScore": -1,
         "dossierScore": -1.5,
         "voteEvidence": [
           {
@@ -219,8 +219,8 @@ export const IDEOLOGY_MODEL = {
         "excerpt": "Sostiene que la inflación argentina responde a la escasez estructural de dólares de una economía bimonetaria y no solo al déficit fiscal, por lo que rechaza la dolarización y el endeudamiento externo…"
       },
       "tarifas": {
-        "score": -1.55,
-        "voteScore": -1.6,
+        "score": -1.28,
+        "voteScore": -1,
         "dossierScore": -1.5,
         "voteEvidence": [
           {
@@ -241,8 +241,8 @@ export const IDEOLOGY_MODEL = {
         "excerpt": "Sostiene que la inflación argentina responde a la escasez estructural de dólares de una economía bimonetaria y no solo al déficit fiscal, por lo que rechaza la dolarización y el endeudamiento externo…"
       },
       "educacion": {
-        "score": -1.6,
-        "voteScore": -1.6,
+        "score": -1.33,
+        "voteScore": -1,
         "dossierScore": -1.6,
         "voteEvidence": [
           {
@@ -270,8 +270,8 @@ export const IDEOLOGY_MODEL = {
         "excerpt": "Sostiene que la inflación argentina responde a la escasez estructural de dólares de una economía bimonetaria y no solo al déficit fiscal, por lo que rechaza la dolarización y el endeudamiento externo…"
       },
       "deuda": {
-        "score": -1.37,
-        "voteScore": -1.6,
+        "score": -1.23,
+        "voteScore": -1,
         "dossierScore": -1.3,
         "voteEvidence": [
           {
@@ -291,19 +291,19 @@ export const IDEOLOGY_MODEL = {
     "sourcesCount": 44,
     "confidence": "Media",
     "scores": {
-      "estado": 1.55,
-      "industria": 1.53,
-      "trabajo": 1.54,
-      "tarifas": 1.55,
-      "educacion": 1.27,
+      "estado": 1.28,
+      "industria": 1.35,
+      "trabajo": 1.3,
+      "tarifas": 1.28,
+      "educacion": 1,
       "seguridad": 1.5,
       "exterior": 1.5,
-      "deuda": 1.53
+      "deuda": 1.38
     },
     "breakdown": {
       "estado": {
-        "score": 1.55,
-        "voteScore": 1.6,
+        "score": 1.28,
+        "voteScore": 1,
         "dossierScore": 1.5,
         "voteEvidence": [
           {
@@ -324,8 +324,8 @@ export const IDEOLOGY_MODEL = {
         "excerpt": "Durante su presidencia (2015-2019), Macri buscó reducir el déficit fiscal, eliminar restricciones cambiarias y financiarse en los mercados externos hasta firmar un acuerdo récord con el FMI en 2018,…"
       },
       "industria": {
-        "score": 1.53,
-        "voteScore": 1.6,
+        "score": 1.35,
+        "voteScore": 1,
         "dossierScore": 1.5,
         "voteEvidence": [
           {
@@ -339,8 +339,8 @@ export const IDEOLOGY_MODEL = {
         "excerpt": "Durante su presidencia (2015-2019), Macri buscó reducir el déficit fiscal, eliminar restricciones cambiarias y financiarse en los mercados externos hasta firmar un acuerdo récord con el FMI en 2018,…"
       },
       "trabajo": {
-        "score": 1.54,
-        "voteScore": 1.6,
+        "score": 1.3,
+        "voteScore": 1,
         "dossierScore": 1.5,
         "voteEvidence": [
           {
@@ -361,8 +361,8 @@ export const IDEOLOGY_MODEL = {
         "excerpt": "Durante su presidencia (2015-2019), Macri buscó reducir el déficit fiscal, eliminar restricciones cambiarias y financiarse en los mercados externos hasta firmar un acuerdo récord con el FMI en 2018,…"
       },
       "tarifas": {
-        "score": 1.55,
-        "voteScore": 1.6,
+        "score": 1.28,
+        "voteScore": 1,
         "dossierScore": 1.5,
         "voteEvidence": [
           {
@@ -383,8 +383,8 @@ export const IDEOLOGY_MODEL = {
         "excerpt": "Durante su presidencia (2015-2019), Macri buscó reducir el déficit fiscal, eliminar restricciones cambiarias y financiarse en los mercados externos hasta firmar un acuerdo récord con el FMI en 2018,…"
       },
       "educacion": {
-        "score": 1.27,
-        "voteScore": 1.6,
+        "score": 1,
+        "voteScore": 1,
         "dossierScore": 1,
         "voteEvidence": [
           {
@@ -412,8 +412,8 @@ export const IDEOLOGY_MODEL = {
         "excerpt": "Durante su presidencia (2015-2019), Macri buscó reducir el déficit fiscal, eliminar restricciones cambiarias y financiarse en los mercados externos hasta firmar un acuerdo récord con el FMI en 2018,…"
       },
       "deuda": {
-        "score": 1.53,
-        "voteScore": 1.6,
+        "score": 1.38,
+        "voteScore": 1,
         "dossierScore": 1.5,
         "voteEvidence": [
           {
@@ -433,19 +433,19 @@ export const IDEOLOGY_MODEL = {
     "sourcesCount": 42,
     "confidence": "Media",
     "scores": {
-      "estado": -1.6,
-      "industria": -1.6,
-      "trabajo": -1.6,
-      "tarifas": -1.6,
-      "educacion": -1.71,
+      "estado": -1.33,
+      "industria": -1.42,
+      "trabajo": -1.36,
+      "tarifas": -1.33,
+      "educacion": -1.44,
       "seguridad": -0.8,
       "exterior": -1.4,
-      "deuda": -1.52
+      "deuda": -1.37
     },
     "breakdown": {
       "estado": {
-        "score": -1.6,
-        "voteScore": -1.6,
+        "score": -1.33,
+        "voteScore": -1,
         "dossierScore": -1.6,
         "voteEvidence": [
           {
@@ -466,8 +466,8 @@ export const IDEOLOGY_MODEL = {
         "excerpt": "Defiende un rol estatal activo, progresividad tributaria y obra pública frente al ajuste nacional, reclamando $20,7 billones adeudados por la Nación. Sin embargo, en el tercer trimestre de 2026 alcan…"
       },
       "industria": {
-        "score": -1.6,
-        "voteScore": -1.6,
+        "score": -1.42,
+        "voteScore": -1,
         "dossierScore": -1.6,
         "voteEvidence": [
           {
@@ -481,8 +481,8 @@ export const IDEOLOGY_MODEL = {
         "excerpt": "Defiende un rol estatal activo, progresividad tributaria y obra pública frente al ajuste nacional, reclamando $20,7 billones adeudados por la Nación. Sin embargo, en el tercer trimestre de 2026 alcan…"
       },
       "trabajo": {
-        "score": -1.6,
-        "voteScore": -1.6,
+        "score": -1.36,
+        "voteScore": -1,
         "dossierScore": -1.6,
         "voteEvidence": [
           {
@@ -503,8 +503,8 @@ export const IDEOLOGY_MODEL = {
         "excerpt": "Defiende un rol estatal activo, progresividad tributaria y obra pública frente al ajuste nacional, reclamando $20,7 billones adeudados por la Nación. Sin embargo, en el tercer trimestre de 2026 alcan…"
       },
       "tarifas": {
-        "score": -1.6,
-        "voteScore": -1.6,
+        "score": -1.33,
+        "voteScore": -1,
         "dossierScore": -1.6,
         "voteEvidence": [
           {
@@ -525,8 +525,8 @@ export const IDEOLOGY_MODEL = {
         "excerpt": "Defiende un rol estatal activo, progresividad tributaria y obra pública frente al ajuste nacional, reclamando $20,7 billones adeudados por la Nación. Sin embargo, en el tercer trimestre de 2026 alcan…"
       },
       "educacion": {
-        "score": -1.71,
-        "voteScore": -1.6,
+        "score": -1.44,
+        "voteScore": -1,
         "dossierScore": -1.8,
         "voteEvidence": [
           {
@@ -554,8 +554,8 @@ export const IDEOLOGY_MODEL = {
         "excerpt": "Defiende un rol estatal activo, progresividad tributaria y obra pública frente al ajuste nacional, reclamando $20,7 billones adeudados por la Nación. Sin embargo, en el tercer trimestre de 2026 alcan…"
       },
       "deuda": {
-        "score": -1.52,
-        "voteScore": -1.6,
+        "score": -1.37,
+        "voteScore": -1,
         "dossierScore": -1.5,
         "voteEvidence": [
           {
@@ -575,19 +575,19 @@ export const IDEOLOGY_MODEL = {
     "sourcesCount": 46,
     "confidence": "Alta",
     "scores": {
-      "estado": 1.47,
-      "industria": 0.95,
-      "trabajo": 1.47,
-      "tarifas": 1.38,
-      "educacion": 1.16,
+      "estado": 1.17,
+      "industria": 0.73,
+      "trabajo": 1.19,
+      "tarifas": 1.11,
+      "educacion": 0.89,
       "seguridad": 2,
       "exterior": 1.2,
-      "deuda": 1.4
+      "deuda": 1.21
     },
     "breakdown": {
       "estado": {
-        "score": 1.47,
-        "voteScore": 1.8,
+        "score": 1.17,
+        "voteScore": 1.13,
         "dossierScore": 1.2,
         "voteEvidence": [
           {
@@ -608,8 +608,8 @@ export const IDEOLOGY_MODEL = {
         "excerpt": "Villarruel respaldó las reformas económicas centrales del Ejecutivo al desempatar a favor de la Ley Bases (37 a 36) en junio de 2024 y acordar con la UCR en julio de ese año dilatar la movilidad jubi…"
       },
       "industria": {
-        "score": 0.95,
-        "voteScore": 2,
+        "score": 0.73,
+        "voteScore": 1.25,
         "dossierScore": 0.5,
         "voteEvidence": [
           {
@@ -623,8 +623,8 @@ export const IDEOLOGY_MODEL = {
         "excerpt": "Villarruel respaldó las reformas económicas centrales del Ejecutivo al desempatar a favor de la Ley Bases (37 a 36) en junio de 2024 y acordar con la UCR en julio de ese año dilatar la movilidad jubi…"
       },
       "trabajo": {
-        "score": 1.47,
-        "voteScore": 1.87,
+        "score": 1.19,
+        "voteScore": 1.17,
         "dossierScore": 1.2,
         "voteEvidence": [
           {
@@ -645,8 +645,8 @@ export const IDEOLOGY_MODEL = {
         "excerpt": "Villarruel respaldó las reformas económicas centrales del Ejecutivo al desempatar a favor de la Ley Bases (37 a 36) en junio de 2024 y acordar con la UCR en julio de ese año dilatar la movilidad jubi…"
       },
       "tarifas": {
-        "score": 1.38,
-        "voteScore": 1.6,
+        "score": 1.11,
+        "voteScore": 1,
         "dossierScore": 1.2,
         "voteEvidence": [
           {
@@ -667,8 +667,8 @@ export const IDEOLOGY_MODEL = {
         "excerpt": "Villarruel respaldó las reformas económicas centrales del Ejecutivo al desempatar a favor de la Ley Bases (37 a 36) en junio de 2024 y acordar con la UCR en julio de ese año dilatar la movilidad jubi…"
       },
       "educacion": {
-        "score": 1.16,
-        "voteScore": 1.6,
+        "score": 0.89,
+        "voteScore": 1,
         "dossierScore": 0.8,
         "voteEvidence": [
           {
@@ -696,8 +696,8 @@ export const IDEOLOGY_MODEL = {
         "excerpt": "Villarruel respaldó las reformas económicas centrales del Ejecutivo al desempatar a favor de la Ley Bases (37 a 36) en junio de 2024 y acordar con la UCR en julio de ese año dilatar la movilidad jubi…"
       },
       "deuda": {
-        "score": 1.4,
-        "voteScore": 2,
+        "score": 1.21,
+        "voteScore": 1.25,
         "dossierScore": 1.2,
         "voteEvidence": [
           {
@@ -717,19 +717,19 @@ export const IDEOLOGY_MODEL = {
     "sourcesCount": 64,
     "confidence": "Alta",
     "scores": {
-      "estado": 2,
-      "industria": 1.65,
-      "trabajo": 2,
-      "tarifas": 2,
-      "educacion": 1.73,
+      "estado": 1.66,
+      "industria": 1.42,
+      "trabajo": 1.7,
+      "tarifas": 1.66,
+      "educacion": 1.39,
       "seguridad": 2,
       "exterior": 2,
-      "deuda": 1.63
+      "deuda": 1.44
     },
     "breakdown": {
       "estado": {
-        "score": 2,
-        "voteScore": 2,
+        "score": 1.66,
+        "voteScore": 1.25,
         "dossierScore": 2,
         "voteEvidence": [
           {
@@ -750,8 +750,8 @@ export const IDEOLOGY_MODEL = {
         "excerpt": "Bullrich respalda el programa económico de Javier Milei para bajar la inflación y el déficit fiscal, tras haber impulsado en septiembre de 2023 un sistema bimonetario junto a Carlos Melconián y criti…"
       },
       "industria": {
-        "score": 1.65,
-        "voteScore": 2,
+        "score": 1.42,
+        "voteScore": 1.25,
         "dossierScore": 1.5,
         "voteEvidence": [
           {
@@ -765,8 +765,8 @@ export const IDEOLOGY_MODEL = {
         "excerpt": "Bullrich respalda el programa económico de Javier Milei para bajar la inflación y el déficit fiscal, tras haber impulsado en septiembre de 2023 un sistema bimonetario junto a Carlos Melconián y criti…"
       },
       "trabajo": {
-        "score": 2,
-        "voteScore": 2,
+        "score": 1.7,
+        "voteScore": 1.25,
         "dossierScore": 2,
         "voteEvidence": [
           {
@@ -787,8 +787,8 @@ export const IDEOLOGY_MODEL = {
         "excerpt": "Bullrich respalda el programa económico de Javier Milei para bajar la inflación y el déficit fiscal, tras haber impulsado en septiembre de 2023 un sistema bimonetario junto a Carlos Melconián y criti…"
       },
       "tarifas": {
-        "score": 2,
-        "voteScore": 2,
+        "score": 1.66,
+        "voteScore": 1.25,
         "dossierScore": 2,
         "voteEvidence": [
           {
@@ -809,8 +809,8 @@ export const IDEOLOGY_MODEL = {
         "excerpt": "Bullrich respalda el programa económico de Javier Milei para bajar la inflación y el déficit fiscal, tras haber impulsado en septiembre de 2023 un sistema bimonetario junto a Carlos Melconián y criti…"
       },
       "educacion": {
-        "score": 1.73,
-        "voteScore": 2,
+        "score": 1.39,
+        "voteScore": 1.25,
         "dossierScore": 1.5,
         "voteEvidence": [
           {
@@ -838,8 +838,8 @@ export const IDEOLOGY_MODEL = {
         "excerpt": "Bullrich respalda el programa económico de Javier Milei para bajar la inflación y el déficit fiscal, tras haber impulsado en septiembre de 2023 un sistema bimonetario junto a Carlos Melconián y criti…"
       },
       "deuda": {
-        "score": 1.63,
-        "voteScore": 2,
+        "score": 1.44,
+        "voteScore": 1.25,
         "dossierScore": 1.5,
         "voteEvidence": [
           {
@@ -859,20 +859,20 @@ export const IDEOLOGY_MODEL = {
     "sourcesCount": 50,
     "confidence": "Alta",
     "scores": {
-      "estado": -1.27,
-      "industria": -1.88,
-      "trabajo": -1.36,
-      "tarifas": -1.43,
-      "educacion": -1.27,
+      "estado": -0.83,
+      "industria": -1.7,
+      "trabajo": -1.06,
+      "tarifas": -1.11,
+      "educacion": -1,
       "seguridad": 0.8,
       "exterior": -1.2,
-      "deuda": -1.3
+      "deuda": -1.08
     },
     "breakdown": {
       "estado": {
-        "score": -1.27,
-        "voteScore": -1.6,
-        "dossierScore": -1,
+        "score": -0.83,
+        "voteScore": -1,
+        "dossierScore": -0.7,
         "voteEvidence": [
           {
             "lawId": "ley-bases-2024",
@@ -892,8 +892,8 @@ export const IDEOLOGY_MODEL = {
         "excerpt": "Moreno sostiene que la estabilidad exige superávits gemelos (fiscal financiero y comercial), administración del comercio exterior y ordenamiento de alimentos y energía mediante costos primos, Ley de…"
       },
       "industria": {
-        "score": -1.88,
-        "voteScore": -1.6,
+        "score": -1.7,
+        "voteScore": -1,
         "dossierScore": -2,
         "voteEvidence": [
           {
@@ -907,9 +907,9 @@ export const IDEOLOGY_MODEL = {
         "excerpt": "Moreno sostiene que la estabilidad exige superávits gemelos (fiscal financiero y comercial), administración del comercio exterior y ordenamiento de alimentos y energía mediante costos primos, Ley de…"
       },
       "trabajo": {
-        "score": -1.36,
-        "voteScore": -1.6,
-        "dossierScore": -1.2,
+        "score": -1.06,
+        "voteScore": -1,
+        "dossierScore": -1.1,
         "voteEvidence": [
           {
             "lawId": "ley-bases-2024",
@@ -929,9 +929,9 @@ export const IDEOLOGY_MODEL = {
         "excerpt": "Moreno sostiene que la estabilidad exige superávits gemelos (fiscal financiero y comercial), administración del comercio exterior y ordenamiento de alimentos y energía mediante costos primos, Ley de…"
       },
       "tarifas": {
-        "score": -1.43,
-        "voteScore": -1.6,
-        "dossierScore": -1.3,
+        "score": -1.11,
+        "voteScore": -1,
+        "dossierScore": -1.2,
         "voteEvidence": [
           {
             "lawId": "movilidad-jubilatoria-2024",
@@ -951,8 +951,8 @@ export const IDEOLOGY_MODEL = {
         "excerpt": "Moreno sostiene que la estabilidad exige superávits gemelos (fiscal financiero y comercial), administración del comercio exterior y ordenamiento de alimentos y energía mediante costos primos, Ley de…"
       },
       "educacion": {
-        "score": -1.27,
-        "voteScore": -1.6,
+        "score": -1,
+        "voteScore": -1,
         "dossierScore": -1,
         "voteEvidence": [
           {
@@ -980,9 +980,9 @@ export const IDEOLOGY_MODEL = {
         "excerpt": "Moreno sostiene que la estabilidad exige superávits gemelos (fiscal financiero y comercial), administración del comercio exterior y ordenamiento de alimentos y energía mediante costos primos, Ley de…"
       },
       "deuda": {
-        "score": -1.3,
-        "voteScore": -1.6,
-        "dossierScore": -1.2,
+        "score": -1.08,
+        "voteScore": -1,
+        "dossierScore": -1.1,
         "voteEvidence": [
           {
             "lawId": "ley-bases-2024",
@@ -1001,19 +1001,19 @@ export const IDEOLOGY_MODEL = {
     "sourcesCount": 61,
     "confidence": "Alta",
     "scores": {
-      "estado": -1.71,
-      "industria": -1.6,
-      "trabajo": -1.72,
-      "tarifas": -1.71,
-      "educacion": -1.76,
+      "estado": -1.44,
+      "industria": -1.42,
+      "trabajo": -1.48,
+      "tarifas": -1.44,
+      "educacion": -1.49,
       "seguridad": -1.3,
       "exterior": -1.7,
-      "deuda": -1.75
+      "deuda": -1.6
     },
     "breakdown": {
       "estado": {
-        "score": -1.71,
-        "voteScore": -1.6,
+        "score": -1.44,
+        "voteScore": -1,
         "dossierScore": -1.8,
         "voteEvidence": [
           {
@@ -1034,8 +1034,8 @@ export const IDEOLOGY_MODEL = {
         "excerpt": "Rechaza de plano los acuerdos con el FMI —calificándolo como un 'tirano' y logrando que los tres diputados de su espacio no acompañaran el entendimiento de 2022— y propone un plan habitacional de och…"
       },
       "industria": {
-        "score": -1.6,
-        "voteScore": -1.6,
+        "score": -1.42,
+        "voteScore": -1,
         "dossierScore": -1.6,
         "voteEvidence": [
           {
@@ -1049,8 +1049,8 @@ export const IDEOLOGY_MODEL = {
         "excerpt": "Rechaza de plano los acuerdos con el FMI —calificándolo como un 'tirano' y logrando que los tres diputados de su espacio no acompañaran el entendimiento de 2022— y propone un plan habitacional de och…"
       },
       "trabajo": {
-        "score": -1.72,
-        "voteScore": -1.6,
+        "score": -1.48,
+        "voteScore": -1,
         "dossierScore": -1.8,
         "voteEvidence": [
           {
@@ -1071,8 +1071,8 @@ export const IDEOLOGY_MODEL = {
         "excerpt": "Rechaza de plano los acuerdos con el FMI —calificándolo como un 'tirano' y logrando que los tres diputados de su espacio no acompañaran el entendimiento de 2022— y propone un plan habitacional de och…"
       },
       "tarifas": {
-        "score": -1.71,
-        "voteScore": -1.6,
+        "score": -1.44,
+        "voteScore": -1,
         "dossierScore": -1.8,
         "voteEvidence": [
           {
@@ -1093,8 +1093,8 @@ export const IDEOLOGY_MODEL = {
         "excerpt": "Rechaza de plano los acuerdos con el FMI —calificándolo como un 'tirano' y logrando que los tres diputados de su espacio no acompañaran el entendimiento de 2022— y propone un plan habitacional de och…"
       },
       "educacion": {
-        "score": -1.76,
-        "voteScore": -1.6,
+        "score": -1.49,
+        "voteScore": -1,
         "dossierScore": -1.9,
         "voteEvidence": [
           {
@@ -1122,8 +1122,8 @@ export const IDEOLOGY_MODEL = {
         "excerpt": "Rechaza de plano los acuerdos con el FMI —calificándolo como un 'tirano' y logrando que los tres diputados de su espacio no acompañaran el entendimiento de 2022— y propone un plan habitacional de och…"
       },
       "deuda": {
-        "score": -1.75,
-        "voteScore": -1.6,
+        "score": -1.6,
+        "voteScore": -1,
         "dossierScore": -1.8,
         "voteEvidence": [
           {
@@ -1143,19 +1143,19 @@ export const IDEOLOGY_MODEL = {
     "sourcesCount": 71,
     "confidence": "Alta",
     "scores": {
-      "estado": -1.91,
-      "industria": -1.65,
-      "trabajo": -2,
-      "tarifas": -1.93,
-      "educacion": -1.82,
+      "estado": -1.6,
+      "industria": -1.42,
+      "trabajo": -1.7,
+      "tarifas": -1.62,
+      "educacion": -1.55,
       "seguridad": -2,
       "exterior": -2,
-      "deuda": -2
+      "deuda": -1.81
     },
     "breakdown": {
       "estado": {
-        "score": -1.91,
-        "voteScore": -1.8,
+        "score": -1.6,
+        "voteScore": -1.12,
         "dossierScore": -2,
         "voteEvidence": [
           {
@@ -1176,8 +1176,8 @@ export const IDEOLOGY_MODEL = {
         "excerpt": "Rechaza los acuerdos con el FMI, el pago de la deuda externa y el ajuste fiscal de Javier Milei (Ley Bases, DNU 70/23 y fin de la moratoria previsional), exigiendo recomponer jubilaciones mínimas y s…"
       },
       "industria": {
-        "score": -1.65,
-        "voteScore": -2,
+        "score": -1.42,
+        "voteScore": -1.25,
         "dossierScore": -1.5,
         "voteEvidence": [
           {
@@ -1191,8 +1191,8 @@ export const IDEOLOGY_MODEL = {
         "excerpt": "Rechaza los acuerdos con el FMI, el pago de la deuda externa y el ajuste fiscal de Javier Milei (Ley Bases, DNU 70/23 y fin de la moratoria previsional), exigiendo recomponer jubilaciones mínimas y s…"
       },
       "trabajo": {
-        "score": -2,
-        "voteScore": -2,
+        "score": -1.7,
+        "voteScore": -1.25,
         "dossierScore": -2,
         "voteEvidence": [
           {
@@ -1213,8 +1213,8 @@ export const IDEOLOGY_MODEL = {
         "excerpt": "Rechaza los acuerdos con el FMI, el pago de la deuda externa y el ajuste fiscal de Javier Milei (Ley Bases, DNU 70/23 y fin de la moratoria previsional), exigiendo recomponer jubilaciones mínimas y s…"
       },
       "tarifas": {
-        "score": -1.93,
-        "voteScore": -1.85,
+        "score": -1.62,
+        "voteScore": -1.16,
         "dossierScore": -2,
         "voteEvidence": [
           {
@@ -1235,8 +1235,8 @@ export const IDEOLOGY_MODEL = {
         "excerpt": "Rechaza los acuerdos con el FMI, el pago de la deuda externa y el ajuste fiscal de Javier Milei (Ley Bases, DNU 70/23 y fin de la moratoria previsional), exigiendo recomponer jubilaciones mínimas y s…"
       },
       "educacion": {
-        "score": -1.82,
-        "voteScore": -1.6,
+        "score": -1.55,
+        "voteScore": -1,
         "dossierScore": -2,
         "voteEvidence": [
           {
@@ -1264,8 +1264,8 @@ export const IDEOLOGY_MODEL = {
         "excerpt": "Rechaza los acuerdos con el FMI, el pago de la deuda externa y el ajuste fiscal de Javier Milei (Ley Bases, DNU 70/23 y fin de la moratoria previsional), exigiendo recomponer jubilaciones mínimas y s…"
       },
       "deuda": {
-        "score": -2,
-        "voteScore": -2,
+        "score": -1.81,
+        "voteScore": -1.25,
         "dossierScore": -2,
         "voteEvidence": [
           {
@@ -1285,19 +1285,19 @@ export const IDEOLOGY_MODEL = {
     "sourcesCount": 49,
     "confidence": "Alta",
     "scores": {
-      "estado": 2,
-      "industria": 2,
-      "trabajo": 2,
-      "tarifas": 2,
-      "educacion": 2,
+      "estado": 1.66,
+      "industria": 1.78,
+      "trabajo": 1.7,
+      "tarifas": 1.66,
+      "educacion": 1.66,
       "seguridad": 2,
       "exterior": 2,
-      "deuda": 2
+      "deuda": 1.81
     },
     "breakdown": {
       "estado": {
-        "score": 2,
-        "voteScore": 2,
+        "score": 1.66,
+        "voteScore": 1.25,
         "dossierScore": 2,
         "voteEvidence": [
           {
@@ -1318,8 +1318,8 @@ export const IDEOLOGY_MODEL = {
         "excerpt": "Aunque no dirige el Ministerio de Economía, Karina Milei centralizó bajo su órbita áreas estratégicas para la promoción económica como la Agencia Argentina de Inversiones y la Marca País, elevando en…"
       },
       "industria": {
-        "score": 2,
-        "voteScore": 2,
+        "score": 1.78,
+        "voteScore": 1.25,
         "dossierScore": 2,
         "voteEvidence": [
           {
@@ -1333,8 +1333,8 @@ export const IDEOLOGY_MODEL = {
         "excerpt": "Aunque no dirige el Ministerio de Economía, Karina Milei centralizó bajo su órbita áreas estratégicas para la promoción económica como la Agencia Argentina de Inversiones y la Marca País, elevando en…"
       },
       "trabajo": {
-        "score": 2,
-        "voteScore": 2,
+        "score": 1.7,
+        "voteScore": 1.25,
         "dossierScore": 2,
         "voteEvidence": [
           {
@@ -1355,8 +1355,8 @@ export const IDEOLOGY_MODEL = {
         "excerpt": "Aunque no dirige el Ministerio de Economía, Karina Milei centralizó bajo su órbita áreas estratégicas para la promoción económica como la Agencia Argentina de Inversiones y la Marca País, elevando en…"
       },
       "tarifas": {
-        "score": 2,
-        "voteScore": 2,
+        "score": 1.66,
+        "voteScore": 1.25,
         "dossierScore": 2,
         "voteEvidence": [
           {
@@ -1377,8 +1377,8 @@ export const IDEOLOGY_MODEL = {
         "excerpt": "Aunque no dirige el Ministerio de Economía, Karina Milei centralizó bajo su órbita áreas estratégicas para la promoción económica como la Agencia Argentina de Inversiones y la Marca País, elevando en…"
       },
       "educacion": {
-        "score": 2,
-        "voteScore": 2,
+        "score": 1.66,
+        "voteScore": 1.25,
         "dossierScore": 2,
         "voteEvidence": [
           {
@@ -1406,8 +1406,8 @@ export const IDEOLOGY_MODEL = {
         "excerpt": "Aunque no dirige el Ministerio de Economía, Karina Milei centralizó bajo su órbita áreas estratégicas para la promoción económica como la Agencia Argentina de Inversiones y la Marca País, elevando en…"
       },
       "deuda": {
-        "score": 2,
-        "voteScore": 2,
+        "score": 1.81,
+        "voteScore": 1.25,
         "dossierScore": 2,
         "voteEvidence": [
           {
@@ -1427,19 +1427,19 @@ export const IDEOLOGY_MODEL = {
     "sourcesCount": 50,
     "confidence": "Alta",
     "scores": {
-      "estado": -1.91,
-      "industria": -1.65,
-      "trabajo": -2,
-      "tarifas": -1.93,
-      "educacion": -2,
+      "estado": -1.6,
+      "industria": -1.42,
+      "trabajo": -1.7,
+      "tarifas": -1.62,
+      "educacion": -1.66,
       "seguridad": -2,
       "exterior": -2,
-      "deuda": -2
+      "deuda": -1.81
     },
     "breakdown": {
       "estado": {
-        "score": -1.91,
-        "voteScore": -1.8,
+        "score": -1.6,
+        "voteScore": -1.12,
         "dossierScore": -2,
         "voteEvidence": [
           {
@@ -1460,8 +1460,8 @@ export const IDEOLOGY_MODEL = {
         "excerpt": "Rechaza de plano los acuerdos con el FMI, el pago de la deuda externa y los presupuestos oficiales, sosteniendo que generan inflación, tarifazos y licuación de ingresos. Propone que la crisis recaiga…"
       },
       "industria": {
-        "score": -1.65,
-        "voteScore": -2,
+        "score": -1.42,
+        "voteScore": -1.25,
         "dossierScore": -1.5,
         "voteEvidence": [
           {
@@ -1475,8 +1475,8 @@ export const IDEOLOGY_MODEL = {
         "excerpt": "Rechaza de plano los acuerdos con el FMI, el pago de la deuda externa y los presupuestos oficiales, sosteniendo que generan inflación, tarifazos y licuación de ingresos. Propone que la crisis recaiga…"
       },
       "trabajo": {
-        "score": -2,
-        "voteScore": -2,
+        "score": -1.7,
+        "voteScore": -1.25,
         "dossierScore": -2,
         "voteEvidence": [
           {
@@ -1497,8 +1497,8 @@ export const IDEOLOGY_MODEL = {
         "excerpt": "Rechaza de plano los acuerdos con el FMI, el pago de la deuda externa y los presupuestos oficiales, sosteniendo que generan inflación, tarifazos y licuación de ingresos. Propone que la crisis recaiga…"
       },
       "tarifas": {
-        "score": -1.93,
-        "voteScore": -1.85,
+        "score": -1.62,
+        "voteScore": -1.16,
         "dossierScore": -2,
         "voteEvidence": [
           {
@@ -1519,8 +1519,8 @@ export const IDEOLOGY_MODEL = {
         "excerpt": "Rechaza de plano los acuerdos con el FMI, el pago de la deuda externa y los presupuestos oficiales, sosteniendo que generan inflación, tarifazos y licuación de ingresos. Propone que la crisis recaiga…"
       },
       "educacion": {
-        "score": -2,
-        "voteScore": -2,
+        "score": -1.66,
+        "voteScore": -1.25,
         "dossierScore": -2,
         "voteEvidence": [
           {
@@ -1548,8 +1548,8 @@ export const IDEOLOGY_MODEL = {
         "excerpt": "Rechaza de plano los acuerdos con el FMI, el pago de la deuda externa y los presupuestos oficiales, sosteniendo que generan inflación, tarifazos y licuación de ingresos. Propone que la crisis recaiga…"
       },
       "deuda": {
-        "score": -2,
-        "voteScore": -2,
+        "score": -1.81,
+        "voteScore": -1.25,
         "dossierScore": -2,
         "voteEvidence": [
           {
@@ -1569,19 +1569,19 @@ export const IDEOLOGY_MODEL = {
     "sourcesCount": 47,
     "confidence": "Alta",
     "scores": {
-      "estado": -0.94,
-      "industria": -0.9,
-      "trabajo": -0.94,
-      "tarifas": -0.89,
-      "educacion": -1.27,
+      "estado": -0.67,
+      "industria": -0.72,
+      "trabajo": -0.7,
+      "tarifas": -0.61,
+      "educacion": -1,
       "seguridad": 0.8,
       "exterior": -0.2,
-      "deuda": -0.55
+      "deuda": -0.4
     },
     "breakdown": {
       "estado": {
-        "score": -0.94,
-        "voteScore": -1.6,
+        "score": -0.67,
+        "voteScore": -1,
         "dossierScore": -0.4,
         "voteEvidence": [
           {
@@ -1602,8 +1602,8 @@ export const IDEOLOGY_MODEL = {
         "excerpt": "Massa asumió Economía en agosto de 2022 prometiendo orden fiscal, acumulación de reservas y combate a la inflación, pero cerró 2023 con un IPC anual del 211,4% (INDEC) y un déficit primario del 2,9%…"
       },
       "industria": {
-        "score": -0.9,
-        "voteScore": -1.6,
+        "score": -0.72,
+        "voteScore": -1,
         "dossierScore": -0.6,
         "voteEvidence": [
           {
@@ -1617,8 +1617,8 @@ export const IDEOLOGY_MODEL = {
         "excerpt": "Massa asumió Economía en agosto de 2022 prometiendo orden fiscal, acumulación de reservas y combate a la inflación, pero cerró 2023 con un IPC anual del 211,4% (INDEC) y un déficit primario del 2,9%…"
       },
       "trabajo": {
-        "score": -0.94,
-        "voteScore": -1.6,
+        "score": -0.7,
+        "voteScore": -1,
         "dossierScore": -0.5,
         "voteEvidence": [
           {
@@ -1639,8 +1639,8 @@ export const IDEOLOGY_MODEL = {
         "excerpt": "Massa asumió Economía en agosto de 2022 prometiendo orden fiscal, acumulación de reservas y combate a la inflación, pero cerró 2023 con un IPC anual del 211,4% (INDEC) y un déficit primario del 2,9%…"
       },
       "tarifas": {
-        "score": -0.89,
-        "voteScore": -1.6,
+        "score": -0.61,
+        "voteScore": -1,
         "dossierScore": -0.3,
         "voteEvidence": [
           {
@@ -1661,8 +1661,8 @@ export const IDEOLOGY_MODEL = {
         "excerpt": "Massa asumió Economía en agosto de 2022 prometiendo orden fiscal, acumulación de reservas y combate a la inflación, pero cerró 2023 con un IPC anual del 211,4% (INDEC) y un déficit primario del 2,9%…"
       },
       "educacion": {
-        "score": -1.27,
-        "voteScore": -1.6,
+        "score": -1,
+        "voteScore": -1,
         "dossierScore": -1,
         "voteEvidence": [
           {
@@ -1690,8 +1690,8 @@ export const IDEOLOGY_MODEL = {
         "excerpt": "Massa asumió Economía en agosto de 2022 prometiendo orden fiscal, acumulación de reservas y combate a la inflación, pero cerró 2023 con un IPC anual del 211,4% (INDEC) y un déficit primario del 2,9%…"
       },
       "deuda": {
-        "score": -0.55,
-        "voteScore": -1.6,
+        "score": -0.4,
+        "voteScore": -1,
         "dossierScore": -0.2,
         "voteEvidence": [
           {
@@ -1711,19 +1711,19 @@ export const IDEOLOGY_MODEL = {
     "sourcesCount": 40,
     "confidence": "Media",
     "scores": {
-      "estado": 1.38,
-      "industria": 1.32,
-      "trabajo": 1.42,
-      "tarifas": 1.44,
-      "educacion": -0.28,
+      "estado": 1.11,
+      "industria": 1.14,
+      "trabajo": 1.18,
+      "tarifas": 1.17,
+      "educacion": -0.01,
       "seguridad": 1.6,
       "exterior": 1.3,
-      "deuda": 1.3
+      "deuda": 1.15
     },
     "breakdown": {
       "estado": {
-        "score": 1.38,
-        "voteScore": 1.6,
+        "score": 1.11,
+        "voteScore": 1,
         "dossierScore": 1.2,
         "voteEvidence": [
           {
@@ -1744,8 +1744,8 @@ export const IDEOLOGY_MODEL = {
         "excerpt": "La gestión de Jorge Macri sostiene el equilibrio fiscal y la baja de impuestos a sectores medios y productivos, proyectando para 2027 gastos por $24,094 billones y un superávit de $1.000 millones con…"
       },
       "industria": {
-        "score": 1.32,
-        "voteScore": 1.6,
+        "score": 1.14,
+        "voteScore": 1,
         "dossierScore": 1.2,
         "voteEvidence": [
           {
@@ -1759,8 +1759,8 @@ export const IDEOLOGY_MODEL = {
         "excerpt": "La gestión de Jorge Macri sostiene el equilibrio fiscal y la baja de impuestos a sectores medios y productivos, proyectando para 2027 gastos por $24,094 billones y un superávit de $1.000 millones con…"
       },
       "trabajo": {
-        "score": 1.42,
-        "voteScore": 1.6,
+        "score": 1.18,
+        "voteScore": 1,
         "dossierScore": 1.3,
         "voteEvidence": [
           {
@@ -1781,8 +1781,8 @@ export const IDEOLOGY_MODEL = {
         "excerpt": "La gestión de Jorge Macri sostiene el equilibrio fiscal y la baja de impuestos a sectores medios y productivos, proyectando para 2027 gastos por $24,094 billones y un superávit de $1.000 millones con…"
       },
       "tarifas": {
-        "score": 1.44,
-        "voteScore": 1.6,
+        "score": 1.17,
+        "voteScore": 1,
         "dossierScore": 1.3,
         "voteEvidence": [
           {
@@ -1803,8 +1803,8 @@ export const IDEOLOGY_MODEL = {
         "excerpt": "La gestión de Jorge Macri sostiene el equilibrio fiscal y la baja de impuestos a sectores medios y productivos, proyectando para 2027 gastos por $24,094 billones y un superávit de $1.000 millones con…"
       },
       "educacion": {
-        "score": -0.28,
-        "voteScore": -1.6,
+        "score": -0.01,
+        "voteScore": -1,
         "dossierScore": 0.8,
         "voteEvidence": [
           {
@@ -1832,8 +1832,8 @@ export const IDEOLOGY_MODEL = {
         "excerpt": "La gestión de Jorge Macri sostiene el equilibrio fiscal y la baja de impuestos a sectores medios y productivos, proyectando para 2027 gastos por $24,094 billones y un superávit de $1.000 millones con…"
       },
       "deuda": {
-        "score": 1.3,
-        "voteScore": 1.6,
+        "score": 1.15,
+        "voteScore": 1,
         "dossierScore": 1.2,
         "voteEvidence": [
           {
@@ -1853,19 +1853,19 @@ export const IDEOLOGY_MODEL = {
     "sourcesCount": 46,
     "confidence": "Alta",
     "scores": {
-      "estado": -0.84,
-      "industria": -0.53,
-      "trabajo": -0.68,
-      "tarifas": -0.73,
-      "educacion": -1.45,
+      "estado": -0.51,
+      "industria": -0.3,
+      "trabajo": -0.38,
+      "tarifas": -0.4,
+      "educacion": -1.11,
       "seguridad": 0.5,
       "exterior": 0.7,
-      "deuda": -0.12
+      "deuda": 0.06
     },
     "breakdown": {
       "estado": {
-        "score": -0.84,
-        "voteScore": -2,
+        "score": -0.51,
+        "voteScore": -1.25,
         "dossierScore": 0.1,
         "voteEvidence": [
           {
@@ -1886,8 +1886,8 @@ export const IDEOLOGY_MODEL = {
         "excerpt": "En su dictamen propio de la Ley Bases propuso disolver el RIGI por considerarlo excesivamente beneficioso, excluir de las privatizaciones a Aerolíneas Argentinas, Correo Argentino y Radio y Televisió…"
       },
       "industria": {
-        "score": -0.53,
-        "voteScore": -2,
+        "score": -0.3,
+        "voteScore": -1.25,
         "dossierScore": 0.1,
         "voteEvidence": [
           {
@@ -1901,8 +1901,8 @@ export const IDEOLOGY_MODEL = {
         "excerpt": "En su dictamen propio de la Ley Bases propuso disolver el RIGI por considerarlo excesivamente beneficioso, excluir de las privatizaciones a Aerolíneas Argentinas, Correo Argentino y Radio y Televisió…"
       },
       "trabajo": {
-        "score": -0.68,
-        "voteScore": -2,
+        "score": -0.38,
+        "voteScore": -1.25,
         "dossierScore": 0.2,
         "voteEvidence": [
           {
@@ -1923,8 +1923,8 @@ export const IDEOLOGY_MODEL = {
         "excerpt": "En su dictamen propio de la Ley Bases propuso disolver el RIGI por considerarlo excesivamente beneficioso, excluir de las privatizaciones a Aerolíneas Argentinas, Correo Argentino y Radio y Televisió…"
       },
       "tarifas": {
-        "score": -0.73,
-        "voteScore": -2,
+        "score": -0.4,
+        "voteScore": -1.25,
         "dossierScore": 0.3,
         "voteEvidence": [
           {
@@ -1945,8 +1945,8 @@ export const IDEOLOGY_MODEL = {
         "excerpt": "En su dictamen propio de la Ley Bases propuso disolver el RIGI por considerarlo excesivamente beneficioso, excluir de las privatizaciones a Aerolíneas Argentinas, Correo Argentino y Radio y Televisió…"
       },
       "educacion": {
-        "score": -1.45,
-        "voteScore": -2,
+        "score": -1.11,
+        "voteScore": -1.25,
         "dossierScore": -1,
         "voteEvidence": [
           {
@@ -1974,8 +1974,8 @@ export const IDEOLOGY_MODEL = {
         "excerpt": "En su dictamen propio de la Ley Bases propuso disolver el RIGI por considerarlo excesivamente beneficioso, excluir de las privatizaciones a Aerolíneas Argentinas, Correo Argentino y Radio y Televisió…"
       },
       "deuda": {
-        "score": -0.12,
-        "voteScore": -2,
+        "score": 0.06,
+        "voteScore": -1.25,
         "dossierScore": 0.5,
         "voteEvidence": [
           {
@@ -1995,19 +1995,19 @@ export const IDEOLOGY_MODEL = {
     "sourcesCount": 52,
     "confidence": "Alta",
     "scores": {
-      "estado": 1,
-      "industria": 0.69,
-      "trabajo": 1.06,
-      "tarifas": 0.15,
-      "educacion": -0.89,
+      "estado": 0.73,
+      "industria": 0.51,
+      "trabajo": 0.82,
+      "tarifas": 0.22,
+      "educacion": -0.61,
       "seguridad": 1.8,
       "exterior": 0.8,
-      "deuda": 0.93
+      "deuda": 0.77
     },
     "breakdown": {
       "estado": {
-        "score": 1,
-        "voteScore": 1.6,
+        "score": 0.73,
+        "voteScore": 1,
         "dossierScore": 0.5,
         "voteEvidence": [
           {
@@ -2028,8 +2028,8 @@ export const IDEOLOGY_MODEL = {
         "excerpt": "Pullaro orientó su gestión a equilibrar cuentas fiscales mediante una reforma previsional que recortó a la mitad el déficit de la Caja de Jubilaciones y a sostener obra pública contracíclica por $70.…"
       },
       "industria": {
-        "score": 0.69,
-        "voteScore": 1.6,
+        "score": 0.51,
+        "voteScore": 1,
         "dossierScore": 0.3,
         "voteEvidence": [
           {
@@ -2043,8 +2043,8 @@ export const IDEOLOGY_MODEL = {
         "excerpt": "Pullaro orientó su gestión a equilibrar cuentas fiscales mediante una reforma previsional que recortó a la mitad el déficit de la Caja de Jubilaciones y a sostener obra pública contracíclica por $70.…"
       },
       "trabajo": {
-        "score": 1.06,
-        "voteScore": 1.6,
+        "score": 0.82,
+        "voteScore": 1,
         "dossierScore": 0.7,
         "voteEvidence": [
           {
@@ -2065,8 +2065,8 @@ export const IDEOLOGY_MODEL = {
         "excerpt": "Pullaro orientó su gestión a equilibrar cuentas fiscales mediante una reforma previsional que recortó a la mitad el déficit de la Caja de Jubilaciones y a sostener obra pública contracíclica por $70.…"
       },
       "tarifas": {
-        "score": 0.15,
-        "voteScore": -0.4,
+        "score": 0.22,
+        "voteScore": -0.25,
         "dossierScore": 0.6,
         "voteEvidence": [
           {
@@ -2087,8 +2087,8 @@ export const IDEOLOGY_MODEL = {
         "excerpt": "Pullaro orientó su gestión a equilibrar cuentas fiscales mediante una reforma previsional que recortó a la mitad el déficit de la Caja de Jubilaciones y a sostener obra pública contracíclica por $70.…"
       },
       "educacion": {
-        "score": -0.89,
-        "voteScore": -1.6,
+        "score": -0.61,
+        "voteScore": -1,
         "dossierScore": -0.3,
         "voteEvidence": [
           {
@@ -2116,8 +2116,8 @@ export const IDEOLOGY_MODEL = {
         "excerpt": "Pullaro orientó su gestión a equilibrar cuentas fiscales mediante una reforma previsional que recortó a la mitad el déficit de la Caja de Jubilaciones y a sostener obra pública contracíclica por $70.…"
       },
       "deuda": {
-        "score": 0.93,
-        "voteScore": 1.6,
+        "score": 0.77,
+        "voteScore": 1,
         "dossierScore": 0.7,
         "voteEvidence": [
           {
@@ -2137,19 +2137,19 @@ export const IDEOLOGY_MODEL = {
     "sourcesCount": 43,
     "confidence": "Media",
     "scores": {
-      "estado": 1,
-      "industria": 0.62,
-      "trabajo": 1.06,
-      "tarifas": 0.1,
-      "educacion": -0.89,
+      "estado": 0.73,
+      "industria": 0.44,
+      "trabajo": 0.82,
+      "tarifas": 0.16,
+      "educacion": -0.61,
       "seguridad": 1,
       "exterior": 0.8,
-      "deuda": 0.85
+      "deuda": 0.7
     },
     "breakdown": {
       "estado": {
-        "score": 1,
-        "voteScore": 1.6,
+        "score": 0.73,
+        "voteScore": 1,
         "dossierScore": 0.5,
         "voteEvidence": [
           {
@@ -2170,8 +2170,8 @@ export const IDEOLOGY_MODEL = {
         "excerpt": "La gestión sostiene el equilibrio fiscal con un Presupuesto 2025 superior a los $9 billones y un plan de obra pública de $935.398 millones, combinando fuertes reclamos contra las retenciones nacional…"
       },
       "industria": {
-        "score": 0.62,
-        "voteScore": 1.6,
+        "score": 0.44,
+        "voteScore": 1,
         "dossierScore": 0.2,
         "voteEvidence": [
           {
@@ -2185,8 +2185,8 @@ export const IDEOLOGY_MODEL = {
         "excerpt": "La gestión sostiene el equilibrio fiscal con un Presupuesto 2025 superior a los $9 billones y un plan de obra pública de $935.398 millones, combinando fuertes reclamos contra las retenciones nacional…"
       },
       "trabajo": {
-        "score": 1.06,
-        "voteScore": 1.6,
+        "score": 0.82,
+        "voteScore": 1,
         "dossierScore": 0.7,
         "voteEvidence": [
           {
@@ -2207,8 +2207,8 @@ export const IDEOLOGY_MODEL = {
         "excerpt": "La gestión sostiene el equilibrio fiscal con un Presupuesto 2025 superior a los $9 billones y un plan de obra pública de $935.398 millones, combinando fuertes reclamos contra las retenciones nacional…"
       },
       "tarifas": {
-        "score": 0.1,
-        "voteScore": -0.4,
+        "score": 0.16,
+        "voteScore": -0.25,
         "dossierScore": 0.5,
         "voteEvidence": [
           {
@@ -2229,8 +2229,8 @@ export const IDEOLOGY_MODEL = {
         "excerpt": "La gestión sostiene el equilibrio fiscal con un Presupuesto 2025 superior a los $9 billones y un plan de obra pública de $935.398 millones, combinando fuertes reclamos contra las retenciones nacional…"
       },
       "educacion": {
-        "score": -0.89,
-        "voteScore": -1.6,
+        "score": -0.61,
+        "voteScore": -1,
         "dossierScore": -0.3,
         "voteEvidence": [
           {
@@ -2258,8 +2258,8 @@ export const IDEOLOGY_MODEL = {
         "excerpt": "La gestión sostiene el equilibrio fiscal con un Presupuesto 2025 superior a los $9 billones y un plan de obra pública de $935.398 millones, combinando fuertes reclamos contra las retenciones nacional…"
       },
       "deuda": {
-        "score": 0.85,
-        "voteScore": 1.6,
+        "score": 0.7,
+        "voteScore": 1,
         "dossierScore": 0.6,
         "voteEvidence": [
           {
@@ -2279,19 +2279,19 @@ export const IDEOLOGY_MODEL = {
     "sourcesCount": 51,
     "confidence": "Alta",
     "scores": {
-      "estado": 0.84,
-      "industria": 0.74,
-      "trabajo": 1.4,
-      "tarifas": -0.12,
-      "educacion": -0.73,
+      "estado": 0.67,
+      "industria": 0.52,
+      "trabajo": 1.1,
+      "tarifas": 0.09,
+      "educacion": -0.4,
       "seguridad": 1.5,
       "exterior": 1,
-      "deuda": 1.1
+      "deuda": 0.91
     },
     "breakdown": {
       "estado": {
-        "score": 0.84,
-        "voteScore": 1,
+        "score": 0.67,
+        "voteScore": 0.63,
         "dossierScore": 0.7,
         "voteEvidence": [
           {
@@ -2312,8 +2312,8 @@ export const IDEOLOGY_MODEL = {
         "excerpt": "Defiende el equilibrio fiscal y la desregulación económica, pero critica duramente el programa de Javier Milei al afirmar que no existe un plan económico sino una mesa de dinero siguiendo al dólar. P…"
       },
       "industria": {
-        "score": 0.74,
-        "voteScore": 2,
+        "score": 0.52,
+        "voteScore": 1.25,
         "dossierScore": 0.2,
         "voteEvidence": [
           {
@@ -2327,8 +2327,8 @@ export const IDEOLOGY_MODEL = {
         "excerpt": "Defiende el equilibrio fiscal y la desregulación económica, pero critica duramente el programa de Javier Milei al afirmar que no existe un plan económico sino una mesa de dinero siguiendo al dólar. P…"
       },
       "trabajo": {
-        "score": 1.4,
-        "voteScore": 2,
+        "score": 1.1,
+        "voteScore": 1.25,
         "dossierScore": 1,
         "voteEvidence": [
           {
@@ -2349,8 +2349,8 @@ export const IDEOLOGY_MODEL = {
         "excerpt": "Defiende el equilibrio fiscal y la desregulación económica, pero critica duramente el programa de Javier Milei al afirmar que no existe un plan económico sino una mesa de dinero siguiendo al dólar. P…"
       },
       "tarifas": {
-        "score": -0.12,
-        "voteScore": -1.25,
+        "score": 0.09,
+        "voteScore": -0.78,
         "dossierScore": 0.8,
         "voteEvidence": [
           {
@@ -2371,8 +2371,8 @@ export const IDEOLOGY_MODEL = {
         "excerpt": "Defiende el equilibrio fiscal y la desregulación económica, pero critica duramente el programa de Javier Milei al afirmar que no existe un plan económico sino una mesa de dinero siguiendo al dólar. P…"
       },
       "educacion": {
-        "score": -0.73,
-        "voteScore": -2,
+        "score": -0.4,
+        "voteScore": -1.25,
         "dossierScore": 0.3,
         "voteEvidence": [
           {
@@ -2400,8 +2400,8 @@ export const IDEOLOGY_MODEL = {
         "excerpt": "Defiende el equilibrio fiscal y la desregulación económica, pero critica duramente el programa de Javier Milei al afirmar que no existe un plan económico sino una mesa de dinero siguiendo al dólar. P…"
       },
       "deuda": {
-        "score": 1.1,
-        "voteScore": 2,
+        "score": 0.91,
+        "voteScore": 1.25,
         "dossierScore": 0.8,
         "voteEvidence": [
           {
@@ -2421,19 +2421,19 @@ export const IDEOLOGY_MODEL = {
     "sourcesCount": 38,
     "confidence": "Media",
     "scores": {
-      "estado": -1.16,
-      "industria": -1.6,
-      "trabajo": -1.12,
-      "tarifas": -1.27,
-      "educacion": -1,
+      "estado": -0.89,
+      "industria": -1.42,
+      "trabajo": -0.88,
+      "tarifas": -1,
+      "educacion": -0.73,
       "seguridad": 2,
       "exterior": -1.5,
-      "deuda": -1.37
+      "deuda": -1.23
     },
     "breakdown": {
       "estado": {
-        "score": -1.16,
-        "voteScore": -1.6,
+        "score": -0.89,
+        "voteScore": -1,
         "dossierScore": -0.8,
         "voteEvidence": [
           {
@@ -2454,8 +2454,8 @@ export const IDEOLOGY_MODEL = {
         "excerpt": "Propone un nacionalismo económico enfocado en la soberanía sobre recursos estratégicos como Vaca Muerta, la autonomía energética mediante microredes y el freno a la especulación inmobiliaria en CABA.…"
       },
       "industria": {
-        "score": -1.6,
-        "voteScore": -1.6,
+        "score": -1.42,
+        "voteScore": -1,
         "dossierScore": -1.6,
         "voteEvidence": [
           {
@@ -2469,8 +2469,8 @@ export const IDEOLOGY_MODEL = {
         "excerpt": "Propone un nacionalismo económico enfocado en la soberanía sobre recursos estratégicos como Vaca Muerta, la autonomía energética mediante microredes y el freno a la especulación inmobiliaria en CABA.…"
       },
       "trabajo": {
-        "score": -1.12,
-        "voteScore": -1.6,
+        "score": -0.88,
+        "voteScore": -1,
         "dossierScore": -0.8,
         "voteEvidence": [
           {
@@ -2491,8 +2491,8 @@ export const IDEOLOGY_MODEL = {
         "excerpt": "Propone un nacionalismo económico enfocado en la soberanía sobre recursos estratégicos como Vaca Muerta, la autonomía energética mediante microredes y el freno a la especulación inmobiliaria en CABA.…"
       },
       "tarifas": {
-        "score": -1.27,
-        "voteScore": -1.6,
+        "score": -1,
+        "voteScore": -1,
         "dossierScore": -1,
         "voteEvidence": [
           {
@@ -2513,8 +2513,8 @@ export const IDEOLOGY_MODEL = {
         "excerpt": "Propone un nacionalismo económico enfocado en la soberanía sobre recursos estratégicos como Vaca Muerta, la autonomía energética mediante microredes y el freno a la especulación inmobiliaria en CABA.…"
       },
       "educacion": {
-        "score": -1,
-        "voteScore": -1.6,
+        "score": -0.73,
+        "voteScore": -1,
         "dossierScore": -0.5,
         "voteEvidence": [
           {
@@ -2542,8 +2542,8 @@ export const IDEOLOGY_MODEL = {
         "excerpt": "Propone un nacionalismo económico enfocado en la soberanía sobre recursos estratégicos como Vaca Muerta, la autonomía energética mediante microredes y el freno a la especulación inmobiliaria en CABA.…"
       },
       "deuda": {
-        "score": -1.37,
-        "voteScore": -1.6,
+        "score": -1.23,
+        "voteScore": -1,
         "dossierScore": -1.3,
         "voteEvidence": [
           {
