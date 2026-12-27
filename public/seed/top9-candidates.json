@@ -6513,7 +6513,364 @@
       "photoUrl": "https://votoclaro-app.web.app/avatars/miguel-angel-pichetto.jpg",
       "attributeIds": [],
       "preserveExistingAnalysis": false,
-      "analysis": {}
+      "analysis": {
+        "executiveSummary": "Miguel Ángel Pichetto construyó una extensa trayectoria parlamentaria y de control estatal: fue senador nacional (2001-2019) y presidente del bloque justicialista durante 17 años bajo las presidencias de Eduardo Duhalde, Néstor Kirchner, Cristina Fernández de Kirchner y Mauricio Macri; candidato a vicepresidente por Juntos por el Cambio en 2019; Auditor General de la Nación (2019-2023); fundador de Encuentro Republicano Federal (2021); y diputado nacional desde 2023, liderando Hacemos Coalición Federal y luego Encuentro Federal. Reivindica su rol como articulador de gobernabilidad, el impulso al equilibrio fiscal, la negociación de la Ley Bases y la promoción de auditorías integrales sobre universidades públicas desde la comisión bicameral que preside. Sin embargo, opositores de izquierda y del peronismo kirchnerista lo acusan de haber sido pieza clave para otorgar facultades delegadas a Javier Milei y habilitar el desguace de organismos estatales, mientras que sectores antikirchneristas le reprochan su historicidad peronista y la denominada doctrina Pichetto que bloqueó el desafuero de Cristina Fernández de Kirchner sin condena firme. Además, sus afirmaciones sobre gasto social e inmigración fueron refutadas por Chequeado con datos oficiales del Ministerio de Economía, ASAP, el Gobierno porteño y la OIT.",
+        "axes": [
+          {
+            "id": "economia",
+            "label": "Economía",
+            "clarity": "Definida",
+            "specificity": "Alta",
+            "stance": "Defiende el equilibrio fiscal y la desregulación económica, pero critica duramente el programa de Javier Milei al afirmar que no existe un plan económico sino una mesa de dinero siguiendo al dólar. Propone un sendero fiscal alternativo con un superávit del 0,9% del PBI en el Presupuesto 2026 frente al 1,5% del Ejecutivo.",
+            "deepAnalysis": "La postura económica de Pichetto combina ortodoxia fiscal con reclamos por la producción, las pymes y las economías regionales. En 2024 articuló los votos dialoguistas que permitieron la aprobación de la Ley Bases y el paquete fiscal, aunque posteriormente cuestionó el rumbo macroeconómico libertario comparándolo con la tablita de José Martínez de Hoz y alertando por el cierre de empresas y la salida de más de mil millones de dólares en tres días. En la discusión del Presupuesto 2026, su bloque presentó un dictamen alternativo que mantiene el superávit fiscal en 0,9% del PBI para financiar áreas sensibles sin comprometer la solvencia.\n\nNo obstante, sus diagnósticos presupuestarios históricos presentan inconsistencias documentadas frente a las cifras oficiales. Chequeado calificó como falsas sus afirmaciones de 2019 y 2020 sobre el peso de los planes sociales y la Seguridad Social en el presupuesto nacional, demostrando que las partidas asistenciales eran una fracción mínima frente al peso previsional.",
+            "evidence": [
+              "Chequeado desmintió su afirmación de que el 65% del presupuesto iba a planes sociales: según datos oficiales de 2019 (Ministerio de Economía/ASAP), la Seguridad Social representaba el 49% (34% en jubilaciones) y la asistencia social solo el 1,82% (4,7% sumando la AUH).",
+              "Chequeado refutó su dicho de que Mauricio Macri destinaba el 70% del presupuesto a Seguridad Social: las erogaciones oficiales de 2019 fueron del 45,6% del total ($2.068.215 millones) o 57,3% sin contar deuda pública.",
+              "Encuentro Federal impulsó un dictamen alternativo de Presupuesto 2026 con un superávit fiscal proyectado del 0,9% del PBI frente al 1,5% estimado por el Poder Ejecutivo.",
+              "En 2023 señaló que las empresas públicas generaron en 2022 un déficit de 5.000 millones de dólares que debía reorientarse a créditos para pymes."
+            ]
+          },
+          {
+            "id": "trabajo",
+            "label": "Trabajo",
+            "clarity": "Parcial",
+            "specificity": "Alta",
+            "stance": "Avaló una reforma laboral acotada dentro de la Ley Bases, aunque rechazó proyectos más radicales del oficialismo y de la UCR por considerarlos aberrantes o improvisados. En materia previsional, sostuvo que los jubilados son la principal víctima del ajuste y votó a favor de recomposiciones que luego fueron vetadas.",
+            "deepAnalysis": "En el plano laboral, Pichetto mantuvo una posición intermedia y pragmática. En abril de 2024 frenó el capítulo de Modernización Laboral de 60 artículos impulsado por el radicalismo al advertir que requería consenso sindical y empresario, pero finalmente su bloque acompañó en la Ley Bases la incorporación de los primeros tres puntos del DNU 70/2023 cuyo capítulo laboral había sido frenado por la Justicia. Más tarde calificó de aberrante el proyecto de reforma laboral de la diputada libertaria Romina Diez y advirtió que los conflictos de los gobiernos no peronistas suelen originarse en esa agenda.\n\nRespecto de los ingresos pasivos, denunció una pérdida del 34% en el poder adquisitivo de casi 7 millones de jubilados y respaldó leyes para recomponer haberes y bonos, enfrentando los vetos presidenciales. Mientras el Ejecutivo adujo un impacto fiscal insostenible, la Oficina de Presupuesto del Congreso estimó costos significativamente menores y los datos oficiales confirmaron la caída real de la jubilación mínima.",
+            "evidence": [
+              "Según Chequeado (septiembre de 2024), la jubilación mínima ($304.540) cayó un 5,8% en términos reales respecto de diciembre de 2023 por el congelamiento del bono, mientras los haberes superiores subieron un 10,3%.",
+              "La Oficina de Presupuesto del Congreso (OPC) estimó el costo de la ley de movilidad jubilatoria de 2024 en 0,45% del PBI anual, frente al 1,2% del PBI (y 25% dinámico) alegado por el Poder Ejecutivo.",
+              "En septiembre de 2024, Diputados ratificó el veto a la movilidad jubilatoria (153 votos por insistir, 87 en contra y 8 abstenciones); en agosto de 2025 ocurrió lo mismo con la Ley 27.791 (+7,2% y bono de $70.000 a $110.000) con 160 votos afirmativos, 83 negativos y 6 abstenciones.",
+              "La reforma laboral votada por Hacemos Coalición Federal en la Ley Bases retomó los tres puntos iniciales del DNU 70/2023 tras los fallos judiciales que habían suspendido dicho capítulo."
+            ]
+          },
+          {
+            "id": "salud",
+            "label": "Salud",
+            "clarity": "Parcial",
+            "specificity": "Media",
+            "stance": "Respaldó activamente la emergencia en discapacidad y el presupuesto del Hospital Garrahan frente a los vetos de Milei, incluyéndolos en el dictamen alternativo de Presupuesto 2026. Sin embargo, sectores de izquierda lo responsabilizan por haber votado facultades delegadas que habilitaron recortes en áreas de salud pública.",
+            "deepAnalysis": "La posición de Pichetto en salud se vio atravesada por una fuerte tensión entre sus votos habilitantes al inicio del gobierno de Milei y su posterior defensa de partidas sanitarias sensibles. Por un lado, La Izquierda Diario señaló a su bloque como cómplice por haber aprobado las facultades delegadas de la Ley Bases que permitieron al Ejecutivo reestructurar organismos y desmantelar áreas de salud pública, además de no haber derogado el DNU 70/2023 que liberó las cuotas de la medicina prepaga.\n\nPor otro lado, desde mediados de 2024 y durante 2025-2026, Pichetto cuestionó con dureza la insensibilidad del ajuste sobre el Hospital Garrahan y las personas con discapacidad, advirtiendo al Gobierno que le resultaría difícil sostener los vetos en el Congreso. Asimismo, en su historial previo figuran declaraciones de 2016 sobre la atención de extranjeros en hospitales públicos porteños que fueron desmentidas por estadísticas oficiales y estudios de la OIT.",
+            "evidence": [
+              "Chequeado determinó que fue exagerada la afirmación presidencial de que el paquete de leyes de jubilaciones, moratoria y discapacidad costaría entre 2 y 3 puntos del PBI: la OPC y consultoras estimaron entre 1,4% y 1,7% del PBI.",
+              "Encuentro Federal incorporó las leyes de Emergencia en Discapacidad y Emergencia Pediátrica en su dictamen alternativo de Presupuesto 2026.",
+              "El Presupuesto 2026 presentado por el Ejecutivo proyectó un incremento real del 17% en salud y del 5% en jubilaciones y pensiones por discapacidad.",
+              "Chequeado refutó los dichos de Pichetto sobre extranjeros en el Hospital Rivadavia: datos del Ministerio de Salud de CABA (2012) mostraron que residentes en el exterior fueron menos del 0,1% de las internaciones (72 casos) y la Enapross/OIT registró solo un 4% de migrantes sudamericanos en hospitales públicos del GBA."
+            ]
+          },
+          {
+            "id": "educacion",
+            "label": "Educación",
+            "clarity": "Definida",
+            "specificity": "Alta",
+            "stance": "Defendió la Ley de Financiamiento Universitario frente al veto presidencial, subrayando su bajo impacto fiscal según la Oficina de Presupuesto del Congreso. Al mismo tiempo, impulsó desde la comisión bicameral que preside una auditoría integral de la Auditoría General de la Nación sobre las cuentas de la UBA.",
+            "deepAnalysis": "Pichetto articuló una postura dual en materia educativa que combina la defensa presupuestaria de la universidad pública con la exigencia de control externo sobre el gasto. En octubre de 2024, durante el debate por el veto a la Ley de Financiamiento Universitario, calificó la estrategia oficialista como un error político que aleja a los jóvenes urbanos y citó el informe de la Oficina de Presupuesto del Congreso para demostrar que la norma implicaba apenas un 0,14% del PBI. Posteriormente, su bloque incluyó el financiamiento universitario en el dictamen alternativo del Presupuesto 2026.\n\nParalelamente, como presidente de la comisión bicameral parlamentaria de control junto al titular de la AGN, Juan Manuel Olmos, promovió en noviembre el inicio de una auditoría integral ex-post sobre facultades clave de la Universidad de Buenos Aires (Medicina, Ciencias Económicas, Derecho y Psicología), aclarando que el objetivo no era perseguir a las casas de estudio sino transparentar su funcionamiento.",
+            "evidence": [
+              "Según el informe de la Oficina de Presupuesto del Congreso (OPC) citado por Pichetto, el costo de la Ley de Financiamiento Universitario vetada en 2024 era de solo el 0,14% del PBI.",
+              "Datos de Chequeado sobre el Presupuesto 2026 indicaron que el gasto en educación superior en 2025 fue un 30% menor en términos reales respecto de 2023.",
+              "El proyecto oficial de Presupuesto 2026 previó $4,8 billones para universidades nacionales (+13% nominal frente a 2025) y un alza real del 8% en educación.",
+              "La comisión bicameral presidida por Pichetto acordó con la AGN y el rector de la UBA, Ricardo Gelpi, auditar desde febrero cuatro facultades en un plazo de seis a siete meses."
+            ]
+          },
+          {
+            "id": "seguridad",
+            "label": "Seguridad",
+            "clarity": "Definida",
+            "specificity": "Media",
+            "stance": "Sostiene una agenda de mano dura centrada en la creación de una Agencia Federal contra el narcotráfico, el fortalecimiento de las Fuerzas Armadas para el control fronterizo y la expulsión de inmigrantes que cometan delitos. En protestas callejeras defendió el derecho a manifestarse, aunque rechazó suspender sesiones legislativas ante incidentes.",
+            "deepAnalysis": "En seguridad y orden público, Pichetto mantiene un perfil conservador y punitivista desde su etapa en el Senado hasta su precandidatura presidencial por Encuentro Republicano Federal en 2023. Propuso crear una agencia federal con cuadros de distintas fuerzas para combatir el narcotráfico y el ciberdelito en coordinación con la UIF, transferir el narcomenudeo a las policías provinciales, recomponer los salarios militares y desplegar a las Fuerzas Armadas en las fronteras frente a lo que denomina amenazas separatistas de grupos pseudo mapuches.\n\nAl mismo tiempo, criticó las excarcelaciones durante la pandemia y exigió reordenar el sistema documental y migratorio. Sin embargo, sus diagnósticos que vinculan inmigración con inseguridad o déficit habitacional carecieron de respaldo estadístico según verificaciones de Chequeado, y en el plano de la protesta social durante el debate de la Ley Ómnibus en 2024 repudió la celebración de diputados oficialistas mientras había represión afuera del recinto, aunque votó contra el cuarto intermedio.",
+            "evidence": [
+              "Chequeado calificó como falsa su afirmación de 2019 sobre la existencia de cerca de 4.000 villas en el conurbano bonaerense al vincularlas con población extranjera, señalando que la cifra real no llegaba ni a una cuarta parte.",
+              "Chequeado desmintió en 2016 su caracterización de la Argentina como ajuste delictivo de Perú y ajuste social de Bolivia al contrastarla con registros oficiales de bajo impacto migratorio (4% en atención pública de salud según la OIT).",
+              "En mayo de 2023 propuso formalmente crear una Agencia Federal contra el narcotráfico y delegar el combate al narcomenudeo a las provincias.",
+              "En febrero de 2024, durante los incidentes frente al Congreso por la Ley Ómnibus, increpó al bloque oficialista por aplaudir en medio de la tensión y defendió la continuidad de la sesión."
+            ]
+          },
+          {
+            "id": "institucionalidad",
+            "label": "Institucionalidad",
+            "clarity": "Ambigua",
+            "specificity": "Alta",
+            "stance": "Reivindica la centralidad del Congreso, el diálogo federal y los límites republicanos frente a los mega-DNU y vetos de Milei, llegando a presentar una cautelar contra la derogación de la Ley de Tierras en el DNU 70/2023. Sin embargo, su trayectoria muestra giros pragmáticos cuestionados, desde facilitar facultades delegadas en la Ley Bases hasta sostener la doctrina Pichetto contra el desafuero de Cristina Kirchner.",
+            "deepAnalysis": "La dimensión institucional es donde emergen las mayores contradicciones de Pichetto. Por un lado, se posiciona como un defensor clásico de la república parlamentaria: cuestionó que Milei presentara el Presupuesto sin el ministro de Economía, pidió informes por el DNU 780/2024 que restringió el Acceso a la Información Pública, advirtió que el veto sistemático consolida al partido de la minoría y, en octubre de 2026, presentó junto a Nicolás Massot una medida cautelar para frenar el artículo 154 del DNU 70/2023 que habilitaba la venta irrestricta de tierras rurales a extranjeros.\n\nPor otro lado, opositores y analistas le señalan comportamientos contradictorios: en 2024 postergó el rechazo al DNU 70/2023 en Diputados y aportó votos decisivos para delegar facultades extraordinarias al Ejecutivo en la Ley Bases; en 2018 impuso en el Senado la doctrina que impidió el desafuero de Cristina Fernández de Kirchner sin condena firme, criticada por citar erróneamente a la Corte Suprema en lugar de la Cámara Nacional Electoral; y en 2023 fue repudiado en Diputados por expresiones discriminatorias hacia la ministra Ayelén Mazzina.",
+            "evidence": [
+              "El Senado rechazó el DNU 70/2023 el 14 de marzo de 2024 (42 votos en contra, 25 a favor y 4 abstenciones), pero su tratamiento quedó bloqueado en Diputados tras acuerdos iniciales con bloques dialoguistas.",
+              "En octubre de 2026, el juez Enrique Alonso Regueira rechazó la medida interina solicitada por Pichetto y Massot contra el artículo 154 del DNU 70/2023 (Ley de Tierras 26.737), luego de que la Corte Suprema revocara la legitimación del CECIM.",
+              "En 2018 bloqueó el pedido de desafuero del juez Claudio Bonadio contra Cristina Fernández de Kirchner exigiendo condena firme, en una interpretación que críticos como Carlos Baeza señalaron como contraria al precedente real de la Cámara Nacional Electoral en el caso Menem.",
+              "Lideró el bloque de senadores del PJ/FpV durante 17 años (2002-2019), fue Auditor General de la Nación (2019-2023) y pasó de presidir un bloque de 23 diputados en diciembre de 2023 a encabezar una bancada de 2 miembros en diciembre de 2025."
+            ]
+          }
+        ],
+        "fallacies": [
+          {
+            "title": "El mito de que el 65% del presupuesto se va en planes sociales y piqueteros",
+            "fallacyType": "Afirmación falsa",
+            "claim": "El 65% del total del presupuesto está comprendido ahí: en planes, piqueteros, cooperativas de la pobreza, cartoneros, multinacionales del cartón.",
+            "shortDebunk": "La Seguridad Social representaba el 49% del presupuesto nacional en 2019, pero la gran mayoría correspondía a jubilaciones y pensiones. Los programas de asistencia social apenas alcanzaban el 1,82% del gasto total, o el 4,7% al sumar la Asignación Universal por Hijo.",
+            "deepAnalysis": "La maniobra discursiva consiste en confundir la partida global de Seguridad Social con los programas asistenciales dirigidos a organizaciones sociales. Según explicó el especialista de la Asociación Argentina de Presupuesto (ASAP) Rafael Flores a Chequeado, la porción más abultada del gasto público social corresponde a jubilaciones y pensiones fijadas por ley, no a planes de empleo o cooperativas. En el Presupuesto 2019, las prestaciones previsionales absorbían 1,4 billones de pesos, equivalentes al 34% del total de erogaciones. En cambio, la función Promoción y Asistencia Social —que agrupa los programas del Ministerio de Salud y Desarrollo Social, la Agencia Nacional de Discapacidad y el INAES— sumaba solo el 1,82%. Incluso incorporando la Asignación Universal por Hijo (AUH), administrada por la ANSES, el gasto asistencial llegaba al 4,7%. Además, la participación porcentual del gasto social había subido respecto de 2015 y 2018 porque el presupuesto general se achicó en términos reales, elevando el peso relativo de las partidas indexadas por ley.",
+            "dataPoints": [
+              "Seguridad Social en el Presupuesto 2019: 49% del gasto total (60% sin incluir pagos de deuda pública), según datos oficiales y ASAP.",
+              "Jubilaciones y pensiones en 2019: 34% del presupuesto nacional (1,4 billones de pesos).",
+              "Promoción y Asistencia Social en 2019: 1,82% del presupuesto total (4,7% sumando la Asignación Universal por Hijo)."
+            ],
+            "source": "Chequeado, Ministerio de Economía de la Nación, Asociación Argentina de Presupuesto (ASAP)"
+          },
+          {
+            "title": "La cifra inflada del 70% del presupuesto en Seguridad Social durante el macrismo",
+            "fallacyType": "Afirmación falsa",
+            "claim": "Mauricio Macri ponía el 70% del presupuesto en Seguridad Social.",
+            "shortDebunk": "Según datos oficiales del Ministerio de Economía, en 2019 la Seguridad Social representó el 45,6% del gasto total del Estado nacional. Incluso excluyendo el pago de la deuda pública, la proporción llegaba al 57,3%, más de 12 puntos por debajo de lo afirmado.",
+            "deepAnalysis": "El error metodológico reside en equiparar el concepto específico de Seguridad Social con la categoría presupuestaria mucho más amplia de Servicios Sociales, y en omitir al mismo tiempo los pagos de deuda pública del denominador. De acuerdo con la ejecución presupuestaria de 2019 del Ministerio de Economía, las erogaciones en Seguridad Social —concentradas principalmente en ANSES, la Agencia Nacional de Discapacidad y las cajas de retiro de fuerzas armadas y de seguridad— totalizaron 2.068.215 millones de pesos, equivalentes al 45,6% del gasto total. De ese monto, el 66,7% se destinó a jubilaciones y pensiones, el 12% a asignaciones familiares y AUH, y el 5,6% a pensiones no contributivas por invalidez laboral. Solo es posible acercarse al 70% mencionado si se excluye la deuda pública del cálculo y se suman todas las partidas de Servicios Sociales (73,4% sin deuda, o 58,3% con deuda), lo que mezcla jubilaciones con Educación, Salud, Trabajo, Ciencia y Tecnología, vivienda y agua potable.",
+            "dataPoints": [
+              "Gasto en Seguridad Social en 2019: 2.068.215 millones de pesos, equivalentes al 45,6% del presupuesto total (Ministerio de Economía).",
+              "Seguridad Social excluyendo deuda pública en 2019: 57,3% del gasto estatal.",
+              "Servicios Sociales totales en 2019 (incluyendo Educación, Salud, Ciencia y Vivienda): 58,3% del gasto total y 73,4% sin contar deuda pública."
+            ],
+            "source": "Chequeado, Ministerio de Economía de la Nación, Asociación Argentina de Presupuesto (ASAP)"
+          },
+          {
+            "title": "El supuesto colapso de hospitales porteños por pacientes extranjeros",
+            "fallacyType": "Afirmación falsa",
+            "claim": "Funcionamos como ajuste social de Bolivia y ajuste delictivo de Perú; un médico del Hospital Rivadavia me dijo que todo el mes de noviembre estaba ocupado por ciudadanos que vienen del Paraguay a operarse.",
+            "shortDebunk": "Las estadísticas oficiales del Ministerio de Salud de la Ciudad de Buenos Aires muestran que las personas residentes en el exterior representaron menos del 0,1% de las internaciones porteñas. A su vez, un informe de la OIT registró que solo el 4% de quienes acudieron a hospitales públicos en el Gran Buenos Aires eran migrantes sudamericanos.",
+            "deepAnalysis": "La afirmación generaliza una anécdota informal atribuida a un profesional de la salud para sostener una hipótesis de saturación sanitaria y criminalidad migratoria que los registros oficiales desmienten de plano. De acuerdo con los datos oficiales de internaciones del Ministerio de Salud de la Ciudad Autónoma de Buenos Aires correspondientes a 2012 —los últimos publicados al momento de la verificación—, los pacientes con residencia en otro país sumaron apenas 72 casos, es decir, menos del 0,1% del total de internaciones en la red hospitalaria porteña. En cuanto a los extranjeros residentes en el país, la Encuesta de Protección y Seguridad Social (Enapross) publicada por la Organización Internacional del Trabajo (OIT) sobre seis provincias y el conurbano bonaerense reveló que únicamente el 4% de las consultas en hospitales públicos y Centros de Atención Primaria de la Salud (CAPS) correspondían a migrantes sudamericanos, corroborando un impacto muy bajo sobre la demanda sanitaria pública.",
+            "dataPoints": [
+              "Internaciones de residentes en el exterior en hospitales de CABA (2012): 72 casos, menos del 0,1% del total (Ministerio de Salud de CABA).",
+              "Demanda de migrantes sudamericanos en hospitales públicos y CAPS: alrededor del 4% del total de consultas (Encuesta Enapross / OIT)."
+            ],
+            "source": "Chequeado, Ministerio de Salud de la Ciudad Autónoma de Buenos Aires, Organización Internacional del Trabajo (OIT)"
+          },
+          {
+            "title": "La cifra exagerada de cuatro mil villas en el conurbano bonaerense",
+            "fallacyType": "Afirmación falsa",
+            "claim": "¿Sabés cuántas villas hay en el cordón de la Provincia de Buenos Aires? Cerca de cuatro mil.",
+            "shortDebunk": "La cifra multiplica por más de cuatro la cantidad real de asentamientos en el área metropolitana. Según verificó Chequeado en junio de 2019, el número de villas en el Gran Buenos Aires no llega ni a una cuarta parte de los 4.000 mencionados por el entonces senador.",
+            "deepAnalysis": "El recurso discursivo apunta a sobredimensionar el déficit habitacional del conurbano bonaerense para asociarlo con la presencia de población extranjera en barrios populares. En junio de 2019, al contrastar la declaración pública del entonces senador del Bloque Justicialista con los relevamientos disponibles sobre urbanizaciones informales, Chequeado determinó que la afirmación era falsa. La cantidad real de villas y asentamientos en el Gran Buenos Aires representaba menos de la cuarta parte del número citado, evidenciando una distorsión de magnitud en un debate sensible sobre política migratoria y desarrollo urbano.",
+            "dataPoints": [
+              "Afirmación realizada en junio de 2019: cerca de 4.000 villas en el cordón de la Provincia de Buenos Aires.",
+              "Verificación de Chequeado (12 de junio de 2019): calificada como Falsa; el total en el Gran Buenos Aires no llega a una cuarta parte de esa cifra."
+            ],
+            "source": "Chequeado"
+          },
+          {
+            "title": "El relato sobre el cierre total de la fábrica de termos Lumilagro",
+            "fallacyType": "Engañoso",
+            "claim": "Cierra histórica fábrica de termos Lumilagro y quedaron en la calle 170 trabajadores.",
+            "shortDebunk": "Lumilagro no cerró sus puertas ni cesó sus operaciones, aunque sí redujo drásticamente su producción industrial local. La firma dejó de fabricar ampollas de vidrio en el país y pasó de 220 a 50 empleados directos mediante retiros voluntarios dentro de un plan de reconversión.",
+            "deepAnalysis": "La denuncia publicada en redes sociales en marzo de 2026 mezcla un hecho real de contracción industrial y pérdida de empleo manufacturero con una afirmación inexacta sobre el cierre definitivo de la empresa. Ante la publicación del diputado de Encuentro Federal, la propia firma aclaró que atraviesa un plan de reconversión que contempla la apertura de locales propios, exportaciones a Uruguay y Brasil y la comercialización de nuevos productos asociados fabricados en la Argentina. Chequeado verificó que la compañía efectivamente discontinuó la producción local de ampollas de vidrio y redujo su dotación directa de 220 a 50 trabajadores mediante un esquema de retiros voluntarios —lo que explica la merma de 170 puestos—, pero no cerró la empresa. En paralelo, circuló en redes una fotografía falsa de Javier Milei sosteniendo un termo de la marca, manipulada con inteligencia artificial sobre una imagen oficial de 2023.",
+            "dataPoints": [
+              "Dotación directa de Lumilagro: pasó de 220 empleados a 50 trabajadores mediante retiros voluntarios (marzo de 2026).",
+              "Estado operativo: no cerró; discontinuó la fabricación local de ampollas de vidrio y mantiene actividad comercial y exportadora.",
+              "Imagen viral asociada: foto de Javier Milei con un termo Lumilagro verificada como falsa (manipulada con IA sobre una foto de 2023)."
+            ],
+            "source": "Chequeado"
+          },
+          {
+            "title": "La doctrina de la sentencia firme y la cita errónea del caso Menem para bloquear desafueros",
+            "fallacyType": "Engañoso",
+            "claim": "El Senado no puede tratar el desafuero de un legislador sin sentencia condenatoria firme porque así lo exige el principio de inocencia y lo resolvió la Corte Suprema en el caso Menem.",
+            "shortDebunk": "Ni el artículo 70 de la Constitución Nacional ni la Ley de Fueros 25.320 exigen sentencia firme para aprobar un desafuero, y el caso Menem citado por Pichetto versaba sobre la habilitación de una candidatura electoral resuelta originalmente por la Cámara Nacional Electoral, no por la Corte Suprema.",
+            "deepAnalysis": "La llamada doctrina Pichetto —aplicada en 2017 y 2018 para frenar los pedidos de desafuero del juez Claudio Bonadio contra Cristina Fernández de Kirchner y evitar también el de Carlos Menem— confunde inmunidad de arresto con inmunidad de proceso y mezcla precedentes jurídicos distintos. Según el análisis constitucional del jurista Carlos Baeza y un informe de la Universidad Austral, los artículos 69 y 70 de la Constitución habilitan el desafuero por dos tercios ante el solo pedido del juez interviniente, sin requerir condena firme (criterio fijado por la Corte Suprema en Fallos 185:362). Además, el artículo 2 de la Ley 25.320 fija plazos perentorios de 60 días para dictamen de comisión y 180 días para el tratamiento en el recinto, plazos que el Senado incumplió tras el ingreso del oficio el 27 de diciembre de 2017. Históricamente, el Senado sí desaforó sin sentencia firme a Eduardo Angeloz (1996) e impidió asumir a Raúl Romero Feris, mientras Diputados desaforó a Luis Patti (2008) y Julio De Vido (2017). Finalmente, el caso Menem de 2017 no trató un desafuero sino una impugnación electoral resuelta por la Cámara Nacional Electoral, cuyo fallo luego dejó sin efecto la Corte Suprema.",
+            "dataPoints": [
+              "Artículo 70 de la Constitución Nacional y Fallos 185:362: no supeditan el desafuero a una sentencia condenatoria firme.",
+              "Artículo 2 de la Ley de Fueros 25.320: ordena dictamen en 60 días y tratamiento en el recinto dentro de los 180 días (plazo vencido desde el 27 de diciembre de 2017).",
+              "Precedentes parlamentarios sin condena firme: Eduardo Angeloz en el Senado (1996), y Luis Patti (2008) y Julio De Vido (2017) en Diputados."
+            ],
+            "source": "Café x Medio (Carlos Baeza), Parlamentario (Universidad Austral), Diario Democracia, Letra P, Página 12"
+          },
+          {
+            "title": "El giro sobre el DNU 70/2023: de postergar su rechazo a judicializarlo por inconstitucional",
+            "fallacyType": "Contradicción",
+            "claim": "La derogación de la Ley de Tierras por el DNU 70/2023 no reunió las circunstancias excepcionales que exige la Constitución Nacional porque el Congreso se encontraba en condiciones de funcionar.",
+            "shortDebunk": "En octubre de 2026 Pichetto presentó una cautelar judicial denunciando gravedad institucional por el DNU 70/2023, pero en enero de 2024 había desdramatizado el decreto y en abril de 2024 su bloque negoció en Casa Rosada postergar indefinidamente su rechazo en Diputados.",
+            "deepAnalysis": "La postura frente al mega-DNU 70/2023 evidencia un cambio de posición de 180 grados en un lapso de dos años y medio. En las primeras semanas del gobierno de Javier Milei, cuando el decreto comenzó a regir, Pichetto sostuvo públicamente que nunca el Congreso rechazó un DNU, afirmó que el debate debía desdramatizarse y delegó el control en eventuales fallos de la Corte Suprema. Tras el rechazo del Senado el 14 de marzo de 2024 (42 votos en contra, 25 a favor y 4 abstenciones), la Cámara de Diputados tenía la llave para derogarlo definitivamente; sin embargo, en abril de 2024 el bloque de Pichetto acudió a la Casa Rosada en una negociación que buscaba aprobar la Ley Bases y congelar el tratamiento del decreto en la cámara baja. Recién en octubre de 2026 —después de que la Corte Suprema revocara el fallo de la Cámara Federal de La Plata por falta de legitimación del CECIM— Pichetto y Nicolás Massot acudieron a la Justicia y firmaron el pedido de sesión especial para rechazar el decreto, invocando exactamente los mismos vicios constitucionales que existían desde diciembre de 2023.",
+            "dataPoints": [
+              "14 de marzo de 2024: el Senado rechazó el DNU 70/2023 por 42 votos contra 25 y 4 abstenciones; quedó vigente por falta de tratamiento en Diputados.",
+              "Abril de 2024: reunión de Pichetto en Casa Rosada para negociar la Ley Bases y la postergación indefinida del DNU 70/2023 en Diputados.",
+              "2 al 9 de octubre de 2026: rechazo en primera instancia de la cautelar de Pichetto y Massot (5 de octubre) y posterior suspensión provisoria del artículo 154 por la Corte Suprema (9 de octubre)."
+            ],
+            "source": "Parlamentario, Página 12, DataClave"
+          },
+          {
+            "title": "De articular las facultades delegadas de la Ley Bases a denunciar una demolición del Estado",
+            "fallacyType": "Contradicción",
+            "claim": "El Gobierno es un barco sin luces en el mar, una sociedad anónima de destrucción masiva de lo poco que nos queda de bienestar del Estado argentino.",
+            "shortDebunk": "En octubre de 2024 Pichetto acusó al Ejecutivo de carecer de plan económico y destruir el Estado, pero en abril de 2024 había sido el principal articulador dialoguista para darle media sanción a la Ley Bases con facultades delegadas.",
+            "deepAnalysis": "El contraste entre la actuación parlamentaria del primer semestre de 2024 y el discurso opositor de fines de ese año muestra una fractura entre los votos emitidos y la crítica posterior. Durante el debate de la Ley Bases en abril de 2024, Pichetto sostuvo que el Congreso debía darle herramientas e instrumentos al nuevo gobierno, celebró el Pacto de Mayo como un camino realista y aportó los votos de Hacemos Coalición Federal para alcanzar los 142 sufragios afirmativos en general y habilitar la delegación de facultades legislativas al Poder Ejecutivo. Esa decisión provocó incluso la ruptura inmediata de la Coalición Cívica ARI, que abandonó el bloque advirtiendo que se habilitaba el cierre de organismos públicos. Seis meses después, en la sesión por el veto universitario de octubre de 2024, Pichetto cuestionó no conocer ningún plan económico, comparó el esquema cambiario con la tablita de José Martínez de Hoz y denunció una empresa de demolición estatal.",
+            "dataPoints": [
+              "30 de abril de 2024: media sanción en Diputados a la Ley Bases con 142 votos afirmativos, 106 negativos y 5 abstenciones, incluyendo facultades delegadas.",
+              "Abril de 2024: salida de la Coalición Cívica ARI de Hacemos Coalición Federal en rechazo al artículo 3 de facultades delegadas.",
+              "9 de octubre de 2024: discurso de Pichetto en Diputados durante el debate del veto universitario calificando al Ejecutivo de sociedad anónima de destrucción masiva."
+            ],
+            "source": "Infobae, Somos Jujuy, Parlamentario, Perfil"
+          },
+          {
+            "title": "El dato sobre la migración venezolana laboralmente activa en la Argentina",
+            "fallacyType": "Afirmación falsa",
+            "claim": "400 mil venezolanos ingresaron en el último año y están todos trabajando.",
+            "shortDebunk": "La afirmación sobre el ingreso de 400.000 ciudadanos venezolanos en un solo año con pleno empleo fue calificada como Falsa por Chequeado en septiembre de 2021. El cálculo sobredimensiona tanto el flujo migratorio anual como la tasa de ocupación efectiva.",
+            "deepAnalysis": "La declaración forma parte de una serie de intervenciones públicas de Pichetto sobre política migratoria en las que utiliza cifras redondeadas sin respaldo en los registros oficiales de la Dirección Nacional de Migraciones ni en las encuestas laborales. Al someter la frase a verificación el 3 de septiembre de 2021, Chequeado le asignó la calificación máxima de Falsa tras contrastarla con los datos disponibles. Presentar un volumen anual de ingresos extraordinariamente abultado y afirmar que la totalidad de ese universo se encuentra trabajando omite la distinción entre flujos acumulados a lo largo de varios años y registros anuales, además de ignorar los indicadores reales de actividad, informalidad y desocupación en el mercado laboral argentino.",
+            "dataPoints": [
+              "Fecha de verificación en Chequeado: 3 de septiembre de 2021, calificación Falso.",
+              "Afirmación evaluada: ingreso de 400.000 ciudadanos venezolanos en el último año y ocupación del 100% de ese grupo."
+            ],
+            "source": "Chequeado"
+          }
+        ],
+        "archiveComparisons": [
+          {
+            "topic": "Tratamiento del DNU 70/2023 y Ley de Tierras Rurales",
+            "pastDate": "Enero–Abril 2024",
+            "pastQuote": "En enero de 2024 desdramatizó el trámite parlamentario del DNU 70/2023 al señalar que el Congreso nunca rechazó un decreto y, en abril de 2024, su bloque negoció en Casa Rosada postergar indefinidamente su rechazo en Diputados.",
+            "presentDate": "Octubre 2026",
+            "presentQuote": "Presentó junto a Nicolás Massot una medida cautelar judicial para suspender el artículo 154 del DNU 70/2023 que derogó la Ley de Tierras 26.737 y firmó el pedido de sesión especial para rechazar el decreto, denunciando su uso y abuso.",
+            "verdict": "Contradicción",
+            "source": "Parlamentario, Página 12, DataClave"
+          },
+          {
+            "topic": "Gobernabilidad y rumbo económico de Javier Milei",
+            "pastDate": "Enero–Abril 2024",
+            "pastQuote": "Sostuvo que el Congreso debía darle herramientas e instrumentos al Gobierno y articuló los votos dialoguistas que otorgaron media sanción a la Ley Bases con 142 votos afirmativos y facultades delegadas.",
+            "presentDate": "Octubre 2024",
+            "presentQuote": "Denunció que el oficialismo no tenía plan económico, comparó el ajuste con la tablita de José Martínez de Hoz y definió al Gobierno como un barco sin luces en el mar y una sociedad anónima de destrucción masiva.",
+            "verdict": "Contradicción",
+            "source": "Parlamentario, Perfil, Infobae"
+          },
+          {
+            "topic": "Reforma laboral",
+            "pastDate": "Abril 2024",
+            "pastQuote": "Advirtió que no votaría el capítulo de Modernización Laboral de 60 artículos impulsado por la UCR en la Ley Bases sin escuchar a sindicatos y empresarios, logrando acotarlo a 14 artículos centrados en el empleo registrado.",
+            "presentDate": "2025",
+            "presentQuote": "Calificó de aberrante el proyecto de reforma laboral de la diputada libertaria Romina Diez y reiteró que todos los problemas de los gobiernos no peronistas comenzaron con esa agenda.",
+            "verdict": "Consistente",
+            "source": "Chequeado, Parlamentario"
+          },
+          {
+            "topic": "Recomposición jubilatoria frente a la inflación y los vetos",
+            "pastDate": "Abril 2024",
+            "pastQuote": "Propuso en Casa Rosada atar la fórmula jubilatoria a la inflación con una recomposición retroactiva del 20% por la pérdida del primer trimestre, advirtiendo que los jubilados fueron castigados por la licuación.",
+            "presentDate": "Julio–Agosto 2025",
+            "presentQuote": "Afirmó que los jubilados han sido la víctima principal del ajuste, defendió la Ley 27.791 de aumento del 7,2% y suba del bono a $110.000, y advirtió al Ejecutivo que le resultaría difícil sostener el veto.",
+            "verdict": "Consistente",
+            "source": "Página 12, Diario El Norte, Infobae, Parlamentario"
+          },
+          {
+            "topic": "Rigor en el debate presupuestario y gasto social",
+            "pastDate": "2019–2020",
+            "pastQuote": "Sostuvo que el 65% del presupuesto se destinaba a planes sociales y que Mauricio Macri ponía el 70% en Seguridad Social, afirmaciones refutadas por Chequeado con datos oficiales (1,82% en asistencia social y 45,6% en Seguridad Social).",
+            "presentDate": "Octubre 2024–Octubre 2025",
+            "presentQuote": "Respaldó su defensa del financiamiento universitario en informes técnicos de la Oficina de Presupuesto del Congreso (0,14% del PBI) y su bloque diseñó un dictamen propio de Presupuesto 2026 con un superávit del 0,9% del PBI.",
+            "verdict": "Matizó",
+            "source": "Chequeado, Perfil, Tiempo Argentino"
+          }
+        ],
+        "promises": [
+          {
+            "title": "Acotar la reforma laboral de la Ley Bases al fomento del empleo registrado",
+            "status": "Cumplida",
+            "detail": "Tras rechazar el borrador original de 60 artículos de la UCR en abril de 2024, su bloque negoció reducir el capítulo laboral a 14 artículos orientados a la registración y excluyó las normas sobre obras sociales, cuotas solidarias y sindicatos.",
+            "source": "Chequeado"
+          },
+          {
+            "title": "Auditoría integral de la AGN sobre la UBA y universidades nacionales",
+            "status": "En curso",
+            "detail": "Como presidente de la Comisión Bicameral Revisora de Cuentas, acordó en noviembre de 2024 con Juan Manuel Olmos y el rector Ricardo Gelpi auditar cuatro facultades de la UBA en el Programa de Acción Anual 2025, aunque en marzo de 2025 alertó por el vencimiento de mandatos en la AGN.",
+            "source": "Parlamentario"
+          },
+          {
+            "title": "Aprobación de un Presupuesto 2026 alternativo con superávit del 0,9% del PBI y financiamiento social",
+            "status": "En curso",
+            "detail": "En octubre de 2025 Encuentro Federal presentó las bases de un dictamen alternativo que proyecta un superávit fiscal del 0,9% del PBI e incorpora las leyes de Emergencia en Discapacidad, Emergencia Pediátrica y Financiamiento Universitario, en plena negociación parlamentaria tras dos años de prórroga del presupuesto 2023.",
+            "source": "Tiempo Argentino, Chequeado"
+          },
+          {
+            "title": "Restitución de los límites de la Ley de Tierras Rurales (26.737) frente al DNU 70/2023",
+            "status": "Parcial",
+            "detail": "Su cautelar judicial contra el artículo 154 del DNU 70/2023 fue rechazada en primera instancia el 5 de octubre de 2026, pero el 9 de octubre la Corte Suprema suspendió provisoriamente ese artículo y en noviembre de 2026 el Senado dictaminó restituir la ley.",
+            "source": "Parlamentario, DataClave"
+          },
+          {
+            "title": "Sanción efectiva de una recomposición jubilatoria atada a la inflación",
+            "status": "Incumplida",
+            "detail": "Aunque impulsó y votó las leyes de movilidad de 2024 (0,45% del PBI según la OPC) y de aumento del 7,2% más bono a $110.000 en 2025 (Ley 27.791), ambas fueron vetadas por Javier Milei y los vetos quedaron ratificados en Diputados en septiembre de 2024 y agosto de 2025.",
+            "source": "Chequeado, Infobae, Diario El Norte"
+          },
+          {
+            "title": "Creación de una Agencia Federal contra el narcotráfico y despliegue militar en fronteras",
+            "status": "Incumplida",
+            "detail": "Compromiso de campaña formulado en mayo de 2023 como precandidato presidencial de Encuentro Republicano Federal para unificar fuerzas federales, delegar el narcomenudeo a provincias y reforzar fronteras con las Fuerzas Armadas; no llegó a implementarse tras no acceder al Ejecutivo.",
+            "source": "Parlamentario"
+          }
+        ],
+        "notebook": {
+          "id": "051d2b7a-102b-40c6-81b3-c9ecb8df1ccf",
+          "title": "VotoClaro · Miguel Ángel Pichetto (Archivo Completo 2023–2026)",
+          "sourceCount": 51
+        },
+        "crossAccusations": [
+          {
+            "topic": "Impacto fiscal de las leyes previsionales, de discapacidad y moratoria",
+            "fromId": "javier-milei",
+            "fromName": "Javier Milei",
+            "accusation": "En julio de 2025 en La Rural y mediante comunicados oficiales en 2024, Javier Milei calificó las leyes impulsadas y votadas por la oposición —incluido el bloque de Pichetto— como un atropello fiscal, afirmando que financiar los aumentos jubilatorios, la moratoria y la emergencia en discapacidad implicaría elevar la presión fiscal entre 2 y 3 puntos del PBI (y en 2024 sostuvo que la movilidad costaría 1,2% del PBI o 25% en términos dinámicos).",
+            "accusationSource": "Chequeado",
+            "response": "Pichetto rechazó el argumento oficial al calificar el orden fiscal del Gobierno como mentiroso y construido sobre el hambre de los jubilados, señalando que perdieron el 34% de su poder adquisitivo, y promovió en Encuentro Federal un dictamen alternativo de Presupuesto 2026 con superávit del 0,9% del PBI que financia jubilaciones, discapacidad y universidades.",
+            "responseSource": "Parlamentario, Diario El Norte, Tiempo Argentino",
+            "factCheck": "Chequeado calificó la afirmación de 2 a 3 puntos del PBI como exagerada: la Oficina de Presupuesto del Congreso (OPC) y la consultora PxQ estimaron un costo combinado de entre 1,4% y 1,7% del PBI (1,5% proyectado por la OPC para 2025). Para la ley de movilidad de 2024, la OPC calculó 0,45% del PBI anual frente al 1,2% alegado por el Ejecutivo. Además, datos oficiales verificados por Chequeado confirmaron que en septiembre de 2024 la jubilación mínima con bono ($304.540,61) cayó un 5,8% real respecto de diciembre de 2023.",
+            "factSource": "Chequeado, Oficina de Presupuesto del Congreso (OPC), INDEC"
+          },
+          {
+            "topic": "Delegación de facultades de la Ley Bases y rechazo a suspender la sesión ante la represión",
+            "fromId": "myriam-bregman",
+            "fromName": "Myriam Bregman (Frente de Izquierda - Unidad)",
+            "accusation": "El Frente de Izquierda y de Trabajadores - Unidad (FIT-U), bloque integrado por Myriam Bregman, y La Izquierda Diario acusaron a la bancada de Pichetto de ser cómplices del saqueo por aprobar las facultades delegadas de la Ley Bases que habilitaron el ajuste y desguace estatal; además, junto a Unión por la Patria abandonaron el recinto en febrero de 2024 cuando el bloque de Pichetto rechazó un cuarto intermedio frente a la represión policial afuera del Congreso.",
+            "accusationSource": "La Izquierda Diario, Página 12, Clarín, Parlamentario",
+            "response": "Pichetto defendió el apoyo inicial en general sosteniendo que el Congreso debe darle herramientas e instrumentos al Gobierno y rechazó el cuarto intermedio argumentando que su bloque no permitiría que se interrumpa la labor de un poder del Estado, aunque increpó a los oficialistas que aplaudían y afirmó que la gente tiene derecho a manifestarse.",
+            "responseSource": "Parlamentario, Clarín, Diario El Norte, Página 12",
+            "factCheck": "Se confirma que el bloque de Pichetto aportó votos decisivos para la media sanción en general de la Ley Bases (142 a favor, 106 en contra y 5 abstenciones en Diputados) y para la delegación de facultades, aunque con disidencias parciales y excluyendo organismos como CONICET, INCUCAI, INTA y Malbrán. También se confirma que la moción de cuarto intermedio de UxP y el FIT fue rechazada por mayoría en febrero de 2024.",
+            "factSource": "Infobae, Somos Jujuy, Página 12"
+          },
+          {
+            "topic": "Votación por capítulos de la Ley Bases y opacidad en el tratamiento parlamentario",
+            "fromId": "german-martinez",
+            "fromName": "Germán Martínez (Unión por la Patria)",
+            "accusation": "Como presidente del bloque de Unión por la Patria, Germán Martínez denunció que el oficialismo y los bloques dialoguistas —entre ellos Hacemos Coalición Federal, conducido por Pichetto— impusieron la votación por capítulos enteros de la Ley Bases sin cuartos intermedios ni debate artículo por artículo: quieren hablar poco para que pase rápido, para que el tratamiento sea el más oscuro y menos transparente posible.",
+            "accusationSource": "Somos Jujuy, Infobae",
+            "response": "Pichetto justificó la necesidad de avanzar con una propuesta legislativa acotada que diera gobernabilidad al Ejecutivo tras el fracaso de la primera Ley Ómnibus, aunque planteó disidencias y modificaciones propias en capítulos clave como jubilaciones, Ganancias y el recorte de la reforma laboral.",
+            "responseSource": "Parlamentario, Página 12",
+            "factCheck": "Se confirma que la Cámara de Diputados aprobó la segunda versión de la Ley Bases tras más de 20 horas de sesión continua votando por capítulos enteros en lugar de artículo por artículo, con 142 votos afirmativos de LLA, PRO, UCR, Hacemos e Innovación Federal, frente a 106 votos negativos de UxP, FIT, socialistas y Natalia de la Sota.",
+            "factSource": "Somos Jujuy, Infobae"
+          },
+          {
+            "topic": "Ruptura de la Coalición Cívica con el bloque de Pichetto por facultades delegadas y reforma laboral",
+            "fromId": "maximiliano-ferraro",
+            "fromName": "Maximiliano Ferraro (Coalición Cívica ARI)",
+            "accusation": "El presidente y diputado de la Coalición Cívica ARI, Maximiliano Ferraro —cuyo espacio integraba Hacemos Coalición Federal bajo la conducción de Pichetto—, rompió el bloque en abril de 2024 al rechazar el capítulo laboral y las facultades delegadas del artículo 3 de la Ley Bases, advirtiendo que en ese modelo si se les ocurría cerrar el SENASA lo podían hacer y no lo iban a apoyar.",
+            "accusationSource": "Somos Jujuy, Infobae",
+            "response": "Pichetto y el resto de su bancada dialoguista sostuvieron la aprobación en general de la Ley Bases y negociaron acotar el capítulo laboral (de 60 artículos propuestos por la UCR a 14 artículos centrados en el empleo registrado) y excluir del artículo 3 a organismos como CONICET, INCUCAI, INTA y Malbrán.",
+            "responseSource": "Chequeado, Somos Jujuy",
+            "factCheck": "Se confirma la ruptura interna: horas antes de la sesión del 30 de abril de 2024, la Coalición Cívica abandonó Hacemos Coalición Federal por desacuerdos con el capítulo laboral y la delegación de facultades, y su diputada Mónica Frade se abstuvo en la votación en general; posteriormente, la bancada conducida por Pichetto continuó fragmentándose hasta quedar reducida a 2 diputados en diciembre de 2025.",
+            "factSource": "Infobae, Somos Jujuy, Letra P, Parlamentario"
+          },
+          {
+            "topic": "Declaraciones discriminatorias contra la ministra de Mujeres, Géneros y Diversidades",
+            "fromId": "estela-hernandez",
+            "fromName": "Estela Hernández (Frente de Todos)",
+            "accusation": "La diputada nacional Estela Hernández presentó en febrero de 2023 un proyecto de resolución en repudio a los dichos de Pichetto en televisión sobre la ministra Ayelén Mazzina (El Ministerio de la Mujer está en manos de una chica que es lesbiana, podrían haber puesto a una mujer), calificándolos de expresiones retrógradas y discriminatorias incompatibles con el respeto a la diversidad sexual.",
+            "accusationSource": "Parlamentario",
+            "response": "Las fuentes del cuaderno no registran una rectificación ni una respuesta pública de Pichetto frente al proyecto de repudio presentado en la Cámara de Diputados.",
+            "responseSource": "Parlamentario",
+            "factCheck": "Se confirma el registro literal de la declaración televisiva de Pichetto en LN+ mientras ejercía como Auditor General de la Nación (febrero de 2023) y la presentación formal del proyecto de resolución de repudio en la Cámara de Diputados el 27 de febrero de 2023.",
+            "factSource": "Parlamentario"
+          }
+        ],
+        "crossPerspective": {
+          "oppositionPositive": "Dirigentes y analistas de distintos sectores reconocen su experiencia parlamentaria, su capacidad de negociación para evitar bloqueos extremos y su defensa de la división de poderes frente al uso excesivo de decretos y vetos presidenciales. También se valora positivamente su respaldo al financiamiento universitario, la recomposición jubilatoria, el Hospital Garrahan y la emergencia en discapacidad, así como su histórica postura garantista en el Senado al exigir sentencia firme antes de habilitar un desafuero.",
+          "alliesNegative": "Dentro de su propio espacio y entre aliados sufrió fuertes tensiones que fragmentaron sus bancadas: la Coalición Cívica ARI de Elisa Carrió abandonó Hacemos Coalición Federal en abril de 2024 por diferencias con su conducción, y el bloque exhibió reiteradas votaciones divididas entre socialistas, cordobeses, exPRO y liberales. A fines de 2025 perdió la jefatura al conformarse Provincias Unidas y quedó reducido a un bloque de dos diputados junto a Nicolás Massot, mientras sectores aliados duros le cuestionan su pasado kirchnerista y sus acercamientos tácticos al peronismo."
+        },
+        "summaryAudioUrl": "",
+        "summaryAudioDurationSec": 0
+      }
     },
     {
       "id": "cesar-biondini",
