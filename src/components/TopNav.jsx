@@ -2,7 +2,7 @@ import { NavLink } from 'react-router-dom';
 import { ExternalLink, PlaySquare } from 'lucide-react';
 import Logo from './Logo';
 
-const YOUTUBE_CHANNEL_URL = 'https://www.youtube.com/@votoclaro-ar';
+const YOUTUBE_CHANNEL_URL = 'https://www.youtube.com/channel/UCi-3CSw3LI26SmGVW7I6izg';
 
 /** Cabecera ultra minimalista: Logo (lleva a /estudio) + subtítulo + acceso directo al canal de YouTube. */
 export default function TopNav() {

@@ -384,7 +384,7 @@ export default function HomePage() {
     return pol._placeholder ? (
       <div
         key={pol.id}
-        className="group relative aspect-[3/4] overflow-hidden rounded-2xl border border-white/[0.08] bg-ink-900"
+        className="group relative block aspect-[3/4] w-full min-w-0 overflow-hidden rounded-2xl border border-white/[0.08] bg-ink-900"
       >
         {cardInner}
       </div>
@@ -392,7 +392,7 @@ export default function HomePage() {
       <Link
         key={pol.id}
         to={`/perfiles/${pol.id}`}
-        className="group relative aspect-[3/4] overflow-hidden rounded-2xl border border-white/[0.08] bg-ink-900 transition duration-200 hover:-translate-y-0.5 hover:border-brand-400/50 focus:outline-none focus-visible:ring-2 focus-visible:ring-brand-400"
+        className="group relative block aspect-[3/4] w-full min-w-0 overflow-hidden rounded-2xl border border-white/[0.08] bg-ink-900 transition duration-200 hover:-translate-y-0.5 hover:border-brand-400/50 focus:outline-none focus-visible:ring-2 focus-visible:ring-brand-400"
       >
         {cardInner}
       </Link>
@@ -421,7 +421,7 @@ export default function HomePage() {
           ))}
         </div>
       ) : (
-        <section aria-label="Grilla de dirigentes" className="grid grid-cols-3 gap-2.5 sm:gap-5">
+        <section aria-label="Grilla de dirigentes" className="grid w-full grid-cols-3 gap-2.5 sm:gap-5">
           {ordered.map(renderPoliticianCard)}
         </section>
       )}

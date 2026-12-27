@@ -520,6 +520,23 @@ export default function MethodologyPage() {
             </p>
           </div>
         </div>
+
+        {/* Aclaración destacada: críticas cruzadas entre los propios candidatos */}
+        <div className="card border-brand-400/25 bg-gradient-to-br from-brand-400/[0.07] via-white/[0.02] to-rose-500/[0.06] p-5 sm:p-6">
+          <div className="flex flex-col gap-3 sm:flex-row sm:items-start">
+            <span className="grid h-9 w-9 shrink-0 place-items-center rounded-xl bg-brand-400/15 text-brand-300">
+              <Scale size={18} />
+            </span>
+            <div className="space-y-1.5">
+              <h3 className="text-sm font-extrabold text-white sm:text-base">
+                ¿De dónde salen las críticas a cada candidato?
+              </h3>
+              <p className="text-xs leading-relaxed text-white/75 sm:text-sm">
+                Las críticas y cuestionamientos que analizamos en cada expediente <strong>no son opiniones propias de VotoClaro</strong>: se basan en las <strong>críticas y acusaciones que se hacen entre los propios candidatos y sus espacios opositores</strong>. Una vez explicada cada crítica con atribución clara, la <strong>contrastamos con información y datos duros oficiales</strong> (INDEC, BCRA, OPC, SIPA, FMI, fallos judiciales y verificadores independientes) para que nunca quede en una opinión subjetiva de un rival.
+              </p>
+            </div>
+          </div>
+        </div>
       </section>
 
       {/* ───────── 4. DE LA MATRIZ A CADA FORMATO (VIDEO, PODCAST, WEB) ───────── */}
