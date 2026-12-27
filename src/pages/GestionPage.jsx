@@ -1,4 +1,5 @@
 import { useMemo, useState } from 'react';
+import { createPortal } from 'react-dom';
 import { Link, useNavigate, useParams } from 'react-router-dom';
 import {
   AlertTriangle,
@@ -309,16 +310,16 @@ export default function GestionPage() {
         const canPrev = player.index > 0;
         const canNext = player.index + 1 < player.items.length;
 
-        return (
+        return createPortal(
           <div
-            className="fixed inset-0 z-50 flex items-center justify-center bg-black/85 p-3 backdrop-blur-md sm:p-6"
+            className="fixed inset-0 z-[100] flex items-center justify-center overflow-y-auto bg-black/85 p-3 backdrop-blur-md sm:p-6"
             onClick={() => setPlayer(null)}
             role="dialog"
             aria-modal="true"
             aria-label={active.angle || 'Video de gestión'}
           >
             <div
-              className="w-full max-w-4xl overflow-hidden rounded-2xl border border-white/10 bg-ink-950 shadow-2xl"
+              className="my-auto max-h-[92dvh] w-full max-w-4xl overflow-y-auto rounded-2xl border border-white/10 bg-ink-950 shadow-2xl"
               onClick={(e) => e.stopPropagation()}
             >
               <div className="flex items-center justify-between gap-3 border-b border-white/[0.08] px-4 py-3">
@@ -382,7 +383,8 @@ export default function GestionPage() {
                 </div>
               )}
             </div>
-          </div>
+          </div>,
+          document.body,
         );
       })()}
     </div>

@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react';
+import { createPortal } from 'react-dom';
 import {
   addDoc,
   collection,
@@ -68,6 +69,16 @@ export default function ClaimFeedbackBar({
   const [requestState, setRequestState] = useState(null);
 
   useModalBackClose(open, () => setOpen(false));
+
+  // Bloquear scroll del fondo mientras el modal está abierto
+  useEffect(() => {
+    if (!open) return undefined;
+    const prevOverflow = document.body.style.overflow;
+    document.body.style.overflow = 'hidden';
+    return () => {
+      document.body.style.overflow = prevOverflow;
+    };
+  }, [open]);
 
   // Escuchar contador de "Me gusta" en vivo
   useEffect(() => {
@@ -204,158 +215,161 @@ export default function ClaimFeedbackBar({
         </button>
       </div>
 
-      {open && (
-        <div
-          className="fixed inset-0 z-50 flex items-center justify-center bg-black/80 p-3 backdrop-blur-md sm:p-6"
-          onClick={resetModal}
-          role="dialog"
-          aria-modal="true"
-          aria-label="Solicitar revisión de análisis"
-        >
+      {open &&
+        typeof document !== 'undefined' &&
+        createPortal(
           <div
-            className="w-full max-w-lg overflow-hidden rounded-2xl border border-white/12 bg-ink-950 shadow-2xl"
-            onClick={(e) => e.stopPropagation()}
+            className="fixed inset-0 z-[100] flex items-center justify-center overflow-y-auto bg-black/80 p-3 backdrop-blur-md sm:p-6"
+            onClick={resetModal}
+            role="dialog"
+            aria-modal="true"
+            aria-label="Solicitar revisión de análisis"
           >
-            <div className="flex items-center justify-between gap-3 border-b border-white/[0.08] px-4 py-3.5">
-              <div className="min-w-0">
-                <p className="text-sm font-extrabold text-white">Solicitar revisión</p>
-                <p className="truncate text-[11px] text-white/50">
-                  {politicianName ? `${politicianName} · ` : ''}
-                  {claimTitle}
-                </p>
-              </div>
-              <button
-                type="button"
-                onClick={resetModal}
-                aria-label="Cerrar"
-                className="grid h-8 w-8 shrink-0 place-items-center rounded-xl border border-white/10 bg-white/[0.05] text-white/70 hover:bg-white/15 hover:text-white"
-              >
-                <X size={16} />
-              </button>
-            </div>
-
-            <div className="p-4 sm:p-5">
-              {requestId && requestState ? (
-                <div className="space-y-4">
-                  {requestState.status === 'pending_ai' && (
-                    <div className="rounded-xl border border-brand-400/25 bg-brand-400/10 p-4 text-xs text-brand-100">
-                      <div className="flex items-center gap-2 font-bold text-brand-200">
-                        <Loader2 size={15} className="animate-spin" />
-                        Analizando tu argumento automáticamente…
-                      </div>
-                      <p className="mt-1.5 leading-relaxed text-white/75">
-                        Nuestra IA verificadora está contrastando tu planteo contra el expediente oficial del dirigente.
-                        Si el argumento es válido, pasará automáticamente a revisión humana.
-                      </p>
-                    </div>
-                  )}
-
-                  {requestState.status === 'needs_human_review' && (
-                    <div className="rounded-xl border border-emerald-400/30 bg-emerald-400/10 p-4 text-xs">
-                      <div className="flex items-center gap-2 font-bold text-emerald-200">
-                        <CheckCircle2 size={16} />
-                        Argumento válido · Enviado a revisión humana
-                      </div>
-                      <p className="mt-1.5 leading-relaxed text-emerald-100/90">
-                        Tu argumento superó el filtro técnico inicial. Esta afirmación será revisada por un editor humano
-                        y, si corresponde, actualizaremos la ficha pública.
-                      </p>
-                      {requestState.aiReason && (
-                        <p className="mt-2 rounded-lg bg-black/30 p-2.5 text-[11px] text-white/75">
-                          <strong>Filtro automático:</strong> {requestState.aiReason}
-                        </p>
-                      )}
-                    </div>
-                  )}
-
-                  {requestState.status === 'rejected_ai' && (
-                    <div className="rounded-xl border border-amber-400/30 bg-amber-400/10 p-4 text-xs">
-                      <div className="flex items-center gap-2 font-bold text-amber-200">
-                        <Info size={16} />
-                        Verificación original sostenida por el filtro automático
-                      </div>
-                      <p className="mt-1.5 leading-relaxed text-white/80">
-                        {requestState.aiReason ||
-                          'Con las fuentes oficiales disponibles, el argumento no alcanzó para invalidar el dato publicado.'}
-                      </p>
-                    </div>
-                  )}
-
-                  <div className="flex justify-end gap-2">
-                    <button
-                      type="button"
-                      onClick={() => {
-                        setRequestId('');
-                        setRequestState(null);
-                        setArgument('');
-                        setSourceUrl('');
-                      }}
-                      className="btn-ghost py-2 text-xs"
-                    >
-                      Enviar otro argumento
-                    </button>
-                    <button type="button" onClick={resetModal} className="btn-primary py-2 text-xs">
-                      Entendido
-                    </button>
-                  </div>
-                </div>
-              ) : (
-                <form onSubmit={handleSubmit} className="space-y-3.5">
-                  <p className="text-xs leading-relaxed text-white/70">
-                    Si encontrás un error, un dato desactualizado o un matiz que falta, escribí tu argumento. Primero lo
-                    evalúa automáticamente nuestra IA y, si tiene sustento verificable, pasa a <strong>revisión humana</strong>.
+            <div
+              className="my-auto flex max-h-[90dvh] w-full max-w-lg flex-col overflow-hidden rounded-2xl border border-white/12 bg-ink-950 shadow-2xl"
+              onClick={(e) => e.stopPropagation()}
+            >
+              <div className="flex shrink-0 items-center justify-between gap-3 border-b border-white/[0.08] px-4 py-3.5">
+                <div className="min-w-0">
+                  <p className="text-sm font-extrabold text-white">Solicitar revisión</p>
+                  <p className="truncate text-[11px] text-white/50">
+                    {politicianName ? `${politicianName} · ` : ''}
+                    {claimTitle}
                   </p>
+                </div>
+                <button
+                  type="button"
+                  onClick={resetModal}
+                  aria-label="Cerrar"
+                  className="grid h-8 w-8 shrink-0 place-items-center rounded-xl border border-white/10 bg-white/[0.05] text-white/70 hover:bg-white/15 hover:text-white"
+                >
+                  <X size={16} />
+                </button>
+              </div>
 
-                  <div>
-                    <label className="mb-1 block text-[11px] font-bold text-white/75">
-                      Tu argumento o corrección *
-                    </label>
-                    <textarea
-                      rows={4}
-                      value={argument}
-                      onChange={(e) => setArgument(e.target.value)}
-                      placeholder="Explicá con claridad qué dato considerás incorrecto o incompleto y por qué…"
-                      className="input w-full resize-none text-xs"
-                      required
-                      minLength={15}
-                      maxLength={2000}
-                    />
+              <div className="min-h-0 flex-1 overflow-y-auto overscroll-contain p-4 sm:p-5">
+                {requestId && requestState ? (
+                  <div className="space-y-4">
+                    {requestState.status === 'pending_ai' && (
+                      <div className="rounded-xl border border-brand-400/25 bg-brand-400/10 p-4 text-xs text-brand-100">
+                        <div className="flex items-center gap-2 font-bold text-brand-200">
+                          <Loader2 size={15} className="animate-spin" />
+                          Analizando tu argumento automáticamente…
+                        </div>
+                        <p className="mt-1.5 leading-relaxed text-white/75">
+                          Nuestra IA verificadora está contrastando tu planteo contra el expediente oficial del dirigente.
+                          Si el argumento es válido, pasará automáticamente a revisión humana.
+                        </p>
+                      </div>
+                    )}
+
+                    {requestState.status === 'needs_human_review' && (
+                      <div className="rounded-xl border border-emerald-400/30 bg-emerald-400/10 p-4 text-xs">
+                        <div className="flex items-center gap-2 font-bold text-emerald-200">
+                          <CheckCircle2 size={16} />
+                          Argumento válido · Enviado a revisión humana
+                        </div>
+                        <p className="mt-1.5 leading-relaxed text-emerald-100/90">
+                          Tu argumento superó el filtro técnico inicial. Esta afirmación será revisada por un editor humano
+                          y, si corresponde, actualizaremos la ficha pública.
+                        </p>
+                        {requestState.aiReason && (
+                          <p className="mt-2 rounded-lg bg-black/30 p-2.5 text-[11px] text-white/75">
+                            <strong>Filtro automático:</strong> {requestState.aiReason}
+                          </p>
+                        )}
+                      </div>
+                    )}
+
+                    {requestState.status === 'rejected_ai' && (
+                      <div className="rounded-xl border border-amber-400/30 bg-amber-400/10 p-4 text-xs">
+                        <div className="flex items-center gap-2 font-bold text-amber-200">
+                          <Info size={16} />
+                          Verificación original sostenida por el filtro automático
+                        </div>
+                        <p className="mt-1.5 leading-relaxed text-white/80">
+                          {requestState.aiReason ||
+                            'Con las fuentes oficiales disponibles, el argumento no alcanzó para invalidar el dato publicado.'}
+                        </p>
+                      </div>
+                    )}
+
+                    <div className="flex justify-end gap-2">
+                      <button
+                        type="button"
+                        onClick={() => {
+                          setRequestId('');
+                          setRequestState(null);
+                          setArgument('');
+                          setSourceUrl('');
+                        }}
+                        className="btn-ghost py-2 text-xs"
+                      >
+                        Enviar otro argumento
+                      </button>
+                      <button type="button" onClick={resetModal} className="btn-primary py-2 text-xs">
+                        Entendido
+                      </button>
+                    </div>
                   </div>
-
-                  <div>
-                    <label className="mb-1 block text-[11px] font-bold text-white/75">
-                      Link de fuente oficial o nota (opcional)
-                    </label>
-                    <input
-                      type="url"
-                      value={sourceUrl}
-                      onChange={(e) => setSourceUrl(e.target.value)}
-                      placeholder="https://..."
-                      className="input w-full text-xs"
-                    />
-                  </div>
-
-                  {errorMsg && (
-                    <p className="rounded-xl border border-rose-500/30 bg-rose-500/10 px-3 py-2 text-xs text-rose-200">
-                      {errorMsg}
+                ) : (
+                  <form onSubmit={handleSubmit} className="space-y-3.5">
+                    <p className="text-xs leading-relaxed text-white/70">
+                      Si encontrás un error, un dato desactualizado o un matiz que falta, escribí tu argumento. Primero lo
+                      evalúa automáticamente nuestra IA y, si tiene sustento verificable, pasa a <strong>revisión humana</strong>.
                     </p>
-                  )}
 
-                  <div className="flex items-center justify-end gap-2 pt-1">
-                    <button type="button" onClick={resetModal} className="btn-ghost py-2 text-xs">
-                      Cancelar
-                    </button>
-                    <button type="submit" disabled={submitting} className="btn-primary py-2 text-xs">
-                      {submitting ? <Loader2 size={14} className="animate-spin" /> : <Send size={13} />}
-                      Enviar a análisis
-                    </button>
-                  </div>
-                </form>
-              )}
+                    <div>
+                      <label className="mb-1 block text-[11px] font-bold text-white/75">
+                        Tu argumento o corrección *
+                      </label>
+                      <textarea
+                        rows={4}
+                        value={argument}
+                        onChange={(e) => setArgument(e.target.value)}
+                        placeholder="Explicá con claridad qué dato considerás incorrecto o incompleto y por qué…"
+                        className="input w-full resize-y text-xs"
+                        required
+                        minLength={15}
+                        maxLength={2000}
+                      />
+                    </div>
+
+                    <div>
+                      <label className="mb-1 block text-[11px] font-bold text-white/75">
+                        Link de fuente oficial o nota (opcional)
+                      </label>
+                      <input
+                        type="url"
+                        value={sourceUrl}
+                        onChange={(e) => setSourceUrl(e.target.value)}
+                        placeholder="https://..."
+                        className="input w-full text-xs"
+                      />
+                    </div>
+
+                    {errorMsg && (
+                      <p className="rounded-xl border border-rose-500/30 bg-rose-500/10 px-3 py-2 text-xs text-rose-200">
+                        {errorMsg}
+                      </p>
+                    )}
+
+                    <div className="flex items-center justify-end gap-2 pt-1">
+                      <button type="button" onClick={resetModal} className="btn-ghost py-2 text-xs">
+                        Cancelar
+                      </button>
+                      <button type="submit" disabled={submitting} className="btn-primary py-2 text-xs">
+                        {submitting ? <Loader2 size={14} className="animate-spin" /> : <Send size={13} />}
+                        Enviar a análisis
+                      </button>
+                    </div>
+                  </form>
+                )}
+              </div>
             </div>
-          </div>
-        </div>
-      )}
+          </div>,
+          document.body,
+        )}
     </>
   );
 }
