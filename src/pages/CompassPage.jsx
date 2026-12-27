@@ -254,14 +254,23 @@ export default function CompassPage() {
                             {m.pol.name}
                           </Link>
                           {m.pol.role && (
-                            <p className="truncate text-[11px] text-white/55">{m.pol.role}</p>
+                            <p className="truncate text-[11px] text-white/55">
+                              {m.pol.role}
+                              {m.sourcesCount > 0 ? ` · ${m.sourcesCount} fuentes` : ''}
+                            </p>
                           )}
-                          <p className="mt-1 text-[10px] text-white/50">
-                            Mayor afinidad en:{' '}
-                            <span className="text-white/75">
+                          <p className="mt-1 text-[10px] text-white/55">
+                            <span className="font-semibold text-emerald-300">Coinciden en:</span>{' '}
+                            <span className="text-white/80">
                               {m.closestAxes.map((a) => AXIS_LABEL[a] || a).join(' · ')}
                             </span>
                           </p>
+                          {m.furthestAxis && m.furthestDiff >= 1.5 && (
+                            <p className="mt-0.5 text-[10px] text-white/50">
+                              <span className="font-semibold text-amber-300">Mayor diferencia:</span>{' '}
+                              {AXIS_LABEL[m.furthestAxis] || m.furthestAxis}
+                            </p>
+                          )}
                         </div>
                       </div>
 

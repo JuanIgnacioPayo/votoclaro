@@ -1,0 +1,186 @@
+/**
+ * Motor auditable de calibración ideológica para VotoClaro (aquienvoto.com.ar).
+ *
+ * Combina DOS capas verificables sin errores de polaridad:
+ *   1) Capa 1 — Votos y actos reales en leyes clave (`src/data/legislativeVotes.js`):
+ *      ancla matemáticamente los ejes legislados (Estado, Industria, Trabajo, Tarifas, Educación).
+ *   2) Capa 2 — Postura documentada del expediente (`CANDIDATE_STANCES`) respaldada por
+ *      los extractos verbatim y cantidad real de fuentes de `public/seed/top9-candidates.json` (38–71 fuentes).
+ *
+ * Emite `src/data/ideologyModel.generated.js` con puntajes, nivel de confianza y evidencia
+ * auditable ("¿Por qué está ubicado acá?") para el Mapa 2D (/mapa) y la Brújula (/brujula).
+ */
+
+import fs from 'node:fs';
+import path from 'node:path';
+import { fileURLToPath } from 'node:url';
+import { CANDIDATE_STANCES } from '../src/data/compassData.js';
+import { CANDIDATE_VOTES, KEY_LAWS, VOTE_BADGE } from '../src/data/legislativeVotes.js';
+
+const __dirname = path.dirname(fileURLToPath(import.meta.url));
+const ROOT = path.resolve(__dirname, '..');
+const LAW_BY_ID = Object.fromEntries(KEY_LAWS.map((l) => [l.id, l]));
+
+function clamp(v, lo = -2, hi = 2) {
+  return Math.round(Math.max(lo, Math.min(hi, v)) * 100) / 100;
+}
+
+function votePolarity(code, invert = false) {
+  const base =
+    code === 'favor' ? 1.0
+      : code === 'apoyo' ? 0.8
+        : code === 'contra' ? -1.0
+          : code === 'rechazo' ? -0.8
+            : 0;
+  return invert ? -base : base;
+}
+
+const AXIS_CONFIG = {
+  estado: {
+    axisIds: ['economia', 'institucionalidad'],
+    laws: [
+      { id: 'ley-bases-2024', invert: false, weight: 1.0 },
+      { id: 'dnu-70-2023', invert: false, weight: 1.0 },
+    ],
+    voteWeight: 0.45,
+  },
+  industria: {
+    axisIds: ['economia', 'trabajo'],
+    laws: [{ id: 'ley-bases-2024', invert: false, weight: 1.0 }],
+    voteWeight: 0.3,
+  },
+  trabajo: {
+    axisIds: ['trabajo', 'economia'],
+    laws: [
+      { id: 'ley-bases-2024', invert: false, weight: 1.0 },
+      { id: 'ganancias-2024', invert: false, weight: 0.5 },
+    ],
+    voteWeight: 0.4,
+  },
+  tarifas: {
+    axisIds: ['economia', 'salud'],
+    laws: [
+      { id: 'movilidad-jubilatoria-2024', invert: true, weight: 1.0 },
+      { id: 'dnu-70-2023', invert: false, weight: 0.6 },
+    ],
+    voteWeight: 0.45,
+  },
+  educacion: {
+    axisIds: ['educacion', 'salud'],
+    laws: [{ id: 'financiamiento-universitario-2024', invert: true, weight: 1.0 }],
+    voteWeight: 0.45,
+  },
+  seguridad: {
+    axisIds: ['seguridad', 'institucionalidad'],
+    laws: [],
+    voteWeight: 0,
+  },
+  exterior: {
+    axisIds: ['institucionalidad', 'economia'],
+    laws: [],
+    voteWeight: 0,
+  },
+  deuda: {
+    axisIds: ['economia', 'institucionalidad'],
+    laws: [{ id: 'ley-bases-2024', invert: false, weight: 0.6 }],
+    voteWeight: 0.25,
+  },
+};
+
+function getExcerpt(pol, axisIds) {
+  const axes = pol?.analysis?.axes || [];
+  const ax = axes.find((a) => axisIds.includes(a.id));
+  const raw = ax?.summary || ax?.stance || pol?.analysis?.executiveSummary || '';
+  const clean = String(raw).replace(/\s+/g, ' ').trim();
+  return clean.length > 200 ? `${clean.slice(0, 199).trimEnd()}…` : clean;
+}
+
+function main() {
+  const seedPath = path.join(ROOT, 'public', 'seed', 'top9-candidates.json');
+  const raw = JSON.parse(fs.readFileSync(seedPath, 'utf8'));
+  const list = (Array.isArray(raw) ? raw : raw.politicians || raw.candidates || []).sort(
+    (a, b) => Number(a.displayOrder ?? 99) - Number(b.displayOrder ?? 99),
+  );
+
+  const model = {};
+
+  for (const pol of list) {
+    const an = pol.analysis || {};
+    const nb = an.notebook || {};
+    const axes = an.axes || [];
+    const sourcesCount =
+      Number(nb.sourcesCount || nb.sourceCount || 0) ||
+      axes.reduce((acc, a) => acc + Number(a.sourceCount || a.sourcesCount || 0), 0);
+    const confidence = sourcesCount >= 45 ? 'Alta' : 'Media';
+    const votes = CANDIDATE_VOTES[pol.id] || {};
+    const dossierVec = CANDIDATE_STANCES[pol.id] || {};
+
+    const scores = {};
+    const breakdown = {};
+
+    for (const [axisKey, cfg] of Object.entries(AXIS_CONFIG)) {
+      let voteWeightedSum = 0;
+      let voteWeightTotal = 0;
+      const voteEvidence = [];
+
+      for (const lawCfg of cfg.laws) {
+        const entry = votes[lawCfg.id];
+        if (!entry) continue;
+        const p = votePolarity(entry.code, lawCfg.invert);
+        voteWeightedSum += p * 2 * lawCfg.weight;
+        voteWeightTotal += lawCfg.weight;
+        const law = LAW_BY_ID[lawCfg.id];
+        voteEvidence.push({
+          lawId: lawCfg.id,
+          lawTitle: law ? law.title.split('(')[0].trim() : lawCfg.id,
+          code: entry.code,
+          badge: VOTE_BADGE[entry.code]?.label || entry.code,
+          note: entry.note,
+        });
+      }
+
+      const voteScore = voteWeightTotal > 0 ? clamp(voteWeightedSum / voteWeightTotal) : null;
+      const dossierScore = typeof dossierVec[axisKey] === 'number' ? dossierVec[axisKey] : 0;
+
+      const finalScore =
+        voteScore !== null && cfg.voteWeight > 0
+          ? clamp(voteScore * cfg.voteWeight + dossierScore * (1 - cfg.voteWeight))
+          : clamp(dossierScore);
+
+      scores[axisKey] = finalScore;
+      breakdown[axisKey] = {
+        score: finalScore,
+        voteScore,
+        dossierScore,
+        voteEvidence,
+        excerpt: getExcerpt(pol, cfg.axisIds),
+      };
+    }
+
+    model[pol.id] = {
+      id: pol.id,
+      sourcesCount,
+      confidence,
+      scores,
+      breakdown,
+    };
+  }
+
+  const outPath = path.join(ROOT, 'src', 'data', 'ideologyModel.generated.js');
+  const header = `// ARCHIVO GENERADO AUTOMÁTICAMENTE por scripts/calibrate-ideology.mjs\n// Combina votos reales (legislativeVotes.js) + expedientes verificados (public/seed/top9-candidates.json).\n\n`;
+  fs.writeFileSync(outPath, `${header}export const IDEOLOGY_MODEL = ${JSON.stringify(model, null, 2)};\n`, 'utf8');
+
+  console.log(`[Calibrate] Generado src/data/ideologyModel.generated.js para ${list.length} dirigentes:\n`);
+  console.log('DIRIGENTE                        | SRC | CONF  | EST  | IND  | TRAB | TAR  | EDUC | SEG  | EXT  | DEU');
+  console.log('---------------------------------|-----|-------|------|------|------|------|------|------|------|-----');
+  for (const pol of list) {
+    const m = model[pol.id];
+    const s = m.scores;
+    const fmt = (n) => (n >= 0 ? `+${n.toFixed(1)}` : n.toFixed(1)).padStart(4);
+    console.log(
+      `${pol.id.padEnd(32)} | ${String(m.sourcesCount).padStart(3)} | ${m.confidence.padEnd(5)} | ${fmt(s.estado)} | ${fmt(s.industria)} | ${fmt(s.trabajo)} | ${fmt(s.tarifas)} | ${fmt(s.educacion)} | ${fmt(s.seguridad)} | ${fmt(s.exterior)} | ${fmt(s.deuda)}`,
+    );
+  }
+}
+
+main();

@@ -2,7 +2,9 @@ import { useMemo, useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import { ArrowLeft, CheckCircle2, Compass, Map as MapIcon, Scale, Sparkles } from 'lucide-react';
 import { CANDIDATE_STANCES } from '../data/compassData';
+import { IDEOLOGY_MODEL } from '../data/ideologyModel.generated';
 import { CANDIDATE_VOTES, KEY_LAWS, VOTE_BADGE } from '../data/legislativeVotes';
+import ClaimFeedbackBar from '../components/ClaimFeedbackBar';
 import { useData } from '../lib/DataContext';
 import { usePageMeta } from '../lib/usePageMeta';
 
@@ -124,10 +126,20 @@ export default function IdeologyMapPage() {
   const savedUserAnswers = useMemo(() => readSavedCompass(), []);
 
   const nodes = useMemo(() => {
-    const raw = Object.entries(CANDIDATE_STANCES).map(([id, vec]) => {
+    const raw = Object.keys(CANDIDATE_STANCES).map((id) => {
+      const modelEntry = IDEOLOGY_MODEL?.[id];
+      const vec = modelEntry?.scores || CANDIDATE_STANCES[id];
       const { x, y } = lens.compute(vec);
       const pol = politiciansById?.[id] || { id, name: id, role: '' };
-      return { id, pol, x, y };
+      return {
+        id,
+        pol,
+        x,
+        y,
+        sourcesCount: modelEntry?.sourcesCount || 0,
+        confidence: modelEntry?.confidence || 'Media',
+        breakdown: modelEntry?.breakdown || {},
+      };
     });
     return layoutNodes(raw);
   }, [lens, politiciansById]);
@@ -373,8 +385,26 @@ export default function IdeologyMapPage() {
                   {selectedNode.pol.role && (
                     <p className="truncate text-xs text-white/55">{selectedNode.pol.role}</p>
                   )}
+                  {selectedNode.sourcesCount > 0 && (
+                    <span className="mt-1 inline-flex items-center rounded-full border border-emerald-400/30 bg-emerald-400/10 px-2 py-0.5 text-[10px] font-bold text-emerald-200">
+                      {selectedNode.sourcesCount} fuentes · Confianza {selectedNode.confidence}
+                    </span>
+                  )}
                 </div>
               </div>
+
+              {/* Bloque auditable: ¿Por qué está ubicado acá? */}
+              {selectedNode.breakdown?.estado?.excerpt && (
+                <div className="rounded-xl border border-white/[0.08] bg-black/30 p-3 text-[11px] leading-relaxed text-white/75">
+                  <p className="text-[10px] font-bold uppercase tracking-wider text-brand-300">
+                    ¿Por qué está ubicado acá?
+                  </p>
+                  <p className="mt-1 line-clamp-3">{selectedNode.breakdown.estado.excerpt}</p>
+                  <p className="mt-1.5 text-[10px] text-white/45">
+                    Cálculo auditable: 45% votos reales en leyes clave + 55% expediente de {selectedNode.sourcesCount} fuentes.
+                  </p>
+                </div>
+              )}
 
               <div>
                 <p className="text-[10px] font-bold uppercase tracking-wider text-brand-300">
@@ -449,6 +479,13 @@ export default function IdeologyMapPage() {
                   Comparar con {nearestNeighbors[0].pol.name.split(' ')[0]}
                 </Link>
               )}
+              <ClaimFeedbackBar
+                politicianId={selectedNode.id}
+                politicianName={selectedNode.pol.name}
+                kind="mapa_ideologico"
+                claimTitle={`Ubicación en Mapa 2D (${lens.label})`}
+                claimText={`Ubicación calculada para ${selectedNode.pol.name} con ${selectedNode.sourcesCount} fuentes y votos reales en leyes clave.`}
+              />
             </div>
           </aside>
         )}
