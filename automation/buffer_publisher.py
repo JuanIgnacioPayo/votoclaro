@@ -486,7 +486,6 @@ class BufferPublisher:
                             "instagram": {
                                 "type": "reel",
                                 "shouldShareToFeed": True,
-                                "firstComment": f"🔎 Fuentes oficiales y ficha completa: {profile_url}",
                             }
                         },
                     }
