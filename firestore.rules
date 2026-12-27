@@ -155,6 +155,17 @@ service cloud.firestore {
       allow read, create, update, delete: if isAdmin();
     }
 
+    // Contador público de visitas reales (lectura pública, incremento +1 seguro).
+    match /site_stats/visits {
+      allow read: if true;
+      allow create: if request.resource.data.keys().hasOnly(['count', 'launchedAt', 'updatedAt'])
+        && request.resource.data.count == 1;
+      allow update: if request.resource.data.diff(resource.data).affectedKeys().hasOnly(['count', 'updatedAt'])
+        && request.resource.data.count is int
+        && request.resource.data.count == resource.data.count + 1;
+      allow delete: if false;
+    }
+
     // Reacciones públicas ("Me gusta") por tarjeta de análisis: solo incremento/decremento ±1 seguro.
     match /claim_feedback/{itemId} {
       allow read: if true;
