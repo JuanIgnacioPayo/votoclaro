@@ -93,7 +93,7 @@ const PLATFORMS = [
       {
         id: 'yt_api',
         title: 'Conectar API de subida y métricas (ya integrado en VotoClaro)',
-        detail: 'Una vez autorizado OAuth en tu PC/VPS, el botón "Sincronizar YouTube" trae vistas, likes y comentarios en vivo.',
+        detail: 'Una vez autorizado OAuth en tu VPS, las vistas, likes y comentarios de YouTube se sincronizan automáticamente cada hora.',
         linkLabel: 'Google Cloud Console',
         linkUrl: 'https://console.cloud.google.com/apis/dashboard',
       },
@@ -603,12 +603,12 @@ export default function SocialHubTab({ user, politicians = [], onAskAssistant })
               {copiedId === 'bio' ? <Check size={14} className="text-emerald-300" /> : <Copy size={14} />}
               {copiedId === 'bio' ? 'Bio copiada' : 'Copiar bio oficial'}
             </button>
-            <button type="button" onClick={requestYouTubeSync} className="btn-primary py-2 text-xs">
-              <RefreshCw size={14} /> Sincronizar YouTube
-              {pendingSyncCount > 0 && (
-                <span className="rounded-full bg-ink-950/30 px-1.5 py-0.5 text-[10px]">{pendingSyncCount}</span>
-              )}
-            </button>
+            <span
+              className="inline-flex items-center gap-1.5 rounded-xl border border-emerald-400/25 bg-emerald-400/10 px-3 py-2 text-xs font-semibold text-emerald-200"
+              title="Las vistas, likes y comentarios de YouTube se sincronizan automáticamente cada hora desde el VPS"
+            >
+              <RefreshCw size={13} className="text-emerald-300" /> Sync automático cada hora
+            </span>
           </div>
         </div>
 
@@ -1168,7 +1168,7 @@ export default function SocialHubTab({ user, politicians = [], onAskAssistant })
             <Video size={26} className="mx-auto text-white/25" />
             <p className="mt-2 text-sm font-bold text-white/75">Todavía no hay publicaciones registradas aquí</p>
             <p className="mt-1 text-xs text-white/45">
-              Tocá <strong>“Sincronizar YouTube”</strong> para importar tus videos del canal automáticamente, o{' '}
+              Los videos de YouTube se importan y sincronizan automáticamente cada hora desde el VPS, o podés tocar{' '}
               <strong>“Registrar subida”</strong> para seguir tus posts de TikTok, Instagram y X.
             </p>
           </div>
