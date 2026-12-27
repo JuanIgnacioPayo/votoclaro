@@ -88,7 +88,25 @@ function PlayClipButton({ statementId, onPlayStatement, label = 'Ver video' }) {
   );
 }
 
-/** Pestaña: Mapa de posturas por los 6 ejes temáticos (con desarrollo extensible a demanda) */
+const MEASURE_SIGNAL_STYLE = {
+  favorable: {
+    dot: 'bg-emerald-400',
+    badge: 'border-emerald-400/30 bg-emerald-400/10 text-emerald-200',
+    label: 'A favor',
+  },
+  mixto: {
+    dot: 'bg-amber-400',
+    badge: 'border-amber-400/30 bg-amber-400/10 text-amber-200',
+    label: 'En debate',
+  },
+  alerta: {
+    dot: 'bg-rose-400',
+    badge: 'border-rose-400/30 bg-rose-500/15 text-rose-200',
+    label: 'Alerta',
+  },
+};
+
+/** Pestaña: Mapa de posturas por los 6 ejes temáticos (con punteo rápido visual + desarrollo extensible) */
 export function AxesPanel({ axes = [], statementsById = {}, onPlayStatement, audioByAxis = {} }) {
   const [expanded, setExpanded] = useState({});
   const list = axes.length ? axes : STANDARD_AXES.map((a) => ({ axisId: a.id, label: a.label, clarity: 'Sin datos' }));
@@ -101,9 +119,10 @@ export function AxesPanel({ axes = [], statementsById = {}, onPlayStatement, aud
         const meta = AXIS_META[axisKey] ?? { label: ax.label || axisKey, color: '#38bdf8' };
         const summaryText = ax.summary || ax.stance || '';
         const evidenceList = Array.isArray(ax.evidence) ? ax.evidence.filter(Boolean) : [];
+        const keyMeasures = Array.isArray(ax.keyMeasures) ? ax.keyMeasures.filter((m) => m && m.text) : [];
         const hasDeep = Boolean(ax.deepAnalysis || evidenceList.length > 0);
         const isOpen = Boolean(expanded[axisKey]);
-        const hasData = ax.clarity !== 'Sin datos' && (summaryText || ax.quote);
+        const hasData = ax.clarity !== 'Sin datos' && (summaryText || ax.quote || keyMeasures.length > 0);
         const linkedStmt = ax.statementId && statementsById[ax.statementId] ? ax.statementId : null;
         const axisAudio = audioByAxis[axisKey];
         const axisAudioSrc = ax.audioUrl || axisAudio?.url || '';
@@ -125,7 +144,30 @@ export function AxesPanel({ axes = [], statementsById = {}, onPlayStatement, aud
 
               {hasData ? (
                 <>
-                  {summaryText && <p className="mt-2.5 text-sm leading-relaxed text-white/85">{summaryText}</p>}
+                  {/* Vista rápida en punteo clasificado (A favor / En debate / Alerta) */}
+                  {keyMeasures.length > 0 ? (
+                    <ul className="mt-3 space-y-2">
+                      {keyMeasures.map((m, idx) => {
+                        const sig = MEASURE_SIGNAL_STYLE[m.signal] ?? MEASURE_SIGNAL_STYLE.mixto;
+                        return (
+                          <li
+                            key={idx}
+                            className="flex items-start gap-2 rounded-xl border border-white/[0.06] bg-black/25 px-2.5 py-2 text-xs leading-snug text-white/85"
+                          >
+                            <span
+                              className={`mt-0.5 shrink-0 rounded-full border px-1.5 py-0.5 text-[9px] font-bold uppercase tracking-wide ${sig.badge}`}
+                            >
+                              {sig.label}
+                            </span>
+                            <span className="min-w-0 flex-1">{m.text}</span>
+                          </li>
+                        );
+                      })}
+                    </ul>
+                  ) : (
+                    summaryText && <p className="mt-2.5 text-sm leading-relaxed text-white/85">{summaryText}</p>
+                  )}
+
                   {ax.quote && (
                     <blockquote className="mt-3 rounded-xl border-l-2 border-white/25 bg-black/25 px-3 py-2 text-xs italic leading-relaxed text-white/75">
                       “{ax.quote}”
@@ -139,7 +181,7 @@ export function AxesPanel({ axes = [], statementsById = {}, onPlayStatement, aud
                   )}
 
                   {/* Texto extensible a demanda del usuario */}
-                  {hasDeep && (
+                  {(hasDeep || (keyMeasures.length > 0 && summaryText)) && (
                     <div className="mt-3">
                       <button
                         type="button"
@@ -159,6 +201,9 @@ export function AxesPanel({ axes = [], statementsById = {}, onPlayStatement, aud
 
                       {isOpen && (
                         <div className="mt-2.5 space-y-2.5 rounded-xl border border-white/10 bg-black/30 p-3 text-xs leading-relaxed text-white/80">
+                          {keyMeasures.length > 0 && summaryText && (
+                            <p className="font-medium text-white/90">{summaryText}</p>
+                          )}
                           {ax.deepAnalysis && (
                             <p className="whitespace-pre-line">{ax.deepAnalysis}</p>
                           )}

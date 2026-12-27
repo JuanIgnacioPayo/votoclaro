@@ -33,7 +33,25 @@
               "El BCRA acumuló más de US$ 9.500 millones netos de reservas y el Ejecutivo impulsó una reforma de su Carta Orgánica en lugar de cerrarlo."
             ],
             "audioUrl": "/audio/javier-milei/axis_economia.mp3",
-            "audioDurationSec": 29.22
+            "audioDurationSec": 29.22,
+            "keyMeasures": [
+              {
+                "signal": "favorable",
+                "text": "Inflación interanual bajó de 160,9% a 31,9% y reservas brutas alcanzaron USD 48.733 millones."
+              },
+              {
+                "signal": "favorable",
+                "text": "Encadenó tres años de superávit fiscal, llegando a 1,3%-1,4% primario y 0,4% financiero del PBI."
+              },
+              {
+                "signal": "mixto",
+                "text": "Eliminó más de 20 impuestos, pero restituyó Ganancias salarial y no envió reforma tributaria."
+              },
+              {
+                "signal": "alerta",
+                "text": "El 71,4% del ajuste recayó en el sector privado y el Banco Central sigue operando."
+              }
+            ]
           },
           {
             "id": "trabajo",
@@ -49,7 +67,25 @@
               "La CGT realizó 5 paros generales en tres años (a los 1.107 días de gestión), igualando el total de Macri y Cristina Kirchner según la Universidad Austral."
             ],
             "audioUrl": "/audio/javier-milei/axis_trabajo.mp3",
-            "audioDurationSec": 35.59
+            "audioDurationSec": 35.59,
+            "keyMeasures": [
+              {
+                "signal": "mixto",
+                "text": "Aprobó la reforma laboral 2026 y el régimen RIMI para incentivar inversiones en pymes."
+              },
+              {
+                "signal": "mixto",
+                "text": "Salario registrado muestra +2% real en Mandatos, pero -7% en mediciones compiladas por InverArg."
+              },
+              {
+                "signal": "alerta",
+                "text": "Se perdieron 274.000 empleos privados registrados y cerraron 31.409 empresas empleadoras hasta agosto 2026."
+              },
+              {
+                "signal": "alerta",
+                "text": "Desempleo subió de 5,7% a 7,9%-8,3% y el salario mínimo perdió 40,8% real."
+              }
+            ]
           },
           {
             "id": "salud",
@@ -65,7 +101,25 @@
               "Fondos para obras en hospitales cayeron 91% real en los primeros 10 meses de 2026 frente a 2023 según Chequeado, mientras el Ministerio de Salud auditó sobreprecios de 4.200% en la ANDIS."
             ],
             "audioUrl": "/audio/javier-milei/axis_salud.mp3",
-            "audioDurationSec": 20.6
+            "audioDurationSec": 20.6,
+            "keyMeasures": [
+              {
+                "signal": "mixto",
+                "text": "Función Salud sube 2,7% real en 2026, pero partidas del Ministerio caen 13,7%."
+              },
+              {
+                "signal": "alerta",
+                "text": "Prepagas subieron 512,4% tras DNU 70/2023, dejando casi 1,3 millones sin cobertura privada."
+              },
+              {
+                "signal": "alerta",
+                "text": "Corte Suprema declaró inconstitucional la desregulación de prepagas y restituyó el control estatal en 2026."
+              },
+              {
+                "signal": "alerta",
+                "text": "Obras hospitalarias cayeron 91% real frente a 2023; auditoría detectó sobreprecios del 4.200% en ANDIS."
+              }
+            ]
           },
           {
             "id": "educacion",
@@ -81,7 +135,25 @@
               "Decreto 366/2025 habilitó el cobro de aranceles a estudiantes extranjeros con residencia temporaria, aunque ninguna universidad lo aplicó hasta fines de 2026."
             ],
             "audioUrl": "/audio/javier-milei/axis_educacion.mp3",
-            "audioDurationSec": 27.57
+            "audioDurationSec": 27.57,
+            "keyMeasures": [
+              {
+                "signal": "favorable",
+                "text": "Plan Nacional de Alfabetización creció 39,3% real en 2026 y amplió las pruebas Aprender."
+              },
+              {
+                "signal": "mixto",
+                "text": "Decreto 366/2025 habilitó aranceles universitarios a extranjeros temporales, aunque ninguna universidad lo aplicó."
+              },
+              {
+                "signal": "alerta",
+                "text": "Función Educación cayó 47,7% real frente a 2023 y derogaron el piso del 6% PBI."
+              },
+              {
+                "signal": "alerta",
+                "text": "Partidas universitarias cayeron entre 34,3% y 45,6% real y salarios docentes bajaron hasta 47%."
+              }
+            ]
           },
           {
             "id": "seguridad",
@@ -97,7 +169,25 @@
               "Sanción de las leyes antimafia, reincidencia y reiterancia, y registro nacional de datos genéticos."
             ],
             "audioUrl": "/audio/javier-milei/axis_seguridad.mp3",
-            "audioDurationSec": 29.35
+            "audioDurationSec": 29.35,
+            "keyMeasures": [
+              {
+                "signal": "favorable",
+                "text": "Homicidios nacionales bajaron 17%, en Rosario cayeron 65% y robos disminuyeron 20% en 2025."
+              },
+              {
+                "signal": "favorable",
+                "text": "Sancionó leyes antimafia, de reincidencia, registro de datos genéticos y régimen penal juvenil."
+              },
+              {
+                "signal": "mixto",
+                "text": "Presupuesto contra narcotráfico cayó en términos reales y no envió reforma del Código Penal."
+              },
+              {
+                "signal": "alerta",
+                "text": "Justicia anuló protocolo antipiquetes por inconstitucional tras registrarse entre 1.399 y 5.600 heridos."
+              }
+            ]
           },
           {
             "id": "institucionalidad",
@@ -113,7 +203,25 @@
               "Reformó casi la mitad de la Ley de Inteligencia por medio de dos DNU (2024 y 2026) que restituyeron la SIDE, habilitaron aprehensiones y elevaron su presupuesto un 90,3% real."
             ],
             "audioUrl": "/audio/javier-milei/axis_institucionalidad.mp3",
-            "audioDurationSec": 19.54
+            "audioDurationSec": 19.54,
+            "keyMeasures": [
+              {
+                "signal": "favorable",
+                "text": "Aprobó Presupuesto 2026 en el Senado por 46 votos tras ampliar su bloque legislativo."
+              },
+              {
+                "signal": "mixto",
+                "text": "Gobernó 2024 y 2025 prorrogando presupuesto 2023 ante minoría parlamentaria inicial en el Congreso."
+              },
+              {
+                "signal": "alerta",
+                "text": "Firmó 124 DNU y 111 decretos delegados frente a solo 104 leyes del Congreso."
+              },
+              {
+                "signal": "alerta",
+                "text": "Congreso rechazó 6 decretos; SIDE subió 90,3% real y demandó a 8 periodistas."
+              }
+            ]
           }
         ],
         "fallacies": [
@@ -442,7 +550,25 @@
               "Presupuesto 2027 aprobado por $58,65 billones con caída real de 57,9% en obra pública y vivienda frente a 2021 y suba de 25,3% en salud y asistencia social."
             ],
             "audioUrl": "/audio/axel-kicillof/axis_economia.mp3",
-            "audioDurationSec": 60.02
+            "audioDurationSec": 60.02,
+            "keyMeasures": [
+              {
+                "signal": "favorable",
+                "text": "Alcanzó superávit primario (6,8%) y financiero (1,4%) en el 3T 2026 tras cuatro años."
+              },
+              {
+                "signal": "mixto",
+                "text": "Para 2027 actualiza Inmobiliario 30,4% y baja Patentes, pero mantiene alícuotas de Ingresos Brutos."
+              },
+              {
+                "signal": "alerta",
+                "text": "Cerró el 1S 2026 con déficit financiero de $917.000 millones tras rojo ininterrumpido 2012-2024."
+              },
+              {
+                "signal": "alerta",
+                "text": "Recortó 30,8% real la inversión de capital en 1S 2026 y 57,9% en Presupuesto 2027."
+              }
+            ]
           },
           {
             "id": "trabajo",
@@ -458,7 +584,25 @@
               "Chequeado calificó de engañosa su cita del Índice Salarial del INDEC en 2025 (afirmó -14% cuando fue -2%, aunque el salario mínimo cayó 30,3% real)."
             ],
             "audioUrl": "/audio/axel-kicillof/axis_trabajo.mp3",
-            "audioDurationSec": 53.2
+            "audioDurationSec": 53.2,
+            "keyMeasures": [
+              {
+                "signal": "favorable",
+                "text": "Mantiene la segunda planta estatal más baja del país: 37,6 cargos cada 1.000 habitantes."
+              },
+              {
+                "signal": "mixto",
+                "text": "Proyecta 549.369 cargos para 2027 (+500), frenando el crecimiento pero sin achicar la planta."
+              },
+              {
+                "signal": "alerta",
+                "text": "Entre noviembre de 2023 y septiembre de 2026, la Provincia perdió 9.452 empleadores registrados."
+              },
+              {
+                "signal": "alerta",
+                "text": "Chequeado calificó engañosa su cita salarial INDEC 2025: cayeron 2% real, no 14%."
+              }
+            ]
           },
           {
             "id": "salud",
@@ -474,7 +618,25 @@
               "Causa penal en el Juzgado de Garantías N° 3 de La Plata investiga presunta triangulación de fondos de IOMA con la cámara ACEAPP (más de 300 policonsultorios)."
             ],
             "audioUrl": "/audio/axel-kicillof/axis_salud.mp3",
-            "audioDurationSec": 53.16
+            "audioDurationSec": 53.16,
+            "keyMeasures": [
+              {
+                "signal": "favorable",
+                "text": "Incrementa 25,3% real el presupuesto 2027 para salud y asistencia social frente a 2021."
+              },
+              {
+                "signal": "mixto",
+                "text": "IOMA defiende pagos directos con token, pero mantiene aranceles congelados en hospitales municipales desde 2023."
+              },
+              {
+                "signal": "alerta",
+                "text": "IOMA acumula deudas por $8.278 millones con el Garrahan y $895 millones con IDANI."
+              },
+              {
+                "signal": "alerta",
+                "text": "Causa penal en La Plata investiga presunta triangulación de fondos de IOMA mediante ACEAPP."
+              }
+            ]
           },
           {
             "id": "educacion",
@@ -490,7 +652,21 @@
               "Inauguración de al menos 148 edificios escolares hasta 2023 y cuatro inicios consecutivos de clases el 1° de marzo sin paros en el primer mandato."
             ],
             "audioUrl": "/audio/axel-kicillof/axis_educacion.mp3",
-            "audioDurationSec": 58.91
+            "audioDurationSec": 58.91,
+            "keyMeasures": [
+              {
+                "signal": "favorable",
+                "text": "Inauguró 148 edificios escolares hasta 2023 y tuvo cuatro inicios consecutivos de clases sin paros."
+              },
+              {
+                "signal": "alerta",
+                "text": "Salarios docentes cayeron 22,7% real desde 2019 hasta marzo de 2026, peor nivel desde 2004."
+              },
+              {
+                "signal": "alerta",
+                "text": "No compensó el recorte del FONID y cayó al puesto 21 frente a canastas regionales."
+              }
+            ]
           },
           {
             "id": "seguridad",
@@ -506,7 +682,25 @@
               "Incorporación informada de 7.300 patrulleros entre 2019 y 2025 en los 135 municipios y Plan Integral con 5.000 plazas penitenciarias."
             ],
             "audioUrl": "/audio/axel-kicillof/axis_seguridad.mp3",
-            "audioDurationSec": 51.88
+            "audioDurationSec": 51.88,
+            "keyMeasures": [
+              {
+                "signal": "favorable",
+                "text": "Chequeado verificó tasas de homicidios entre 5,22 y 4,34 (2020-2024), las más bajas desde 1995."
+              },
+              {
+                "signal": "favorable",
+                "text": "Informó la incorporación de 7.300 patrulleros (2019-2025) y 751 homicidios preliminares en 2025 (-7%)."
+              },
+              {
+                "signal": "mixto",
+                "text": "La tasa de homicidios bajó a 4,2 en 2025, pero supera el 3,6 nacional."
+              },
+              {
+                "signal": "mixto",
+                "text": "Creó fondo municipal de $71.500 millones en 2025 tras derogación nacional del FOFOFI."
+              }
+            ]
           },
           {
             "id": "institucionalidad",
@@ -522,7 +716,25 @@
               "El 27 de marzo de 2026 la Corte de Apelaciones de Nueva York revocó la sentencia contra Argentina por la estatización de YPF de 2012."
             ],
             "audioUrl": "/audio/axel-kicillof/axis_institucionalidad.mp3",
-            "audioDurationSec": 54.3
+            "audioDurationSec": 54.3,
+            "keyMeasures": [
+              {
+                "signal": "favorable",
+                "text": "Ganó elecciones desdobladas de 2025 con 47,2% y asumió la presidencia del PJ bonaerense."
+              },
+              {
+                "signal": "favorable",
+                "text": "Corte de Apelaciones de Nueva York suspendió y revocó la entrega accionaria de YPF."
+              },
+              {
+                "signal": "mixto",
+                "text": "Judicializó ante la Corte Suprema la eliminación del FOFOFI y reclama $89.000 millones iniciales."
+              },
+              {
+                "signal": "alerta",
+                "text": "Chequeado reveló que el grupo Indalo concentró el 18% de su pauta oficial."
+              }
+            ]
           }
         ],
         "fallacies": [
