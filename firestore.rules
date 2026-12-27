@@ -155,6 +155,17 @@ service cloud.firestore {
       allow read, create, update, delete: if isAdmin();
     }
 
+    // Suscriptores del resumen semanal por email (alta pública validada, lectura/borrado solo admin).
+    match /newsletter_subscribers/{id} {
+      allow read, delete: if isAdmin();
+      allow create: if request.resource.data.keys().hasOnly(['email', 'source', 'createdAt'])
+        && request.resource.data.email is string
+        && request.resource.data.email.size() >= 6
+        && request.resource.data.email.size() <= 160
+        && request.resource.data.email.matches('^[^@\\s]+@[^@\\s]+\\.[^@\\s]+$');
+      allow update: if false;
+    }
+
     // Punto Ciego Argentino (actualizado automáticamente por VPS + NotebookLM): lectura pública, escritura Admin/SDK.
     match /blindspot_items/{id} {
       allow read: if true;

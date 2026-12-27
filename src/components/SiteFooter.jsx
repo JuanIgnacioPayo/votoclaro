@@ -1,13 +1,40 @@
+import { useState } from 'react';
 import { Link } from 'react-router-dom';
-import { Calendar, Eye, Heart, ShieldCheck } from 'lucide-react';
+import { addDoc, collection, serverTimestamp } from 'firebase/firestore';
+import { Calendar, CheckCircle2, Eye, Heart, Mail, ShieldCheck } from 'lucide-react';
 import Logo from './Logo';
+import { db } from '../lib/firebase';
 import { useSiteStats } from '../lib/SiteStatsContext';
 
 const nf = new Intl.NumberFormat('es-AR');
+const SUPPORT_URL = import.meta.env.VITE_SUPPORT_URL || '';
 
 export default function SiteFooter() {
   const { visits, launchedLabel, loading, isExcluded } = useSiteStats();
   const formattedVisits = typeof visits === 'number' ? nf.format(visits) : loading ? '…' : '—';
+  const [email, setEmail] = useState('');
+  const [subStatus, setSubStatus] = useState('idle'); // idle | sending | ok | error
+
+  const handleSubscribe = async (e) => {
+    e.preventDefault();
+    const clean = email.trim().toLowerCase();
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(clean) || !db) {
+      setSubStatus('error');
+      return;
+    }
+    setSubStatus('sending');
+    try {
+      await addDoc(collection(db, 'newsletter_subscribers'), {
+        email: clean,
+        source: 'footer',
+        createdAt: serverTimestamp(),
+      });
+      setSubStatus('ok');
+      setEmail('');
+    } catch {
+      setSubStatus('error');
+    }
+  };
 
   return (
     <footer className="mt-auto border-t border-white/[0.07] bg-ink-950/90 pb-10 pt-8">
@@ -34,6 +61,55 @@ export default function SiteFooter() {
                 Esta página no está financiada por ningún organismo, partido político ni empresa, y nadie pone plata para
                 que esté en producción. Es un proyecto independiente hecho a pulmón por una persona que quiere al país.
               </p>
+
+              {/* Resumen semanal gratuito + botón opcional de apoyo voluntario */}
+              <div className="pt-2">
+                {subStatus === 'ok' ? (
+                  <p className="inline-flex items-center gap-1.5 rounded-xl border border-emerald-400/30 bg-emerald-400/10 px-3 py-2 text-xs font-bold text-emerald-200">
+                    <CheckCircle2 size={14} /> ¡Listo! Te anotamos para recibir el resumen semanal (sin spam ni baits).
+                  </p>
+                ) : (
+                  <form onSubmit={handleSubscribe} className="flex flex-wrap items-center gap-2">
+                    <div className="relative min-w-[220px] flex-1 max-w-xs">
+                      <Mail size={13} className="pointer-events-none absolute left-3 top-1/2 -translate-y-1/2 text-white/40" />
+                      <input
+                        type="email"
+                        required
+                        value={email}
+                        onChange={(e) => {
+                          setEmail(e.target.value);
+                          if (subStatus === 'error') setSubStatus('idle');
+                        }}
+                        placeholder="Tu email para el resumen semanal"
+                        className="input w-full py-2 pl-8 pr-3 text-xs"
+                        aria-label="Email para suscripción al resumen semanal"
+                      />
+                    </div>
+                    <button
+                      type="submit"
+                      disabled={subStatus === 'sending'}
+                      className="btn-primary py-2 text-xs"
+                    >
+                      {subStatus === 'sending' ? 'Guardando…' : 'Recibir resumen'}
+                    </button>
+                    {SUPPORT_URL && (
+                      <a
+                        href={SUPPORT_URL}
+                        target="_blank"
+                        rel="noreferrer noopener"
+                        className="inline-flex items-center gap-1.5 rounded-xl border border-amber-400/35 bg-amber-400/10 px-3 py-2 text-xs font-bold text-amber-200 transition hover:bg-amber-400/20"
+                      >
+                        <Heart size={12} /> Apoyar el proyecto
+                      </a>
+                    )}
+                  </form>
+                )}
+                {subStatus === 'error' && (
+                  <p className="mt-1 text-[11px] text-rose-300">
+                    Revisá el email e intentá nuevamente.
+                  </p>
+                )}
+              </div>
             </div>
 
             {/* Datos transparentes: inicio de actividades + visitas */}
