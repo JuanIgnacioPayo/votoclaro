@@ -3,6 +3,7 @@ import { Link } from 'react-router-dom';
 import { ChevronLeft, ChevronRight, Clock, ExternalLink, Eye, Film, Pause, Play, Volume2, X } from 'lucide-react';
 import { useData } from '../lib/DataContext';
 import { detectVideo, youTubeThumb } from '../lib/video';
+import { useModalBackClose } from '../lib/useModalBackClose';
 
 const BASE_TOP9 = [
   { id: 'javier-milei', displayOrder: 1, name: 'Javier Milei', role: 'Presidente de la Nación' },
@@ -226,11 +227,12 @@ export default function HomePage() {
     setPlayer({ items: playableVideos, index: idx >= 0 ? idx : 0 });
   };
 
+  useModalBackClose(Boolean(player), () => setPlayer(null));
+
   useEffect(() => {
     if (!player) return undefined;
     const onKey = (e) => {
-      if (e.key === 'Escape') setPlayer(null);
-      else if (e.key === 'ArrowRight') {
+      if (e.key === 'ArrowRight') {
         setPlayer((p) => (p && p.index + 1 < p.items.length ? { ...p, index: p.index + 1 } : p));
       } else if (e.key === 'ArrowLeft') {
         setPlayer((p) => (p && p.index > 0 ? { ...p, index: p.index - 1 } : p));

@@ -16,6 +16,7 @@ import {
 } from '../components/ProfileAnalysis';
 import { formatDateEs } from '../../shared/publishMeta';
 import { isSafeHttpUrl, youTubeThumb, detectVideo } from '../lib/video';
+import { useModalBackClose } from '../lib/useModalBackClose';
 
 function Thumb({ statement }) {
   const yt = statement?.youtubeId ?? detectVideo(statement?.videoUrl).youtubeId;
@@ -92,6 +93,22 @@ export default function ProfileDetailPage() {
     (analysis?.crossAccusations?.length ?? 0) +
     (analysis?.promises?.length ?? 0) +
     (analysis?.archiveComparisons?.length ?? 0);
+
+  useModalBackClose(Boolean(player), () => setPlayer(null));
+
+  // En PC, Escape sin modal abierto vuelve a la página anterior (o al inicio)
+  useEffect(() => {
+    if (player) return undefined;
+    const onKey = (e) => {
+      if (e.key !== 'Escape') return;
+      const tag = document.activeElement?.tagName;
+      if (['INPUT', 'TEXTAREA', 'SELECT'].includes(tag)) return;
+      if (window.history.length > 1) navigate(-1);
+      else navigate('/');
+    };
+    window.addEventListener('keydown', onKey);
+    return () => window.removeEventListener('keydown', onKey);
+  }, [player, navigate]);
 
   // Si tiene videos pero ningún eje analizado, abrir en Videos por defecto
   useEffect(() => {
@@ -356,8 +373,17 @@ export default function ProfileDetailPage() {
 
       {/* Modal reproductor 9:16 */}
       {player && (
-        <div className="animate-pop fixed inset-0 z-50 flex items-center justify-center bg-black/90 p-0 backdrop-blur-md md:p-6">
-          <div className="relative h-full w-full overflow-hidden bg-black md:h-[min(86dvh,780px)] md:w-auto md:aspect-[9/16] md:rounded-3xl md:border md:border-white/15 md:shadow-2xl">
+        <div
+          className="animate-pop fixed inset-0 z-50 flex items-center justify-center bg-black/90 p-0 backdrop-blur-md md:p-6"
+          onClick={() => setPlayer(null)}
+          role="dialog"
+          aria-modal="true"
+          aria-label={`Reproductor de ${politician.name}`}
+        >
+          <div
+            className="relative h-full w-full overflow-hidden bg-black md:h-[min(86dvh,780px)] md:w-auto md:aspect-[9/16] md:rounded-3xl md:border md:border-white/15 md:shadow-2xl"
+            onClick={(e) => e.stopPropagation()}
+          >
             <div className="absolute inset-x-0 top-0 z-40 flex items-center justify-between px-4 pt-[calc(env(safe-area-inset-top)+12px)]">
               <div className="min-w-0">
                 <p className="truncate text-sm font-bold text-white">{politician.name}</p>

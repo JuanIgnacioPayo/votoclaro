@@ -1,5 +1,5 @@
-import { Component, lazy, Suspense } from 'react';
-import { Navigate, Route, Routes, useLocation } from 'react-router-dom';
+import { Component, lazy, Suspense, useEffect } from 'react';
+import { Navigate, Route, Routes, useLocation, useNavigate } from 'react-router-dom';
 import { Loader2 } from 'lucide-react';
 import { AuthProvider } from './lib/AuthContext';
 import { DataProvider } from './lib/DataContext';
@@ -45,8 +45,29 @@ class ErrorBoundary extends Component {
 
 function AppShell() {
   const { pathname } = useLocation();
+  const navigate = useNavigate();
   const isVideos = pathname.startsWith('/videos') || pathname.startsWith('/feed');
   const isStudio = pathname.startsWith('/estudio');
+
+  // Subir al inicio al cambiar de ruta
+  useEffect(() => {
+    window.scrollTo({ top: 0, behavior: 'instant' });
+  }, [pathname]);
+
+  // En PC, `Esc` en páginas secundarias (/metodologia, /perfiles, /videos) vuelve atrás si no hay modal abierto
+  useEffect(() => {
+    if (pathname === '/' || pathname.startsWith('/estudio') || pathname.startsWith('/perfiles/')) return undefined;
+    const onKey = (e) => {
+      if (e.key !== 'Escape' || e.defaultPrevented) return;
+      const tag = document.activeElement?.tagName;
+      if (['INPUT', 'TEXTAREA', 'SELECT'].includes(tag)) return;
+      if (document.querySelector('[aria-modal="true"]')) return;
+      if (window.history.length > 1) navigate(-1);
+      else navigate('/');
+    };
+    window.addEventListener('keydown', onKey);
+    return () => window.removeEventListener('keydown', onKey);
+  }, [pathname, navigate]);
 
   return (
     <div className="flex min-h-[100dvh] w-full flex-col bg-ink-950 text-white">
