@@ -12,6 +12,7 @@ import FeedPage from './pages/FeedPage';
 import ProfilesPage from './pages/ProfilesPage';
 import ProfileDetailPage from './pages/ProfileDetailPage';
 import MethodologyPage from './pages/MethodologyPage';
+import GestionPage from './pages/GestionPage';
 
 const StudioPage = lazy(() => import('./pages/StudioPage'));
 
@@ -80,6 +81,8 @@ function AppShell() {
           <Route path="/videos" element={<FeedPage />} />
           <Route path="/feed" element={<Navigate to="/videos" replace />} />
           <Route path="/metodologia" element={<MethodologyPage />} />
+          <Route path="/gestion" element={<GestionPage />} />
+          <Route path="/gestion/:period" element={<GestionPage />} />
           <Route
             path="/estudio"
             element={

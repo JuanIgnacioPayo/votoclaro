@@ -1,0 +1,390 @@
+import { useMemo, useState } from 'react';
+import { Link, useNavigate, useParams } from 'react-router-dom';
+import {
+  AlertTriangle,
+  ArrowLeft,
+  ChevronDown,
+  ChevronLeft,
+  ChevronRight,
+  ChevronUp,
+  Clock,
+  ExternalLink,
+  Eye,
+  Film,
+  Landmark,
+  Play,
+  X,
+} from 'lucide-react';
+import { GESTIONES, GESTION_BY_ID, CURRENT_GESTION } from '../data/gestiones';
+import { useData } from '../lib/DataContext';
+import { detectVideo, youTubeThumb } from '../lib/video';
+import { useModalBackClose } from '../lib/useModalBackClose';
+import ClaimFeedbackBar from '../components/ClaimFeedbackBar';
+
+const LOCAL_THUMB_BY_YT = {
+  PD31h4F2140: '/thumbs/milei-ep01-superavit.jpg',
+  IV0PaZGO2do: '/thumbs/milei-ep02-canasta-ipc.jpg',
+  VjDSgteYTmo: '/thumbs/milei-ep03-economia-dual.jpg',
+  hcyVdfUu07k: '/thumbs/milei-ep04-sector-externo.jpg',
+  GB0spdH2cB4: '/thumbs/milei-ep05-industria-pymes.jpg',
+};
+
+const SIGNAL_STYLE = {
+  favorable: 'border-emerald-400/30 bg-emerald-400/10 text-emerald-200',
+  mixto: 'border-amber-400/30 bg-amber-400/10 text-amber-200',
+  alerta: 'border-rose-400/30 bg-rose-500/15 text-rose-200',
+};
+
+const SIGNAL_LABEL = {
+  favorable: 'A favor',
+  mixto: 'En debate',
+  alerta: 'Alerta',
+};
+
+export default function GestionPage() {
+  const { period } = useParams();
+  const navigate = useNavigate();
+  const { statements } = useData();
+  const gestion = (period && GESTION_BY_ID[period]) || CURRENT_GESTION;
+
+  const [expanded, setExpanded] = useState({});
+  const [player, setPlayer] = useState(null);
+  useModalBackClose(Boolean(player), () => setPlayer(null));
+
+  const toggle = (id) => setExpanded((prev) => ({ ...prev, [id]: !prev[id] }));
+
+  // Videos asociados a esta gestión (ej: gestion-2023-2027)
+  const gestionVideos = useMemo(() => {
+    const tagId = `gestion-${gestion.id}`;
+    return (statements ?? [])
+      .filter((s) => Boolean(s?.videoUrl) && (s.politicianId === tagId || s.gestionId === gestion.id))
+      .map((s) => {
+        const yt = s?.youtubeId ?? detectVideo(s?.videoUrl).youtubeId;
+        const thumbSrc = s?.thumbUrl || (yt ? LOCAL_THUMB_BY_YT[yt] : '') || (yt ? youTubeThumb(yt) : '');
+        return { ...s, _yt: yt, _thumbSrc: thumbSrc };
+      });
+  }, [statements, gestion.id]);
+
+  return (
+    <div className="mx-auto w-full max-w-4xl px-4 pb-16 pt-6 sm:px-6 sm:pt-9">
+      {/* Navegación superior */}
+      <div className="mb-5 flex flex-wrap items-center justify-between gap-2">
+        <button
+          type="button"
+          onClick={() => (window.history.length > 1 ? navigate(-1) : navigate('/'))}
+          className="inline-flex items-center gap-1.5 rounded-xl border border-white/10 bg-white/[0.04] px-3 py-1.5 text-xs font-semibold text-white/75 transition hover:bg-white/10 hover:text-white"
+        >
+          <ArrowLeft size={15} /> Volver
+        </button>
+
+        {/* Selector de períodos (Gestión Actual + Gestiones anteriores) */}
+        <div className="flex flex-wrap items-center gap-1.5">
+          {GESTIONES.map((g) => (
+            <Link
+              key={g.id}
+              to={`/gestion/${g.id}`}
+              className={`rounded-xl px-2.5 py-1 text-[11px] font-bold transition ${
+                g.id === gestion.id
+                  ? 'bg-brand-400 text-ink-950'
+                  : 'border border-white/10 bg-white/[0.04] text-white/60 hover:bg-white/10 hover:text-white'
+              }`}
+            >
+              {g.period}
+            </Link>
+          ))}
+        </div>
+      </div>
+
+      {/* Hero de la gestión */}
+      <section className="card relative overflow-hidden border-brand-400/20 bg-gradient-to-br from-brand-400/[0.07] via-white/[0.02] to-violet-500/[0.05] p-5 sm:p-7">
+        <div className="flex flex-wrap items-center gap-2">
+          <span className="inline-flex items-center gap-1.5 rounded-full border border-brand-400/35 bg-brand-400/15 px-2.5 py-0.5 text-[10px] font-bold uppercase tracking-wider text-brand-200">
+            <Landmark size={12} /> {gestion.isCurrent ? 'Actualidad del país' : 'Archivo histórico'}
+          </span>
+          <span className="text-[11px] font-semibold text-white/45">
+            Independiente de los perfiles personales
+          </span>
+        </div>
+
+        <h1 className="mt-3 text-xl font-extrabold tracking-tight text-white sm:text-3xl">
+          {gestion.title}
+        </h1>
+        <p className="mt-1 text-xs text-white/65 sm:text-sm">{gestion.subtitle}</p>
+
+        {gestion.heritageSummary && (
+          <div className="mt-4 rounded-xl border border-white/10 bg-black/30 p-3.5 text-xs leading-relaxed text-white/80">
+            <p className="text-[10px] font-bold uppercase tracking-wider text-brand-300">
+              Punto de partida y herencia recibida
+            </p>
+            <p className="mt-1">{gestion.heritageSummary}</p>
+          </div>
+        )}
+
+        {gestion.highlights?.length > 0 && (
+          <ul className="mt-4 space-y-2">
+            {gestion.highlights.map((h, i) => (
+              <li
+                key={i}
+                className="flex items-start gap-2 rounded-xl border border-white/[0.07] bg-black/25 px-3 py-2 text-xs leading-snug text-white/85"
+              >
+                <span
+                  className={`mt-0.5 shrink-0 rounded-full border px-1.5 py-0.5 text-[9px] font-bold uppercase ${
+                    SIGNAL_STYLE[h.signal] || SIGNAL_STYLE.mixto
+                  }`}
+                >
+                  {SIGNAL_LABEL[h.signal] || 'Dato'}
+                </span>
+                <span>{h.text}</span>
+              </li>
+            ))}
+          </ul>
+        )}
+      </section>
+
+      {/* Análisis profundos y chequeos de la gestión */}
+      <section className="mt-8 space-y-4">
+        <div className="space-y-1">
+          <div className="flex items-center gap-2">
+            <AlertTriangle size={17} className="text-brand-400" />
+            <h2 className="text-base font-extrabold text-white sm:text-lg">
+              Análisis y chequeos de la gestión ({gestion.analyses.length})
+            </h2>
+          </div>
+          <p className="text-xs text-white/50">
+            Evaluación basada en indicadores oficiales (INDEC, BCRA, FMI, OPC, SIPA, SRT) contemplando herencia, resultados y costos.
+          </p>
+        </div>
+
+        {gestion.analyses.length === 0 ? (
+          <div className="card p-8 text-center text-sm text-white/55">
+            El archivo de análisis profundos para la gestión <strong>{gestion.period}</strong> está en preparación.
+          </div>
+        ) : (
+          <div className="space-y-4">
+            {gestion.analyses.map((a) => {
+              const isOpen = Boolean(expanded[a.id]);
+              return (
+                <article key={a.id} className="card space-y-3 p-4 sm:p-5">
+                  <div className="flex flex-wrap items-start justify-between gap-2">
+                    <div>
+                      <p className="text-[10px] font-bold uppercase tracking-wider text-brand-300">
+                        {a.category}
+                      </p>
+                      <h3 className="mt-0.5 text-sm font-extrabold text-white sm:text-base">
+                        {a.title}
+                      </h3>
+                    </div>
+                    <span className="shrink-0 rounded-full border border-amber-400/35 bg-amber-400/15 px-2.5 py-0.5 text-[10px] font-bold text-amber-200">
+                      {a.badge}
+                    </span>
+                  </div>
+
+                  {a.claim && (
+                    <div className="rounded-xl border border-rose-500/20 bg-rose-500/[0.05] p-3 text-xs">
+                      <p className="text-[10px] font-bold uppercase tracking-wider text-rose-300">
+                        Relato / planteo en debate
+                      </p>
+                      <p className="mt-1 leading-relaxed text-white/85">{a.claim}</p>
+                    </div>
+                  )}
+
+                  {a.shortDebunk && (
+                    <div className="rounded-xl border border-emerald-400/20 bg-emerald-400/[0.06] p-3 text-xs">
+                      <p className="text-[10px] font-bold uppercase tracking-wider text-emerald-300">
+                        Contraste con datos duros
+                      </p>
+                      <p className="mt-1 leading-relaxed text-emerald-100/95">{a.shortDebunk}</p>
+                    </div>
+                  )}
+
+                  <div>
+                    <button
+                      type="button"
+                      onClick={() => toggle(a.id)}
+                      className="inline-flex items-center gap-1.5 rounded-lg border border-brand-400/35 bg-brand-400/10 px-3 py-1.5 text-xs font-bold text-brand-200 transition hover:bg-brand-400/20"
+                    >
+                      {isOpen ? (
+                        <>
+                          Ocultar desarrollo completo <ChevronUp size={14} />
+                        </>
+                      ) : (
+                        <>
+                          Ver desarrollo completo y datos oficiales <ChevronDown size={14} />
+                        </>
+                      )}
+                    </button>
+
+                    {isOpen && (
+                      <div className="mt-3 space-y-3 rounded-xl border border-white/10 bg-black/35 p-3.5 text-xs leading-relaxed text-white/85">
+                        <p className="whitespace-pre-line">{a.deepAnalysis}</p>
+                        {a.dataPoints?.length > 0 && (
+                          <div className="space-y-1.5 border-t border-white/[0.07] pt-2.5">
+                            <p className="text-[10px] font-bold uppercase tracking-wider text-brand-300">
+                              Cifras y metodología oficial
+                            </p>
+                            <ul className="list-disc space-y-1 pl-4 text-white/80">
+                              {a.dataPoints.map((dp, idx) => (
+                                <li key={idx}>{dp}</li>
+                              ))}
+                            </ul>
+                          </div>
+                        )}
+                        {a.source && (
+                          <p className="border-t border-white/[0.06] pt-2 text-[11px] text-white/50">
+                            Fuentes: {a.source}
+                          </p>
+                        )}
+                      </div>
+                    )}
+                  </div>
+
+                  <ClaimFeedbackBar
+                    politicianId={`gestion-${gestion.id}`}
+                    politicianName={gestion.title}
+                    kind="gestion"
+                    claimTitle={a.title}
+                    claimText={`${a.claim} — ${a.shortDebunk}`}
+                  />
+                </article>
+              );
+            })}
+          </div>
+        )}
+      </section>
+
+      {/* Videos documentales de la gestión */}
+      {gestionVideos.length > 0 && (
+        <section className="mt-10 space-y-4">
+          <h2 className="text-base font-extrabold text-white sm:text-lg">
+            Informes en video de la gestión ({gestionVideos.length})
+          </h2>
+          <div className="grid grid-cols-1 gap-3.5 sm:grid-cols-2 md:grid-cols-3">
+            {gestionVideos.map((v, idx) => (
+              <button
+                key={v.id}
+                type="button"
+                onClick={() => setPlayer({ items: gestionVideos, index: idx })}
+                className="group relative aspect-video w-full overflow-hidden rounded-2xl border border-white/[0.08] bg-ink-900 text-left transition hover:-translate-y-0.5 hover:border-brand-400/50"
+              >
+                {v._thumbSrc ? (
+                  <img
+                    src={v._thumbSrc}
+                    alt={v.angle || v.quote}
+                    loading="lazy"
+                    className="h-full w-full object-cover transition duration-300 group-hover:scale-105"
+                  />
+                ) : (
+                  <div className="grid h-full w-full place-items-center text-white/30">
+                    <Film size={24} />
+                  </div>
+                )}
+                <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-black/92 via-black/25 to-black/15" />
+                {typeof v.views === 'number' && (
+                  <span className="absolute right-2 top-2 inline-flex items-center gap-1 rounded-full border border-white/15 bg-black/70 px-2 py-0.5 text-[10px] font-bold tabular-nums text-white/85 backdrop-blur-md">
+                    <Eye size={10} className="text-brand-300" /> {new Intl.NumberFormat('es-AR').format(v.views)}
+                  </span>
+                )}
+                <div className="pointer-events-none absolute inset-0 grid place-items-center">
+                  <div className="grid h-10 w-10 place-items-center rounded-full border border-white/25 bg-black/55 text-white shadow-lg backdrop-blur-md transition group-hover:scale-110 group-hover:bg-brand-400 group-hover:text-ink-950">
+                    <Play size={16} className="ml-0.5 fill-current" />
+                  </div>
+                </div>
+                <div className="absolute inset-x-2.5 bottom-2.5">
+                  <p className="line-clamp-2 text-xs font-bold leading-snug text-white drop-shadow">
+                    {v.angle || v.quote}
+                  </p>
+                </div>
+              </button>
+            ))}
+          </div>
+        </section>
+      )}
+
+      {/* Reproductor modal 16:9 */}
+      {player && (() => {
+        const active = player.items[player.index];
+        if (!active) return null;
+        const ytId = active._yt;
+        const watchUrl = ytId ? `https://www.youtube.com/watch?v=${ytId}` : active.videoUrl;
+        const canPrev = player.index > 0;
+        const canNext = player.index + 1 < player.items.length;
+
+        return (
+          <div
+            className="fixed inset-0 z-50 flex items-center justify-center bg-black/85 p-3 backdrop-blur-md sm:p-6"
+            onClick={() => setPlayer(null)}
+            role="dialog"
+            aria-modal="true"
+            aria-label={active.angle || 'Video de gestión'}
+          >
+            <div
+              className="w-full max-w-4xl overflow-hidden rounded-2xl border border-white/10 bg-ink-950 shadow-2xl"
+              onClick={(e) => e.stopPropagation()}
+            >
+              <div className="flex items-center justify-between gap-3 border-b border-white/[0.08] px-4 py-3">
+                <p className="truncate text-sm font-bold text-white">{active.angle || active.quote}</p>
+                <div className="flex shrink-0 items-center gap-2">
+                  {watchUrl && (
+                    <a
+                      href={watchUrl}
+                      target="_blank"
+                      rel="noreferrer noopener"
+                      className="inline-flex items-center gap-1.5 rounded-xl border border-white/15 bg-white/[0.06] px-3 py-1.5 text-xs font-semibold text-white/85 hover:text-white"
+                    >
+                      YouTube <ExternalLink size={12} />
+                    </a>
+                  )}
+                  <button
+                    type="button"
+                    onClick={() => setPlayer(null)}
+                    aria-label="Cerrar"
+                    className="grid h-8 w-8 place-items-center rounded-xl border border-white/10 bg-white/[0.06] text-white/75 hover:bg-white/15 hover:text-white"
+                  >
+                    <X size={16} />
+                  </button>
+                </div>
+              </div>
+              <div className="relative aspect-video w-full bg-black">
+                {ytId ? (
+                  <iframe
+                    key={ytId}
+                    src={`https://www.youtube-nocookie.com/embed/${ytId}?autoplay=1&rel=0`}
+                    title={active.angle || 'Video VotoClaro'}
+                    allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; fullscreen"
+                    allowFullScreen
+                    className="h-full w-full border-0"
+                  />
+                ) : (
+                  <video src={active.videoUrl} controls autoPlay className="h-full w-full" />
+                )}
+              </div>
+              {player.items.length > 1 && (
+                <div className="flex items-center justify-end gap-1.5 border-t border-white/[0.06] px-4 py-2.5">
+                  <button
+                    type="button"
+                    disabled={!canPrev}
+                    onClick={() => canPrev && setPlayer({ ...player, index: player.index - 1 })}
+                    className="grid h-8 w-8 place-items-center rounded-lg border border-white/10 bg-white/[0.05] text-white disabled:opacity-30"
+                  >
+                    <ChevronLeft size={16} />
+                  </button>
+                  <span className="px-1 text-[11px] font-semibold text-white/45">
+                    {player.index + 1}/{player.items.length}
+                  </span>
+                  <button
+                    type="button"
+                    disabled={!canNext}
+                    onClick={() => canNext && setPlayer({ ...player, index: player.index + 1 })}
+                    className="grid h-8 w-8 place-items-center rounded-lg border border-white/10 bg-white/[0.05] text-white disabled:opacity-30"
+                  >
+                    <ChevronRight size={16} />
+                  </button>
+                </div>
+              )}
+            </div>
+          </div>
+        );
+      })()}
+    </div>
+  );
+}

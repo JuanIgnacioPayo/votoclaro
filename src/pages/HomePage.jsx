@@ -1,9 +1,10 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
-import { ChevronLeft, ChevronRight, Clock, ExternalLink, Eye, Film, Pause, Play, Volume2, X } from 'lucide-react';
+import { ChevronLeft, ChevronRight, Clock, ExternalLink, Eye, Film, Landmark, Pause, Play, Volume2, X } from 'lucide-react';
 import { useData } from '../lib/DataContext';
 import { detectVideo, youTubeThumb } from '../lib/video';
 import { useModalBackClose } from '../lib/useModalBackClose';
+import { CURRENT_GESTION } from '../data/gestiones';
 
 const BASE_TOP9 = [
   { id: 'javier-milei', displayOrder: 1, name: 'Javier Milei', role: 'Presidente de la Nación' },
@@ -403,6 +404,34 @@ export default function HomePage() {
 
   return (
     <div className="mx-auto w-full max-w-4xl px-3 pb-16 pt-6 sm:px-6 sm:pt-10">
+      {/* 0. Bloque destacado: Gestión Actual (2023–2027) + archivo de gestiones */}
+      <section aria-label="Gestión Actual" className="mb-7 sm:mb-9">
+        <Link
+          to={`/gestion/${CURRENT_GESTION.id}`}
+          className="card group relative flex flex-col gap-3 overflow-hidden border-brand-400/25 bg-gradient-to-br from-brand-400/[0.08] via-white/[0.02] to-violet-500/[0.06] p-4 transition duration-200 hover:-translate-y-0.5 hover:border-brand-400/55 sm:flex-row sm:items-center sm:justify-between sm:p-5"
+        >
+          <div className="min-w-0 space-y-1">
+            <div className="flex flex-wrap items-center gap-2">
+              <span className="inline-flex items-center gap-1 rounded-full border border-brand-400/35 bg-brand-400/15 px-2.5 py-0.5 text-[10px] font-bold uppercase tracking-wider text-brand-200">
+                <Landmark size={11} /> Actualidad del país
+              </span>
+              <span className="text-[11px] font-medium text-white/45">
+                {CURRENT_GESTION.analyses.length} análisis macro · Datos oficiales
+              </span>
+            </div>
+            <h2 className="text-base font-extrabold tracking-tight text-white group-hover:text-brand-200 sm:text-lg">
+              {CURRENT_GESTION.title}
+            </h2>
+            <p className="line-clamp-2 text-xs leading-relaxed text-white/65">
+              Inflación en pesos y dólares, ancla cambiaria y carry trade, superávit fiscal, empleo privado y gestiones anteriores (2007–2023).
+            </p>
+          </div>
+          <span className="inline-flex shrink-0 items-center gap-1.5 self-start rounded-xl border border-brand-400/35 bg-brand-400/15 px-3.5 py-2 text-xs font-bold text-brand-200 transition group-hover:bg-brand-400 group-hover:text-ink-950 sm:self-center">
+            Ver análisis <ChevronRight size={14} />
+          </span>
+        </Link>
+      </section>
+
       {/* 1. Grilla 3×3 de dirigentes */}
       <div className="mb-5 text-center sm:mb-7">
         <h1 className="text-lg font-extrabold tracking-tight text-white sm:text-2xl">
@@ -556,11 +585,15 @@ export default function HomePage() {
                     <p className="line-clamp-2 text-xs font-bold leading-snug text-white drop-shadow">
                       {st.angle || st.quote}
                     </p>
-                    {pol?.name && (
+                    {pol?.name ? (
                       <p className="mt-0.5 truncate text-[10px] font-medium text-white/65">
                         {pol.name}
                       </p>
-                    )}
+                    ) : st.politicianId?.startsWith('gestion-') ? (
+                      <p className="mt-0.5 truncate text-[10px] font-medium text-brand-300/80">
+                        Gestión Actual (2023–2027)
+                      </p>
+                    ) : null}
                   </div>
                 </button>
               );
