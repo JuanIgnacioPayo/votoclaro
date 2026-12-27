@@ -6114,7 +6114,393 @@
       "photoUrl": "https://votoclaro-app.web.app/avatars/martin-llaryora.jpg",
       "attributeIds": [],
       "preserveExistingAnalysis": false,
-      "analysis": {}
+      "analysis": {
+        "executiveSummary": "Martín Llaryora, quien se desempeñó como vicegobernador de Córdoba, intendente de la capital provincial y asumió como gobernador en diciembre de 2023 tras imponerse con el 42,7% de los votos frente al 39,7% de Luis Juez, consolidó un perfil pragmático de continuidad del cordobesismo. Su gestión reivindica haber sostenido el vigésimo presupuesto provincial consecutivo con superávit fiscal, un plan de inversión pública de $935.398 millones en 2025, un acuerdo ante la Corte Suprema con ANSES por $60 mil millones en 12 cuotas y la sanción de la ley de biocombustibles junto a otros gobernadores pampeanos. Sin embargo, bloques opositores como el Frente Cívico, Mejor Futuro, la UCR y el PRO cuestionaron el aumento de tributos patrimoniales en 2025, el mantenimiento de 30 ministerios y agencias y la falta de rebajas en Ingresos Brutos y Sellos, mientras la recaudación propia acumula siete meses de caída real interanual hacia fines de 2026. A su vez, los datos oficiales del INDEC y del instituto EDIL (UBA-CONICET) exponen un fuerte deterioro laboral en el Gran Córdoba, con una desocupación del 10,9% en el tercer trimestre de 2026 y una informalidad del 47,7%, sumado a investigaciones de Chequeado y Ruido que documentaron gastos de publicidad oficial por más de $30.332 millones en 2025 y pagos por al menos $64,7 millones en 2026 a la empresa de Fernando Cerimedo.",
+        "axes": [
+          {
+            "id": "economia",
+            "label": "Economía",
+            "clarity": "Definida",
+            "specificity": "Alta",
+            "stance": "La gestión sostiene el equilibrio fiscal con un Presupuesto 2025 superior a los $9 billones y un plan de obra pública de $935.398 millones, combinando fuertes reclamos contra las retenciones nacionales (estimadas en US$ 3.500 a 3.600 millones anuales) con una negociación judicializada por la Caja de Jubilaciones. Tras subir tributos patrimoniales en 2025, anunció reducciones impositivas para 2026 y 2027 en un contexto de siete meses consecutivos de caída real en la recaudación propia.",
+            "deepAnalysis": "La política económica de Llaryora transitó de un Presupuesto 2024 austero heredado de Juan Schiaretti a un Presupuesto 2025 propio de más de $9 billones que eliminó 50 tasas y el impuesto a la Mera Compra, y eximió de Ingresos Brutos a empresas que facturaron menos de $2.512 millones en 2024. No obstante, el propio proyecto 2025 incrementó la presión sobre los tributos patrimoniales, lo que motivó el rechazo del Frente Cívico, Mejor Futuro, el MST y el kirchnerismo, y críticas técnicas de la UCR y el PRO por no reducir Ingresos Brutos ni Sellos y mantener 30 ministerios y agencias.\n\nEn el frente fiscal con la Nación, el rojo de la Caja de Jubilaciones —que alcanzó los $445 mil millones en el cálculo presupuestario 2025 y un reclamo acumulado de $981 mil millones a febrero de ese año— condicionó las finanzas provinciales. Mediante conciliación ante la Corte Suprema, Córdoba acordó en mayo de 2025 un anticipo de $60 mil millones en 12 cuotas mensuales de $5 mil millones, apenas una cuarta parte de los $20 mil a $22 mil millones mensuales que exigía El Panal. En agosto de 2026 la Provincia recibió $420 mil millones ($400 mil millones en anticipo de coparticipación, $15 mil millones por Consenso Fiscal y $5 mil millones de ATN) y en noviembre de 2026 firmó una compensación de deudas por $142.959 millones que dejó un saldo de $295.746 millones a pagar hasta diciembre de 2027 al 15% de tasa nominal anual, sin resignar las demandas ante la Corte.",
+            "evidence": [
+              "Plan de inversión pública 2025 de $935.398 millones (40% vial, 32% hospitales y escuelas, 16% energía y gasoductos).",
+              "Acuerdo ante la Corte Suprema con ANSES por $60 mil millones en cuotas de $5 mil millones mensuales, equivalente al 25% de los $20 mil millones mensuales reclamados.",
+              "Compensación de deudas con Nación en noviembre de 2026 por $142.959 millones y saldo deudor provincial de $295.746 millones a cancelar hasta diciembre de 2027 (TNA 15%).",
+              "Caída interanual en términos reales de la recaudación propia provincial durante siete meses consecutivos hacia el cierre de 2026."
+            ]
+          },
+          {
+            "id": "trabajo",
+            "label": "Trabajo",
+            "clarity": "Parcial",
+            "specificity": "Alta",
+            "stance": "Los indicadores oficiales del INDEC muestran un severo deterioro del mercado laboral en el Gran Córdoba durante 2026, con una tasa de desocupación que saltó al 10,9% en el tercer trimestre y una informalidad laboral del 47,7%, ambas por encima del promedio nacional. Llaryora responsabiliza al parate macroeconómico nacional por el cierre de empresas y despidos, mientras la oposición de izquierda señala que las cifras desmienten el relato productivo provincial.",
+            "deepAnalysis": "La evolución del empleo medida por la Encuesta Permanente de Hogares (EPH) del INDEC revela una tendencia ascendente de la desocupación en el Gran Córdoba bajo la actual gestión: del 8,2% en el segundo trimestre de 2024 pasó al 8,9% en igual período de 2025 (73 mil desocupados), escaló al 10,5% en el segundo trimestre de 2026 (87 mil desocupados, con una destrucción neta de 11 mil puestos de trabajo interanuales) y alcanzó el 10,9% en el tercer trimestre de 2026, afectando a unas 90 mil personas. Ese registro superó en 2,6 puntos porcentuales el promedio de los 31 aglomerados urbanos (8,3%) y ubicó al conglomerado como el segundo más golpeado del país.\n\nEn paralelo, el informe de diciembre de 2026 del área EDIL (IIEP UBA-CONICET) sobre microdatos del INDEC determinó que la informalidad laboral en el Gran Córdoba trepó 1 punto porcentual interanual hasta el 47,7% en el segundo trimestre de 2026 (350.647 trabajadores informales), superando la media nacional (45% en ese trimestre y 44,1% en el tercero) y la de la Región Pampeana (42,9%), en contraste con Río Cuarto, que bajó al 41,0%. Mientras Llaryora reclama a la Nación atender «la micro» y defiende la ley de biocombustibles como motor de empleo industrial, Prensa Obrera cuestiona la pasividad oficial y el SEP alerta por posibles bajas de contratos en el sector público provincial.",
+            "evidence": [
+              "Desocupación en Gran Córdoba del 10,9% en el 3T 2026 (~90.000 personas sin empleo), 2,6 puntos por encima del promedio nacional de 8,3% (INDEC).",
+              "Salto al 10,5% de desempleo en el 2T 2026 (87.000 desocupados, +14.000 interanuales y -11.000 ocupados), segundo registro más alto tras Gran Rosario (11,5%).",
+              "Informalidad laboral del 47,7% en el Gran Córdoba en el 2T 2026 (350.647 personas), superior al promedio nacional de 45% y pampeano de 42,9% (EDIL/INDEC).",
+              "Río Cuarto redujo levemente su tasa de informalidad del 41,3% al 41,0% en el mismo período interanual (-2.195 trabajadores informales)."
+            ]
+          },
+          {
+            "id": "salud",
+            "label": "Salud",
+            "clarity": "Parcial",
+            "specificity": "Media",
+            "stance": "En el Presupuesto 2025, Salud recibió el 16% de la partida de inversión social ($5,8 billones) y compartió con Educación el 32% del plan de obra pública ($296.148 millones para hospitales y escuelas). Aunque el Ejecutivo prometió actualizar salarios estatales en línea con la inflación, el rojo de la Caja de Jubilaciones derivó en recortes y ofertas paritarias inferiores a lo exigido por los gremios.",
+            "deepAnalysis": "La información presupuestaria disponible en las fuentes muestra que la administración de Llaryora definió a Salud, Educación y Seguridad como prioridades de la inversión social provincial, la cual registró un incremento real proyectado del 9,4% en el Presupuesto 2025 hasta alcanzar los $5,8 billones. Dentro de esa masa de recursos, el área sanitaria concentró el 16%, además de integrar el bloque de infraestructura social de $296.148 millones destinado conjuntamente a la construcción y refacción de hospitales y escuelas.\n\nSin embargo, el archivo documental no aporta auditorías de ejecución presupuestaria final ni indicadores sanitarios oficiales (como cobertura, mortalidad o tiempos de espera) que permitan contrastar el impacto real de esas partidas. En el plano laboral y operativo, las crónicas políticas señalan que el gobernador utilizó la falta de transferencias nacionales a la Caja de Jubilaciones para justificar ajustes de gasto y propuestas salariales por debajo de las expectativas de los sindicatos estatales, tensionando la relación con los trabajadores públicos.",
+            "evidence": [
+              "Participación del 16% para Salud dentro de los $5,8 billones de inversión social del Presupuesto 2025.",
+              "Asignación conjunta de $296.148 millones (32% del plan de inversión pública de $935.398 millones) para hospitales y escuelas en 2025.",
+              "Incremento real proyectado del 9,4% en el conjunto de la inversión social provincial para el ejercicio 2025.",
+              "Justificación de recortes y ofertas salariales estatales acotadas alegando el déficit de $445 mil millones de la Caja de Jubilaciones."
+            ]
+          },
+          {
+            "id": "educacion",
+            "label": "Educación",
+            "clarity": "Parcial",
+            "specificity": "Media",
+            "stance": "Educación concentra la mayor porción de la inversión social provincial (47% de los $5,8 billones en 2025) y comparte $296.148 millones en infraestructura con Salud. Llaryora buscó diferenciarse del ajuste nacional lanzando la Red de Educación Superior Córdoba con la Universidad Provincial y reclamando fondos universitarios y la restitución del FONID docente.",
+            "deepAnalysis": "En términos presupuestarios, Educación representa el rubro de mayor peso dentro de la inversión social cordobesa, absorbiendo el 47% de los $5,8 billones previstos para 2025 y compartiendo el 32% del plan de obras públicas provinciales destinado a escuelas y hospitales. En la negociación parlamentaria con la Nación, Llaryora fijó la preservación de los fondos para las universidades radicadas en Córdoba como uno de sus tres objetivos mínimos frente a la eliminación del Fondo Nacional de Incentivo Docente (FONID) dispuesta por el gobierno de Javier Milei.\n\nEn diciembre de 2026, el gobernador profundizó esa diferenciación política al presentar la Red de Educación Superior Córdoba, articulando 185 institutos superiores con la Universidad Provincial de Córdoba (UPC) y proyectando nuevas subsedes como la de Alta Gracia. No obstante, las fuentes consultadas carecen de estadísticas oficiales sobre resultados de aprendizaje, deserción escolar o grado de ejecución efectiva de las partidas de infraestructura educativa.",
+            "evidence": [
+              "Educación representa el 47% de los $5,8 billones destinados a inversión social en el Presupuesto 2025.",
+              "Infraestructura compartida con Salud por $296.148 millones para escuelas y hospitales dentro del plan de obra pública 2025.",
+              "Lanzamiento en diciembre de 2026 de la Red de Educación Superior Córdoba, articulando 185 institutos superiores con la Universidad Provincial de Córdoba.",
+              "Reclamo formal al Ejecutivo nacional por los fondos de las universidades cordobesas tras el recorte nacional del FONID docente."
+            ]
+          },
+          {
+            "id": "seguridad",
+            "label": "Seguridad",
+            "clarity": "Parcial",
+            "specificity": "Media",
+            "stance": "Seguridad absorbe el 21% de la inversión social en el Presupuesto 2025 ($5,8 billones) y recibe recursos específicos en zonas productivas mediante el Fondo de Desarrollo Agropecuario ($251 mil millones en 2025 para infraestructura, conectividad y seguridad rural). Las fuentes del archivo no registran estadísticas oficiales de criminalidad ni evaluaciones de desempeño policial.",
+            "deepAnalysis": "El esquema presupuestario 2025 ubica a Seguridad como el segundo componente de la inversión social provincial con el 21% de los $5,8 billones asignados, detrás de Educación (47%) y por encima de Salud (16%) y Justicia (11%). Asimismo, el Ejecutivo provincial destacó que en 2025 el 98% de lo recaudado por el impuesto inmobiliario rural —aproximadamente $251 mil millones— se reinvirtió en obras de infraestructura, conectividad y seguridad rural para el sector agropecuario.\n\nEn el plano político, la cartera de Seguridad encabezada por Juan Pablo Quinteros atravesó episodios de tensión que incluyeron la detención de un acusado por amenazas contra el ministro, mientras que un relevamiento del Centro de Datos de Chequeado sobre cárceles registró 28 personas trans detenidas en la provincia. Sin embargo, la ausencia en el archivo de tasas oficiales de delitos, homicidios o auditorías operativas impide verificar el impacto concreto de la inversión en la reducción de la inseguridad.",
+            "evidence": [
+              "Asignación del 21% de los $5,8 billones de inversión social del Presupuesto 2025 al área de Seguridad.",
+              "Destinación del 98% del impuesto inmobiliario rural ($251 mil millones en 2025) a infraestructura, conectividad y seguridad rural.",
+              "Detención de una persona acusada de amenazar al ministro de Seguridad provincial, Juan Pablo Quinteros.",
+              "Registro de 28 personas trans privadas de libertad en Córdoba según un pedido de acceso a la información de Chequeado (febrero de 2026)."
+            ]
+          },
+          {
+            "id": "institucionalidad",
+            "label": "Institucionalidad",
+            "clarity": "Definida",
+            "specificity": "Alta",
+            "stance": "Llaryora combinó gobernabilidad dialoguista hacia la Nación (apoyo a la Ley Bases y firma del Pacto de Mayo) con una reforma electoral aprobada en soledad en Córdoba que acortó de 90 a 60 días el plazo de convocatoria. Su gestión enfrenta fuertes cuestionamientos por gastar más de $30.332 millones en publicidad oficial en 2025, frenos del Tribunal de Cuentas por sospecha de uso político y pagos por al menos $64,7 millones en 2026 a la empresa de Fernando Cerimedo.",
+            "deepAnalysis": "En el plano legislativo y electoral, Llaryora aprovechó la fragmentación de la oposición para aprobar sus presupuestos en la Unicameral y sancionó sin respaldo opositor una reforma electoral que redujo de 90 a 60 días el plazo para convocar a elecciones, comprimiendo los tiempos de armado de alianzas rivales. A nivel nacional, replicó la tradición dialoguista del peronismo cordobés aportando votos clave para la Ley Bases y suscribiendo el Pacto de Mayo, aunque su apuesta por el frente Provincias Unidas sufrió una derrota contundente frente a La Libertad Avanza.\n\nEl flanco institucional más cuestionado por investigaciones periodísticas de Chequeado y la red Ruido radica en el manejo de la publicidad oficial. En 2025, el Gobierno de Córdoba gastó al menos $30.332 millones en publicidad y propaganda (sobre un presupuesto cercano a $37 mil millones) distribuidos en 19.154 pagos a 1.504 proveedores, priorizando agencias de marketing digital como Iprospect Media y Carat Argentina (más de $2.600 millones) sobre medios tradicionales como El Doce ($1.853 millones) y Telefé ($1.493 millones). Además, el Tribunal de Cuentas frenó pagos en 2024 a empresas creadas hasta 19 días antes de facturar, se documentó la violación del artículo 42 de la Ley de Ética Pública por autopromoción personal («Gestión Martín Llaryora») y se revelaron pagos a Madero Media Group (dueña de La Derecha Diario, vinculada a Fernando Cerimedo) por $51,6 millones en 2025 y al menos $64,7 millones en 2026 vía Ministerio de Comunicación, Gastos Generales y Córdoba Turismo, sin respuesta oficial sobre los servicios prestados.",
+            "evidence": [
+              "Gasto de más de $30.332 millones en publicidad oficial en 2025 (19.154 pagos a 1.504 proveedores), liderado por agencias digitales vinculadas a Dentsu con más de $2.600 millones.",
+              "Pagos a Madero Media Group (Fernando Cerimedo / La Derecha Diario) por $51,6 millones en 2025 y al menos $64,7 millones en 2026 según Portal de Transparencia y Ruido.",
+              "Freno del Tribunal de Cuentas en 2024 a pagos de publicidad oficial tras detectarse contrataciones a firmas creadas hasta 19 días antes de recibir fondos.",
+              "Reforma electoral aprobada en soledad por el PJ reduciendo de 90 a 60 días el plazo de convocatoria a elecciones provinciales."
+            ]
+          }
+        ],
+        "fallacies": [
+          {
+            "title": "Suma errónea de pobreza e indigencia en el discurso de campaña",
+            "fallacyType": "Afirmación falsa",
+            "claim": "Martín Llaryora afirmó en campaña que la Argentina es «un país donde cuatro de cada diez hermanos son pobres e indigentes».",
+            "shortDebunk": "La afirmación fue calificada como exagerada por Chequeado: según el INDEC, la pobreza era del 30,3% y la indigencia del 6,1%, pero ambos porcentajes no pueden sumarse. Toda persona indigente ya está contabilizada dentro del total de pobres, por lo que la cifra real era de tres de cada diez personas.",
+            "deepAnalysis": "La maniobra estadística consiste en sumar dos conjuntos superpuestos como si fueran excluyentes. De acuerdo con la metodología oficial del INDEC, la población se divide en tres categorías: pobres indigentes (quienes no cubren la Canasta Básica Alimentaria), pobres no indigentes (quienes cubren los alimentos pero no la Canasta Básica Total de bienes y servicios) y no pobres. En el segundo semestre de 2016, el 30,3% de pobreza total ya contenía al 6,1% de indigentes y al 24,2% de pobres no indigentes. Incluso tomando la medición alternativa del Observatorio de la Deuda Social de la UCA (32,9% de pobreza y 6,9% de indigencia), tampoco se alcanzaba el 40% mencionado por Llaryora. El único segmento etario que superaba ese umbral era el de niños de 0 a 14 años, con 45,8% de pobreza.",
+            "dataPoints": [
+              "INDEC (2° semestre 2016): 30,3% de pobreza total (6,1% indigentes + 24,2% pobres no indigentes) y 69,7% no pobres.",
+              "UCA (medición alternativa 2016): 32,9% bajo la línea de pobreza y 6,9% bajo la línea de indigencia.",
+              "INDEC / Cedlas-Conicet: 45,8% de pobreza en el grupo etario de 0 a 14 años."
+            ],
+            "source": "Chequeado; INDEC; Observatorio de la Deuda Social (UCA); Cedlas-Conicet"
+          },
+          {
+            "title": "Presupuesto 2025 «sin aumento de la presión impositiva»",
+            "fallacyType": "Contradicción",
+            "claim": "Al presentar el Presupuesto 2025, el ministro de Economía Guillermo Acosta y el oficialismo aseguraron que «no habrá aumento de la presión impositiva», destacando la eliminación de 50 tasas y del impuesto a la Mera Compra.",
+            "shortDebunk": "Si bien el proyecto eliminó 50 tasas y la Mera Compra y eximió de Ingresos Brutos a pymes que facturaron menos de $2.512 millones, el propio Presupuesto 2025 incrementó la presión sobre los tributos patrimoniales. Además, mantuvo sin rebajas generales Ingresos Brutos y Sellos.",
+            "deepAnalysis": "El discurso oficial recortó el impacto tributario mostrando únicamente las eliminaciones de tasas menores y beneficios segmentados, mientras omitió las subas aplicadas en otros rubros de recaudación masiva. Por un lado, el texto presupuestario actualizó el Inmobiliario Urbano por el índice RIPTE y el Inmobiliario Rural por precios mayoristas, pero en los hechos elevó la presión efectiva sobre los impuestos patrimoniales, hecho reconocido luego en las crónicas que analizaron el giro hacia el Presupuesto 2026. Por otro lado, bloques opositores como Encuentro Vecinal denunciaron que el proyecto incrementó la presión en el 40% de las actividades alcanzadas por Ingresos Brutos, mientras Mejor Futuro y La Libertad Avanza cuestionaron que se mantuvieran intactas las alícuotas generales de Ingresos Brutos y Sellos.",
+            "dataPoints": [
+              "Presupuesto 2025: gastos de administración central superiores a $9 billones y eliminación de 50 tasas más el impuesto a la Mera Compra.",
+              "Exención de Ingresos Brutos acotada a empresas con facturación menor a $2.512 millones en 2024.",
+              "Incremento efectivo de tributos patrimoniales en 2025 y mantenimiento sin rebaja general de Ingresos Brutos y Sellos."
+            ],
+            "source": "Alfil; Cada Mañana; Letra P; Sin Libreto Producciones"
+          },
+          {
+            "title": "Relato de «fuerte control del gasto» frente a 30 ministerios y pauta récord",
+            "fallacyType": "Contexto omitido",
+            "claim": "El Ejecutivo provincial presentó su esquema presupuestario como un modelo de «fuerte control del gasto» y «eficiencia» obligado por el recorte de transferencias nacionales.",
+            "shortDebunk": "Mientras invocaba austeridad para justificar recortes y paritarias acotadas, la administración mantuvo una estructura de 30 ministerios o agencias con rango ministerial. En paralelo, gastó al menos $30.332 millones en publicidad oficial durante 2025.",
+            "deepAnalysis": "La comparación entre el discurso de austeridad y la ejecución del gasto muestra una fuerte asimetría entre las áreas sociales o salariales y el gasto político-comunicacional. Opositores como Gregorio Hernández Maqueda y Agustín Spaccesi señalaron durante el debate del Presupuesto 2025 que Córdoba sostenía 30 ministerios, agencias y funcionarios con rango ministerial sin aplicar recortes estructurales. A la par, una investigación conjunta de Chequeado y la red Ruido sobre el Portal de Transparencia reveló que en 2025 el gobierno de Llaryora ejecutó 19.154 pagos a 1.504 proveedores por al menos $30.332 millones en el subprograma Publicidad y Propaganda (sobre un presupuesto cercano a $37 mil millones), sin contar además los fondos propios manejados por agencias y entes autárquicos.",
+            "dataPoints": [
+              "Estructura ejecutiva 2025: 30 ministerios o agencias y funcionarios con rango ministerial.",
+              "Gasto en publicidad oficial 2025: al menos $30.332 millones en 19.154 pagos a 1.504 proveedores hasta octubre de 2025.",
+              "Presupuesto asignado a Publicidad y Propaganda 2025: casi $37.000 millones (sin incluir agencias autárquicas)."
+            ],
+            "source": "Chequeado; Red Ruido; Portal de Transparencia de Córdoba; Sin Libreto Producciones; Letra P"
+          },
+          {
+            "title": "Autopromoción personal con fondos públicos y pagos frenados por el Tribunal de Cuentas",
+            "fallacyType": "Contradicción",
+            "claim": "El Gobierno provincial sostiene que la pauta oficial se destina a difundir actos de gobierno e información de interés público, y recientemente anunció la «despersonalización» de su comunicación.",
+            "shortDebunk": "Investigaciones de Ruido y Chequeado documentaron que Llaryora utilizó fondos públicos tanto en la intendencia como en la gobernación para promocionar su nombre («Gestión Martín Llaryora»), violando el artículo 42 de la Ley de Ética Pública. Además, en 2024 el Tribunal de Cuentas frenó pagos de pauta por sospecha de uso político.",
+            "deepAnalysis": "La Ley 25.188 de Ética en el Ejercicio de la Función Pública prohíbe expresamente en su artículo 42 que la publicidad de actos, programas o servicios estatales incluya nombres, símbolos o imágenes que supongan promoción personal de las autoridades. Sin embargo, relevamientos periodísticos comprobaron que la gestión de Llaryora incluyó la leyenda «Gestión Martín Llaryora» en spots financiados con presupuesto público. A esto se sumó la intervención del Tribunal de Cuentas de Córdoba en 2024, que detuvo pagos de publicidad oficial bajo sospecha de uso político luego de que Ruido detectara contrataciones a empresas constituidas apenas hasta 19 días antes de facturarle al Estado provincial. Recién tras esas objeciones el Ejecutivo anunció la despersonalización comunicacional.",
+            "dataPoints": [
+              "Ley de Ética Pública (Ley 25.188, art. 42): prohibición de promoción personal con fondos de publicidad estatal.",
+              "Tribunal de Cuentas de Córdoba (2024): freno a pagos de pauta oficial por sospecha de uso político.",
+              "Contrataciones objetadas (2024): pagos a firmas creadas hasta 19 días antes de recibir fondos públicos."
+            ],
+            "source": "Chequeado; Red Ruido; Tribunal de Cuentas de Córdoba; Perfil"
+          },
+          {
+            "title": "Opacidad en los $64,7 millones pagados a la empresa de Fernando Cerimedo",
+            "fallacyType": "Dato incompleto",
+            "claim": "Frente a las revelaciones sobre pagos a Madero Media Group (La Derecha Diario), la gobernación cordobesa respondió: «Compramos publicidad para promover Córdoba como a muchos medios del país. Nos interesan las audiencias, no la orientación ideológica de los medios».",
+            "shortDebunk": "Pese a invocar criterios objetivos de audiencia, el Gobierno de Córdoba y la agencia Córdoba Turismo no respondieron a los pedidos periodísticos para informar qué servicios concretos prestó Madero Media Group a cambio de al menos $64,7 millones en 2026. Además, los pagos provinieron de tres áreas distintas, incluida Gastos Generales de la Administración.",
+            "deepAnalysis": "El argumento de una contratación publicitaria estándar choca con la falta de transparencia sobre las contraprestaciones y la dispersión de las partidas. Según comprobantes del Portal de Transparencia relevados por Ruido y Chequeado, Madero Media Group —holding ligado a La Derecha Diario y cuyo gerente era el consultor Fernando Cerimedo— recibió $51,6 millones en 2025 y al menos $64,7 millones en 2026 hasta agosto. Los desembolsos no salieron solo de pauta institucional: incluyeron dos facturas del Ministerio de Comunicación ($3,9 millones cada una), una de Gastos Generales ($3,9 millones) y al menos seis pagos de Córdoba Turismo de entre $2,5 millones y $10 millones. Mientras La Derecha Diario publicaba notas elogiosas sobre créditos provinciales y solidez financiera, las autoridades eludieron explicar si los fondos cubrían solo banners o servicios digitales.",
+            "dataPoints": [
+              "Pagos a Madero Media Group en 2025: $51,6 millones.",
+              "Pagos a Madero Media Group en 2026 (hasta el 3 de agosto): al menos $64,7 millones entre Ministerio de Comunicación, Gastos Generales y Córdoba Turismo.",
+              "Chequeado (2025-2026): $14 millones verificados directamente en facturas de Comunicación en el Portal de Transparencia."
+            ],
+            "source": "Chequeado; Red Ruido; Portal de Transparencia de Córdoba"
+          },
+          {
+            "title": "El acuerdo con ANSES como «recuperación del flujo» cuando solo cubrió el 25% de lo reclamado",
+            "fallacyType": "Dato incompleto",
+            "claim": "Tras la audiencia ante la Corte Suprema en mayo de 2025, Llaryora celebró que «logramos el objetivo de que Anses reconozca que está incumpliendo sus obligaciones» y destacó que «se restituya un flujo de recursos» para aliviar a los jubilados.",
+            "shortDebunk": "Aunque Nación reconoció formalmente la deuda, los $5 mil millones mensuales ($60 mil millones en 12 cuotas) representaron apenas una cuarta parte de los $20 mil millones mensuales que calculaba El Panal. Además, el propio Presupuesto nacional 2026 proyectó reducir el giro mensual a $4 mil millones.",
+            "deepAnalysis": "La comunicación oficial enfatizó el reconocimiento político de la deuda y el reinicio de los giros tras año y medio sin transferencias desde enero de 2024, pero minimizó la brecha financiera del entendimiento. Según cálculos de la propia Provincia citados por La Voz y Puntal, Córdoba acumulaba un reclamo de $981 mil millones a febrero de 2025 y requería envíos de entre $20 mil millones y $22 mil millones por mes para cubrir la porción nacional del déficit de la Caja de Jubilaciones (estimado en $445 mil millones en el Presupuesto 2025). El convenio homologado en la Legislatura fijó $5 mil millones mensuales (25% de lo exigido), dejó abiertas las auditorías 2019-2024 y concilió apenas $214 mil millones nominales sin actualización por el período 2017-2021.",
+            "dataPoints": [
+              "Reclamo provincial a febrero de 2025: $981 mil millones acumulados y $20 mil a $22 mil millones mensuales.",
+              "Acuerdo ante la Corte Suprema (mayo 2025): $60 mil millones en 12 cuotas de $5 mil millones mensuales (25% de lo reclamado).",
+              "Presupuesto nacional 2026: proyección de reducción de envíos a $4 mil millones mensuales; saldo nominal conciliado 2017-2021 de $214 mil millones."
+            ],
+            "source": "Corte Suprema de Justicia; Hoy Día Córdoba; La Arena (citando La Voz); Puntal"
+          },
+          {
+            "title": "Promesa de «alivio fiscal histórico» en 2026-2027 en medio de caída de recaudación y año electoral",
+            "fallacyType": "Contexto omitido",
+            "claim": "Tras los aumentos de 2025, el Gobierno provincial anunció una rebaja impositiva «histórica» para 2026 y prepara una nueva reducción de «alivio fiscal» en el Presupuesto 2027.",
+            "shortDebunk": "El giro hacia el alivio fiscal ocurre tras haber subido tributos patrimoniales en 2025 y coincide con la antesala electoral de 2027, en la que Llaryora busca su reelección. Al mismo tiempo, la recaudación propia acumula siete meses seguidos de caída real interanual y sigue sin reducirse Ingresos Brutos.",
+            "deepAnalysis": "La narrativa de reducción tributaria omite la secuencia pendular de la gestión fiscal y sus condicionantes electorales y financieros. En 2025, el primer presupuesto íntegramente diseñado por Llaryora elevó la presión sobre los tributos patrimoniales; en 2026 anunció una rebaja calificada como histórica, aunque bloques opositores señalaron que omitió bajar Ingresos Brutos y mantuvo partidas cuestionadas en agencias provinciales. Hacia noviembre de 2026, con la presentación del Presupuesto 2027 —último ejercicio completo antes de los comicios provinciales—, el Ejecutivo volvió a prometer rebajas impositivas mientras los ingresos propios registraban siete meses consecutivos de retracción real interanual, motivando el reclamo opositor de Rodrigo de Loredo para achicar primero la estructura estatal.",
+            "dataPoints": [
+              "Recaudación propia de Córdoba (noviembre 2026): siete meses consecutivos de caída interanual en términos reales.",
+              "Presupuesto 2025: incremento de la presión sobre impuestos patrimoniales.",
+              "Presupuestos 2026 y 2027: rebajas anunciadas sin reducción general de Ingresos Brutos y en la antesala electoral de 2027."
+            ],
+            "source": "Cada Mañana; Letra P"
+          },
+          {
+            "title": "Desplome laboral en el Gran Córdoba frente al relato productivo y programas «de alivio»",
+            "fallacyType": "Engañoso",
+            "claim": "Llaryora reivindica el perfil productivo de su administración, impulsa programas de empleo y atribuye exclusivamente al parate macroeconómico nacional la destrucción de puestos de trabajo en la provincia.",
+            "shortDebunk": "Las estadísticas oficiales del INDEC y del instituto EDIL (UBA-CONICET) muestran que el Gran Córdoba sufrió un deterioro laboral muy superior a la media del país: la desocupación saltó al 10,9% en el 3T 2026 (2,6 puntos sobre el promedio nacional) y la informalidad alcanzó el 47,7%. En contraste, Río Cuarto bajó su informalidad al 41,0%.",
+            "deepAnalysis": "Si bien la recesión nacional impactó en todo el país, los indicadores desagregados desmienten que Córdoba haya amortiguado el golpe mejor que el promedio o que sus programas locales hayan contenido la pérdida de empleo genuino. Según la EPH del INDEC, la desocupación en el Gran Córdoba pasó de 8,2% en el 2T 2024 a 8,9% en el 2T 2025 (73 mil personas), saltó a 10,5% en el 2T 2026 (87 mil desocupados, con una pérdida neta de 11 mil ocupados en doce meses) y trepó al 10,9% en el 3T 2026 (~90 mil personas), segundo peor registro entre los 31 aglomerados frente al 8,3% nacional. A su vez, el informe EDIL sobre microdatos del INDEC mostró una informalidad del 47,7% en el Gran Córdoba (350.647 trabajadores) en el 2T 2026, por encima del 45% nacional y del 42,9% de la Región Pampeana.",
+            "dataPoints": [
+              "INDEC EPH (3T 2026): desocupación del 10,9% en el Gran Córdoba (~90.000 personas) frente al 8,3% promedio de los 31 aglomerados.",
+              "INDEC EPH (2T 2026 vs 2T 2025): suba de 8,9% a 10,5% en el Gran Córdoba (+14.000 desocupados y -11.000 puestos ocupados).",
+              "EDIL IIEP UBA-CONICET / INDEC (2T 2026): informalidad del 47,7% en Gran Córdoba (350.647 trabajadores) vs. 45% nacional y 41,0% en Río Cuarto."
+            ],
+            "source": "INDEC (EPH); EDIL (IIEP UBA-CONICET); La Política Online; Punto a Punto; Prensa Obrera"
+          },
+          {
+            "title": "Giro discursivo frente a Javier Milei: de votar la Ley Bases a reclamar por «la micro»",
+            "fallacyType": "Contradicción",
+            "claim": "Desde julio de 2026, Llaryora advierte que «se está cayendo el empleo» y exige al Gobierno nacional atender «la micro», tras haber tildado de «electoralista» la baja temporal de retenciones en septiembre de 2025.",
+            "shortDebunk": "En 2024, Llaryora garantizó los votos de sus diputados para la Ley Bases («por más que uno no esté de acuerdo es momento de acompañar») y firmó el Pacto de Mayo. Además, su bloque Córdoba Federal evitó romper con La Libertad Avanza en el debate presupuestario para no quedar «pegado» a Unión por la Patria.",
+            "deepAnalysis": "El contraste entre la práctica parlamentaria y el discurso público evidencia una estrategia de diferenciación tardía condicionada por el calendario electoral y el deterioro social. En abril y julio de 2024, bajo la consigna de dar gobernabilidad, Llaryora aportó respaldos decisivos para aprobar la Ley Bases y suscribió el Pacto de Mayo en Tucumán. Incluso en la discusión del Presupuesto 2025, fuentes del cordobesismo admitieron que no buscaban dejar sin presupuesto a Milei ni romper con los libertarios, limitándose a negociar disidencias parciales. Recién cuando el desempleo en el Gran Córdoba superó el 10% en 2026 y tras la derrota del frente Provincias Unidas frente a La Libertad Avanza, el gobernador instaló el reclamo por «el metro cuadrado» y «la micro».",
+            "dataPoints": [
+              "Abril y julio de 2024: respaldo legislativo a la Ley Bases y firma del Pacto de Mayo en Tucumán.",
+              "Noviembre 2024: instrucción al bloque Córdoba Federal de negociar disidencias parciales sin romper con La Libertad Avanza.",
+              "Julio - septiembre 2026: giro crítico por «la micro» coincidente con el salto del desempleo en Gran Córdoba del 8,8% (1T) al 10,5% (2T)."
+            ],
+            "source": "Tiempo Argentino; Puntal; Alfil; La Política Online; Prensa Obrera"
+          },
+          {
+            "title": "Promesa de paritarias en línea con la inflación frente a recortes justificados por la Caja",
+            "fallacyType": "Contradicción",
+            "claim": "El borrador oficial del Presupuesto 2025 aseguró que «en cuanto a gastos corrientes, las actualizaciones salariales irán en línea con la inflación».",
+            "shortDebunk": "En la ejecución política, el propio gobernador invocó el déficit de la Caja de Jubilaciones para justificar recortes, postergar promesas de campaña y ofrecer aumentos salariales por debajo de las expectativas de los gremios estatales. A la vez, el Sindicato de Empleados Públicos (SEP) alertó por posibles bajas de contratos.",
+            "deepAnalysis": "La pauta salarial comunicada al presentar las cuentas públicas chocó con el ajuste aplicado sobre los trabajadores estatales bajo el argumento de la falta de transferencias nacionales. Mientras el documento preliminar del Presupuesto 2025 prometía empatar la inflación en los gastos corrientes, crónicas legislativas y gremiales documentaron que Llaryora utilizó el rojo previsional —calculado en $445 mil millones en el presupuesto 2025 y en casi $450 mil millones acumulados a fines de 2024— como justificación para acotar las ofertas paritarias y frenar compromisos previos. Esta tensión se sumó a los reclamos del SEP frente al riesgo de no renovación de contratos en la administración provincial.",
+            "dataPoints": [
+              "Borrador Presupuesto 2025 (noviembre 2024): compromiso formal de actualizaciones salariales en línea con la inflación.",
+              "Déficit previsional invocado: $445 mil millones proyectados en el Presupuesto 2025 (sobre $1,7 billón de desembolsos jubilatorios).",
+              "Conflicto gremial: ofertas paritarias inferiores a lo esperado por sindicatos estatales y reclamos del SEP por bajas de contratos."
+            ],
+            "source": "Alfil; Letra P; El Destape"
+          },
+          {
+            "title": "Equivalencia lineal de retenciones frente a gasoductos y omisión del saldo coparticipable",
+            "fallacyType": "Dato incompleto",
+            "claim": "Llaryora afirmó que las retenciones se llevan «cerca de 3.600 millones de dólares de Córdoba» cada año y sostuvo que «todos los gasoductos que hicimos con Juan Schiaretti para llegar al 98 por ciento de la provincia, valen un año de lo que Córdoba paga en retenciones».",
+            "shortDebunk": "Si bien Chequeado verificó como verdadero el fuerte desequilibrio en retenciones a la soja ($23 mil millones aportados frente a $1.759 millones recibidos por el Fondo Federal Solidario en 2016), especialistas de FADA aclaran que el monto aportado es una estimación sujeta a precios y alícuotas por subproducto. Además, un estudio de la UNGS muestra que la ley de coparticipación vigente ya otorga a Córdoba 2,4 puntos más que la norma anterior.",
+            "deepAnalysis": "El argumento de Llaryora acierta en señalar la asimetría fiscal de los derechos de exportación, que no se coparticipan de forma directa salvo cuando rigió el Fondo Federal Solidario (compuesto por el 30% de lo recaudado por soja). Chequeado constató que en 2016 Córdoba recibió $1.759 millones de los $20.508 millones repartidos por ese fondo, validando el orden de magnitud denunciado por el entonces vicegobernador. No obstante, el jefe economista de FADA advirtió que no existe un registro exacto oficial por provincia debido a las distintas alícuotas y productos derivados. Asimismo, investigadores de la UNGS precisaron que, en la distribución general de coparticipación federal, Córdoba percibe 2,4 puntos porcentuales más que bajo la derogada Ley 20.221 (equivalente a $5.300 millones adicionales en el ejercicio analizado).",
+            "dataPoints": [
+              "Fondo Federal Solidario (2016): Córdoba recibió $1.759 millones sobre $20.508 millones totales distribuidos.",
+              "Estimación provincial de retenciones: US$ 3.500 a US$ 3.600 millones anuales (sujeta a estimación por precios y alícuotas según FADA).",
+              "Estudio UNGS (base 2014): +2,4 puntos porcentuales (+$5.300 millones) a favor de Córdoba respecto de la antigua Ley 20.221."
+            ],
+            "source": "Chequeado; La Nueva Mañana; FADA; Bolsa de Cereales de Córdoba; UNGS"
+          }
+        ],
+        "archiveComparisons": [
+          {
+            "topic": "Retenciones a las exportaciones agropecuarias",
+            "pastDate": "Septiembre 2017",
+            "pastQuote": "Como vicegobernador denunció el desequilibrio fiscal de las retenciones a la soja, señalando que Córdoba aportaba $23 mil millones y recibía apenas $2 mil millones (afirmación verificada como verdadera).",
+            "presentDate": "2025-2026",
+            "presentQuote": "Reiteró el pedido de eliminación definitiva («las malditas retenciones han sido uno de los peores impuestos»), rechazó por «electoralista» la quita temporal de septiembre de 2025 y reclamó recuperar los US$ 3.000 a US$ 3.500 millones anuales que aporta la provincia.",
+            "verdict": "Consistente",
+            "source": "Chequeado; Clarín; Jornada Política"
+          },
+          {
+            "topic": "Presión tributaria y rebaja de impuestos provinciales",
+            "pastDate": "Diciembre 2024",
+            "pastQuote": "En su primer presupuesto propio (2025), aunque eliminó 50 tasas y el impuesto a la Mera Compra, incrementó la presión sobre los tributos patrimoniales y mantuvo sin rebajas Ingresos Brutos ni Sellos.",
+            "presentDate": "Noviembre 2026",
+            "presentQuote": "Tras anunciar una reducción impositiva para 2026, prepara en el Presupuesto 2027 —en antesala electoral y pese a siete meses consecutivos de caída real de la recaudación propia— una nueva política de «alivio fiscal».",
+            "verdict": "Matizó",
+            "source": "Cada Mañana; Sin Libreto Producciones; Letra P"
+          },
+          {
+            "topic": "Uso personalista y criterios de la publicidad oficial",
+            "pastDate": "2024-2025",
+            "pastQuote": "Como intendente capitalino y luego gobernador utilizó fondos públicos para promocionar su nombre («Gestión Martín Llaryora» en spots), motivando frenos del Tribunal de Cuentas en 2024 por pagos a firmas recién creadas y objeciones por violar la Ley de Ética Pública.",
+            "presentDate": "2025-2026",
+            "presentQuote": "Decidió despersonalizar la comunicación pública provincial, aunque mantuvo un gasto superior a $30 mil millones en 2025 priorizando consultoras digitales y pagó al menos $64,7 millones en 2026 a Madero Media Group (La Derecha Diario).",
+            "verdict": "Matizó",
+            "source": "Chequeado; Sin Libreto Producciones"
+          },
+          {
+            "topic": "Relación política con el Gobierno nacional de Javier Milei",
+            "pastDate": "Abril - Julio 2024",
+            "pastQuote": "Confirmó el respaldo de sus legisladores a la Ley Bases y firmó el Pacto de Mayo en Tucumán el 9 de julio de 2024 apelando a la gobernabilidad y a «tirar para el mismo lado».",
+            "presentDate": "Septiembre 2025 - Junio 2026",
+            "presentQuote": "Endureció su perfil crítico: tildó de «electoralista» la baja transitoria de retenciones, condicionó votos presupuestarios a fondos para la Caja y universidades, y encabezó con Schiaretti una ofensiva política contra referentes nacionales tras competir con Provincias Unidas.",
+            "verdict": "Matizó",
+            "source": "Puntal; Alfil; Letra P; Jornada Política"
+          },
+          {
+            "topic": "Negociación por la deuda de la Caja de Jubilaciones",
+            "pastDate": "2024 - Febrero 2025",
+            "pastQuote": "Reclamaba envíos mensuales de $20 mil millones por el déficit previsional (deuda acumulada de $981 mil millones a febrero de 2025) y desde el Panal rechazaban compensar deudas sin determinar antes el monto exacto.",
+            "presentDate": "Mayo 2025 - Diciembre 2026",
+            "presentQuote": "Aceptó ante la Corte Suprema un esquema de anticipos de $5 mil millones mensuales ($60 mil millones en 12 cuotas, 25% de lo reclamado) y en noviembre de 2026 firmó una compensación de deudas recíprocas por $142.959 millones con saldo a pagar por Córdoba hasta 2027, sin desistir de los juicios.",
+            "verdict": "Matizó",
+            "source": "Hoy Día Córdoba; Perfil; Puntal"
+          }
+        ],
+        "promises": [
+          {
+            "title": "Recuperación de transferencias de ANSES para la Caja de Jubilaciones",
+            "status": "Parcial",
+            "detail": "Logró que Nación reconociera la deuda ante la Corte Suprema y girara $60 mil millones en 12 cuotas de $5 mil millones desde mayo de 2025, además de $110 mil millones computados en la compensación de 2026, pero las cifras cubren solo una fracción de los $20 mil a $22 mil millones mensuales reclamados y las auditorías 2019-2024 siguen abiertas.",
+            "source": "Hoy Día Córdoba; Perfil; Puntal"
+          },
+          {
+            "title": "Sostenimiento del plan de obra pública con recursos propios",
+            "status": "En curso",
+            "detail": "El Presupuesto 2025 fijó un plan de inversión pública de $935.398 millones (priorizando hospitales, escuelas, vialidad, gasoductos y agua) financiado con recursos propios ante el recorte nacional, aunque el propio Ejecutivo advirtió la necesidad de tomar deuda para sostenerlo.",
+            "source": "Alfil; El Destape"
+          },
+          {
+            "title": "Sanción de una nueva Ley de Biocombustibles en el Congreso",
+            "status": "Cumplida",
+            "detail": "Junto a los gobernadores Maximiliano Pullaro (Santa Fe) y Rogelio Frigerio (Entre Ríos), incluyó el proyecto en la negociación parlamentaria con el Ejecutivo nacional y logró su aprobación en diciembre de 2026, habilitando además regímenes provinciales de incentivo.",
+            "source": "Granar; SanLuis24 Noticias"
+          },
+          {
+            "title": "Actualización de salarios estatales en línea con la inflación",
+            "status": "Parcial",
+            "detail": "Aunque el borrador del Presupuesto 2025 previó actualizaciones acordes a la inflación, las crónicas políticas señalan que la gestión invocó el déficit de $445 mil millones de la Caja de Jubilaciones para aplicar recortes y ofrecer paritarias inferiores a las exigidas por los sindicatos.",
+            "source": "Alfil; El Destape"
+          },
+          {
+            "title": "Reinversión del impuesto inmobiliario rural en el sector agropecuario",
+            "status": "En curso",
+            "detail": "Mediante el Fondo de Desarrollo Agropecuario, la administración provincial comprometió la devolución del 98% de lo recaudado por el inmobiliario rural (unos $251 mil millones en 2025) en obras de infraestructura, conectividad y seguridad rural.",
+            "source": "Clarín; Jornada Política"
+          },
+          {
+            "title": "Eliminación definitiva de las retenciones nacionales al agro",
+            "status": "Incumplida",
+            "detail": "Pese a sostener el reclamo desde 2017 y reiterarlo en 2025 y 2026 junto a la Mesa de Enlace y otros mandatarios, el impuesto nacional permaneció vigente (33% en soja y 12% en trigo y maíz), limitándose el Gobierno nacional a una quita transitoria hasta octubre de 2025.",
+            "source": "ENREDACCIÓN; Jornada Política; Clarín"
+          }
+        ],
+        "notebook": {
+          "id": "cb1a2654-d148-4377-ae28-805a2edc5a79",
+          "title": "VotoClaro · Martín Llaryora (Archivo Completo 2023–2026)",
+          "sourceCount": 43
+        },
+        "crossAccusations": [
+          {
+            "topic": "Caída de la primera Ley Bases y cálculo de la deuda previsional",
+            "fromId": "javier-milei",
+            "fromName": "Javier Milei (Casa Rosada / ANSES)",
+            "accusation": "Desde la Casa Rosada miraron con recelo a Martín Llaryora y le atribuyeron parte de la responsabilidad por el fracaso de la primera versión de la Ley Bases en el Congreso, excluyéndolo inicialmente de las rondas de diálogo con gobernadores; en paralelo, ANSES sostuvo que no existían certezas sobre las cifras de deuda previsional reclamadas por Córdoba y demoró las auditorías.",
+            "accusationSource": "Tiempo Argentino (En medio de las tensiones con el gobierno, Llaryora confirmó que apoyará la Ley Bases); La Arena",
+            "response": "Llaryora remarcó que sus diputados habían acompañado en general el primer proyecto, confirmó el respaldo de sus bancas al nuevo texto bajo la premisa de que si le va bien al gobierno nacional le va bien a los argentinos, y exigió que la Nación cumpla la ley girando los fondos adeudados a la Caja de Jubilaciones.",
+            "responseSource": "Tiempo Argentino; Puntal",
+            "factCheck": "Se confirma que Córdoba reclamaba $981 mil millones acumulados a febrero de 2025 y $20 mil millones mensuales, y que desde enero de 2024 no recibió envíos para la Caja. En mayo de 2025, ante la Corte Suprema, Nación reconoció formalmente la deuda y acordó girar $60 mil millones en 12 cuotas de $5 mil millones (25% de lo reclamado) mientras se concilian las auditorías 2017-2024.",
+            "factSource": "Corte Suprema de Justicia / La Arena / Puntal"
+          },
+          {
+            "topic": "Presión tributaria y falta de recorte del gasto público",
+            "fromId": "agustin-spaccesi",
+            "fromName": "Agustín Spaccesi (La Libertad Avanza)",
+            "accusation": "El legislador libertario Agustín Spaccesi rechazó el Presupuesto 2025 denunciando que «lejos de haber motosierra en Córdoba, no hubo ni un cuchillo para untar manteca» y calificó la iniciativa como un «brutal impuestazo» sobre los cordobeses.",
+            "accusationSource": "Letra P (Doblete de Martín Llaryora: se aprobó el Presupuesto 2025 y la oposición se atomizó en la Legislatura)",
+            "response": "El oficialismo cordobés defendió el proyecto como el vigésimo sexto presupuesto consecutivo con superávit fiscal, destacó la eliminación de 50 tasas y del impuesto a la Mera Compra, y sostuvo que las obras públicas debían sostenerse con recursos propios ante el recorte nacional.",
+            "responseSource": "Letra P; Alfil; El Destape",
+            "factCheck": "El Presupuesto 2025 superó los $9 billones con un plan de obras de $935.398 millones e inversión social de $5,8 billones; aunque eliminó 50 tasas y eximió de Ingresos Brutos a pymes que facturaron menos de $2.512 millones, incrementó tributos patrimoniales y mantuvo sin rebajas generales Ingresos Brutos y Sellos.",
+            "factSource": "Legislatura de Córdoba / Letra P / Sin Libreto Producciones"
+          },
+          {
+            "topic": "Gasto en publicidad oficial, autopromoción y estructura ministerial",
+            "fromId": "gregorio-hernandez-maqueda",
+            "fromName": "Gregorio Hernández Maqueda (Mejor Futuro)",
+            "accusation": "Gregorio Hernández Maqueda calificó al Presupuesto 2025 como un «asalto al bolsillo de los cordobeses», denunció que la provincia mantiene 30 ministerios o agencias con rango ministerial sin bajar Ingresos Brutos ni Sellos, y acusó a Llaryora de financiar propaganda personal poniendo «Gestión Martín Llaryora en todos los spots» con el presupuesto de los pobres.",
+            "accusationSource": "Sin Libreto Producciones; Letra P",
+            "response": "Tras las objeciones legales y periodísticas, Llaryora decidió despersonalizar la comunicación pública provincial; frente a los cuestionamientos por pautar en medios digitales libertarios, la gobernación respondió que compran publicidad para promover Córdoba según audiencias sin mirar la orientación ideológica.",
+            "responseSource": "Chequeado (Menos medios y más consultoras; Publicidad oficial: de Llaryora a Jaldo y Macri)",
+            "factCheck": "Se confirma la denuncia sobre pauta oficial: en 2025 Córdoba gastó al menos $30.332 millones (19.154 pagos a 1.504 proveedores), el Tribunal de Cuentas frenó pagos en 2024 a firmas creadas hasta 19 días antes de facturar y Ruido/Chequeado documentaron la violación del artículo 42 de la Ley de Ética Pública, además de pagos por $51,6 millones en 2025 y al menos $64,7 millones en 2026 a Madero Media Group (La Derecha Diario).",
+            "factSource": "Chequeado / Red Ruido / Portal de Transparencia de Córdoba / Tribunal de Cuentas"
+          },
+          {
+            "topic": "Transparencia de la obra pública y control del Tribunal de Cuentas",
+            "fromId": "rodrigo-agrelo",
+            "fromName": "Rodrigo Agrelo (Encuentro Vecinal)",
+            "accusation": "El legislador Rodrigo Agrelo calificó el Presupuesto 2025 como «invotable» y acusó a la gestión de Llaryora de dejar más del 60% de la obra pública sin control del Tribunal de Cuentas, además de incrementar la presión impositiva en el 40% de las actividades alcanzadas por Ingresos Brutos.",
+            "accusationSource": "Letra P (Doblete de Martín Llaryora: se aprobó el Presupuesto 2025 y la oposición se atomizó en la Legislatura)",
+            "response": "El oficialismo defendió el esquema presupuestario remarcando que garantiza previsibilidad frente a la ausencia de presupuesto nacional y que prioriza un plan de inversión pública de $935.398 millones en hospitales, escuelas, vialidad, gasoductos y agua potable.",
+            "responseSource": "Letra P; Alfil",
+            "factCheck": "El Presupuesto 2025 se aprobó por 58 votos contra 12 (con apoyo en general de UCR y PRO). Aunque el Tribunal de Cuentas sí intervino frenando pagos irregulares de pauta en 2024, los relevamientos de transparencia confirman que las cifras globales revisadas por el organismo ($30.500 millones en publicidad) tampoco incluyen los gastos de agencias y entes autárquicos.",
+            "factSource": "Letra P / Chequeado / Tribunal de Cuentas de Córdoba"
+          },
+          {
+            "topic": "Tamaño del Estado y sustentabilidad de las rebajas impositivas",
+            "fromId": "rodrigo-de-loredo",
+            "fromName": "Rodrigo de Loredo (Unión Cívica Radical)",
+            "accusation": "De cara al debate por el Presupuesto 2027, el dirigente radical Rodrigo de Loredo reclamó una reducción efectiva de la estructura estatal provincial como condición indispensable para avanzar hacia una menor carga tributaria sin desfinanciar las cuentas públicas.",
+            "accusationSource": "Cada Mañana (Presupuesto 2027: Llaryora prepara una nueva rebaja impositiva en Córdoba)",
+            "response": "Llaryora anunció una nueva política de «alivio fiscal» para 2027 tras la reducción impositiva aplicada en 2026, defendiendo el equilibrio fiscal de su administración y atribuyendo el deterioro económico al parate de la actividad nacional.",
+            "responseSource": "Cada Mañana; La Política Online",
+            "factCheck": "Las cifras oficiales confirman la estrechez fiscal y laboral: la recaudación propia de Córdoba acumula siete meses consecutivos de caída real interanual hacia fines de 2026, mientras el Gran Córdoba registró una desocupación del 10,9% en el tercer trimestre de 2026 y una informalidad laboral del 47,7% en el segundo trimestre.",
+            "factSource": "Cada Mañana / INDEC / EDIL (IIEP UBA-CONICET)"
+          }
+        ],
+        "crossPerspective": {
+          "oppositionPositive": "En la Legislatura provincial, bloques de la UCR y el PRO acompañaron en general el Presupuesto 2025 y, junto a Encuentro Vecinal, votaron a favor del convenio con ANSES por la deuda previsional, calificándolo como un paso sustancial y correcto para defender a los jubilados cordobeses. Además, verificadores independientes como Chequeado validaron como verdadero su reclamo histórico sobre el desequilibrio que generan las retenciones a la soja ($23,6 mil millones aportados frente a $1.759 millones recibidos por el Fondo Federal Solidario en el período analizado), y gobernadores opositores como Maximiliano Pullaro y Rogelio Frigerio valoraron su articulación conjunta para impulsar la ley de biocombustibles.",
+          "alliesNegative": "Dentro del propio peronismo cordobés surgieron tensiones en torno a la negociación con la Casa Rosada, donde sectores internos rechazaron el canje de deuda por empresas como FADEA y cuestionaron las maniobras tácticas frente a figuras nacionales como Manuel Adorni tras la dura derrota del frente Provincias Unidas ante La Libertad Avanza. En el plano local, se registraron fricciones por la falta de quórum legislativo atribuida a cabos sueltos del PJ, reclamos del Sindicato de Empleados Públicos (SEP) por posibles bajas de contratos estatales, intervenciones políticas sobre la gestión capitalina de Daniel Passerini y el desplazamiento del esquema comunicacional previo ligado a Juan Schiaretti."
+        },
+        "summaryAudioUrl": "",
+        "summaryAudioDurationSec": 0
+      }
     },
     {
       "id": "miguel-angel-pichetto",
