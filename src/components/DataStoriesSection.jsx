@@ -278,7 +278,7 @@ const SLIDES = [
     explanation:
       'El IPC anual en pesos cayó fuerte (de 211,4% en 2023 a 31,5% en 2025). Pero como el dólar oficial avanzó mucho más lento que los precios internos, los mismos alimentos, servicios y costos medidos en dólares se encarecieron fuertemente.',
     analogy:
-      'Es como cuando un almacén deja de remarcar los precios todos los días en pesos (baja la fiebre), pero como el dólar quedó casi quieto, ese mismo changuito ahora te cuesta mucho más caro en dólares que antes.',
+      'Los precios dejaron de subir tan rápido en pesos, pero como el dólar se movió mucho más lento, hoy necesitás muchos más dólares que en 2023 para pagar el mismo súper, el alquiler o las boletas.',
     source: 'INDEC · BCRA (2023–2026)',
     link: '/gestion/2023-2027',
   },
@@ -302,7 +302,7 @@ const SLIDES = [
     explanation:
       'Los números oficiales muestran que crecen sectores de alta facturación pero poca mano de obra (Vaca Muerta, minería, agro), mientras se contraen los rubros que emplean a la mayoría de las familias (industria, construcción y comercio, con -274.000 empleos privados registrados).',
     analogy:
-      'Es como una familia donde a un solo integrante le duplican el sueldo trabajando para el exterior, pero otros cuatro pierden horas o se quedan sin laburo: el promedio familiar parece subir, aunque en la mesa diaria casi todos la sienten más difícil.',
+      'Los números grandes del país pueden dar en verde gracias al petróleo, el campo y la minería, pero esos sectores dan poco empleo. Donde trabaja la mayoría de la gente —fábricas, obra y comercios— todavía se perdieron cientos de miles de puestos.',
     source: 'INDEC · SIPA · SRT (2024–2026)',
     link: '/gestion/2023-2027',
   },
@@ -314,7 +314,7 @@ const SLIDES = [
     explanation:
       'Cuando las tasas de interés en pesos superan ampliamente el ritmo de suba del dólar, inversores venden dólares, colocan pesos a tasa alta y luego recompran más dólares. Sostiene calma cambiaria a corto plazo, pero aumenta el riesgo de corridas si salen juntos.',
     analogy:
-      'Es como prestar pesos a un interés alto sabiendo que el dólar casi no se va a mover: ganás dólares sin abrir una fábrica ni contratar a nadie; el problema aparece si todos quieren cobrar e irse al dólar la misma semana.',
+      'Mientras la tasa en pesos rinda mucho más que lo que sube el dólar, rinde más poner la plata en letras financieras que abrir un comercio o producir. El riesgo aparece si los inversores dudan y salen todos juntos a comprar dólares.',
     source: 'BCRA · Balance Cambiario · Chequeado',
     link: '/gestion/2023-2027',
   },
@@ -350,7 +350,7 @@ const SLIDES = [
     explanation:
       'Más allá del color político de turno, el poder de compra del salario registrado arrastra caídas fuertes desde las devaluaciones de 2018–2019, la aceleración inflacionaria de 2022–2023 y el salto inicial de precios de 2024.',
     analogy:
-      'Si tu sueldo sube 50% pero el supermercado, el alquiler y las boletas suben 80%, tenés más billetes en la billetera pero volvés a tu casa con menos bolsas: eso es perder salario real.',
+      'Si tu sueldo sube 50% pero el súper, el alquiler y las boletas suben 80%, tenés más billetes en la mano pero comprás menos cosas que antes. Esa pérdida viene acumulándose desde 2018 a través de tres gobiernos distintos.',
     source: 'SIPA · INDEC · CIFRA-CTA (2017–2026)',
     link: '/gestion/2019-2023',
   },
@@ -362,7 +362,7 @@ const SLIDES = [
     explanation:
       'El acuerdo Stand-By de 2018 (US$ 44.000 millones desembolsados) se convirtió en el mayor préstamo en la historia del FMI. Su refinanciación en 2022 y los vencimientos posteriores condicionan la política cambiaria y fiscal de todos los gobiernos.',
     analogy:
-      'Es como heredar una hipoteca gigante en dólares ganando el sueldo en pesos: cada vez que llega una cuota grande, toda la economía de la casa gira alrededor de conseguir esos billetes.',
+      'El país debe decenas de miles de millones en dólares mientras recauda impuestos en pesos. Por eso cada gobierno termina negociando metas y vencimientos con el FMI para poder pagar sin quedarse sin reservas.',
     source: 'FMI (Ex-Post Evaluation 2021) · BCRA · Min. Economía',
     link: '/gestion/2015-2019',
   },
@@ -404,7 +404,7 @@ export default function DataStoriesSection() {
             Entendé la economía real en 10 segundos
           </h2>
           <p className="mt-1 text-xs text-white/55 sm:text-sm">
-            Deslizá hacia los costados para recorrer los {SLIDES.length} gráficos clave con analogías cotidianas.
+            Deslizá hacia los costados para recorrer los {SLIDES.length} gráficos clave explicados en criollo, sin tecnicismos.
           </p>
         </div>
 
@@ -472,7 +472,7 @@ export default function DataStoriesSection() {
 
                     <div className="rounded-xl border border-amber-400/25 bg-amber-400/[0.07] p-3.5">
                       <p className="flex items-center gap-1.5 text-[10px] font-extrabold uppercase tracking-wider text-amber-300">
-                        <Lightbulb size={13} /> En criollo (analogía)
+                        <Lightbulb size={13} /> En criollo
                       </p>
                       <p className="mt-1 text-xs leading-relaxed text-amber-100/95">
                         {s.analogy}
