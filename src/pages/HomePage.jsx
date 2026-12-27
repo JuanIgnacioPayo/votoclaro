@@ -7,6 +7,7 @@ import { useModalBackClose } from '../lib/useModalBackClose';
 import { usePageMeta } from '../lib/usePageMeta';
 import { CURRENT_GESTION } from '../data/gestiones';
 import TopicSearchBar from '../components/TopicSearchBar';
+import DataStoriesSection from '../components/DataStoriesSection';
 
 const BASE_TOP9 = [
   { id: 'javier-milei', displayOrder: 1, name: 'Javier Milei', role: 'Presidente de la Nación' },
@@ -659,6 +660,9 @@ export default function HomePage() {
           </div>
         </section>
       )}
+
+      {/* 3. Anteúltima sección (justo arriba de "Sin financiamiento"): Gráficos explicados con analogías a pantalla completa */}
+      <DataStoriesSection />
 
       {player && (() => {
         const active = player.items[player.index];
