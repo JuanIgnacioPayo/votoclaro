@@ -95,6 +95,17 @@ function readSavedCompass() {
   }
 }
 
+function shortLeaderName(name) {
+  const map = {
+    'Cristina Fernández de Kirchner': 'Cristina Kirchner',
+    'Nicolás del Caño': 'Nicolás del Caño',
+    'Miguel Ángel Pichetto': 'Miguel Pichetto',
+  };
+  if (map[name]) return map[name];
+  const parts = String(name || '').trim().split(/\s+/);
+  return parts.length <= 2 ? name : `${parts[0]} ${parts[parts.length - 1]}`;
+}
+
 /** Mapea un valor (-2..+2) a índice de zona 0..4 */
 function scoreToZone(val) {
   if (val <= -1.25) return 0;
@@ -301,7 +312,45 @@ export default function IdeologyMapPage() {
 
       {/* Espectro 1D de 5 zonas */}
       <section className="card space-y-4 p-4 sm:p-5">
-        <div className="flex flex-wrap items-center justify-between gap-2 border-b border-white/[0.07] pb-3 text-xs font-bold">
+        {/* Título del gráfico activo + flechas notorias para cambiar de tema */}
+        {(() => {
+          const curIdx = TOPICS.findIndex((t) => t.id === topic.id);
+          const prevTopic = curIdx > 0 ? TOPICS[curIdx - 1] : null;
+          const nextTopic = curIdx + 1 < TOPICS.length ? TOPICS[curIdx + 1] : null;
+          return (
+            <div className="flex flex-wrap items-center justify-between gap-2 border-b border-white/[0.08] pb-3">
+              <button
+                type="button"
+                disabled={!prevTopic}
+                onClick={() => prevTopic && setTopicId(prevTopic.id)}
+                className="inline-flex items-center gap-1 rounded-xl border border-white/15 bg-white/[0.06] px-2.5 py-1.5 text-xs font-bold text-white/85 transition hover:border-brand-400/50 hover:bg-white/10 disabled:opacity-30"
+              >
+                <ChevronLeft size={15} />
+                <span className="hidden sm:inline">{prevTopic ? prevTopic.label : 'Anterior'}</span>
+              </button>
+
+              <div className="text-center">
+                <p className="text-[10px] font-bold uppercase tracking-wider text-brand-300">
+                  Eje {curIdx + 1} de {TOPICS.length}
+                </p>
+                <h2 className="text-base font-extrabold text-white sm:text-lg">{topic.label}</h2>
+              </div>
+
+              <button
+                type="button"
+                disabled={!nextTopic}
+                onClick={() => nextTopic && setTopicId(nextTopic.id)}
+                className="inline-flex items-center gap-1 rounded-xl bg-brand-400 px-3 py-1.5 text-xs font-extrabold text-ink-950 shadow transition hover:bg-brand-300 disabled:opacity-30"
+              >
+                <span className="hidden sm:inline">{nextTopic ? `Siguiente: ${nextTopic.label}` : 'Último'}</span>
+                <span className="sm:hidden">Siguiente</span>
+                <ChevronRight size={15} />
+              </button>
+            </div>
+          );
+        })()}
+
+        <div className="flex flex-wrap items-center justify-between gap-2 pb-1 text-xs font-bold">
           <span className="text-rose-200">← {topic.leftLabel}</span>
           <span className="text-brand-200">{topic.rightLabel} →</span>
         </div>
@@ -334,7 +383,7 @@ export default function IdeologyMapPage() {
                   <div className="flex flex-wrap gap-1.5 md:flex-col">
                     {bucket.map((it) => {
                       const isSel = it.id === selectedId;
-                      const shortName = it.pol.name.split(' ').slice(0, 2).join(' ');
+                      const shortName = shortLeaderName(it.pol.name);
                       return (
                         <div
                           key={it.id}

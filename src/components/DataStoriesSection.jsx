@@ -449,81 +449,127 @@ export default function DataStoriesSection() {
         </div>
       </div>
 
-      {/* Carrusel deslizable 100% ancho (1 gráfico por pantalla) */}
-      <div
-        ref={railRef}
-        onScroll={handleScroll}
-        className="flex w-full snap-x snap-mandatory overflow-x-auto [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
-      >
-        {SLIDES.map((s) => {
-          const ChartComp = s.Chart;
-          return (
-            <article
-              key={s.id}
-              className="w-full min-w-full shrink-0 snap-center px-0.5"
-            >
-              <div className="card grid grid-cols-1 gap-5 border-white/10 bg-gradient-to-br from-white/[0.04] via-ink-900/80 to-brand-400/[0.04] p-4 sm:p-6 lg:grid-cols-12 lg:items-center lg:gap-7">
-                {/* Gráfico */}
-                <div className="rounded-2xl border border-white/[0.07] bg-black/40 p-3 sm:p-4 lg:col-span-7">
-                  <div className="mb-2 flex items-center justify-between gap-2">
-                    <span className="text-[10px] font-bold uppercase tracking-wider text-brand-300">
-                      {s.tag}
-                    </span>
-                    <span className="text-[10px] text-white/40">Deslizá ↔</span>
+      {/* Carrusel deslizable 100% ancho (1 gráfico por pantalla) con flechas laterales notorias */}
+      <div className="relative">
+        <button
+          type="button"
+          disabled={activeIdx === 0}
+          onClick={() => goTo(activeIdx - 1)}
+          aria-label="Gráfico anterior"
+          className="absolute -left-2 top-1/2 z-20 hidden h-11 w-11 -translate-y-1/2 place-items-center rounded-full border border-brand-400/50 bg-ink-950/95 text-brand-300 shadow-[0_0_20px_rgba(56,189,248,0.28)] backdrop-blur-md transition hover:scale-105 hover:bg-brand-400 hover:text-ink-950 disabled:pointer-events-none disabled:opacity-0 md:grid"
+        >
+          <ChevronLeft size={22} />
+        </button>
+
+        <button
+          type="button"
+          disabled={activeIdx === SLIDES.length - 1}
+          onClick={() => goTo(activeIdx + 1)}
+          aria-label="Siguiente gráfico"
+          className="absolute -right-2 top-1/2 z-20 hidden h-11 w-11 -translate-y-1/2 place-items-center rounded-full border border-brand-400/60 bg-brand-400 text-ink-950 shadow-[0_0_24px_rgba(56,189,248,0.45)] transition hover:scale-105 hover:bg-brand-300 disabled:pointer-events-none disabled:opacity-0 md:grid"
+        >
+          <ChevronRight size={22} />
+        </button>
+
+        <div
+          ref={railRef}
+          onScroll={handleScroll}
+          className="flex w-full snap-x snap-mandatory overflow-x-auto [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
+        >
+          {SLIDES.map((s) => {
+            const ChartComp = s.Chart;
+            return (
+              <article
+                key={s.id}
+                className="w-full min-w-full shrink-0 snap-center px-0.5 md:px-4"
+              >
+                <div className="card grid grid-cols-1 gap-5 border-white/10 bg-gradient-to-br from-white/[0.04] via-ink-900/80 to-brand-400/[0.04] p-4 sm:p-6 lg:grid-cols-12 lg:items-center lg:gap-7">
+                  {/* Gráfico con título visible */}
+                  <div className="rounded-2xl border border-white/[0.08] bg-black/45 p-3.5 sm:p-4 lg:col-span-7">
+                    <div className="mb-2.5 flex items-start justify-between gap-2 border-b border-white/[0.07] pb-2">
+                      <div>
+                        <span className="text-[10px] font-bold uppercase tracking-wider text-brand-300">
+                          {s.tag}
+                        </span>
+                        <h3 className="mt-0.5 text-sm font-extrabold leading-snug text-white sm:text-base">
+                          {s.title}
+                        </h3>
+                      </div>
+                    </div>
+                    <ChartComp />
+                    <p className="mt-2 text-right text-[10px] text-white/40">Fuente: {s.source}</p>
                   </div>
-                  <ChartComp />
-                  <p className="mt-2 text-right text-[10px] text-white/40">Fuente: {s.source}</p>
-                </div>
 
-                {/* Explicación + Analogía */}
-                <div className="flex flex-col justify-between gap-4 lg:col-span-5">
-                  <div className="space-y-3">
-                    <h3 className="text-base font-extrabold leading-snug text-white sm:text-xl">
-                      {s.title}
-                    </h3>
-                    <p className="text-xs leading-relaxed text-white/75 sm:text-sm">
-                      {s.explanation}
-                    </p>
+                  {/* Explicación + En criollo */}
+                  <div className="flex flex-col justify-between gap-4 lg:col-span-5">
+                    <div className="space-y-3">
+                      <p className="text-xs leading-relaxed text-white/80 sm:text-sm">
+                        {s.explanation}
+                      </p>
 
-                    <div className="rounded-xl border border-amber-400/25 bg-amber-400/[0.07] p-3.5">
-                      <p className="flex items-center gap-1.5 text-[10px] font-extrabold uppercase tracking-wider text-amber-300">
-                        <Lightbulb size={13} /> En criollo
-                      </p>
-                      <p className="mt-1 text-xs leading-relaxed text-amber-100/95">
-                        {s.analogy}
-                      </p>
+                      <div className="rounded-xl border border-amber-400/25 bg-amber-400/[0.07] p-3.5">
+                        <p className="flex items-center gap-1.5 text-[10px] font-extrabold uppercase tracking-wider text-amber-300">
+                          <Lightbulb size={13} /> En criollo
+                        </p>
+                        <p className="mt-1 text-xs leading-relaxed text-amber-100/95">
+                          {s.analogy}
+                        </p>
+                      </div>
+                    </div>
+
+                    <div className="flex items-center justify-between border-t border-white/[0.07] pt-3">
+                      <span className="text-[11px] text-white/45">Datos oficiales verificables</span>
+                      <Link
+                        to={s.link}
+                        className="text-xs font-bold text-brand-300 hover:text-brand-200 hover:underline"
+                      >
+                        Ver informe completo →
+                      </Link>
                     </div>
                   </div>
-
-                  <div className="flex items-center justify-between border-t border-white/[0.07] pt-3">
-                    <span className="text-[11px] text-white/45">Datos oficiales verificables</span>
-                    <Link
-                      to={s.link}
-                      className="text-xs font-bold text-brand-300 hover:text-brand-200 hover:underline"
-                    >
-                      Ver informe completo →
-                    </Link>
-                  </div>
                 </div>
-              </div>
-            </article>
-          );
-        })}
+              </article>
+            );
+          })}
+        </div>
       </div>
 
-      {/* Puntitos indicadores */}
-      <div className="mt-4 flex items-center justify-center gap-2">
-        {SLIDES.map((s, idx) => (
-          <button
-            key={s.id}
-            type="button"
-            onClick={() => goTo(idx)}
-            aria-label={`Ir al gráfico ${idx + 1}: ${s.title}`}
-            className={`h-2 rounded-full transition-all ${
-              idx === activeIdx ? 'w-7 bg-brand-400' : 'w-2 bg-white/25 hover:bg-white/45'
-            }`}
-          />
-        ))}
+      {/* Barra inferior llamativa para avanzar al siguiente gráfico + puntitos */}
+      <div className="mt-4 flex flex-wrap items-center justify-between gap-3">
+        <button
+          type="button"
+          disabled={activeIdx === 0}
+          onClick={() => goTo(activeIdx - 1)}
+          className="inline-flex items-center gap-1.5 rounded-xl border border-white/15 bg-white/[0.06] px-3.5 py-2 text-xs font-bold text-white/85 transition hover:border-brand-400/50 hover:bg-white/10 disabled:opacity-30"
+        >
+          <ChevronLeft size={15} /> Anterior
+        </button>
+
+        <div className="flex items-center gap-1.5">
+          {SLIDES.map((s, idx) => (
+            <button
+              key={s.id}
+              type="button"
+              onClick={() => goTo(idx)}
+              aria-label={`Ir al gráfico ${idx + 1}: ${s.title}`}
+              className={`h-2 rounded-full transition-all ${
+                idx === activeIdx ? 'w-7 bg-brand-400' : 'w-2 bg-white/25 hover:bg-white/45'
+              }`}
+            />
+          ))}
+        </div>
+
+        <button
+          type="button"
+          disabled={activeIdx === SLIDES.length - 1}
+          onClick={() => goTo(activeIdx + 1)}
+          className="inline-flex items-center gap-1.5 rounded-xl bg-brand-400 px-3.5 py-2 text-xs font-extrabold text-ink-950 shadow-md transition hover:bg-brand-300 disabled:opacity-30"
+        >
+          <span className="max-w-[150px] truncate sm:max-w-[220px]">
+            {activeIdx + 1 < SLIDES.length ? `Siguiente: ${SLIDES[activeIdx + 1].tag}` : 'Último gráfico'}
+          </span>
+          <ChevronRight size={15} />
+        </button>
       </div>
     </section>
   );
