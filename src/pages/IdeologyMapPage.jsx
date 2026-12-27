@@ -4,8 +4,10 @@ import { doc, serverTimestamp, setDoc } from 'firebase/firestore';
 import {
   ArrowLeft,
   CheckCircle2,
+  ChevronDown,
   ChevronLeft,
   ChevronRight,
+  ChevronUp,
   Compass,
   RotateCcw,
   Scale,
@@ -32,6 +34,13 @@ const TOPICS = [
     leftLabel: 'Estado fuerte / Obra pública',
     rightLabel: 'Estado mínimo / Desregulación',
     zones: ['Estado muy fuerte', 'Estado activo', 'Centro / Mixto', 'Estado austero', 'Estado mínimo'],
+    zoneDescriptions: [
+      'Propone un Estado grande que planifique la economía, controle sectores estratégicos y nacionalice empresas clave.',
+      'Defiende un Estado presente que invierta en obra pública, ciencia y asistencia social, conviviendo con el sector privado.',
+      'Combina equilibrio fiscal con intervención estatal puntual en infraestructura, educación o áreas estratégicas.',
+      'Prioriza bajar el gasto público y los impuestos, con alianzas público-privadas y menos regulaciones.',
+      'Busca achicar drásticamente el Estado, eliminar ministerios, desregular a fondo y privatizar empresas públicas.',
+    ],
   },
   {
     id: 'industria',
@@ -39,6 +48,13 @@ const TOPICS = [
     leftLabel: 'Proteccionismo industrial',
     rightLabel: 'Apertura importadora',
     zones: ['Proteccionismo fuerte', 'Protección PyME', 'Equilibrio', 'Apertura gradual', 'Apertura amplia'],
+    zoneDescriptions: [
+      'Impulsa aranceles altos, sustitución de importaciones y administración estricta del comercio exterior para defender fábricas locales.',
+      'Cuida el mercado interno y las PyMEs con incentivos y filtros a importaciones que compitan deslealmente.',
+      'Busca balancear protección de sectores sensibles con integración comercial gradual al mundo.',
+      'Promueve abrir mercados y bajar trabas progresivamente para ganar competitividad exportadora.',
+      'Propone apertura comercial amplia y baja fuerte de aranceles para que bajen los precios al consumidor.',
+    ],
   },
   {
     id: 'trabajo',
@@ -46,6 +62,13 @@ const TOPICS = [
     leftLabel: 'Paritarias y sindicatos',
     rightLabel: 'Flexibilización laboral',
     zones: ['Fuerte protección', 'Paritarias activas', 'Mixto', 'Modernización', 'Flexibilización plena'],
+    zoneDescriptions: [
+      'Propone reducir la jornada laboral, prohibir despidos y ampliar el poder sindical y los pisos salariales.',
+      'Defiende paritarias libres, indemnizaciones tradicionales y protección legal frente a despidos.',
+      'Combina derechos laborales básicos con incentivos específicos para blanquear empleo en PyMEs.',
+      'Impulsa modernizar convenios, bajar cargas patronales y reducir la litigiosidad laboral.',
+      'Propone flexibilización profunda: reemplazar indemnizaciones por fondos de cese y limitar el peso sindical.',
+    ],
   },
   {
     id: 'tarifas',
@@ -53,6 +76,13 @@ const TOPICS = [
     leftLabel: 'Tarifas reguladas / Subsidios',
     rightLabel: 'Precios de mercado',
     zones: ['Tarifas congeladas', 'Subsidios amplios', 'Tarifa social', 'Quita gradual', 'Sin subsidios'],
+    zoneDescriptions: [
+      'Propone servicios públicos bajo control estatal con tarifas pesificadas y atadas al salario.',
+      'Mantiene subsidios amplios a luz, gas y transporte para cuidar el poder adquisitivo de las familias.',
+      'Acompaña actualización de tarifas pero con tarifa social fuerte para hogares de ingresos bajos y medios.',
+      'Reduce subsidios de manera escalonada para bajar el déficit fiscal sin un salto único brusco.',
+      'Elimina subsidios para que las boletas reflejen el costo real de mercado sin intervención estatal.',
+    ],
   },
   {
     id: 'educacion',
@@ -60,6 +90,13 @@ const TOPICS = [
     leftLabel: '100% pública y gratuita',
     rightLabel: 'Auditorías / Arancel / Vouchers',
     zones: ['Pública blindada', 'Más presupuesto', 'Gratuita c/ control', 'Ajuste y auditoría', 'Arancel / Vouchers'],
+    zoneDescriptions: [
+      'Defiende educación y salud 100% públicas, gratuitas y universales con presupuesto blindado por ley.',
+      'Propone aumentar la inversión en universidades nacionales, CONICET y hospitales públicos gratuitos.',
+      'Sostiene la gratuidad para residentes combinada con auditorías claras y control de gestión.',
+      'Prioriza el techo fiscal, auditorías estrictas y límites al crecimiento del gasto universitario.',
+      'Impulsa arancelar extranjeros no residentes, mayor competencia privada o esquemas tipo vouchers.',
+    ],
   },
   {
     id: 'seguridad',
@@ -67,6 +104,13 @@ const TOPICS = [
     leftLabel: 'Garantismo / Control civil',
     rightLabel: 'Mano dura / Orden',
     zones: ['Garantismo fuerte', 'Prevención social', 'Intermedio', 'Firmeza policial', 'Mano dura plena'],
+    zoneDescriptions: [
+      'Se opone a la mano dura, prioriza control ciudadano de fuerzas, derechos humanos y foco en causas sociales.',
+      'Combina prevención social, reforma policial con control civil y persecución del lavado de dinero narco.',
+      'Busca equilibrio entre presencia policial, justicia ágil y políticas de inclusión en barrios vulnerables.',
+      'Prioriza firmeza policial, coordinación federal, tecnología e inteligencia criminal contra el delito.',
+      'Impulsa mano dura: baja de imputabilidad, penas más duras, protocolos antipiquetes y respaldo total a fuerzas.',
+    ],
   },
   {
     id: 'exterior',
@@ -74,6 +118,13 @@ const TOPICS = [
     leftLabel: 'Mercosur / Sur / Soberanía',
     rightLabel: 'EE.UU. / Israel / Occidente',
     zones: ['Ruptura FMI / Sur', 'Multilateralismo', 'Pragmático', 'Pro-Occidente', 'Alineamiento pleno'],
+    zoneDescriptions: [
+      'Plantea independencia frente a EE.UU., ruptura con el FMI y unidad latinoamericana soberana.',
+      'Prioriza Mercosur, América Latina y comercio abierto con todos los bloques, incluidos China y BRICS.',
+      'Sostiene relaciones comerciales pragmáticas sin atarse ideológicamente a un solo bloque.',
+      'Favorece inserción pro-mercado con Occidente, Unión Europea y acuerdos bilaterales.',
+      'Impulsa alineamiento estratégico directo con Estados Unidos, Israel y Occidente, tomando distancia de BRICS.',
+    ],
   },
   {
     id: 'deuda',
@@ -81,6 +132,13 @@ const TOPICS = [
     leftLabel: 'Control cambiario / Peso fuerte',
     rightLabel: 'Dolarización / Mercado libre',
     zones: ['Control estricto', 'Regulación cambiaria', 'BCRA independiente', 'Salida del cepo', 'Competencia / Dolarización'],
+    zoneDescriptions: [
+      'Propone investigar o desconocer la deuda con el FMI, nacionalizar la banca y controlar estrictamente divisas.',
+      'Defiende moneda nacional, regulación cambiaria y acumulación de reservas vía exportaciones.',
+      'Impulsa un Banco Central independiente, disciplina fiscal y tipo de cambio unificado sin shocks.',
+      'Prioriza levantar el cepo, honrar deuda y volver a financiarse en los mercados internacionales.',
+      'Propone emisión cero, competencia de monedas o dolarización y ajuste fiscal de shock.',
+    ],
   },
 ];
 
@@ -141,6 +199,12 @@ export default function IdeologyMapPage() {
   const [activeLawId, setActiveLawId] = useState(KEY_LAWS[0].id);
   const [curationMode, setCurationMode] = useState(false);
   const [savingId, setSavingId] = useState('');
+  const [openZoneInfo, setOpenZoneInfo] = useState({});
+
+  const toggleZoneInfo = (zIdx) => {
+    const key = `${topicId}-${zIdx}`;
+    setOpenZoneInfo((prev) => ({ ...prev, [key]: !prev[key] }));
+  };
 
   const topic = TOPICS.find((t) => t.id === topicId) || TOPICS[0];
   const savedUserAnswers = useMemo(() => readSavedCompass(), []);
@@ -364,6 +428,8 @@ export default function IdeologyMapPage() {
           {topic.zones.map((zoneLabel, zIdx) => {
             const bucket = zonesBuckets[zIdx];
             const isUserHere = userZone === zIdx;
+            const infoOpen = Boolean(openZoneInfo[`${topic.id}-${zIdx}`]);
+            const zoneDesc = topic.zoneDescriptions?.[zIdx] || '';
             return (
               <div
                 key={zoneLabel}
@@ -371,14 +437,34 @@ export default function IdeologyMapPage() {
                   isUserHere ? 'ring-2 ring-emerald-400/70' : ''
                 }`}
               >
-                <div className="flex items-center justify-between gap-1 border-b border-white/[0.06] pb-1.5">
-                  <p className="text-[10px] font-extrabold uppercase tracking-wide text-white/70">
-                    {zoneLabel}
-                  </p>
-                  {isUserHere && (
-                    <span className="rounded-full bg-emerald-400 px-1.5 py-0.5 text-[9px] font-black text-ink-950">
-                      VOS
-                    </span>
+                <div className="border-b border-white/[0.06] pb-1.5">
+                  <div className="flex items-center justify-between gap-1">
+                    <button
+                      type="button"
+                      onClick={() => toggleZoneInfo(zIdx)}
+                      aria-expanded={infoOpen}
+                      title="Ver qué significa esta columna"
+                      className="flex min-w-0 flex-1 items-center gap-1 text-left text-[10px] font-extrabold uppercase tracking-wide text-white/75 transition hover:text-white"
+                    >
+                      <span className="truncate">{zoneLabel}</span>
+                      {zoneDesc && (
+                        infoOpen ? (
+                          <ChevronUp size={13} className="shrink-0 text-brand-300" />
+                        ) : (
+                          <ChevronDown size={13} className="shrink-0 text-white/50" />
+                        )
+                      )}
+                    </button>
+                    {isUserHere && (
+                      <span className="shrink-0 rounded-full bg-emerald-400 px-1.5 py-0.5 text-[9px] font-black text-ink-950">
+                        VOS
+                      </span>
+                    )}
+                  </div>
+                  {infoOpen && zoneDesc && (
+                    <p className="mt-1.5 rounded-lg border border-white/[0.08] bg-black/40 p-2 text-[11px] font-normal normal-case leading-snug text-white/75">
+                      {zoneDesc}
+                    </p>
                   )}
                 </div>
 
