@@ -79,22 +79,22 @@ function ChartCajaVsDevengado() {
 
 function ChartEconomiaDual() {
   const rows = [
-    { label: 'Energía y Vaca Muerta', val: 82, pos: true, txt: 'Fuerte expansión' },
-    { label: 'Minería y Agro', val: 64, pos: true, txt: 'Crecimiento exportador' },
-    { label: 'Intermediación financiera', val: 48, pos: true, txt: 'Alta rentabilidad' },
-    { label: 'Comercio y consumo', val: 52, pos: false, txt: 'Caída de ventas' },
-    { label: 'Industria manufacturera', val: 68, pos: false, txt: 'Pérdida de empleo' },
-    { label: 'Construcción y obra', val: 84, pos: false, txt: 'Freno fuerte (-78% obra)' },
+    { label: 'Energía / Vaca Muerta', val: 82, pos: true, txt: 'Expansión récord' },
+    { label: 'Minería y Agro', val: 64, pos: true, txt: 'Exportación alta' },
+    { label: 'Finanzas y bancos', val: 48, pos: true, txt: 'Alta rentabilidad' },
+    { label: 'Comercio y consumo', val: 52, pos: false, txt: 'Menos ventas' },
+    { label: 'Industria', val: 68, pos: false, txt: 'Caída empleo' },
+    { label: 'Construcción', val: 84, pos: false, txt: '-78% obra' },
   ];
   return (
     <svg viewBox="0 0 520 230" className="h-auto w-full" role="img" aria-label="Economía dual por sector">
-      <line x1="260" y1="18" x2="260" y2="215" stroke="rgba(255,255,255,0.22)" strokeWidth="1.5" />
-      <text x="250" y="14" textAnchor="end" fill="#fda4af" fontSize="10" fontWeight="800">← Sectores en contracción</text>
-      <text x="270" y="14" fill="#6ee7b7" fontSize="10" fontWeight="800">Sectores en expansión →</text>
+      <line x1="260" y1="22" x2="260" y2="218" stroke="rgba(255,255,255,0.22)" strokeWidth="1.5" />
+      <text x="250" y="15" textAnchor="end" fill="#fda4af" fontSize="10" fontWeight="800">← En contracción</text>
+      <text x="270" y="15" fill="#6ee7b7" fontSize="10" fontWeight="800">En expansión →</text>
 
       {rows.map((r, i) => {
-        const y = 30 + i * 31;
-        const barW = r.val * 1.9;
+        const y = 32 + i * 31;
+        const barW = Math.round(r.val * 1.32);
         return (
           <g key={r.label}>
             {r.pos ? (
@@ -105,7 +105,7 @@ function ChartEconomiaDual() {
               </>
             ) : (
               <>
-                <rect x={260 - barW} y={y} width={barW} height="18" rx="5" fill="rgba(244,63,94,0.75)" />
+                <rect x={260 - barW} y={y} width={barW} height="18" rx="5" fill="rgba(244,63,94,0.78)" />
                 <text x="268" y={y + 13} fill="#fff" fontSize="10.5" fontWeight="700">{r.label}</text>
                 <text x={254 - barW} y={y + 13} textAnchor="end" fill="#fda4af" fontSize="9.5" fontWeight="700">{r.txt}</text>
               </>
@@ -178,6 +178,96 @@ function ChartCanastaIPC() {
   );
 }
 
+function ChartReservasBrutasVsNetas() {
+  return (
+    <svg viewBox="0 0 520 230" className="h-auto w-full" role="img" aria-label="Reservas brutas vs netas del BCRA">
+      <text x="260" y="20" textAnchor="middle" fill="rgba(255,255,255,0.75)" fontSize="11" fontWeight="700">
+        Por qué las reservas brutas del BCRA no son todas «propias»
+      </text>
+
+      {/* Barra Brutas descompuesta */}
+      <text x="36" y="58" fill="#fff" fontSize="11" fontWeight="800">Reservas Brutas (total en caja)</text>
+      <rect x="36" y="68" width="448" height="34" rx="8" fill="rgba(255,255,255,0.08)" />
+      <rect x="36" y="68" width="175" height="34" rx="8" fill="rgba(251,191,36,0.82)" />
+      <text x="123" y="89" textAnchor="middle" fill="#05070d" fontSize="10.5" fontWeight="800">Encajes bancarios</text>
+      <rect x="215" y="68" width="165" height="34" rx="6" fill="rgba(167,139,250,0.82)" />
+      <text x="297" y="89" textAnchor="middle" fill="#05070d" fontSize="10.5" fontWeight="800">Swap China / Otros</text>
+      <rect x="384" y="68" width="100" height="34" rx="6" fill="rgba(56,189,248,0.82)" />
+      <text x="434" y="89" textAnchor="middle" fill="#05070d" fontSize="10.5" fontWeight="800">Oro / DEG</text>
+
+      {/* Barra Netas */}
+      <text x="36" y="138" fill="#fff" fontSize="11" fontWeight="800">Reservas Netas (brutas menos pasivos de corto plazo)</text>
+      <line x1="260" y1="146" x2="260" y2="205" stroke="rgba(255,255,255,0.28)" strokeWidth="1.5" />
+      <rect x="112" y="152" width="148" height="22" rx="5" fill="rgba(244,63,94,0.8)" />
+      <text x="106" y="167" textAnchor="end" fill="#fda4af" fontSize="10" fontWeight="800">Dic 2023: -US$ 11.200M</text>
+      <rect x="205" y="180" width="55" height="22" rx="5" fill="rgba(251,191,36,0.8)" />
+      <text x="199" y="195" textAnchor="end" fill="#fde68a" fontSize="10" fontWeight="800">2025–26: mejora pero aún exigidas</text>
+    </svg>
+  );
+}
+
+function ChartSalarioRealHistorico() {
+  return (
+    <svg viewBox="0 0 520 230" className="h-auto w-full" role="img" aria-label="Evolución del poder adquisitivo 2017-2026">
+      <line x1="48" y1="28" x2="48" y2="188" stroke="rgba(255,255,255,0.16)" />
+      <line x1="48" y1="188" x2="492" y2="188" stroke="rgba(255,255,255,0.16)" />
+      {[60, 100, 140].map((y) => (
+        <line key={y} x1="48" y1={y} x2="492" y2={y} stroke="rgba(255,255,255,0.06)" strokeDasharray="3 4" />
+      ))}
+
+      {/* Línea salario real (índice base 100 en 2017) */}
+      <polyline
+        fill="none"
+        stroke="#38bdf8"
+        strokeWidth="3.5"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+        points="76,48 164,96 260,118 356,144 452,136"
+      />
+      {[
+        { x: 76, y: 48, yr: '2017', v: '100' },
+        { x: 164, y: 96, yr: '2019', v: '~82' },
+        { x: 260, y: 118, yr: '2021', v: '~76' },
+        { x: 356, y: 144, yr: '2024', v: '~67' },
+        { x: 452, y: 136, yr: '2025–26', v: '~71' },
+      ].map((p) => (
+        <g key={p.yr}>
+          <circle cx={p.x} cy={p.y} r="5" fill="#38bdf8" stroke="#05070d" strokeWidth="2" />
+          <text x={p.x} y={p.y - 10} textAnchor="middle" fill="#bae6fd" fontSize="10.5" fontWeight="800">{p.v}</text>
+          <text x={p.x} y="206" textAnchor="middle" fill="rgba(255,255,255,0.65)" fontSize="10.5" fontWeight="700">{p.yr}</text>
+        </g>
+      ))}
+
+      <text x="58" y="18" fill="rgba(255,255,255,0.75)" fontSize="10.5" fontWeight="700">
+        Índice de poder adquisitivo salarial registrado (Base 2017 = 100 · tres gestiones)
+      </text>
+    </svg>
+  );
+}
+
+function ChartDeudaFMI() {
+  return (
+    <svg viewBox="0 0 520 230" className="h-auto w-full" role="img" aria-label="Peso del préstamo del FMI en Argentina">
+      <text x="260" y="20" textAnchor="middle" fill="rgba(255,255,255,0.75)" fontSize="11" fontWeight="700">
+        Préstamo Stand-By 2018 y su peso sobre los gobiernos posteriores
+      </text>
+
+      {[
+        { x: 56, h: 128, c: 'rgba(244,63,94,0.82)', top: 'US$ 44.000M', lbl: '2018–19 (Macri)', sub: 'Desembolso FMI' },
+        { x: 206, h: 118, c: 'rgba(251,191,36,0.82)', top: 'Refinanciado', lbl: '2022 (Fernández)', sub: 'Ley 27.668 EFF' },
+        { x: 356, h: 122, c: 'rgba(56,189,248,0.82)', top: 'Nuevo programa', lbl: '2024–26 (Milei)', sub: 'Vencimientos fuertes' },
+      ].map((b) => (
+        <g key={b.lbl}>
+          <rect x={b.x} y={175 - b.h} width="108" height={b.h} rx="8" fill={b.c} />
+          <text x={b.x + 54} y={165 - b.h} textAnchor="middle" fill="#fff" fontSize="11" fontWeight="800">{b.top}</text>
+          <text x={b.x + 54} y="194" textAnchor="middle" fill="#fff" fontSize="10.5" fontWeight="700">{b.lbl}</text>
+          <text x={b.x + 54} y="210" textAnchor="middle" fill="rgba(255,255,255,0.55)" fontSize="9.5">{b.sub}</text>
+        </g>
+      ))}
+    </svg>
+  );
+}
+
 const SLIDES = [
   {
     id: 'inflacion-pesos-dolares',
@@ -211,7 +301,7 @@ const SLIDES = [
     explanation:
       'Los números oficiales muestran que crecen sectores de alta facturación pero poca mano de obra (Vaca Muerta, minería, agro), mientras se contraen los rubros que emplean a la mayoría de las familias (industria, construcción y comercio, con -274.000 empleos privados registrados).',
     analogy:
-      'Imaginate un edificio donde los pisos de arriba facturan récord con muy poca gente, mientras en la planta baja —donde trabajan casi todos los vecinos— hay menos actividad y menos puestos de trabajo.',
+      'Es como una familia donde a un solo integrante le duplican el sueldo trabajando para el exterior, pero otros cuatro pierden horas o se quedan sin laburo: el promedio familiar parece subir, aunque en la mesa diaria casi todos la sienten más difícil.',
     source: 'INDEC · SIPA · SRT (2024–2026)',
     link: '/gestion/2023-2027',
   },
@@ -238,6 +328,42 @@ const SLIDES = [
       'Es como calcular tus gastos del mes usando la lista del súper de hace 20 años, cuando la luz, el gas, el celular, internet y el transporte se llevaban una porción mucho menor de tu sueldo que hoy.',
     source: 'INDEC (ENGHo 2004/05 vs. 2017/18)',
     link: '/gestion/2023-2027',
+  },
+  {
+    id: 'reservas-brutas-netas',
+    tag: 'Banco Central',
+    title: 'Reservas brutas vs. reservas netas: cuánta plata es realmente propia',
+    Chart: ChartReservasBrutasVsNetas,
+    explanation:
+      'Las reservas brutas incluyen los depósitos en dólares de los ahorristas (encajes bancarios) y préstamos como el swap con China. Las reservas netas restan esos compromisos para mostrar cuántos dólares propios tiene el BCRA.',
+    analogy:
+      'Es como abrir tu home banking y ver $1.000.000, pero $700.000 son plata que te dejaron guardada tus vecinos y otros $300.000 son un préstamo que tenés que devolver: el número grande no es plata libre para gastar.',
+    source: 'BCRA · FMI (2023–2026)',
+    link: '/gestion/2023-2027',
+  },
+  {
+    id: 'salario-real-tres-gestiones',
+    tag: 'Poder adquisitivo',
+    title: 'Salario real (2017–2026): una caída que atravesó tres gobiernos',
+    Chart: ChartSalarioRealHistorico,
+    explanation:
+      'Más allá del color político de turno, el poder de compra del salario registrado arrastra caídas fuertes desde las devaluaciones de 2018–2019, la aceleración inflacionaria de 2022–2023 y el salto inicial de precios de 2024.',
+    analogy:
+      'Si tu sueldo sube 50% pero el supermercado, el alquiler y las boletas suben 80%, tenés más billetes en la billetera pero volvés a tu casa con menos bolsas: eso es perder salario real.',
+    source: 'SIPA · INDEC · CIFRA-CTA (2017–2026)',
+    link: '/gestion/2019-2023',
+  },
+  {
+    id: 'deuda-fmi-continuidad',
+    tag: 'Deuda externa',
+    title: 'El préstamo récord del FMI (2018) y cómo condiciona a cada gestión',
+    Chart: ChartDeudaFMI,
+    explanation:
+      'El acuerdo Stand-By de 2018 (US$ 44.000 millones desembolsados) se convirtió en el mayor préstamo en la historia del FMI. Su refinanciación en 2022 y los vencimientos posteriores condicionan la política cambiaria y fiscal de todos los gobiernos.',
+    analogy:
+      'Es como heredar una hipoteca gigante en dólares ganando el sueldo en pesos: cada vez que llega una cuota grande, toda la economía de la casa gira alrededor de conseguir esos billetes.',
+    source: 'FMI (Ex-Post Evaluation 2021) · BCRA · Min. Economía',
+    link: '/gestion/2015-2019',
   },
 ];
 
@@ -277,7 +403,7 @@ export default function DataStoriesSection() {
             Entendé la economía real en 10 segundos
           </h2>
           <p className="mt-1 text-xs text-white/55 sm:text-sm">
-            Deslizá hacia los costados para recorrer los 5 gráficos clave con analogías cotidianas.
+            Deslizá hacia los costados para recorrer los {SLIDES.length} gráficos clave con analogías cotidianas.
           </p>
         </div>
 
