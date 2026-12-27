@@ -50,6 +50,10 @@
               {
                 "signal": "alerta",
                 "text": "El 71,4% del ajuste recayó en el sector privado y el Banco Central sigue operando."
+              },
+              {
+                "signal": "alerta",
+                "text": "Devaluación inicial del 118% (dic. 2023) y posterior inflación en dólares por crawling peg del 2%."
               }
             ]
           },
@@ -225,6 +229,32 @@
           }
         ],
         "fallacies": [
+          {
+            "title": "La baja de la inflación omite la devaluación inducida del 118% y la inflación en dólares",
+            "fallacyType": "Contexto omitido",
+            "claim": "El Gobierno presenta la caída del IPC desde el 25,5% de diciembre de 2023 hasta menos del 2% mensual como un desplome lineal sin mencionar el salto cambiario inicial ni el encarecimiento del país en dólares.",
+            "shortDebunk": "Si bien la herencia de noviembre de 2023 era crítica (160,9% interanual, reservas netas negativas y brecha >150%), el pico de 25,5% fue en gran parte inducido por la devaluación oficial del 118% dispuesta el 12 de diciembre ($366 a $800), y el posterior ancla cambiaria (crawling peg del 2% mensual) generó una fuerte inflación en dólares.",
+            "deepAnalysis": "Para evaluar con rigor la desinflación 2024–2026 hace falta mirar las tres piezas del tablero sin omitir ninguna.\n\n1) La herencia real de fines de 2023 era sumamente frágil: la inflación interanual ya alcanzaba 160,9% en noviembre de 2023, las reservas netas del BCRA eran negativas en torno a US$ 11.200 millones, la brecha cambiaria superaba el 150% y existía una deuda comercial acumulada con importadores cercana a US$ 50.000 millones.\n\n2) Sin embargo, comparar la baja posterior contra el 25,5% de diciembre de 2023 omite que ese salto fue inducido en buena medida por el propio Gobierno el 12 de diciembre de 2023 al llevar el dólar oficial de $366 a $800 (+118,6%).\n\n3) A partir de enero de 2024, al administrar el dólar oficial con un crawling peg del 2% mensual (muy por debajo de la inflación en pesos), se produjo una fuerte apreciación real del peso o 'inflación en dólares': los precios internos de bienes, servicios, tarifas y costos productivos medidos en dólares subieron muy por encima de la inflación internacional, encareciendo la vida cotidiana en moneda dura y restando competitividad a la industria y al turismo receptivo.",
+            "dataPoints": [
+              "Herencia nov. 2023: inflación interanual 160,9% (INDEC), reservas netas BCRA ~-US$ 11.200 millones y brecha cambiaria >150%.",
+              "12 de diciembre de 2023: devaluación discrecional del dólar oficial de $366 a $800 (+118,6%), llevando el IPC de dic. 2023 a 25,5% mensual.",
+              "2024–2025: el crawling peg del 2% mensual corrió muy por debajo del IPC en pesos (2025 cerró en 31,5% anual), provocando una fuerte inflación en dólares y encarecimiento de costos internos en moneda dura."
+            ],
+            "source": "INDEC · BCRA · Chequeado · Infobae (2023–2026)"
+          },
+          {
+            "title": "El peso «no vale ni excremento» (octubre 2023): impacto en la corrida del dólar sin borrar la fragilidad previa",
+            "fallacyType": "Contexto omitido",
+            "claim": "Desde el oficialismo se atribuye la totalidad de la disparada cambiaria de fines de 2023 únicamente a la emisión del gobierno saliente, desvinculando las declaraciones de campaña de Javier Milei sobre el peso.",
+            "shortDebunk": "La economía de octubre de 2023 ya estaba gravemente desestabilizada por la emisión electoral, inflación de dos dígitos (12,4%–12,7% mensual) y reservas negativas; pero sobre esa fragilidad, la frase de Milei del 9 de octubre de 2023 («Jamás en pesos… no puede valer ni excremento») actuó como catalizador y llevó el dólar blue por primera vez arriba de $1.000.",
+            "deepAnalysis": "Un análisis equilibrado distingue entre el combustible estructural y el detonante de expectativas.\n\nPor un lado, la herencia que dejaba la gestión de Alberto Fernández y Sergio Massa ya presentaba desequilibrios severos: inflación mensual de 12,4% en agosto y 12,7% en septiembre de 2023, expansión fiscal preelectoral ('plan platita'), fuerte emisión monetaria y reservas netas del Banco Central en terreno negativo.\n\nPor otro lado, el 9 de octubre de 2023 —siendo el candidato presidencial más votado en las PASO— Javier Milei aconsejó públicamente no renovar plazos fijos en pesos: «Jamás en pesos, jamás en pesos. El peso es la moneda que emite el político argentino, por ende no puede valer ni excremento, porque esas basuras no sirven ni para abono». Inmediatamente después, el dólar paralelo perforó por primera vez los $1.000, se aceleraron retiros de depósitos y tanto asociaciones bancarias como economistas de distintos espacios advirtieron que esas declaraciones profundizaron la corrida cambiaria y las expectativas de devaluación.",
+            "dataPoints": [
+              "Fragilidad previa (ago–sep 2023): IPC mensual de 12,4% y 12,7% (INDEC), expansión fiscal preelectoral y reservas netas negativas.",
+              "9 de octubre de 2023 (Radio Mitre): Milei recomendó «jamás en pesos» y calificó a la moneda local por debajo del «excremento».",
+              "10 de octubre de 2023: el dólar blue superó por primera vez la barrera de los $1.000 en medio de una corrida cambiaria y cuestionamientos de bancos públicos y privados."
+            ],
+            "source": "La Nación · Clarín · Chequeado · INDEC · BCRA (oct. 2023)"
+          },
           {
             "title": "El ajuste lo pagó la política y no el sector privado",
             "fallacyType": "Afirmación falsa",
