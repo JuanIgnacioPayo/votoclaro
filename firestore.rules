@@ -155,6 +155,12 @@ service cloud.firestore {
       allow read, create, update, delete: if isAdmin();
     }
 
+    // Punto Ciego Argentino (actualizado automáticamente por VPS + NotebookLM): lectura pública, escritura Admin/SDK.
+    match /blindspot_items/{id} {
+      allow read: if true;
+      allow write: if isAdmin();
+    }
+
     // Curaciones editoriales en vivo de posiciones por eje (lectura pública, escritura solo admin).
     match /ideology_overrides/{politicianId} {
       allow read: if true;

@@ -1,7 +1,9 @@
-import { useState } from 'react';
+import { useEffect, useMemo, useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
+import { collection, onSnapshot } from 'firebase/firestore';
 import { ArrowLeft, EyeOff, ShieldCheck } from 'lucide-react';
 import { BLINDSPOT_ITEMS } from '../data/blindspotData';
+import { db } from '../lib/firebase';
 import { usePageMeta } from '../lib/usePageMeta';
 import ClaimFeedbackBar from '../components/ClaimFeedbackBar';
 
@@ -21,11 +23,37 @@ export default function BlindspotPage() {
 
   const navigate = useNavigate();
   const [filter, setFilter] = useState('all');
+  const [liveItems, setLiveItems] = useState([]);
+
+  useEffect(() => {
+    if (!db) return undefined;
+    const unsub = onSnapshot(
+      collection(db, 'blindspot_items'),
+      (snap) => {
+        const docs = snap.docs.map((d) => ({ id: d.id, ...d.data() }));
+        docs.sort((a, b) => String(b.publishedIso || '').localeCompare(String(a.publishedIso || '')));
+        setLiveItems(docs);
+      },
+      () => {},
+    );
+    return () => unsub();
+  }, []);
+
+  const allItems = useMemo(() => {
+    const seen = new Set();
+    const merged = [];
+    for (const it of [...liveItems, ...BLINDSPOT_ITEMS]) {
+      if (!it?.id || seen.has(it.id)) continue;
+      seen.add(it.id);
+      merged.push(it);
+    }
+    return merged;
+  }, [liveItems]);
 
   const items =
     filter === 'all'
-      ? BLINDSPOT_ITEMS
-      : BLINDSPOT_ITEMS.filter((it) => it.blindspotSide === filter);
+      ? allItems
+      : allItems.filter((it) => it.blindspotSide === filter);
 
   return (
     <div className="mx-auto w-full max-w-4xl px-4 pb-16 pt-6 sm:px-6 sm:pt-9">
