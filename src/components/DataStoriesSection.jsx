@@ -247,24 +247,39 @@ function ChartSalarioRealHistorico() {
 }
 
 function ChartDeudaFMI() {
+  const cols = [
+    { x: 52, debtH: 112, debtLbl: '~US$ 44.000M', paidH: 10, paidLbl: 'Inicio', lbl: '2018–19 (Macri)' },
+    { x: 204, debtH: 110, debtLbl: '~US$ 43.000M', paidH: 34, paidLbl: '+US$ 10.000M', lbl: '2020–23 (Fernández)' },
+    { x: 356, debtH: 108, debtLbl: '~US$ 42.000M+', paidH: 52, paidLbl: '+US$ 16.000M', lbl: '2024–26 (Milei)' },
+  ];
   return (
-    <svg viewBox="0 0 520 230" className="h-auto w-full" role="img" aria-label="Peso del préstamo del FMI en Argentina">
-      <text x="260" y="20" textAnchor="middle" fill="rgba(255,255,255,0.75)" fontSize="11" fontWeight="700">
-        Préstamo Stand-By 2018 y su peso sobre los gobiernos posteriores
-      </text>
+    <svg viewBox="0 0 520 235" className="h-auto w-full" role="img" aria-label="Stock de deuda FMI vs intereses y sobrecargos pagados">
+      {/* Leyenda */}
+      <rect x="48" y="6" width="10" height="10" rx="2" fill="rgba(244,63,94,0.82)" />
+      <text x="64" y="15" fill="rgba(255,255,255,0.8)" fontSize="10" fontWeight="700">Stock de deuda FMI (casi igual)</text>
+      <rect x="255" y="6" width="10" height="10" rx="2" fill="rgba(251,191,36,0.88)" />
+      <text x="271" y="15" fill="rgba(255,255,255,0.8)" fontSize="10" fontWeight="700">Intereses y sobrecargos pagados acum.</text>
 
-      {[
-        { x: 56, h: 128, c: 'rgba(244,63,94,0.82)', top: 'US$ 44.000M', lbl: '2018–19 (Macri)', sub: 'Desembolso FMI' },
-        { x: 206, h: 118, c: 'rgba(251,191,36,0.82)', top: 'Refinanciado', lbl: '2022 (Fernández)', sub: 'Ley 27.668 EFF' },
-        { x: 356, h: 122, c: 'rgba(56,189,248,0.82)', top: 'Nuevo programa', lbl: '2024–26 (Milei)', sub: 'Vencimientos fuertes' },
-      ].map((b) => (
-        <g key={b.lbl}>
-          <rect x={b.x} y={175 - b.h} width="108" height={b.h} rx="8" fill={b.c} />
-          <text x={b.x + 54} y={165 - b.h} textAnchor="middle" fill="#fff" fontSize="11" fontWeight="800">{b.top}</text>
-          <text x={b.x + 54} y="194" textAnchor="middle" fill="#fff" fontSize="10.5" fontWeight="700">{b.lbl}</text>
-          <text x={b.x + 54} y="210" textAnchor="middle" fill="rgba(255,255,255,0.55)" fontSize="9.5">{b.sub}</text>
+      <line x1="36" y1="184" x2="486" y2="184" stroke="rgba(255,255,255,0.2)" />
+
+      {cols.map((c) => (
+        <g key={c.lbl}>
+          {/* Barra stock deuda */}
+          <rect x={c.x} y={184 - c.debtH} width="54" height={c.debtH} rx="6" fill="rgba(244,63,94,0.82)" />
+          <text x={c.x + 27} y={176 - c.debtH} textAnchor="middle" fill="#fda4af" fontSize="9.5" fontWeight="800">{c.debtLbl}</text>
+
+          {/* Barra intereses pagados acumulados */}
+          <rect x={c.x + 60} y={184 - c.paidH} width="46" height={c.paidH} rx="6" fill="rgba(251,191,36,0.88)" />
+          <text x={c.x + 83} y={176 - c.paidH} textAnchor="middle" fill="#fde68a" fontSize="9.5" fontWeight="800">{c.paidLbl}</text>
+
+          {/* Etiqueta periodo */}
+          <text x={c.x + 53} y="202" textAnchor="middle" fill="#fff" fontSize="10.5" fontWeight="700">{c.lbl}</text>
         </g>
       ))}
+
+      <text x="260" y="224" textAnchor="middle" fill="rgba(255,255,255,0.55)" fontSize="10">
+        Aunque se pagaron más de US$ 16.000M en intereses/sobrecargos, el capital refinanciado sigue casi igual.
+      </text>
     </svg>
   );
 }
@@ -357,13 +372,13 @@ const SLIDES = [
   {
     id: 'deuda-fmi-continuidad',
     tag: 'Deuda externa',
-    title: 'El préstamo récord del FMI (2018) y cómo condiciona a cada gestión',
+    title: 'Deuda con el FMI: se pagaron miles de millones, pero debemos casi lo mismo',
     Chart: ChartDeudaFMI,
     explanation:
-      'El acuerdo Stand-By de 2018 (US$ 44.000 millones desembolsados) se convirtió en el mayor préstamo en la historia del FMI. Su refinanciación en 2022 y los vencimientos posteriores condicionan la política cambiaria y fiscal de todos los gobiernos.',
+      'Desde el desembolso récord de 2018 (~US$ 44.000M), Argentina pagó más de US$ 16.000 millones acumulados en intereses y sobrecargos mientras refinanciaba el capital con nuevos desembolsos del propio organismo.',
     analogy:
-      'El país debe decenas de miles de millones en dólares mientras recauda impuestos en pesos. Por eso cada gobierno termina negociando metas y vencimientos con el FMI para poder pagar sin quedarse sin reservas.',
-    source: 'FMI (Ex-Post Evaluation 2021) · BCRA · Min. Economía',
+      'Se fueron pagando intereses y sobrecargos todos los años, pero como nunca sobran dólares para cancelar el capital de fondo, el monto principal de la deuda sigue casi intacto desde 2018.',
+    source: 'FMI · Secretaría de Finanzas · OPC (2018–2026)',
     link: '/gestion/2015-2019',
   },
 ];
