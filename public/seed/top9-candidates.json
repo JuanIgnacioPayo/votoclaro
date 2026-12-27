@@ -5355,7 +5355,367 @@
       "photoUrl": "https://votoclaro-app.web.app/avatars/martin-lousteau.jpg",
       "attributeIds": [],
       "preserveExistingAnalysis": false,
-      "analysis": {}
+      "analysis": {
+        "executiveSummary": "Martín Lousteau transitó por la gestión en el Banco Provincia bajo la gobernación de Felipe Solá, el Ministerio de Economía durante la primera presidencia de Cristina Fernández de Kirchner —donde impulsó la polémica Resolución 125 de 2008—, la Cámara de Diputados, el Senado nacional, la presidencia de la UCR desde diciembre de 2023 y la titularidad de la Bicameral de Inteligencia desde agosto de 2024. Reivindica haber presentado un dictamen alternativo de 150 páginas a la Ley Bases, haber rechazado el DNU 70/2023 por inconstitucional y haber impulsado la emergencia presupuestaria universitaria y la recomposición previsional. Desde el oficialismo libertario y el PRO lo cuestionan por su pasado kirchnerista, su presunta falta de experiencia de gestión, su aislamiento legislativo tras votar contra el bloque radical y su respaldo al aumento de dietas en el Senado de $1,9 millones a $6 millones en mano. En contraste con los vetos presidenciales justificados en el equilibrio fiscal y un costo previsional estimado en $6 billones, datos de Chequeado, OPC y ASAP confirman caídas reales del 5,8% en la jubilación mínima hacia septiembre de 2024 y del 30,4% al 32% en el presupuesto universitario respecto de 2023.",
+        "axes": [
+          {
+            "id": "economia",
+            "label": "Economía",
+            "clarity": "Definida",
+            "specificity": "Alta",
+            "stance": "En su dictamen propio de la Ley Bases propuso disolver el RIGI por considerarlo excesivamente beneficioso, excluir de las privatizaciones a Aerolíneas Argentinas, Correo Argentino y Radio y Televisión Argentina, y elevar el piso de Ganancias compensando con alícuotas más altas en Bienes Personales. También exigió continuar obras públicas con más del 75% de ejecución y coparticipar un 30% del Impuesto PAÍS destinado al FISU y los fondos del blanqueo.",
+            "deepAnalysis": "Lousteau sostiene una postura económica crítica tanto del ajuste libertario como del desorden fiscal kirchnerista, aunque su pasado como ministro de Economía en 2008 sigue siendo su flanco más atacado por el PRO y La Libertad Avanza. En declaraciones de 2025 admitió que la Resolución 125 no fue la mejor decisión bajo presión del entorno de Cristina Kirchner, pero defendió las retenciones como herramienta pública y relató disputas con Julio De Vido, Guillermo Moreno y Ricardo Jaime por la caja de los subsidios.\n\nEn el plano previsional y fiscal, el oficialismo vetó en 2024 la reforma jubilatoria que Lousteau respaldó, invocando el artículo 38 de la Ley de Administración Financiera y alegando un costo de $6 billones. Mientras el Gobierno aplicó el Decreto 274/2024 con actualización mensual por IPC más un 12,5% de compensación, Chequeado mostró con datos de ANSES, INDEC y BCRA que el congelamiento del bono de $70.000 —que perdió 36,7% de poder adquisitivo y debió ser de $110.600— provocó una caída real del 5,8% en la mínima a septiembre de 2024 (y del 9,4% a octubre de 2026 frente a noviembre de 2023), mientras los haberes superiores subieron 10,3% real.",
+            "evidence": [
+              "Su dictamen de 150 páginas fijó tasas de blanqueo del 0% hasta USD 50.000, 5% entre USD 50.000 y USD 200.000, y 10% desde USD 200.000, coparticipables con provincias.",
+              "La ley jubilatoria que apoyó establecía un haber mínimo de al menos 1,09 canastas básicas ($321.600 en junio de 2024) y ajuste semestral del 50% si el RIPTE superaba al IPC.",
+              "Chequeado registró que la jubilación mínima con bono ($304.540,61 en septiembre de 2024) cayó 5,8% real contra diciembre de 2023 y 20,7% interanual.",
+              "Javier Milei vetó la reforma previsional de 2024 argumentando un costo fiscal de $6 billones anuales bajo el artículo 38 de la Ley de Administración Financiera."
+            ]
+          },
+          {
+            "id": "trabajo",
+            "label": "Trabajo",
+            "clarity": "Definida",
+            "specificity": "Media",
+            "stance": "En su dictamen alternativo de la Ley Bases incorporó una reforma laboral propia, distinta a la del bloque radical en Diputados, para estandarizar multas, crear incentivos a la formalización y limitar la ultraactividad de los convenios colectivos a los firmados en el siglo XXI. Además, rechazó el diferencial de Ganancias para trabajadores patagónicos y defendió recomponer haberes vinculados al salario formal (RIPTE) y salarios docentes universitarios.",
+            "deepAnalysis": "La agenda laboral de Lousteau busca diferenciarse tanto del sindicalismo tradicional como de la desregulación oficialista. En el Senado retomó un proyecto propio con estado parlamentario para dar previsibilidad judicial mediante la estandarización de multas laborales y restringir la vigencia automática de convenios colectivos anteriores al siglo XXI, desmarcándose de la iniciativa de Rodrigo De Loredo en Diputados.\n\nEn materia impositiva y de ingresos, cuestionó el tratamiento diferencial de Ganancias concedido a la Patagonia por considerar que los salarios promedio regionales ya compensan el mayor costo de la canasta básica, y propuso actualizar trimestralmente el mínimo imponible. En el sector público universitario, los datos de Chequeado y del propio Decreto 647/2025 confirman una fuerte pérdida del poder adquisitivo: entre diciembre de 2023 y julio de 2025 los sueldos docentes y no docentes subieron 128,49% frente a una inflación del 220,45%, acumulando una caída real del 29,1% a agosto de 2025. Paralelamente, generó controversia gremial al justificar el alza de dietas senatoriales comparando su sueldo con el inicial de un cajero bancario.",
+            "evidence": [
+              "Propuso mantener la ultraactividad de los convenios colectivos de trabajo únicamente para aquellos firmados en el siglo XXI.",
+              "Según Chequeado, entre noviembre de 2023 y agosto de 2025 los salarios docentes universitarios perdieron 29,1% en términos reales.",
+              "El Decreto 647/2025 reconoció que los salarios universitarios crecieron 128,49% entre diciembre de 2023 y julio de 2025 contra un IPC de 220,45%, implicando un atraso de 40,25%.",
+              "En junio de 2025 un docente universitario con dedicación simple y 10 años de antigüedad cobraba $278.642 brutos mensuales, un 28% real menos que en noviembre de 2023."
+            ]
+          },
+          {
+            "id": "salud",
+            "label": "Salud",
+            "clarity": "Ambigua",
+            "specificity": "Baja",
+            "stance": "Las fuentes del archivo registran únicamente menciones puntuales sin un programa sanitario integral: Jorge Macri señaló en 2023 el trabajo semanal conjunto con el equipo de Lousteau en la Ley de Salud Mental porteña, y en octubre de 2026 Lousteau respaldó en el Congreso la emergencia en discapacidad y denunció la mora en los pagos. El archivo no contiene auditorías presupuestarias ni propuestas detalladas de Lousteau sobre el sistema de salud.",
+            "deepAnalysis": "A diferencia de los ejes económico, educativo o institucional, la cobertura de salud aparece de manera marginal y fragmentaria en la trayectoria documentada de Lousteau entre 2023 y 2026. Durante la campaña porteña de 2023, tras la interna de Juntos por el Cambio, Jorge Macri afirmó que mantenía reuniones semanales con los equipos técnicos del senador radical para avanzar en iniciativas legislativas de la Ciudad, entre las que destacó específicamente la Ley de Salud Mental.\n\nEn el plano nacional, ya como diputado nacional en octubre de 2026, Lousteau incluyó en su agenda parlamentaria la emergencia en discapacidad y la mora en los pagos prestacionales, en un contexto en el que las notas de Chequeado consignan que el presidente Javier Milei vetó leyes vinculadas a discapacidad y a la emergencia pediátrica del Hospital Garrahan. No obstante, las fuentes disponibles no aportan cifras oficiales de ejecución sanitaria ni dictámenes específicos redactados por Lousteau sobre financiamiento hospitalario, obras sociales o política sanitaria general.",
+            "evidence": [
+              "Jorge Macri confirmó en septiembre de 2023 reuniones semanales con el equipo de Lousteau para trabajar en la Ley de Salud Mental porteña.",
+              "En octubre de 2026 Lousteau defendió en Radio Con Vos el tratamiento legislativo de la emergencia en discapacidad y cuestionó la mora en los pagos.",
+              "Chequeado documentó que el presidente Javier Milei vetó leyes aprobadas por el Congreso sobre discapacidad y emergencia pediátrica (Garrahan).",
+              "El archivo no registra proyectos propios de Lousteau ni estadísticas oficiales de ejecución presupuestaria específicas del área de salud."
+            ]
+          },
+          {
+            "id": "educacion",
+            "label": "Educación",
+            "clarity": "Definida",
+            "specificity": "Alta",
+            "stance": "Presentó en julio de 2024 el proyecto de ley 1092/24 para declarar la emergencia presupuestaria del sistema universitario e incluyó en su dictamen de la Ley Bases la actualización bimestral de partidas por inflación y la declaración de la educación como servicio esencial. Respaldó las marchas federales universitarias y rechazó los vetos presidenciales al financiamiento de las universidades nacionales.",
+            "deepAnalysis": "La defensa de la universidad pública constituye una de las banderas centrales de Lousteau y de su aliado porteño Emiliano Yacobitti, vicerrector de la UBA. Tras el recorte inicial, Lousteau presentó el Expediente 1092/24 el 1 de julio de 2024, aunque la iniciativa perdió estado parlamentario el 28 de febrero de 2026 y fue archivada el 1 de abril de 2026. Desde el oficialismo, el Decreto 647/2025 vetó la ley de financiamiento universitario alegando que generaba un gasto desproporcionado sin recursos suficientes y Javier Milei sostuvo que el Presupuesto 2026 asignaba $4,8 billones al sector.\n\nLas auditorías de ejecución presupuestaria de ASAP y OPC relevadas por Chequeado desmienten una recomposición real: en el primer cuatrimestre de 2024 los gastos de funcionamiento cayeron 52,4% real; aun con la oferta oficial del 270%, el año cerraba 2,9% abajo en términos reales. En los primeros ocho meses de 2024 las transferencias totales bajaron 30,1% real sin giros de capital, y en 2025 la caída acumulada respecto de 2023 alcanzó el 30,4% a agosto (y 32% a junio, el piso en casi dos décadas), proyectando el Presupuesto 2026 un 33% real menos que en 2023.",
+            "evidence": [
+              "Expediente 1092/24 del Senado: proyecto de Lousteau para declarar la emergencia presupuestaria universitaria, ingresado el 01-07-2024 y caducado el 28-02-2026.",
+              "Según ASAP y OPC citados por Chequeado, en los primeros 8 meses de 2024 las transferencias universitarias cayeron 30,1% real y en igual período de 2025 cayeron 30,4% real frente a 2023.",
+              "En el primer cuatrimestre de 2024 los gastos de funcionamiento cayeron 52,4% real; tras el aumento del 270% ofrecido al CIN, la caída anual proyectada seguía siendo de 2,9% real.",
+              "Chequeado calculó que el Presupuesto 2026 de $4,8 billones representa una baja real del 1,5% frente a 2025 y del 33% frente a 2023."
+            ]
+          },
+          {
+            "id": "seguridad",
+            "label": "Seguridad",
+            "clarity": "Ambigua",
+            "specificity": "Baja",
+            "stance": "En el ámbito de la seguridad estratégica e inteligencia, asumió en agosto de 2024 la presidencia de la Comisión Bicameral de Fiscalización de los Organismos y Actividades de Inteligencia frente a la disputa del oficialismo y el PRO, y exigió en su dictamen de la Ley Bases mantener el control estatal sobre Nucleoeléctrica para garantizar la seguridad de las centrales nucleares. No constan en el archivo propuestas suyas sobre seguridad ciudadana, delito o fuerzas policiales.",
+            "deepAnalysis": "La intervención de Lousteau en materia de seguridad se concentra estrictamente en el control parlamentario de la inteligencia estatal y en la seguridad operativa de activos estratégicos, sin definiciones documentadas sobre política criminal, narcotráfico o despliegue policial. El 20 de agosto de 2024 alcanzó la presidencia de la Comisión Bicameral de Fiscalización de los Organismos y Actividades de Inteligencia, desplazando a los candidatos que impulsaban La Libertad Avanza y el PRO en un órgano clave de supervisión institucional.\n\nPor otra parte, en su dictamen alternativo de la Ley Bases incorporó una cláusula específica sobre Nucleoeléctrica Argentina para impedir su privatización y obligar al Estado nacional a conservar el control de la voluntad social con el objetivo explícito de resguardar la seguridad y el mantenimiento de las centrales nucleares. Más allá de las menciones a la designación de Patricia Bullrich como ministra de Seguridad y a incidentes policiales frente al Congreso durante el debate previsional de septiembre de 2024, el archivo no incluye estadísticas oficiales de criminalidad ni iniciativas de Lousteau sobre seguridad interior.",
+            "evidence": [
+              "El 20 de agosto de 2024 Lousteau obtuvo la presidencia de la Comisión Bicameral de Fiscalización de los Organismos y Actividades de Inteligencia, disputada por LLA y el PRO.",
+              "En su dictamen de la Ley Bases exigió que el Estado mantenga el control de la voluntad social de Nucleoeléctrica para garantizar la seguridad de las centrales nucleares.",
+              "Chequeado registró incidentes entre la policía y manifestantes en inmediaciones del Congreso durante la protesta contra el veto jubilatorio en septiembre de 2024.",
+              "Las fuentes del cuaderno no registran proyectos legislativos ni cifras oficiales sobre delitos o políticas de seguridad ciudadana vinculadas a Lousteau."
+            ]
+          },
+          {
+            "id": "institucionalidad",
+            "label": "Institucionalidad",
+            "clarity": "Definida",
+            "specificity": "Alta",
+            "stance": "Basó su oposición a Javier Milei en la defensa de los límites constitucionales: rechazó el DNU 70/2023 en el Senado, eliminó las emergencias y facultades delegadas en su dictamen de la Ley Bases y denunció el incumplimiento de leyes aprobadas por el Congreso. Sin embargo, su perfil institucional sufrió un severo golpe al votar a mano alzada el aumento de dietas del Senado de $1,9 millones a $6 millones en mano.",
+            "deepAnalysis": "Lousteau construyó su liderazgo en la UCR sobre el clivaje republicano, reclamando la conformación de la Bicameral de Trámite Legislativo y votando contra el DNU 70/2023 —que obtuvo 42 rechazos— en casi total soledad dentro de su bancada, donde 10 senadores radicales votaron a favor, Maximiliano Abad se abstuvo y solo Pablo Blanco lo acompañó. En la Ley Bases volvió a quedar aislado con su voto negativo frente a 12 correligionarios, provocando un empate 36-36 que desempató Victoria Villarruel, mientras criticaba a Mauricio Macri por haber sesgado reglas electorales en CABA y roto Juntos por el Cambio. En octubre de 2026, ya como diputado, advirtió sobre el daño institucional del incumplimiento de leyes vigentes por parte del Ejecutivo.\n\nNo obstante, su credibilidad quedó expuesta el 18 de abril de 2024: un día después de denunciar en X el ascenso y suba salarial del vocero Manuel Adorni (cercano a los $4 millones), las cámaras registraron a Lousteau alzando disimuladamente la mano para aprobar sin debate el aumento de dietas senatoriales de $1,9 millones a $6 millones en mano. Lousteau defendió el acuerdo de todos los bloques alegando que un senador cobraba la tercera parte que Adorni y menos que el tuitero oficialista Juan Doe, y acusó a Milei de doble vara por haberse aumentado previamente el sueldo por decreto, mientras el presidente calificó posteriores subas en la Cámara alta (a $7 y $9 millones) como una traición al pueblo argentino. Tras las legislativas de octubre de 2025, la UCR bajo su conducción cayó a su menor representación en el Senado desde 1983.",
+            "evidence": [
+              "En la votación del DNU 70/2023 (rechazado por 42 votos), el bloque UCR votó 10 a favor, 2 en contra (Lousteau y Pablo Blanco) y 1 abstención.",
+              "En la Ley Bases, Lousteau fue el único senador de la UCR que votó en contra junto a 33 de Unión por la Patria y 2 de Por Santa Cruz (empate 36-36).",
+              "En abril de 2024 votó y defendió el aumento de dietas de los senadores de $1,9 millones a $6 millones en mano, 24 horas después de criticar la suba salarial a Manuel Adorni.",
+              "Tras la derrota de la UCR en las elecciones legislativas de octubre de 2025, el partido quedó con su menor cantidad de bancas en el Senado desde el regreso de la democracia."
+            ]
+          }
+        ],
+        "fallacies": [
+          {
+            "title": "Doble estándar salarial: crítica a Adorni el miércoles y voto por $6 millones el jueves",
+            "fallacyType": "Contradicción",
+            "claim": "El 17 de abril de 2024 denunció en X los aumentos salariales del Gobierno ('fijan sus privilegios por un lado, causan sufrimiento y angustia por el otro') y luego aseguró: 'Yo no hago nada disimulado'.",
+            "shortDebunk": "Apenas 24 horas después de esa publicación, el 18 de abril de 2024, Lousteau levantó brevemente la mano en el Senado para aprobar sin debate el aumento de dietas de $1,9 millones a $6 millones en mano. Las cámaras registraron su gesto pese a que intentó minimizarlo en la transmisión.",
+            "deepAnalysis": "La contradicción se produce entre el discurso público de austeridad dirigido contra el Poder Ejecutivo y la conducta parlamentaria concreta dentro de la Cámara alta. El miércoles 17 de abril de 2024, Lousteau cuestionó el ascenso del vocero Manuel Adorni a rango de secretario de Estado con un sueldo superior a los $3 millones, sumándolo a su crítica previa del 10 de marzo por el intento de suba salarial de Javier Milei. Sin embargo, en la sesión del jueves 18 de abril, convalidó a mano alzada y sin votación nominal una actualización que multiplicó la dieta neta de los senadores.\n\nAl quedar expuesto en redes sociales por el gesto con su mano junto a su banca, defendió el incremento alegando que el acuerdo provenía de Labor Parlamentaria. No obstante, la secuencia temporal de 24 horas entre su denuncia contra los 'privilegios' y su voto positivo dejó una contradicción directa que lo convirtió en el rostro visible del aumento senatorial.",
+            "dataPoints": [
+              "17 de abril de 2024: crítica pública de Lousteau al ascenso de Manuel Adorni con sueldo superior a $3 millones (cercano a $4 millones).",
+              "18 de abril de 2024: aprobación sin debate en el Senado del salto de dietas de $1,9 millones a $6 millones en mano.",
+              "Agosto de 2024: segundo tramo de suba del 6,5% (3,5% retroactivo a julio y 3% en agosto) que llevó la dieta bruta cerca de $9 millones."
+            ],
+            "source": "Perfil; LM Neuquén; Diario Norte; Nueva Ciudad"
+          },
+          {
+            "title": "Equiparación de la dieta senatorial con el sueldo inicial de un cajero bancario",
+            "fallacyType": "Engañoso",
+            "claim": "El 19 de abril de 2024 justificó la suba de dietas diciendo: 'No me parece bien que el sueldo de un senador sea el inicial de un cajero de un banco' y que cobraban la tercera parte que Adorni y menos que 'un tuitero del presidente'.",
+            "shortDebunk": "La comparación utilizó de forma engañosa el haber neto previo de $1,9 millones para justificar un salto a $6 millones en mano, muy por encima de un salario bancario inicial. Además, con un ingreso neto de $6 millones (y luego cercano a $9 millones brutos), la dieta senatorial superó el sueldo atribuido a Manuel Adorni.",
+            "deepAnalysis": "El recurso discursivo consiste en tomar el valor de la dieta antes de la actualización ($1,9 millones) y compararlo con escalafones administrativos o de comunicación oficial para presentar el aumento como una mera equiparación justa. Al contraponer la cifra previa con el ingreso de Manuel Adorni (estimado en torno a $4 millones) o el de funcionarios de comunicación como Juan Pablo Carreira ('Juan Doe'), Lousteau omitió precisar la magnitud real del nuevo piso salarial aprobado en el recinto.\n\nDe hecho, el incremento votado el 18 de abril llevó la remuneración neta de los senadores a $6 millones en mano, superando en un 50% el monto atribuido al propio vocero presidencial y triplicando el haber anterior. Incluso el presidente Javier Milei explotó esa desproporción en agosto de 2024 al preguntarle públicamente si un cajero de banco ganaba esas cifras, luego de que una nueva paritaria llevara las dietas brutas cerca de los $9 millones.",
+            "dataPoints": [
+              "Abril de 2024: la dieta senatorial pasó de $1,9 millones a $6 millones en mano (+215,8% nominal aproximado).",
+              "Abril de 2024: el sueldo informado para Manuel Adorni tras su ascenso a secretario rondaba los $4 millones.",
+              "Agosto de 2024: con el 6,5% paritario adicional, las dietas brutas del Senado alcanzaron cerca de $9 millones."
+            ],
+            "source": "LM Neuquén; La Política Online; Diario Norte; Puntal"
+          },
+          {
+            "title": "El argumento de que 'todos los bloques' avalaron el aumento de dietas",
+            "fallacyType": "Contexto omitido",
+            "claim": "Sostuvo que el aumento del 18 de abril de 2024 'fue acordado previamente por todos' los presidentes de bloque y que 'uno de La Libertad Avanza firmó el proyecto', por lo que nadie podía desmarcarse.",
+            "shortDebunk": "Si bien un senador de La Libertad Avanza firmó el proyecto previo en Labor Parlamentaria, en la votación en el recinto los siete senadores libertarios no levantaron la mano. Además, el mecanismo elegido fue una votación a mano alzada sin identificación nominal, lo que impidió el registro público individual.",
+            "deepAnalysis": "La defensa de Lousteau mezcla dos instancias parlamentarias distintas —la reunión de Labor Parlamentaria y la votación en el recinto— para diluir su responsabilidad individual en una decisión colectiva. Es cierto que el expediente circuló con avales previos en Labor Parlamentaria y que incluso un senador libertario estampó su firma antes de alegar un error; sin embargo, al momento de votar en el hemiciclo, el mecanismo sin identificación nominal permitió que la mayoría aprobara la resolución de forma casi imperceptible.\n\nAl omitir que los siete integrantes del bloque de La Libertad Avanza mantuvieron sus brazos bajos durante esa votación a mano alzada, Lousteau presentó un consenso unánime que en la escena pública no existió. Más tarde, en agosto de 2024, la Presidencia del Senado informó que había pedido a los senadores desengancharse de la paritaria de los empleados del Congreso durante 20 días y que la mayoría de los bloques se negó.",
+            "dataPoints": [
+              "18 de abril de 2024: votación sin registro nominal en el Senado a mano alzada.",
+              "7 senadores de La Libertad Avanza no levantaron la mano en el recinto al momento de votarse la suba.",
+              "Agosto de 2024: demora de 20 días en la firma del aumento paritario (3,5% julio y 3% agosto) tras el rechazo de los senadores a desengancharse."
+            ],
+            "source": "LM Neuquén; La Política Online; Diario Norte; Perfil"
+          },
+          {
+            "title": "Oposición total a la Ley Bases mientras integró el quórum y quedó aislado 12 a 1",
+            "fallacyType": "Contexto omitido",
+            "claim": "Se presentó como la voz radical contraria a la Ley Bases oficialista, afirmando que las concesiones del Ejecutivo eran 'cosméticas' y defendiendo su dictamen propio de 150 páginas.",
+            "shortDebunk": "Aunque Lousteau votó en contra en general el 12 de junio de 2024 y presentó un dictamen de minoría, su presencia en el recinto formó parte del quórum que habilitó la sesión y su postura quedó aislada 12 a 1 frente a su propia bancada. En la sanción definitiva en Diputados, 25 radicales votaron a favor y solo 8 en contra.",
+            "deepAnalysis": "El relato de oposición frontal omite dos datos clave de la aritmética parlamentaria de la Ley Bases. En primer lugar, la senadora radical Carolina Losada reveló que el dictamen alternativo de 150 páginas fue elaborado en soledad, enviado al bloque instantes antes de conocerse en la prensa y sin consenso con el trabajo que la bancada venía realizando durante meses. En segundo lugar, al sentarse en su banca y facilitar el debate en el recinto, sectores opositores duros le reprocharon haber contribuido al quórum de una ley que luego terminó empatada 36 a 36.\n\nDe hecho, ese empate técnico permitió que la vicepresidenta Victoria Villarruel desempatara a favor del oficialismo (37 a 36), y que días después la Cámara de Diputados sancionara la ley con 144 votos afirmativos —incluidos 25 diputados de la UCR— frente a 108 negativos, donde apenas 4 respondían a Lousteau y 4 a Facundo Manes.",
+            "dataPoints": [
+              "12 de junio de 2024 (Senado): 36 votos a favor, 36 en contra y desempate positivo de Victoria Villarruel (37-36).",
+              "Bloque UCR en el Senado: 12 votos afirmativos contra 1 voto negativo (Martín Lousteau).",
+              "27 de junio de 2024 (Diputados): 144 votos a favor (25 de la UCR) y 108 en contra (solo 8 radicales: 4 de Lousteau y 4 de Manes)."
+            ],
+            "source": "Chequeado; Diario El Día; Radio Mitre; Página 12"
+          },
+          {
+            "title": "Deslinde de responsabilidad sobre la Resolución 125 de 2008",
+            "fallacyType": "Dato incompleto",
+            "claim": "En mayo de 2025 aseguró que la Resolución 125 'no hubiera sido la decisión que hubiera tomado si no estaba presionado por ese círculo del Gobierno' durante la presidencia de Cristina Fernández de Kirchner.",
+            "shortDebunk": "Si bien atribuye la medida a presiones del entorno presidencial y relata disputas por subsidios con Julio De Vido, Guillermo Moreno y Ricardo Jaime, fue Lousteau quien como ministro de Economía diseñó, firmó y defendió las retenciones móviles en marzo de 2008. Incluso en 2025 continuó reivindicando las retenciones como herramienta de política pública.",
+            "deepAnalysis": "La reconstrucción retrospectiva de Lousteau busca trasladar el costo político de la crisis agropecuaria de 2008 hacia el núcleo duro del gabinete kirchnerista, presentándose como un técnico limitado por la disputa de cajas ministeriales. Sin embargo, el recorte omite que ejerció la titularidad del Ministerio de Economía nacional y que la Resolución 125 llevó su firma ejecutiva y su defensa pública inicial antes de su salida del cargo.\n\nAl mismo tiempo, su autocrítica resulta parcial porque no reniega del instrumento tributario: en la misma entrevista de mayo de 2025 sostuvo que 'es evidente que las retenciones son una herramienta de política pública', limitando su reparo a la oportunidad y las presiones internas de aquel gabinete.",
+            "dataPoints": [
+              "Marzo de 2008: dictado de la Resolución 125 de retenciones móviles bajo su gestión como ministro de Economía.",
+              "2008: conflictos internos relatados con Julio De Vido, Guillermo Moreno y Ricardo Jaime por la caja de subsidios.",
+              "Mayo de 2025: declaración en el streaming de Rosendo Grobo defendiendo las retenciones como herramienta pública."
+            ],
+            "source": "El Intransigente; Letra P"
+          },
+          {
+            "title": "Promesa de un 'radicalismo unido' frente a la fractura orgánica y el piso histórico de 2025",
+            "fallacyType": "Contradicción",
+            "claim": "En febrero de 2023 proclamó que 'en toda la Argentina hay un radicalismo unido que va a gobernar' y en 2024 llamó desde la presidencia del Comité Nacional a defender una línea opositora común frente al oficialismo.",
+            "shortDebunk": "Bajo su conducción del Comité Nacional (diciembre de 2023 a diciembre de 2025), la UCR sufrió la fractura reiterada de sus bloques legislativos, el enfrentamiento abierto con cuatro gobernadores propios y la escisión de tres diputados hacia LLA. En octubre de 2025 el partido cayó a su menor representación en el Senado desde 1983.",
+            "deepAnalysis": "La afirmación contrasta de manera frontal con la dinámica interna verificada durante su presidencia partidaria. Desde el inicio de la gestión de Javier Milei, Lousteau impulsó una línea de oposición dura que no logró alinear ni a la mayoría de los senadores ni a los gobernadores radicales del denominado Grupo Malbec (Alfredo Cornejo, Gustavo Valdés, Leandro Zdero y Carlos Sadir), ni al jefe de Diputados Rodrigo De Loredo.\n\nEsa desconexión quedó expuesta en votaciones clave: 10 de 13 senadores radicales aprobaron el DNU 70/2023 mientras él votó en contra; 12 de 13 respaldaron la Ley Bases; 5 diputados de la UCR sostuvieron el veto jubilatorio en septiembre de 2024 (impidiendo los dos tercios) y 3 diputados abandonaron la bancada para sumarse a LLA. Además, tras declaraciones de Lousteau en streaming contra su propio partido, la vicepresidenta radical Pamela Verasay le exigió disculpas públicas, culminando el ciclo con la derrota electoral de octubre de 2025.",
+            "dataPoints": [
+              "14 de marzo de 2024 (DNU 70/2023): bloque UCR en el Senado votó 10 a favor, 2 en contra (Lousteau y Pablo Blanco) y 1 abstención.",
+              "Septiembre de 2024 (veto jubilatorio): 5 diputados UCR votaron contra la insistencia (153 a favor vs. 165 necesarios para los dos tercios).",
+              "Octubre–diciembre de 2025: derrota legislativa que dejó a la UCR con su menor cantidad de senadores desde 1983 y recambio partidario por Leonel Chiarella."
+            ],
+            "source": "Wikipedia (Unión Cívica Radical; Grupo Malbec); Clarín; Revista Noticias; Letra P"
+          },
+          {
+            "title": "El discurso de 'no me paro con el kirchnerismo' frente a votaciones convergentes",
+            "fallacyType": "Engañoso",
+            "claim": "En mayo de 2025 sostuvo: 'Si mirás qué cosas voto y qué no en el Senado, vas a ver que no me paro con el kirchnerismo', diferenciándose del peronismo.",
+            "shortDebunk": "Si bien su dictamen alternativo de la Ley Bases incluyó reforma laboral y límites a la ultraactividad ajenos al peronismo, en las votaciones nominales definitorias del Senado (DNU 70/2023 y Ley Bases) Lousteau votó exactamente del mismo lado que los 33 senadores de Unión por la Patria. Esa convergencia lo distanció del 85% al 92% de su propia bancada.",
+            "deepAnalysis": "La frase utiliza una verdad parcial —sus diferencias programáticas en materia laboral, educativa o de modernización estatal— para ocultar el dato duro de las votaciones en el recinto. Cuando el Senado definió el destino de las dos principales herramientas legislativas del Ejecutivo en 2024, el voto de Lousteau se sumó al bloque completo del peronismo kirchnerista.\n\nEl 14 de marzo de 2024 integró los 42 votos negativos contra el DNU 70/2023 junto a Unión por la Patria, mientras 10 senadores radicales votaron a favor. El 12 de junio de 2024 integró los 36 votos negativos contra la Ley Bases junto a los 33 senadores de Unión por la Patria y los 2 de Por Santa Cruz, frente a los 12 votos afirmativos de la UCR. Incluso su argumento de que 'el kirchnerismo vota con nosotros' no altera el resultado aritmético que lo colocó reiteradamente en la vereda compartida con el peronismo.",
+            "dataPoints": [
+              "14 de marzo de 2024: 42 votos negativos al DNU 70/2023 (Unión por la Patria, Lousteau, Pablo Blanco y bloques provinciales).",
+              "12 de junio de 2024: 36 votos negativos a la Ley Bases (33 de Unión por la Patria, 2 de Por Santa Cruz y Lousteau).",
+              "Mayo de 2025: entrevista con Rosendo Grobo en la que negó alinearse con el kirchnerismo."
+            ],
+            "source": "El Intransigente; Chequeado; Clarín; Honorable Senado de la Nación"
+          },
+          {
+            "title": "El proyecto universitario 1092/24: protagonismo discursivo sin trámite ni sanción",
+            "fallacyType": "Dato incompleto",
+            "claim": "Enarboló la presentación del Expediente 1092/24 para declarar la emergencia presupuestaria universitaria y la inclusión de partidas educativas en su dictamen como respuesta a la crisis del sector.",
+            "shortDebunk": "El Expediente 1092/24 ingresado el 1 de julio de 2024 nunca obtuvo dictamen de comisión, caducó el 28 de febrero de 2026 y fue archivado el 1 de abril de 2026. Entretanto, el Ejecutivo vetó la ley de financiamiento universitario (Decreto 647/2025) y las partidas reales cayeron 30,4% a agosto de 2025 frente a 2023.",
+            "deepAnalysis": "Presentar el ingreso de un proyecto de ley propio como prueba de gestión efectiva omite el resultado legislativo y presupuestario real. Según los registros oficiales del Senado, el Expediente 1092/24 pasó a comisiones el 10 de julio de 2024 y permaneció sin dictamen hasta su caducidad reglamentaria en febrero de 2026.\n\nPor otro lado, los datos oficiales de ejecución presupuestaria compilados por Chequeado sobre base de la Oficina Nacional de Presupuesto y el INDEC muestran la magnitud de la pérdida que la oposición no logró revertir por ley hasta la insistencia parcial en Diputados: en los primeros ocho meses de 2025 el gasto universitario cayó 30,4% real frente a 2023 (llegando a un piso de -32% en junio de 2025, el menor nivel en casi dos décadas), los salarios docentes perdieron 29,1% real entre noviembre de 2023 y agosto de 2025, y el Presupuesto 2026 proyectado en $4,87 billones implica un 33% real menos que en 2023.",
+            "dataPoints": [
+              "Expediente 1092/24: ingresado el 01-07-2024, girado a comisiones el 10-07-2024, sin dictamen y caducado el 28-02-2026.",
+              "Enero–agosto de 2025: caída real del 30,4% en el presupuesto universitario y del 33,4% en gastos de funcionamiento respecto de 2023.",
+              "Noviembre de 2023 a agosto de 2025: pérdida real del 29,1% en salarios docentes universitarios (y reconocimiento oficial de atraso del 40,25% en el Decreto 647/2025)."
+            ],
+            "source": "Honorable Senado de la Nación; Chequeado (en base a Oficina Nacional de Presupuesto e INDEC)"
+          },
+          {
+            "title": "Simplificación de la pérdida previsional y omisión de la brecha interna de haberes",
+            "fallacyType": "Contexto omitido",
+            "claim": "Al criticar el veto previsional de septiembre de 2024 afirmó que 'no se puede tener a más de la mitad' de los jubilados bajo la línea de pobreza, que la ley vetada habría mejorado el poder adquisitivo general y que el deterioro proviene de 2017.",
+            "shortDebunk": "Aunque Chequeado confirma que la jubilación mínima con bono cayó 5,8% real entre diciembre de 2023 y septiembre de 2024 (y 30,3% desde septiembre de 2017), omite que la caída bajo Milei se debió al congelamiento del bono de $70.000 mientras los haberes superiores subieron 10,3% real. Además, las fórmulas anteriores de 2018 y 2021 habían provocado pérdidas de casi 40% sin bonos.",
+            "deepAnalysis": "El análisis de Lousteau acierta en el diagnóstico general de la pérdida de poder adquisitivo acumulada desde 2017 y en el impacto del veto (Decreto 782/2024) sobre quienes perciben la mínima, pero omite la dinámica distributiva interna y el costo fiscal en discusión. De acuerdo con Chequeado, sobre datos de ANSES e INDEC, el haber mínimo con bono alcanzó $304.540,61 en septiembre de 2024 tras mantenerse congelado el refuerzo de $70.000 desde marzo —perdiendo un 36,7% real y quedando por debajo de los $110.600 necesarios para empatar la inflación—.\n\nSin embargo, la fórmula por IPC del Decreto 274/2024 sí permitió que los haberes superiores a $305.000 crecieran un 10,3% real contra diciembre de 2023 (aunque seguían 13% abajo interanual). Al mismo tiempo, mientras la Oficina del Presidente justificó el veto estimando un costo del 1,2% del PBI ($6 billones anuales en 2024), la Oficina de Presupuesto del Congreso (OPC) calculó un impacto adicional bastante menor, de 0,45% del PBI para ese año.",
+            "dataPoints": [
+              "Septiembre de 2024: jubilación mínima con bono ($304.540,61) cayó 5,8% real vs. diciembre de 2023, 20,7% interanual y 30,3% vs. septiembre de 2017.",
+              "Septiembre de 2024: haberes superiores a $305.000 sin bono aumentaron 10,3% real respecto de diciembre de 2023.",
+              "Costo fiscal de la ley vetada en 2024: 0,45% del PBI según la OPC frente a 1,2% del PBI ($6 billones) según la Oficina del Presidente."
+            ],
+            "source": "Chequeado (en base a ANSES, INDEC, BCRA y OPC); Nuevos Papeles"
+          }
+        ],
+        "archiveComparisons": [
+          {
+            "topic": "Aumentos salariales y privilegios en la función pública",
+            "pastDate": "17 de abril de 2024",
+            "pastQuote": "Criticó en X el ascenso y aumento salarial del vocero Manuel Adorni (más de $3 millones) y la suba previa de Javier Milei: 'Son una contradicción constante: mientras fijan sus privilegios por un lado, causan sufrimiento y angustia por el otro'.",
+            "presentDate": "18 y 19 de abril de 2024",
+            "presentQuote": "Al día siguiente votó a mano alzada en el Senado el aumento de dietas de $1,9 millones a $6 millones en mano y lo defendió en Radio Con Vos alegando que un senador cobraba la tercera parte que Adorni, menos que el tuitero oficialista 'Juan Doe' y como un cajero bancario inicial.",
+            "verdict": "Contradicción",
+            "source": "Perfil; La Política Online; LM Neuquén; Puntal"
+          },
+          {
+            "topic": "Resolución 125 y rol como ministro de Economía",
+            "pastDate": "Marzo de 2008",
+            "pastQuote": "Como ministro de Economía de Cristina Fernández de Kirchner impulsó la Resolución 125 de retenciones móviles, que desató el mayor conflicto con el sector agropecuario.",
+            "presentDate": "2025",
+            "presentQuote": "En entrevista con Rosendo Grobo admitió: 'Claro que no fue la mejor decisión, porque no hubiera sido la decisión que hubiera tomado si no estaba presionado por ese círculo del Gobierno', aunque siguió defendiendo las retenciones como herramienta de política pública.",
+            "verdict": "Matizó",
+            "source": "El Intransigente; Letra P"
+          },
+          {
+            "topic": "Inconstitucionalidad y rechazo al DNU 70/2023",
+            "pastDate": "Marzo de 2024",
+            "pastQuote": "Reclamó conformar la Bicameral de Trámite Legislativo y votó contra el DNU 70/2023 en el Senado pese a la división de su bloque (10 a favor, 2 en contra y 1 abstención): 'A una persona así no hay que darle un DNU, más allá de que es inconstitucional'.",
+            "presentDate": "Octubre de 2026",
+            "presentQuote": "Ya como diputado nacional, mantuvo la misma postura en Radio Con Vos al impulsar la búsqueda de quórum en la Cámara baja para derogar definitivamente el DNU 70/2023 por considerarlo dañino e inconstitucional.",
+            "verdict": "Consistente",
+            "source": "Honorable Senado de la Nación; Clarín; Radio Con Vos (YouTube)"
+          },
+          {
+            "topic": "Vínculo con Mauricio Macri y futuro de Juntos por el Cambio",
+            "pastDate": "Abril de 2023",
+            "pastQuote": "Afirmó en la interna de JxC que 'Juntos por el Cambio es más grande que el PRO y la UCR' y advirtió que Mauricio Macri tenía derecho a apoyar a su primo Jorge Macri pero 'no tiene derecho a sesgar las reglas' en CABA.",
+            "presentDate": "Octubre de 2023",
+            "presentQuote": "Tras el pacto de Macri y Patricia Bullrich con Javier Milei, responsabilizó al expresidente por el colapso de la coalición: 'Mauricio Macri es el gran responsable del fracaso de Juntos por el Cambio' y reclamó autocrítica en vez de 'salir corriendo hacia otro lado'.",
+            "verdict": "Consistente",
+            "source": "Parlamentario; Letra P; Radio Con Vos (YouTube)"
+          },
+          {
+            "topic": "Tono opositor frente al gobierno de Javier Milei",
+            "pastDate": "Febrero–Marzo de 2024",
+            "pastQuote": "Como presidente del Comité Nacional de la UCR acusó a Milei de buscar 'el sueño de la casta propia' y exhortó a los legisladores radicales a rechazar cualquier iniciativa que vulnerara la Constitución, las jubilaciones o la educación pública.",
+            "presentDate": "2025–Octubre de 2026",
+            "presentQuote": "En 2025 matizó su evaluación al señalar que el Gobierno 'hace algunas cosas bien, otras muy mal y otras peligrosas', aunque en octubre de 2026 volvió a confrontar desde Diputados denunciando incumplimiento de leyes aprobadas por el Congreso.",
+            "verdict": "Matizó",
+            "source": "Página 12; El Intransigente; Radio Con Vos (YouTube)"
+          }
+        ],
+        "promises": [
+          {
+            "title": "Aprobar su dictamen propio alternativo de la Ley Bases (150 páginas)",
+            "status": "Incumplida",
+            "detail": "Presentó el 7 de junio de 2024 un dictamen sin emergencias ni facultades delegadas, que disolvía el RIGI y excluía de privatizaciones a Aerolíneas Argentinas, Correo Argentino y RTA. Quedó aislado frente a su propio bloque y el Senado aprobó en general el proyecto oficialista por 36 a 36 con desempate de Victoria Villarruel.",
+            "source": "Clarín; Infobae; BorderPeriodismo; Chequeado"
+          },
+          {
+            "title": "Declarar la emergencia presupuestaria del sistema universitario (Expediente 1092/24)",
+            "status": "Incumplida",
+            "detail": "Ingresó el proyecto el 1 de julio de 2024 en el Senado, pero la iniciativa caducó el 28 de febrero de 2026 y pasó al archivo el 1 de abril de 2026. Además, Javier Milei vetó la ley de financiamiento universitario (Decreto 647/2025) y las transferencias reales cayeron 30,4% entre enero y agosto de 2025 frente a 2023.",
+            "source": "Honorable Senado de la Nación (Expediente 1092/24); Chequeado"
+          },
+          {
+            "title": "Derogar el DNU 70/2023 en el Congreso Nacional",
+            "status": "Parcial",
+            "detail": "Cumplió con impulsar y votar el rechazo en el Senado el 14 de marzo de 2024 (42 votos negativos contra 25 positivos y 4 abstenciones), pero el decreto continuó vigente por falta de tratamiento en Diputados; hacia octubre de 2026 seguía intentando reunir quórum en la Cámara baja para rechazarlo.",
+            "source": "Honorable Senado de la Nación; Clarín; Radio Con Vos (YouTube)"
+          },
+          {
+            "title": "Garantizar jubilaciones mínimas por encima de la línea de pobreza",
+            "status": "Incumplida",
+            "detail": "Impulsó la ley de movilidad aprobada en agosto de 2024 que fijaba un piso de 1,09 canastas básicas y compensación por RIPTE, pero Javier Milei la vetó totalmente (Decreto 782/2024) y Diputados no reunió los dos tercios (153 a 87). Según Chequeado, la mínima con bono cayó 5,8% real a septiembre de 2024.",
+            "source": "Chequeado; Nuevos Papeles"
+          },
+          {
+            "title": "Conducir una UCR cohesionada y opositora frente al oficialismo libertario",
+            "status": "Incumplida",
+            "detail": "Asumió la presidencia del Comité Nacional en diciembre de 2023 promoviendo una línea firme ante Milei, pero su bloque senatorial votó dividido en el DNU 70/2023 y 12 a 1 en la Ley Bases, 5 diputados radicales sostuvieron el veto jubilatorio, 3 se sumaron a LLA y en octubre de 2025 la UCR cayó a su menor representación en el Senado desde 1983.",
+            "source": "Wikipedia (UCR; Grupo Malbec); Clarín; Diario El Día"
+          },
+          {
+            "title": "Asumir el control parlamentario de la Comisión Bicameral de Inteligencia",
+            "status": "Cumplida",
+            "detail": "El 20 de agosto de 2024 se impuso frente a los candidatos impulsados por La Libertad Avanza y el PRO y obtuvo la presidencia de la Comisión Bicameral de Fiscalización de los Organismos y Actividades de Inteligencia.",
+            "source": "Nuevos Papeles (Noticias Argentinas)"
+          }
+        ],
+        "notebook": {
+          "id": "1a1866e4-c792-4bdb-b533-7c12ea4e1faa",
+          "title": "VotoClaro · Martín Lousteau (Archivo Completo 2023–2026)",
+          "sourceCount": 46
+        },
+        "crossAccusations": [
+          {
+            "topic": "Aumento de dietas en el Senado y discurso contra la casta",
+            "fromId": "javier-milei",
+            "fromName": "Javier Milei",
+            "accusation": "Tras la votación a mano alzada del 18 de abril de 2024 en el Senado, Javier Milei escribió en X 'Así se mueve la casta' destacando que los únicos siete senadores que votaron en contra fueron los de La Libertad Avanza. En agosto de 2024 calificó una nueva suba en la Cámara alta como 'una traición al pueblo argentino' y apuntó directo contra Lousteau por haber comparado su dieta con el sueldo de un cajero bancario: '¿Tanto gana un cajero de banco o estamos frente a un tremendo hipócrita mentiroso?'.",
+            "accusationSource": "LM Neuquén; Diario Norte",
+            "response": "Lousteau defendió el incremento de abril argumentando que el proyecto fue acordado en Labor Parlamentaria y firmado por todos los bloques, incluido un senador de La Libertad Avanza, y sostuvo que un senador cobraba la tercera parte que el vocero Manuel Adorni y menos que un tuitero oficialista ('Juan Doe'). Además, acusó a Milei de 'mentir' y tener 'doble vara' por haberse aumentado previamente el sueldo por decreto antes de retrotraerlo y por jerarquizar a Adorni, Karina Milei y Eduardo Serenellini.",
+            "responseSource": "LM Neuquén; Puntal; La Política Online",
+            "factCheck": "Se confirma que el 18 de abril de 2024 Lousteau levantó brevemente la mano para aprobar la suba de dietas de $1,9 millones a $6 millones en mano apenas 24 horas después de criticar en X el ascenso y sueldo superior a $3 millones de Manuel Adorni. Es parcial la afirmación oficialista de que LLA fue totalmente ajena, ya que crónicas parlamentarias registran la firma previa de un senador libertario en el proyecto de Labor Parlamentaria, aunque en el recinto los siete senadores de LLA no alzaron la mano.",
+            "factSource": "Perfil; LM Neuquén"
+          },
+          {
+            "topic": "Equilibrio fiscal y vetos a las leyes de jubilaciones y universidades",
+            "fromId": "javier-milei",
+            "fromName": "Javier Milei",
+            "accusation": "El presidente Javier Milei vetó totalmente la reforma previsional de 2024 (Decreto 782/2024) y las leyes de financiamiento universitario (DNU 879/2024 y Decreto 647/2025) impulsadas por la oposición que integró Lousteau, argumentando bajo el artículo 38 de la Ley de Administración Financiera que generaban un gasto desproporcionado sin financiamiento —estimado en $6 billones anuales para jubilaciones en 2024— que minaba la estabilidad macroeconómica. Además, aseguró que el Presupuesto 2026 asignaba $4,8 billones a las universidades nacionales.",
+            "accusationSource": "Chequeado (en base a Boletín Oficial)",
+            "response": "Lousteau rechazó los vetos afirmando que 'no se puede tener a más de la mitad' de los adultos mayores 'por debajo de la línea de pobreza' y planteó que el aumento jubilatorio es una cuestión de prioridades frente a la compra de aviones de guerra, viajes al exterior y bajas impositivas a los más ricos. En el Senado presentó el Expediente 1092/24 de emergencia presupuestaria universitaria e incluyó ambas recomposiciones en su dictamen alternativo de la Ley Bases.",
+            "responseSource": "Nuevos Papeles; Clarín; Honorable Senado de la Nación",
+            "factCheck": "Se confirma la invocación formal del artículo 38 de la Ley de Administración Financiera en los decretos de veto y la cifra nominal de $4,8 billones anunciada para 2026. Sin embargo, los datos oficiales de ANSES, INDEC, BCRA y la Oficina Nacional de Presupuesto relevados por Chequeado desmienten una recomposición real: la jubilación mínima con bono ($304.540 en septiembre de 2024) cayó 5,8% real frente a diciembre de 2023 por el congelamiento del bono de $70.000 (y 9,4% a octubre de 2026 frente a noviembre de 2023), mientras el gasto universitario cayó 30,4% real en los primeros ocho meses de 2025 frente a 2023 y los $4,8 billones proyectados para 2026 implican un 33% real menos que en 2023.",
+            "factSource": "Chequeado (en base a ANSES, INDEC, BCRA y Oficina Nacional de Presupuesto)"
+          },
+          {
+            "topic": "Rechazo a la Ley Bases, interna de Juntos por el Cambio y falta de gestión",
+            "fromId": "mauricio-macri",
+            "fromName": "Mauricio Macri",
+            "accusation": "Durante el tratamiento de la Ley Bases, Mauricio Macri respaldó el proyecto oficialista advirtiendo que 'el tiempo que tenemos no es infinito', defendió fomentar la inversión, modernizar las normas laborales y eliminar el Estado empresario deficitario, mientras el macrismo acusó a la conducción radical de complicidad con el peronismo y de convertir la Ley Ómnibus en un 'cascarón vacío'. En la interna porteña de 2023 respaldada por Mauricio Macri, su primo Jorge Macri también acusó a Lousteau de carecer de experiencia de gestión y haber impulsado la Resolución 125 durante el kirchnerismo.",
+            "accusationSource": "Infobae; Wikipedia (Unión Cívica Radical); Letra P",
+            "response": "Lousteau responsabilizó a Mauricio Macri por la ruptura de la coalición opositora: 'Mauricio Macri es el gran responsable del fracaso de Juntos por el Cambio', acusándolo de haber traído de vuelta al kirchnerismo en 2019 por errores de su gobierno, de intentar sesgar las reglas electorales porteñas y de 'salir corriendo hacia otro lado' en lugar de hacer autocrítica. En el Senado defendió su dictamen propio de 150 páginas argumentando que no se alinea con el kirchnerismo sino con convicciones constitucionales.",
+            "responseSource": "Letra P; Parlamentario; El Intransigente",
+            "factCheck": "Se confirma que en la votación general de la Ley Bases en el Senado Lousteau fue el único legislador de la UCR en votar en contra junto a 33 senadores de Unión por la Patria y 2 de Por Santa Cruz (empate 36-36), mientras 12 senadores radicales y los 6 del PRO acompañaron la norma. También se confirma que Lousteau perdió la interna de JxC en CABA en 2023 frente a Jorge Macri y que su trayectoria ejecutiva previa se concentró en el Banco Provincia y el Ministerio de Economía de 2008.",
+            "factSource": "Chequeado; Wikipedia; Letra P"
+          },
+          {
+            "topic": "Desempate de la Ley Bases y responsabilidad por las dietas del Senado",
+            "fromId": "victoria-villarruel",
+            "fromName": "Victoria Villarruel",
+            "accusation": "Como presidenta del Senado, Victoria Villarruel inclinó la balanza en la votación empatada 36 a 36 para aprobar en general la Ley Bases el 12 de junio de 2024 frente al rechazo de Lousteau y su dictamen de minoría, dándole al Ejecutivo las herramientas legislativas que el radicalismo disidente bloqueaba. Tras el escándalo del 18 de abril de 2024 por el aumento de dietas senatoriales, Villarruel intentó desligarse del incremento aprobado por los bloques en el recinto, pese a haber expresado previamente estar a favor de actualizar los salarios.",
+            "accusationSource": "Chequeado; Perfil",
+            "response": "Lousteau rechazó la Ley Bases oficialista por otorgar facultades delegadas, declarar emergencias y crear un RIGI 'excesivamente beneficioso', y sobre el aumento de dietas sostuvo que todos los bloques lo acordaron en Labor Parlamentaria. Además, invocó las propias explicaciones de Villarruel para refutar a los senadores que prometían renunciar a la suba: 'Algunos dicen que van a renunciar, pero no se puede. Ya lo explicó Villarruel y todos los que saben la práctica legislativa'.",
+            "responseSource": "BorderPeriodismo; LM Neuquén",
+            "factCheck": "Se confirma que el desempate de Victoria Villarruel fue decisivo para aprobar la Ley Bases en el Senado (37 a 36), posteriormente sancionada en Diputados el 27 de junio de 2024. Asimismo, se verifica que la sesión del 18 de abril de 2024 estuvo presidida por Villarruel y que la resolución de aumento se votó sin identificación nominal a pedido de Juan Carlos Romero, con Lousteau levantando brevemente la mano junto a su banca.",
+            "factSource": "Chequeado; Wikipedia; Perfil"
+          },
+          {
+            "topic": "Conducción partidaria de la UCR, expulsiones y derrota electoral",
+            "fromId": "patricia-bullrich",
+            "fromName": "Patricia Bullrich",
+            "accusation": "Tras el acuerdo de Patricia Bullrich y su compañero de fórmula radical Luis Petri con Javier Milei en el balotaje de 2023 y su posterior ingreso al gabinete nacional como ministros de Seguridad y Defensa, ese sector y los radicales dialoguistas acusaron a la conducción de Lousteau de empujar al partido hacia una oposición funcional al peronismo. En septiembre de 2024, Petri cuestionó duramente a Lousteau por intentar sancionar a cinco diputados radicales que sostuvieron el veto jubilatorio: 'La UCR no tiene propietarios' y 'Martín Lousteau y los que hoy piden expulsiones perdieron la interna'.",
+            "accusationSource": "Wikipedia (Grupo Malbec; Unión Cívica Radical)",
+            "response": "Lousteau sostuvo que la UCR debía defender su identidad y sus convicciones constitucionales en lugar de 'acomodarse a la moda política de turno' o someterse al oficialismo libertario, y respaldó la postura del Comité Nacional de rechazar la conducta de los diputados radicales que cambiaron su voto tras reunirse con Milei en la Casa Rosada.",
+            "responseSource": "Página 12; Wikipedia (Grupo Malbec)",
+            "factCheck": "Se confirma que cinco diputados radicales (Martín Arjol, Luis Picat, José Federico Tournier, Mariano Campero y Pablo Cervi) votaron contra la insistencia de la ley jubilatoria e impidieron alcanzar los dos tercios en Diputados (153 votos afirmativos contra 87 negativos). También se confirma que la fractura opositora bajo el mandato de Lousteau derivó en la escisión de tres diputados hacia LLA y en una dura derrota en las legislativas de octubre de 2025, dejando a la UCR con su menor representación en el Senado desde 1983 antes del recambio partidario de diciembre de 2025.",
+            "factSource": "Chequeado; Wikipedia (Grupo Malbec; Unión Cívica Radical)"
+          }
+        ],
+        "crossPerspective": {
+          "oppositionPositive": "Incluso en medio de fuertes tensiones internas, el gobernador santafesino Maximiliano Pullaro lo definió como un dirigente de profundas convicciones que sostiene su planteo intelectual pese a las presiones. Asimismo, tras la interna porteña de 2023, Jorge Macri destacó el trabajo semanal conjunto con los equipos de Lousteau en el Código Urbanístico y la Ley de Salud Mental, mientras sectores opositores duros valoraron su rechazo al DNU 70/2023 y a la Ley Bases.",
+          "alliesNegative": "Dentro de la UCR, la senadora Carolina Losada lo acusó de hacer jugadas en solitario, faltar a reuniones de bloque y presentar un dictamen propio sin consenso partidario. Gobernadores del Grupo Malbec o Causa Federal (Alfredo Cornejo, Gustavo Valdés, Leandro Zdero y Carlos Sadir), jefes parlamentarios como Rodrigo De Loredo y Eduardo Vischi y el ministro Luis Petri le reprochan aislar al partido y acercarlo al kirchnerismo, mientras históricos desconfían de su pasado en el gabinete de Cristina Kirchner y la vicepresidenta radical Pamela Verasay le exigió disculpas públicas por agravios al partido."
+        },
+        "summaryAudioUrl": "",
+        "summaryAudioDurationSec": 0
+      }
     },
     {
       "id": "maximiliano-pullaro",
