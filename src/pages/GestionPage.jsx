@@ -149,6 +149,52 @@ export default function GestionPage() {
         )}
       </section>
 
+      {/* Tablero visual: Termómetro de bolsillo y macro */}
+      {gestion.metrics?.length > 0 && (
+        <section aria-label="Indicadores clave de bolsillo y macro" className="mt-6 space-y-3">
+          <div className="flex flex-wrap items-center justify-between gap-2">
+            <h2 className="text-sm font-extrabold uppercase tracking-wider text-white/85 sm:text-base">
+              Termómetro de bolsillo y macro ({gestion.period})
+            </h2>
+            <span className="text-[11px] text-white/45">
+              Indicadores oficiales en 5 segundos
+            </span>
+          </div>
+
+          <div className="grid grid-cols-2 gap-2.5 sm:grid-cols-3 sm:gap-3">
+            {gestion.metrics.map((m, idx) => (
+              <div
+                key={idx}
+                className="card flex flex-col justify-between gap-2 border-white/[0.08] bg-white/[0.03] p-3.5"
+              >
+                <div className="space-y-1">
+                  <div className="flex items-start justify-between gap-1.5">
+                    <p className="text-[10px] font-bold uppercase tracking-wider text-white/50">
+                      {m.label}
+                    </p>
+                    <span
+                      className={`shrink-0 rounded-full border px-1.5 py-0.5 text-[9px] font-bold uppercase ${
+                        SIGNAL_STYLE[m.signal] || SIGNAL_STYLE.mixto
+                      }`}
+                    >
+                      {SIGNAL_LABEL[m.signal] || 'Dato'}
+                    </span>
+                  </div>
+                  <p className="text-lg font-extrabold tracking-tight text-white tabular-nums sm:text-xl">
+                    {m.value}
+                  </p>
+                  <p className="text-[11px] font-semibold text-brand-300/90">{m.delta}</p>
+                </div>
+                <div className="space-y-1 border-t border-white/[0.06] pt-2">
+                  <p className="text-[11px] leading-snug text-white/65">{m.note}</p>
+                  <p className="text-[10px] font-medium text-white/40">Fuente: {m.source}</p>
+                </div>
+              </div>
+            ))}
+          </div>
+        </section>
+      )}
+
       {/* Análisis profundos y chequeos de la gestión */}
       <section className="mt-8 space-y-4">
         <div className="space-y-1">

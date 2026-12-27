@@ -1,7 +1,7 @@
 /**
  * Datos estructurados por gestión presidencial (independientes de los perfiles personales).
- * Permite auditar la actualidad nacional (Gestión Actual 2023–2027) y conservar archivos históricos
- * de gestiones anteriores (2019–2023, 2015–2019, 2007–2015) con la misma vara verificable.
+ * Permite auditar la actualidad nacional (Gestión Actual 2023–2027) y comparar gestiones anteriores
+ * (2019–2023, 2015–2019, 2007–2015) con la misma vara verificable: tablero de bolsillo, herencia, logros y costos.
  */
 
 export const GESTIONES = [
@@ -14,6 +14,56 @@ export const GESTIONES = [
     status: 'active',
     heritageSummary:
       'Al asumir en diciembre de 2023, la economía registraba una inflación interanual del 160,9% (nov. 2023), reservas netas negativas (~-US$ 11.200 millones), brecha cambiaria superior al 150%, deuda comercial con importadores cercana a US$ 50.000 millones y un elevado déficit financiero consolidado.',
+    metrics: [
+      {
+        label: 'Inflación anual (IPC)',
+        value: '31,5%',
+        delta: 'vs. 160,9% (nov. 2023)',
+        signal: 'favorable',
+        note: 'Fuerte baja en pesos tras el salto de dic. 2023 (25,5% mensual).',
+        source: 'INDEC (2025)',
+      },
+      {
+        label: 'Resultado fiscal primario',
+        value: '+1,4% PBI',
+        delta: 'Superávit base caja',
+        signal: 'favorable',
+        note: 'Ajuste de 30%–40% real del gasto; en debate cómputo de intereses capitalizados (OPC/FMI).',
+        source: 'Min. Economía / OPC',
+      },
+      {
+        label: 'Inflación en dólares',
+        value: 'Apreciación alta',
+        delta: 'Ancla cambiaria 2%',
+        signal: 'mixto',
+        note: 'Encarecimiento en USD de alimentos, tarifas y servicios; récord de turismo emisivo.',
+        source: 'BCRA / INDEC',
+      },
+      {
+        label: 'Empleo privado registrado',
+        value: '-274.000',
+        delta: 'Puestos perdidos vs. nov. 2023',
+        signal: 'alerta',
+        note: 'Caída concentrada en industria, construcción y comercio; cierre de PyMEs.',
+        source: 'SIPA / SRT',
+      },
+      {
+        label: 'Salario Mínimo real',
+        value: '-40%+',
+        delta: 'Poder adquisitivo vs. nov. 2023',
+        signal: 'alerta',
+        note: 'Fuerte rezago del SMVM y licuación inicial de jubilaciones mínimas.',
+        source: 'CIFRA-CTA / INDEC',
+      },
+      {
+        label: 'Obra pública y tarifas',
+        value: '-78% real',
+        delta: 'Freno a obra nacional',
+        signal: 'mixto',
+        note: 'Ahorro fiscal inmediato pero fuerte suba de tarifas y deterioro de infraestructura.',
+        source: 'OPC / Min. Economía',
+      },
+    ],
     highlights: [
       {
         signal: 'favorable',
@@ -135,37 +185,351 @@ export const GESTIONES = [
     id: '2019-2023',
     period: '2019–2023',
     title: 'Gestión Anterior (2019–2023)',
-    subtitle: 'Presidencia Alberto Fernández · Pandemia, acuerdo FMI, emisión e inflación de 211%',
+    subtitle: 'Presidencia Alberto Fernández · Pandemia, reestructuración FMI, emisión e inflación récord',
     isCurrent: false,
-    status: 'upcoming',
+    status: 'active',
     heritageSummary:
-      'En preparación: expediente completo de la gestión 2019–2023 con datos oficiales de INDEC, BCRA, FMI y auditorías públicas.',
-    highlights: [],
-    analyses: [],
+      'Al asumir en diciembre de 2019, el país arrastraba dos años consecutivos de recesión (2018–2019), inflación anual del 53,8%, pobreza del 35,5%, cepo cambiario restablecido en octubre de 2019 y una deuda impagable de US$ 44.000 millones con el FMI.',
+    metrics: [
+      {
+        label: 'Inflación acumulada / cierre',
+        value: '211,4%',
+        delta: 'En 2023 (1.020% en 4 años)',
+        signal: 'alerta',
+        note: 'La inflación anual más alta desde 1990; aceleración continua desde 2021.',
+        source: 'INDEC (2019–2023)',
+      },
+      {
+        label: 'Reservas netas BCRA',
+        value: '-US$ 11.200M',
+        delta: 'Al 10 de dic. 2023',
+        signal: 'alerta',
+        note: 'Agotamiento de reservas líquidas y deuda comercial SIRA cercana a US$ 50.000M.',
+        source: 'BCRA / FMI',
+      },
+      {
+        label: 'Pobreza (EPH)',
+        value: '41,7%',
+        delta: 'vs. 35,5% (2° sem. 2019)',
+        signal: 'alerta',
+        note: 'Suba de 6,2 puntos porcentuales pese a la recuperación del empleo post-pandemia.',
+        source: 'INDEC EPH (2° sem. 2023)',
+      },
+      {
+        label: 'Empleo registrado privado',
+        value: '+340.000',
+        delta: 'Recuperación 2021–2023',
+        signal: 'favorable',
+        note: 'Desempleo bajó al 5,7%, aunque con fuerte deterioro del salario real e informalidad.',
+        source: 'SIPA / INDEC',
+      },
+      {
+        label: 'Brecha cambiaria',
+        value: '>150%',
+        delta: 'Dólar oficial vs. paralelos',
+        signal: 'alerta',
+        note: 'Múltiples tipos de cambio, restricciones a importaciones y distorsión de precios.',
+        source: 'BCRA',
+      },
+      {
+        label: 'Infraestructura energética',
+        value: 'Gasoducto NK',
+        delta: 'Inaugurado en 2023',
+        signal: 'favorable',
+        note: 'Permitió comenzar a revertir el déficit de la balanza energética desde Vaca Muerta.',
+        source: 'ENARSA / Sec. Energía',
+      },
+    ],
+    highlights: [
+      {
+        signal: 'favorable',
+        text: 'Recuperación rápida del PBI en 2021 (+10,7%) y 2022 (+5,0%), baja del desempleo al 5,7% y construcción del Gasoducto Presidente Néstor Kirchner.',
+      },
+      {
+        signal: 'mixto',
+        text: 'Reestructuración de la deuda privada (2020) y refinanciación con el FMI (2022), aunque sin lograr estabilización macroeconómica.',
+      },
+      {
+        signal: 'alerta',
+        text: 'Emisión monetaria masiva, inflación del 211,4% en 2023, reservas netas negativas en -US$ 11.200M, brecha >150% y fuerte caída del salario real informal.',
+      },
+    ],
+    analyses: [
+      {
+        id: '2019-2023-emision-inflacion',
+        title: 'Financiamiento monetario del déficit y escalada inflacionaria al 211,4%',
+        category: 'Inflación y emisión',
+        badge: 'Alerta',
+        claim:
+          'Se atribuyó la aceleración de precios casi exclusivamente a la pandemia de COVID-19, la guerra en Ucrania y la sequía histórica de 2023.',
+        shortDebunk:
+          'Los shocks externos (pandemia y sequía de ~US$ 20.000M en 2023) fueron reales y severos, pero la inflación ya había saltado al 50,9% en 2021 y 94,8% en 2022 impulsada por el financiamiento monetario persistente del déficit fiscal y la expansión de LELIQ.',
+        deepAnalysis:
+          'Sin acceso a crédito voluntario tras el default selectivo de 2019, el Tesoro financió el déficit (especialmente en 2020 por IFE/ATP y luego en 2022–2023) mediante adelantos transitorios y transferencia de utilidades del BCRA.\n\n' +
+          'Para esterilizar el excedente de pesos, el BCRA multiplicó el stock de pasivos remunerados (LELIQ y pases) a tasas crecientes, generando un déficit cuasifiscal de varios puntos del PBI que alimentó una espiral inflacionaria culminando en 211,4% en 2023.',
+        dataPoints: [
+          'IPC anual INDEC: 36,1% (2020) → 50,9% (2021) → 94,8% (2022) → 211,4% (2023).',
+          'Sequía 2023: pérdida estimada de ~US$ 20.000 millones en exportaciones agropecuarias (Bolsa de Comercio de Rosario).',
+          'Gasto electoral 2023 («Plan Platita»): amplió el déficit primario en el segundo semestre y aceleró la inflación mensual por encima del 12%.',
+        ],
+        source: 'INDEC · BCRA · Bolsa de Comercio de Rosario · Chequeado',
+      },
+      {
+        id: '2019-2023-cepo-reservas-sira',
+        title: 'Cepo extremo, reservas netas negativas (-US$ 11.200M) y deuda comercial SIRA',
+        category: 'Sector externo',
+        badge: 'Alerta',
+        claim:
+          'El estricto control de cambios y el sistema SIRA buscaban cuidar los dólares para la producción nacional.',
+        shortDebunk:
+          'El atraso del dólar oficial con brechas de hasta 150%–200% desincentivó exportaciones, incentivó sobrefacturación de importaciones y dejó reservas netas negativas récord junto a una deuda impaga con proveedores del exterior cercana a US$ 50.000 millones.',
+        deepAnalysis:
+          'Aunque la balanza comercial fue superavitaria entre 2020 y 2022, el BCRA no logró acumular reservas netas genuinas. En 2023, golpeado por la sequía, utilizó encajes y swaps (China) para sostener el tipo de cambio oficial antes de las elecciones, mientras el sistema SIRA acumulaba autorizaciones impagas de importación.',
+        dataPoints: [
+          'Reservas netas al 10/12/2023: ~-US$ 11.200 millones (estimaciones privadas y FMI).',
+          'Stock de deuda comercial de importadores (SIRA/padrón BCRA): ~US$ 42.000 a US$ 50.000 millones.',
+        ],
+        source: 'BCRA · FMI · INDEC · Chequeado',
+      },
+      {
+        id: '2019-2023-empleo-vs-salarios',
+        title: 'Más empleo con trabajadores pobres: desempleo en 5,7% pero pobreza en 41,7%',
+        category: 'Trabajo e ingresos',
+        badge: 'Mixto',
+        claim:
+          'La gestión destacó haber llevado la desocupación al nivel más bajo en décadas (5,7%) con creación sostenida de puestos registrados.',
+        shortDebunk:
+          'El empleo efectivamente creció tras el piso pandémico de 2020, pero la inflación erosionó el salario real (sobre todo de informales y cuentapropistas), consolidando el fenómeno de trabajadores registrados bajo la línea de pobreza.',
+        deepAnalysis:
+          'Entre 2021 y 2023 el mercado laboral recuperó el empleo perdido en la cuarentena y sumó puestos formales privados (+340.000 vs. 2019). Sin embargo, el índice de salarios del INDEC corrió persistentemente detrás de la inflación, llevando la pobreza del 35,5% (2019) al 41,7% (2° semestre 2023).',
+        dataPoints: [
+          'Desocupación INDEC: bajó de 8,9% (4° trim. 2019) a 5,7% (3° trim. 2023).',
+          'Pobreza EPH INDEC: subió de 35,5% (2° sem. 2019) a 41,7% (2° sem. 2023).',
+        ],
+        source: 'INDEC (EPH e Índice de Salarios) · SIPA',
+      },
+    ],
   },
   {
     id: '2015-2019',
     period: '2015–2019',
     title: 'Gestión Anterior (2015–2019)',
-    subtitle: 'Presidencia Mauricio Macri · Salida del cepo, deuda externa, acuerdo FMI 2018 y recesión',
+    subtitle: 'Presidencia Mauricio Macri · Salida del cepo, endeudamiento, FMI 2018 y recesión',
     isCurrent: false,
-    status: 'upcoming',
+    status: 'active',
     heritageSummary:
-      'En preparación: expediente completo de la gestión 2015–2019 con datos oficiales de INDEC, BCRA, FMI y auditorías públicas.',
-    highlights: [],
-    analyses: [],
+      'Al asumir en diciembre de 2015, la economía llevaba 4 años de estancamiento del PBI per cápita, tenía cepo cambiario, inflación estimada en ~27%, déficit fiscal primario elevado (~3,8%–5% PBI según criterio), tarifas muy atrasadas y el INDEC desacreditado desde 2007.',
+    metrics: [
+      {
+        label: 'Inflación anual (IPC)',
+        value: '53,8%',
+        delta: 'En 2019 (~300% acum. 4 años)',
+        signal: 'alerta',
+        note: 'Se duplicó respecto de 2015 pese a la promesa de llevarla a un dígito.',
+        source: 'INDEC normalizado',
+      },
+      {
+        label: 'Acuerdo FMI (2018)',
+        value: 'US$ 44.000M',
+        delta: 'Mayor préstamo historia FMI',
+        signal: 'alerta',
+        note: 'Desembolsado entre 2018 y 2019 tras el cierre del crédito privado y corrida cambiaria.',
+        source: 'FMI / BCRA',
+      },
+      {
+        label: 'Pobreza (EPH)',
+        value: '35,5%',
+        delta: 'vs. ~30% estimado en 2015',
+        signal: 'alerta',
+        note: 'Bajó al 25,7% en 2017 pero se disparó tras las devaluaciones de 2018 y 2019.',
+        source: 'INDEC / UCA',
+      },
+      {
+        label: 'Salario real privado',
+        value: '-15% a -20%',
+        delta: 'Caída acumulada 2015–2019',
+        signal: 'alerta',
+        note: 'Fuerte retroceso tras el salto del dólar de $18 (2017) a $63 (2019).',
+        source: 'SIPA / INDEC',
+      },
+      {
+        label: 'Normalización INDEC',
+        value: 'Restituido',
+        delta: 'Credibilidad estadística',
+        signal: 'favorable',
+        note: 'Se levantó la censura del FMI y se restablecieron series confiables de IPC y pobreza.',
+        source: 'INDEC / FMI',
+      },
+      {
+        label: 'Déficit primario',
+        value: '-0,4% PBI',
+        delta: 'vs. -3,8% PBI en 2015',
+        signal: 'favorable',
+        note: 'Reducción fuerte del déficit primario en 2018–2019, aunque compensada por más intereses.',
+        source: 'Min. Hacienda / OPC',
+      },
+    ],
+    highlights: [
+      {
+        signal: 'favorable',
+        text: 'Normalización institucional del INDEC, salida inicial del cepo (2015), reducción del déficit primario al -0,4% del PBI y obra de infraestructura vial/aeroportuaria.',
+      },
+      {
+        signal: 'mixto',
+        text: 'Reestructuración tarifaria y apertura al financiamiento externo en 2016–2017 que permitió crecer 2,8% en 2017, pero generó alta vulnerabilidad externa.',
+      },
+      {
+        signal: 'alerta',
+        text: 'Carry trade de LEBACs, corrida cambiaria 2018, préstamo récord del FMI (US$ 44.000M), inflación del 53,8%, caída del salario real y retorno del cepo en 2019.',
+      },
+    ],
+    analyses: [
+      {
+        id: '2015-2019-lebacs-fmi-corrida',
+        title: 'Endeudamiento externo, carry trade con LEBACs, corrida 2018 y acuerdo con el FMI',
+        category: 'Deuda y finanzas',
+        badge: 'Alerta',
+        claim:
+          'El gobierno sostuvo que el préstamo de US$ 44.000 millones del FMI se utilizó exclusivamente para pagar deuda heredada.',
+        shortDebunk:
+          'Según el informe oficial del BCRA (2020) y la evaluación ex-post del propio FMI (2021), una porción muy significativa de los dólares ingresados terminó financiando la formación de activos externos (fuga de capitales) y el desarme del carry trade en LEBACs antes de reimponer el cepo.',
+        deepAnalysis:
+          'Entre 2016 y 2017, Argentina financió el déficit fiscal gradualista con deuda externa en dólares y atrajo capitales de corto plazo mediante tasas altas en LEBACs con dólar calmo.\n\n' +
+          'En abril de 2018, al subir las tasas en EE.UU. y cerrarse el mercado voluntario, esos capitales salieron abruptamente, duplicando el dólar en pocos meses. El acuerdo Stand-By con el FMI (US$ 57.000M aprobados, US$ 44.000M desembolsados) no evitó la recesión, el reperfilamiento de deuda en pesos ni el regreso del cepo tras las PASO de 2019.',
+        dataPoints: [
+          'Evaluación Ex-Post del FMI (dic. 2021): reconoció que el programa no logró restaurar la confianza y que hubo salidas sustanciales de capitales.',
+          'Tipo de cambio oficial: pasó de $9,80 (dic. 2015) a ~$63 (dic. 2019), con salto abrupto desde $18 en dic. 2017.',
+        ],
+        source: 'FMI (Ex-Post Evaluation 2021) · BCRA · Chequeado',
+      },
+      {
+        id: '2015-2019-inflacion-tarifas-salarios',
+        title: 'Tarifazos, inflación del 53,8% y caída del poder adquisitivo',
+        category: 'Inflación y bolsillo',
+        badge: 'Alerta',
+        claim:
+          'Al asumir se prometió que bajar la inflación sería «lo más fácil» y que el ajuste tarifario normalizaría la economía sin dañar el crecimiento.',
+        shortDebunk:
+          'La combinación de recomposición tarifaria acelerada, devaluaciones de 2016, 2018 y 2019 e indexación llevó la inflación anual al 47,6% (2018) y 53,8% (2019), recortando entre 15% y 20% el salario real y elevando la pobreza al 35,5%.',
+        deepAnalysis:
+          'Si bien las tarifas heredadas en 2015 tenían subsidios insostenibles, la velocidad de los aumentos sumada al salto cambiario de 2018–2019 derrumbó el consumo interno, provocó dos años de caída del PBI (-2,6% en 2018 y -2,0% en 2019) y redujo el entramado de PyMEs industriales.',
+        dataPoints: [
+          'PBI real (INDEC): -2,1% (2016), +2,8% (2017), -2,6% (2018), -2,0% (2019).',
+          'Inflación anual INDEC: 24,8% (2017), 47,6% (2018), 53,8% (2019).',
+        ],
+        source: 'INDEC · SIPA · Chequeado',
+      },
+    ],
   },
   {
     id: '2007-2015',
     period: '2007–2015',
     title: 'Gestiones Anteriores (2007–2015)',
-    subtitle: 'Presidencias Cristina Fernández de Kirchner · AUH, YPF, cepo cambiario, INDEC y déficit energético',
+    subtitle: 'Presidencias Cristina Fernández de Kirchner · AUH, YPF, intervención del INDEC y cepo',
     isCurrent: false,
-    status: 'upcoming',
+    status: 'active',
     heritageSummary:
-      'En preparación: expediente completo de las gestiones 2007–2015 con series históricas oficiales y verificaciones académicas.',
-    highlights: [],
-    analyses: [],
+      'Al asumir en diciembre de 2007, Argentina venía de 5 años de fuerte crecimiento (~8% anual), superávits gemelos (fiscal y comercial), reservas en alza (~US$ 46.000M), pero ya mostraba recalentamiento inflacionario y el INDEC había sido intervenido en enero de 2007.',
+    metrics: [
+      {
+        label: 'Inflación real estimada',
+        value: '25%–38% anual',
+        delta: 'INDEC intervenido (2007–2015)',
+        signal: 'alerta',
+        note: 'El IPC oficial marcaba ~10% mientras institutos provinciales y el Congreso medían el doble o triple.',
+        source: 'IPC Congreso / IPC San Luis / FMI',
+      },
+      {
+        label: 'Salario real (en dólares)',
+        value: 'Pico histórico',
+        delta: 'Entre los más altos de Latam',
+        signal: 'favorable',
+        note: 'Paritarias activas, AUH (2009) y moratorias previsionales ampliaron cobertura e ingresos.',
+        source: 'CEPAL / OIT / ANSES',
+      },
+      {
+        label: 'PBI per cápita (2011–2015)',
+        value: 'Estancado',
+        delta: 'Sin crecimiento neto tras 2011',
+        signal: 'alerta',
+        note: 'Tras crecer fuerte en 2010–2011, el cepo y la falta de divisas frenaron la expansión.',
+        source: 'INDEC / Banco Mundial',
+      },
+      {
+        label: 'Resultado fiscal',
+        value: 'De +1% a -5% PBI',
+        delta: 'Pérdida del superávit fiscal',
+        signal: 'alerta',
+        note: 'Los subsidios energéticos y al transporte superaron el 4% del PBI en 2014–2015.',
+        source: 'OPC / Min. Economía',
+      },
+      {
+        label: 'Balanza energética',
+        value: 'Déficit ~US$ 6.000M',
+        delta: 'En 2013 (era superávit en 2007)',
+        signal: 'alerta',
+        note: 'Tarifas congeladas y caída de producción obligaron a importar gas y combustibles.',
+        source: 'Sec. Energía / INDEC',
+      },
+      {
+        label: 'Cobertura social y jubilatoria',
+        value: 'AUH + 97% jub.',
+        delta: 'Ampliación histórica de derechos',
+        signal: 'favorable',
+        note: 'Creación de la AUH (2009), estatización de AFJP y casi universalización previsional.',
+        source: 'ANSES / CEPAL',
+      },
+    ],
+    highlights: [
+      {
+        signal: 'favorable',
+        text: 'Creación de la AUH (2009), ampliación previsional, salarios reales altos en términos regionales, desendeudamiento en moneda extranjera inicial y recuperación estatal de YPF.',
+      },
+      {
+        signal: 'mixto',
+        text: 'Fuerte inversión en ciencia (CONICET, ARSAT) y universidades, financiada crecientemente con emisión y reservas del BCRA a partir de 2011.',
+      },
+      {
+        signal: 'alerta',
+        text: 'Intervención y manipulación estadística del INDEC (2007–2015), imposición del cepo cambiario (2011), déficit energético, pérdida de los superávits gemelos y juicios externos (YPF/holdouts).',
+      },
+    ],
+    analyses: [
+      {
+        id: '2007-2015-indec-opacidad',
+        title: 'Intervención del INDEC y subestimación oficial de la inflación y pobreza',
+        category: 'Institucionalidad y datos',
+        badge: 'Alerta',
+        claim:
+          'Durante los dos mandatos se sostuvieron oficialmente cifras de inflación cercana al 10% anual y pobreza de un dígito (~5%) hacia 2015.',
+        shortDebunk:
+          'Tanto organismos provinciales (CABA, San Luis), el IPC Congreso, la UCA y una moción de censura formal del FMI (2013) documentaron que las cifras del INDEC entre 2007 y 2015 no reflejaban la inflación real (25%–38%) ni la pobreza real (~29%–30%).',
+        deepAnalysis:
+          'La manipulación del IPC también tuvo un costo financiero directo: Argentina enfrentó demandas internacionales por el pago de cupones atados al PBI (fallo adverso en Londres) y perdió la referencia oficial para negociar contratos, salarios y políticas sociales durante 8 años.',
+        dataPoints: [
+          'Febrero 2013: primera moción de censura en la historia del FMI por falta de precisión en datos de IPC y PBI.',
+          'Estimaciones independientes de pobreza en 2015 (UCA / CEDLAS): ~29%–30% frente al ~5% anunciado oficialmente antes de discontinuar la medición.',
+        ],
+        source: 'FMI · UCA · IPC CABA / San Luis · Chequeado',
+      },
+      {
+        id: '2007-2015-cepo-energia-estancamiento',
+        title: 'Pérdida de los superávits gemelos, déficit energético y cepo cambiario (2011)',
+        category: 'Macroeconomía',
+        badge: 'Alerta',
+        claim:
+          'Se sostuvo que las restricciones cambiarias desde 2011 protegían el consumo popular y el crecimiento industrial.',
+        shortDebunk:
+          'El congelamiento tarifario disparó los subsidios y convirtió un superávit energético en un déficit de hasta US$ 6.000 millones anuales. Sin dólares genuinos, el cepo frenó la inversión y dejó al PBI per cápita estancado entre 2011 y 2015.',
+        deepAnalysis:
+          'Mientras el primer mandato (2007–2011) combinó recuperación rápida tras la crisis global de 2009 con fuerte expansión del consumo y el empleo, el segundo mandato (2011–2015) acumuló desequilibrios fiscales y cambiarios (cepo, brecha del 50%, reservas netas líquidas al mínimo en diciembre de 2015 y litigio con holdouts y por la expropiación de YPF).',
+        dataPoints: [
+          'Subsidios económicos (energía + transporte): crecieron hasta superar el 4% del PBI en 2014.',
+          'Juicio por expropiación de YPF (2012): derivó años después en una condena de primera instancia en Nueva York por ~US$ 16.100 millones (aún en litigio/apelación).',
+        ],
+        source: 'BCRA · Sec. Energía · OPC · Chequeado',
+      },
+    ],
   },
 ];
 
