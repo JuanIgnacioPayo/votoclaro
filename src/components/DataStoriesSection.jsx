@@ -197,11 +197,12 @@ function ChartReservasBrutasVsNetas() {
 
       {/* Barra Netas */}
       <text x="36" y="138" fill="#fff" fontSize="11" fontWeight="800">Reservas Netas (brutas menos pasivos de corto plazo)</text>
-      <line x1="260" y1="146" x2="260" y2="205" stroke="rgba(255,255,255,0.28)" strokeWidth="1.5" />
-      <rect x="112" y="152" width="148" height="22" rx="5" fill="rgba(244,63,94,0.8)" />
-      <text x="106" y="167" textAnchor="end" fill="#fda4af" fontSize="10" fontWeight="800">Dic 2023: -US$ 11.200M</text>
-      <rect x="205" y="180" width="55" height="22" rx="5" fill="rgba(251,191,36,0.8)" />
-      <text x="199" y="195" textAnchor="end" fill="#fde68a" fontSize="10" fontWeight="800">2025–26: mejora pero aún exigidas</text>
+      <line x1="250" y1="146" x2="250" y2="210" stroke="rgba(255,255,255,0.28)" strokeWidth="1.5" />
+      <text x="250" y="222" textAnchor="middle" fill="rgba(255,255,255,0.45)" fontSize="9.5">US$ 0</text>
+      <rect x="85" y="152" width="165" height="22" rx="5" fill="rgba(244,63,94,0.82)" />
+      <text x="260" y="167" fill="#fda4af" fontSize="10.5" fontWeight="800">Dic 2023: -US$ 11.200M</text>
+      <rect x="190" y="182" width="60" height="22" rx="5" fill="rgba(251,191,36,0.82)" />
+      <text x="260" y="197" fill="#fde68a" fontSize="10.5" fontWeight="800">2025–26: mejora pero exigidas</text>
     </svg>
   );
 }
