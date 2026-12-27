@@ -90,7 +90,7 @@ function renderPageHtml(template, { title, description, canonicalPath, imageUrl,
   if (bodyHtml) {
     html = html.replace(
       '<div id="root"></div>',
-      `<div id="root"><main style="max-width:760px;margin:0 auto;padding:24px;color:#e5e7eb;font-family:sans-serif">${bodyHtml}</main></div>`,
+      `<div id="root"></div>\n    <noscript><main style="max-width:760px;margin:0 auto;padding:24px;color:#e5e7eb;font-family:sans-serif">${bodyHtml}</main></noscript>`,
     );
   }
 
