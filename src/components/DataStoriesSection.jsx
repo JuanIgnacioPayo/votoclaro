@@ -360,14 +360,14 @@ const SLIDES = [
   {
     id: 'salario-real-tres-gestiones',
     tag: 'Poder adquisitivo',
-    title: 'Salario real (2017–2026): una caída que atravesó tres gobiernos',
+    title: 'Salario real (2017–2026): caída en tres gobiernos y rebote parcial reciente',
     Chart: ChartSalarioRealHistorico,
     explanation:
-      'Más allá del color político de turno, el poder de compra del salario registrado arrastra caídas fuertes desde las devaluaciones de 2018–2019, la aceleración inflacionaria de 2022–2023 y el salto inicial de precios de 2024.',
+      'El salario registrado privado perdió poder de compra en 2018–2019, volvió a caer en 2022–2023 y tocó piso a comienzos de 2024 tras la devaluación. Al desacelerarse la inflación en 2025–2026 mostró un rebote parcial en el sector privado registrado (~67 a ~71), aunque sigue lejos de 2017 y con mayor rezago en empleo público y salario mínimo.',
     analogy:
-      'Si tu sueldo sube 50% pero el súper, el alquiler y las boletas suben 80%, tenés más billetes en la mano pero comprás menos cosas que antes. Esa pérdida viene acumulándose desde 2018 a través de tres gobiernos distintos.',
+      'Aunque en 2025–2026 el sueldo en blanco privado recuperó parte de lo perdido tras el golpe inicial de 2024 porque los precios suben más despacio, todavía compra bastante menos que en 2017 y el sector público e informal quedaron más atrás.',
     source: 'SIPA · INDEC · CIFRA-CTA (2017–2026)',
-    link: '/gestion/2019-2023',
+    link: '/gestion/2023-2027',
   },
   {
     id: 'deuda-fmi-continuidad',
