@@ -200,6 +200,7 @@ export default function IdeologyMapPage() {
   const [curationMode, setCurationMode] = useState(false);
   const [savingId, setSavingId] = useState('');
   const [openZoneInfo, setOpenZoneInfo] = useState({});
+  const [hoveredId, setHoveredId] = useState('');
 
   const toggleZoneInfo = (zIdx) => {
     const key = `${topicId}-${zIdx}`;
@@ -247,6 +248,30 @@ export default function IdeologyMapPage() {
     }
     return buckets;
   }, [items]);
+
+  // Posiciones lineales (0..100%) con apilamiento vertical inteligente (filas) para que ninguna cara se pise
+  const linearNodes = useMemo(() => {
+    const sorted = [...items].sort((a, b) => a.score - b.score || a.id.localeCompare(b.id));
+    const placed = [];
+    const ROW_HEIGHT = 48;
+    const MIN_X_GAP_PCT = 6.2;
+
+    for (const it of sorted) {
+      const pct = Math.max(4, Math.min(96, ((it.score + 2) / 4) * 92 + 4));
+      let row = 0;
+      while (
+        placed.some((p) => p.row === row && Math.abs(p.pct - pct) < MIN_X_GAP_PCT) &&
+        row < 4
+      ) {
+        row += 1;
+      }
+      placed.push({ ...it, pct, row, yOffset: row * ROW_HEIGHT });
+    }
+    const maxRow = placed.reduce((m, p) => Math.max(m, p.row), 0);
+    return { placed, trackHeight: (maxRow + 1) * ROW_HEIGHT + 28 };
+  }, [items]);
+
+  const userPct = userTopicVal !== null ? Math.max(4, Math.min(96, ((userTopicVal + 2) / 4) * 92 + 4)) : null;
 
   const selectedItem = items.find((x) => x.id === selectedId) || items[0];
 
@@ -420,118 +445,140 @@ export default function IdeologyMapPage() {
         })()}
 
         <div className="flex flex-wrap items-center justify-between gap-2 pb-1 text-xs font-bold">
-          <span className="text-rose-200">← {topic.leftLabel}</span>
-          <span className="text-brand-200">{topic.rightLabel} →</span>
+          <span className="text-rose-300">← {topic.leftLabel}</span>
+          <span className="text-brand-300">{topic.rightLabel} →</span>
         </div>
 
-        <div className="grid grid-cols-1 gap-2.5 md:grid-cols-5">
-          {topic.zones.map((zoneLabel, zIdx) => {
-            const bucket = zonesBuckets[zIdx];
-            const isUserHere = userZone === zIdx;
-            const infoOpen = Boolean(openZoneInfo[`${topic.id}-${zIdx}`]);
-            const zoneDesc = topic.zoneDescriptions?.[zIdx] || '';
-            return (
+        {/* Gráfico lineal horizontal con degradado de colores + caras de los 18 dirigentes + hover */}
+        <div className="relative rounded-2xl border border-white/[0.08] bg-black/35 px-3 pb-5 pt-7 sm:px-5">
+          {/* Pista con caras posicionadas exactamente según su puntaje (-2..+2) */}
+          <div className="relative w-full" style={{ height: `${linearNodes.trackHeight}px` }}>
+            {/* Guías verticales suaves de las 5 zonas */}
+            {[20, 40, 60, 80].map((x) => (
               <div
-                key={zoneLabel}
-                className={`flex flex-col gap-2 rounded-2xl border p-3 ${ZONE_BG[zIdx]} ${
-                  isUserHere ? 'ring-2 ring-emerald-400/70' : ''
-                }`}
+                key={x}
+                className="pointer-events-none absolute bottom-0 top-0 w-px bg-white/[0.07]"
+                style={{ left: `${x}%` }}
+              />
+            ))}
+
+            {/* Caras circulares de los 18 dirigentes */}
+            {linearNodes.placed.map((it) => {
+              const isSel = it.id === selectedId;
+              const isHov = it.id === hoveredId;
+              const showTip = isHov || isSel;
+              return (
+                <div
+                  key={it.id}
+                  className="absolute -translate-x-1/2 transition-all duration-200"
+                  style={{
+                    left: `${it.pct}%`,
+                    bottom: `${it.yOffset + 16}px`,
+                    zIndex: isHov ? 40 : isSel ? 30 : 10 + it.row,
+                  }}
+                >
+                  {/* Tooltip en hover (o seleccionado) */}
+                  {showTip && (
+                    <div className="pointer-events-none absolute bottom-full left-1/2 mb-1.5 -translate-x-1/2 whitespace-nowrap rounded-lg border border-white/15 bg-ink-950/95 px-2.5 py-1 text-center shadow-xl backdrop-blur-md">
+                      <p className="text-[11px] font-extrabold text-white">{it.pol.name}</p>
+                      <p className="text-[9px] font-semibold text-brand-300">
+                        {topic.zones[it.zone]} ({it.score > 0 ? `+${it.score}` : it.score})
+                      </p>
+                    </div>
+                  )}
+
+                  <button
+                    type="button"
+                    onClick={() => setSelectedId(it.id)}
+                    onMouseEnter={() => setHoveredId(it.id)}
+                    onMouseLeave={() => setHoveredId((prev) => (prev === it.id ? '' : prev))}
+                    onFocus={() => setHoveredId(it.id)}
+                    onBlur={() => setHoveredId((prev) => (prev === it.id ? '' : prev))}
+                    aria-label={`${it.pol.name} — ${topic.zones[it.zone]}`}
+                    className={`relative block h-10 w-10 overflow-hidden rounded-full border-2 shadow-lg transition duration-150 sm:h-11 sm:w-11 ${
+                      isSel
+                        ? 'scale-110 border-brand-400 ring-4 ring-brand-400/30'
+                        : isHov
+                          ? 'scale-110 border-white ring-2 ring-white/25'
+                          : it.isCurated
+                            ? 'border-emerald-400/80 hover:scale-110'
+                            : 'border-white/35 hover:scale-110 hover:border-white'
+                    }`}
+                  >
+                    <img
+                      src={`/avatars/${it.id}.jpg?v=2`}
+                      alt={it.pol.name}
+                      className="h-full w-full object-cover object-top"
+                    />
+                  </button>
+                </div>
+              );
+            })}
+
+            {/* Línea principal con degradado continuo de colores */}
+            <div className="absolute inset-x-0 bottom-2 h-2.5 rounded-full bg-gradient-to-r from-rose-500 via-amber-400 via-50% to-brand-400 shadow-[0_0_16px_rgba(56,189,248,0.25)]" />
+
+            {/* Marcador "VOS" sobre la línea si el usuario hizo la Brújula */}
+            {userPct !== null && (
+              <div
+                className="pointer-events-none absolute bottom-0 -translate-x-1/2 z-30 flex flex-col items-center"
+                style={{ left: `${userPct}%` }}
               >
-                <div className="border-b border-white/[0.06] pb-1.5">
-                  <div className="flex items-center justify-between gap-1">
-                    <button
-                      type="button"
-                      onClick={() => toggleZoneInfo(zIdx)}
-                      aria-expanded={infoOpen}
-                      title="Ver qué significa esta columna"
-                      className="flex min-w-0 flex-1 items-center gap-1 text-left text-[10px] font-extrabold uppercase tracking-wide text-white/75 transition hover:text-white"
-                    >
+                <span className="mb-1 rounded-full bg-emerald-400 px-2 py-0.5 text-[9px] font-black text-ink-950 shadow-[0_0_12px_rgba(52,211,153,0.8)]">
+                  VOS
+                </span>
+                <span className="h-4 w-4 rounded-full border-2 border-ink-950 bg-emerald-400 shadow" />
+              </div>
+            )}
+          </div>
+
+          {/* 5 etiquetas de zona debajo de la línea, cada una con flecha desplegable explicativa */}
+          <div className="mt-4 grid grid-cols-1 gap-2 sm:grid-cols-5">
+            {topic.zones.map((zoneLabel, zIdx) => {
+              const infoOpen = Boolean(openZoneInfo[`${topic.id}-${zIdx}`]);
+              const zoneDesc = topic.zoneDescriptions?.[zIdx] || '';
+              const isUserHere = userZone === zIdx;
+              const dotColor = [
+                'bg-rose-400',
+                'bg-amber-400',
+                'bg-white/60',
+                'bg-sky-300',
+                'bg-brand-400',
+              ][zIdx];
+              return (
+                <div
+                  key={zoneLabel}
+                  className={`rounded-xl border px-2.5 py-2 transition ${ZONE_BG[zIdx]} ${
+                    isUserHere ? 'ring-1 ring-emerald-400/70' : ''
+                  }`}
+                >
+                  <button
+                    type="button"
+                    onClick={() => toggleZoneInfo(zIdx)}
+                    aria-expanded={infoOpen}
+                    title="Ver qué significa esta zona"
+                    className="flex w-full items-center justify-between gap-1 text-left text-[10px] font-extrabold uppercase tracking-wide text-white/80 hover:text-white"
+                  >
+                    <span className="flex min-w-0 items-center gap-1.5">
+                      <span className={`h-2 w-2 shrink-0 rounded-full ${dotColor}`} />
                       <span className="truncate">{zoneLabel}</span>
-                      {zoneDesc && (
-                        infoOpen ? (
-                          <ChevronUp size={13} className="shrink-0 text-brand-300" />
-                        ) : (
-                          <ChevronDown size={13} className="shrink-0 text-white/50" />
-                        )
-                      )}
-                    </button>
-                    {isUserHere && (
-                      <span className="shrink-0 rounded-full bg-emerald-400 px-1.5 py-0.5 text-[9px] font-black text-ink-950">
-                        VOS
-                      </span>
-                    )}
-                  </div>
+                    </span>
+                    {zoneDesc &&
+                      (infoOpen ? (
+                        <ChevronUp size={13} className="shrink-0 text-brand-300" />
+                      ) : (
+                        <ChevronDown size={13} className="shrink-0 text-white/50" />
+                      ))}
+                  </button>
                   {infoOpen && zoneDesc && (
-                    <p className="mt-1.5 rounded-lg border border-white/[0.08] bg-black/40 p-2 text-[11px] font-normal normal-case leading-snug text-white/75">
+                    <p className="mt-1.5 border-t border-white/[0.08] pt-1.5 text-[11px] font-normal normal-case leading-snug text-white/75">
                       {zoneDesc}
                     </p>
                   )}
                 </div>
-
-                {bucket.length === 0 ? (
-                  <p className="py-2 text-center text-[11px] text-white/30">Sin dirigentes en esta zona</p>
-                ) : (
-                  <div className="flex flex-wrap gap-1.5 md:flex-col">
-                    {bucket.map((it) => {
-                      const isSel = it.id === selectedId;
-                      const shortName = shortLeaderName(it.pol.name);
-                      return (
-                        <div
-                          key={it.id}
-                          className={`flex items-center justify-between gap-1.5 rounded-xl border px-2 py-1.5 transition ${
-                            isSel
-                              ? 'border-brand-400 bg-brand-400/20 text-white'
-                              : 'border-white/10 bg-black/35 text-white/85 hover:border-white/25'
-                          }`}
-                        >
-                          <button
-                            type="button"
-                            onClick={() => setSelectedId(it.id)}
-                            className="flex min-w-0 flex-1 items-center gap-2 text-left"
-                          >
-                            <img
-                              src={`/avatars/${it.id}.jpg?v=2`}
-                              alt={it.pol.name}
-                              className="h-7 w-7 shrink-0 rounded-full object-cover object-top"
-                            />
-                            <div className="min-w-0">
-                              <p className="truncate text-[11px] font-bold leading-tight">{shortName}</p>
-                              {it.isCurated && (
-                                <p className="text-[9px] font-semibold text-emerald-300">Curado</p>
-                              )}
-                            </div>
-                          </button>
-
-                          {isAdmin && curationMode && (
-                            <div className="flex shrink-0 items-center gap-0.5">
-                              <button
-                                type="button"
-                                disabled={savingId === it.id || it.score <= -2}
-                                onClick={() => saveCuratedScore(it.id, it.score - 0.5)}
-                                title="Mover hacia la izquierda (-0.5)"
-                                className="grid h-6 w-6 place-items-center rounded-md border border-white/15 bg-white/10 text-white hover:bg-brand-400 hover:text-ink-950 disabled:opacity-30"
-                              >
-                                <ChevronLeft size={12} />
-                              </button>
-                              <button
-                                type="button"
-                                disabled={savingId === it.id || it.score >= 2}
-                                onClick={() => saveCuratedScore(it.id, it.score + 0.5)}
-                                title="Mover hacia la derecha (+0.5)"
-                                className="grid h-6 w-6 place-items-center rounded-md border border-white/15 bg-white/10 text-white hover:bg-brand-400 hover:text-ink-950 disabled:opacity-30"
-                              >
-                                <ChevronRight size={12} />
-                              </button>
-                            </div>
-                          )}
-                        </div>
-                      );
-                    })}
-                  </div>
-                )}
-              </div>
-            );
-          })}
+              );
+            })}
+          </div>
         </div>
 
         {!savedUserAnswers && (
