@@ -17,6 +17,7 @@ import {
 import { formatDateEs } from '../../shared/publishMeta';
 import { isSafeHttpUrl, youTubeThumb, detectVideo } from '../lib/video';
 import { useModalBackClose } from '../lib/useModalBackClose';
+import { usePageMeta } from '../lib/usePageMeta';
 
 function Thumb({ statement }) {
   const yt = statement?.youtubeId ?? detectVideo(statement?.videoUrl).youtubeId;
@@ -47,6 +48,16 @@ export default function ProfileDetailPage() {
   const navigate = useNavigate();
   const { politiciansById, statements, attributesById, loading } = useData();
   const politician = politiciansById[id];
+  usePageMeta({
+    title: politician
+      ? `${politician.name}: propuestas, postura económica, archivo y chequeos | VotoClaro`
+      : 'Perfil de dirigente | VotoClaro · A Quién Voto',
+    description: politician
+      ? `${politician.name} (${politician.role || politician.party || 'Dirigente argentino'}): análisis verificable de sus 6 ejes, falacias desmontadas con datos oficiales y archivo. Sin baits, sin fakes, sin mentiras ni manipulaciones.`
+      : 'Análisis político independiente con fuentes públicas y datos oficiales.',
+    path: id ? `/perfiles/${id}` : '/perfiles',
+    image: politician?.photoUrl || (id ? `/avatars/${id}.jpg` : '/avatars/editorial-duo.jpg'),
+  });
   const [section, setSection] = useState('posturas');
   const [selected, setSelected] = useState('');
   const [player, setPlayer] = useState(null);

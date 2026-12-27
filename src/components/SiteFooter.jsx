@@ -18,10 +18,15 @@ export default function SiteFooter() {
 
           <div className="relative flex flex-col gap-5 lg:flex-row lg:items-center lg:justify-between">
             <div className="max-w-2xl space-y-2">
-              <span className="inline-flex items-center gap-1.5 rounded-full border border-brand-400/30 bg-brand-400/10 px-3 py-1 text-[11px] font-bold text-brand-200">
-                <Heart size={12} className="fill-brand-300/40 text-brand-300" />
-                Proyecto 100% independiente
-              </span>
+              <div className="flex flex-wrap items-center gap-2">
+                <span className="inline-flex items-center gap-1.5 rounded-full border border-brand-400/30 bg-brand-400/10 px-3 py-1 text-[11px] font-bold text-brand-200">
+                  <Heart size={12} className="fill-brand-300/40 text-brand-300" />
+                  Proyecto 100% independiente
+                </span>
+                <span className="inline-flex items-center rounded-full border border-white/10 bg-white/[0.04] px-3 py-1 text-[11px] font-semibold text-white/75">
+                  Sin baits, sin fakes, sin mentiras ni manipulaciones
+                </span>
+              </div>
               <h2 className="text-base font-extrabold text-white sm:text-lg">
                 Sin financiamiento, sin pauta y sin ningún organismo detrás.
               </h2>

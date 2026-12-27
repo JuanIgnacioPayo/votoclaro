@@ -21,6 +21,7 @@ import {
   Video,
 } from 'lucide-react';
 import Logo from '../components/Logo';
+import { usePageMeta } from '../lib/usePageMeta';
 import {
   ARCHIVE_VERDICTS,
   PROMISE_STATUSES,
@@ -156,6 +157,12 @@ const OUTPUT_FORMATS = [
 ];
 
 export default function MethodologyPage() {
+  usePageMeta({
+    title: 'Cómo funciona · Metodología abierta y verificable | VotoClaro',
+    description:
+      'Sin baits, sin fakes, sin mentiras ni manipulaciones. Conocé cómo verificamos declaraciones, críticas cruzadas entre dirigentes y datos oficiales en aquienvoto.com.ar.',
+    path: '/metodologia',
+  });
   const [activeId, setActiveId] = useState(PIPELINE_STEPS[0].id);
   const activeStep = PIPELINE_STEPS.find((s) => s.id === activeId) ?? PIPELINE_STEPS[0];
   const activeIdx = PIPELINE_STEPS.findIndex((s) => s.id === activeStep.id);

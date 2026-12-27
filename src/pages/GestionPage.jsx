@@ -20,6 +20,7 @@ import { GESTIONES, GESTION_BY_ID, CURRENT_GESTION } from '../data/gestiones';
 import { useData } from '../lib/DataContext';
 import { detectVideo, youTubeThumb } from '../lib/video';
 import { useModalBackClose } from '../lib/useModalBackClose';
+import { usePageMeta } from '../lib/usePageMeta';
 import ClaimFeedbackBar from '../components/ClaimFeedbackBar';
 
 const LOCAL_THUMB_BY_YT = {
@@ -47,6 +48,12 @@ export default function GestionPage() {
   const navigate = useNavigate();
   const { statements } = useData();
   const gestion = (period && GESTION_BY_ID[period]) || CURRENT_GESTION;
+
+  usePageMeta({
+    title: `${gestion.title} · Análisis económico y datos oficiales | VotoClaro`,
+    description: `${gestion.subtitle} Sin baits, sin fakes, sin mentiras ni manipulaciones. Datos oficiales de INDEC, BCRA, OPC, FMI y SIPA.`,
+    path: `/gestion/${gestion.id}`,
+  });
 
   const [expanded, setExpanded] = useState({});
   const [player, setPlayer] = useState(null);

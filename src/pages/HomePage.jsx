@@ -4,6 +4,7 @@ import { ChevronLeft, ChevronRight, Clock, ExternalLink, Eye, Film, Landmark, Pa
 import { useData } from '../lib/DataContext';
 import { detectVideo, youTubeThumb } from '../lib/video';
 import { useModalBackClose } from '../lib/useModalBackClose';
+import { usePageMeta } from '../lib/usePageMeta';
 import { CURRENT_GESTION } from '../data/gestiones';
 
 const BASE_TOP9 = [
@@ -95,6 +96,12 @@ function formatMmSs(sec) {
 
 /** Home ultra minimalista: grilla 3×3 siempre completa + Play de audio en esquina + fila scrolleable de videos. */
 export default function HomePage() {
+  usePageMeta({
+    title: 'VotoClaro · ¿A quién voto? Análisis político independiente',
+    description:
+      '¿A quién voto en Argentina? Sin baits, sin fakes, sin mentiras ni manipulaciones. Posturas verificadas, chequeo de datos oficiales y análisis de la Gestión Actual y 18 dirigentes.',
+    path: '/',
+  });
   const { politicians, politiciansById, statements, loading } = useData();
   const [player, setPlayer] = useState(null);
   const [audioIndex, setAudioIndex] = useState({});
@@ -434,6 +441,9 @@ export default function HomePage() {
 
       {/* 1. Grilla 3×3 de dirigentes */}
       <div className="mb-5 text-center sm:mb-7">
+        <p className="mb-2 inline-flex items-center rounded-full border border-white/10 bg-white/[0.04] px-3 py-1 text-[11px] font-bold tracking-wide text-brand-200">
+          Sin baits, sin fakes, sin mentiras ni manipulaciones
+        </p>
         <h1 className="text-lg font-extrabold tracking-tight text-white sm:text-2xl">
           Dirigentes
         </h1>

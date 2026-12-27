@@ -6,9 +6,9 @@
   "description": "VotoClaro: declaraciones verificables de figuras políticas en formato vertical (9:16).",
   "scripts": {
     "dev": "vite",
-    "build": "vite build",
+    "build": "vite build && node scripts/generate-seo-aeo.mjs",
     "preview": "vite preview",
-    "deploy": "vite build && firebase deploy --only hosting,firestore",
+    "deploy": "npm run build && firebase deploy --only hosting,firestore",
     "youtube:token": "node scripts/get-youtube-refresh-token.mjs",
     "youtube:publish": "node scripts/youtube-publisher.mjs",
     "nlm:prompt": "node scripts/notebooklm-import.mjs --print-prompt",
