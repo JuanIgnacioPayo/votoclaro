@@ -81,12 +81,16 @@ def sync_social_hub() -> dict[str, Any]:
         if ext:
             existing_by_ext[ext] = (snap.id, data)
 
-    # 3. Importar Shorts de `statements` que aún no estén en `social_posts`
+    # 3. Importar Shorts de `statements` que aún no estén en `social_posts` + mapear yt_id -> statement_ids
+    stmt_ids_by_yt: dict[str, list[str]] = {}
     for snap in db.collection("statements").stream():
         st = snap.to_dict() or {}
         url = str(st.get("videoUrl") or "").strip()
         yt_id = extract_youtube_id(url)
-        if not yt_id or yt_id in existing_by_ext:
+        if not yt_id:
+            continue
+        stmt_ids_by_yt.setdefault(yt_id, []).append(snap.id)
+        if yt_id in existing_by_ext:
             continue
         pol_id = str(st.get("politicianId") or "")
         doc_ref = db.collection("social_posts").document(f"yt_{yt_id}")
@@ -185,17 +189,31 @@ def sync_social_hub() -> dict[str, Any]:
                     doc_id, _ = existing_by_ext[vid]
                     stats = item.get("statistics") or {}
                     snippet = item.get("snippet") or {}
+                    views_n = int(stats.get("viewCount") or 0)
+                    likes_n = int(stats.get("likeCount") or 0)
+                    comments_n = int(stats.get("commentCount") or 0)
                     db.collection("social_posts").document(doc_id).set(
                         {
                             "title": snippet.get("title") or existing_by_ext[vid][1].get("title"),
-                            "views": int(stats.get("viewCount") or 0),
-                            "likes": int(stats.get("likeCount") or 0),
-                            "comments": int(stats.get("commentCount") or 0),
+                            "views": views_n,
+                            "likes": likes_n,
+                            "comments": comments_n,
                             "privacyStatus": (item.get("status") or {}).get("privacyStatus", ""),
                             "lastMetricsAt": now,
                         },
                         merge=True,
                     )
+                    # También sincroniza vistas/likes en `statements` para mostrarlas en la web pública
+                    for st_doc_id in stmt_ids_by_yt.get(vid, []):
+                        db.collection("statements").document(st_doc_id).set(
+                            {
+                                "views": views_n,
+                                "likes": likes_n,
+                                "comments": comments_n,
+                                "lastMetricsAt": now,
+                            },
+                            merge=True,
+                        )
                     summary["metrics_updated"] += 1
             except Exception as exc:
                 logger.warning("Error consultando métricas de videos YouTube: %s", exc)

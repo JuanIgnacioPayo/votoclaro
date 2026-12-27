@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
-import { ChevronLeft, ChevronRight, Clock, ExternalLink, Film, Pause, Play, Volume2, X } from 'lucide-react';
+import { ChevronLeft, ChevronRight, Clock, ExternalLink, Eye, Film, Pause, Play, Volume2, X } from 'lucide-react';
 import { useData } from '../lib/DataContext';
 import { detectVideo, youTubeThumb } from '../lib/video';
 
@@ -522,10 +522,16 @@ export default function HomePage() {
 
                   <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-black/92 via-black/25 to-black/15" />
 
-                  {st._isScheduled && (
+                  {st._isScheduled ? (
                     <span className="absolute left-2 top-2 inline-flex items-center gap-1 rounded-full border border-amber-400/35 bg-black/75 px-2 py-0.5 text-[10px] font-bold text-amber-200 backdrop-blur-md">
                       <Clock size={10} /> Estrena {formatArtHour(st._schedIso)} hs
                     </span>
+                  ) : (
+                    typeof st.views === 'number' && (
+                      <span className="absolute right-2 top-2 inline-flex items-center gap-1 rounded-full border border-white/15 bg-black/70 px-2 py-0.5 text-[10px] font-bold tabular-nums text-white/85 backdrop-blur-md">
+                        <Eye size={10} className="text-brand-300" /> {new Intl.NumberFormat('es-AR').format(st.views)}
+                      </span>
+                    )
                   )}
 
                   <div className="pointer-events-none absolute inset-0 grid place-items-center">
