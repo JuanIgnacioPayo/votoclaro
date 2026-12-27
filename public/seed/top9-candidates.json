@@ -533,517 +533,8 @@
       "preserveExistingAnalysis": false
     },
     {
-      "id": "axel-kicillof",
-      "displayOrder": 2,
-      "name": "Axel Kicillof",
-      "party": "Unión por la Patria",
-      "role": "Gobernador de Buenos Aires",
-      "district": "Provincia de Buenos Aires",
-      "photoUrl": "https://votoclaro-app.web.app/avatars/axel-kicillof.jpg",
-      "bio": "Economista, exministro de Economía (2013–2015) y Gobernador de la Provincia de Buenos Aires desde 2019.",
-      "attributeIds": [
-        "economia",
-        "trabajo",
-        "seguridad",
-        "educacion",
-        "salud",
-        "institucionalidad"
-      ],
-      "preserveExistingAnalysis": false,
-      "analysis": {
-        "executiveSummary": "Economista y doctor por la UBA, Axel Kicillof fue subgerente general de Aerolíneas Argentinas (2009-2011), secretario de Política Económica y director de YPF (2011-2013), ministro de Economía de la Nación (2013-2015), diputado nacional (2015-2019), y se desempeña como gobernador de la Provincia de Buenos Aires desde diciembre de 2019 (reelecto en 2023 con el 44,84%) y presidente del PJ bonaerense desde marzo de 2026. Reivindica la reducción histórica de los homicidios dolosos a una tasa de 4,34 cada 100.000 habitantes en 2024 (verificada por Chequeado con datos del SNIC), el triunfo legislativo de Fuerza Patria en 2025 (47,2%) y la revocatoria en apelación de Nueva York a favor de YPF en marzo de 2026. Desde el sector liberal y opositor (PRO, UCR, LLA) le critican un déficit financiero recurrente hasta el primer semestre de 2026 ($917.000 millones), la presión de Ingresos Brutos, una deuda de USD 12.112 millones al 30 de junio de 2026 y la crisis prestacional del IOMA con causa penal por presunta triangulación con ACEAPP. Los datos oficiales y auditorías muestran matices clave: si bien tiene la segunda planta estatal más baja por habitante (37,6 cargos cada 1.000 habitantes) y alcanzó superávit primario en el tercer trimestre de 2026, lo logró recortando entre 30,8% y 34% real la inversión de capital mientras los salarios docentes cayeron 22,7% real desde 2019.",
-        "axes": [
-          {
-            "id": "economia",
-            "label": "Economía",
-            "clarity": "Parcial",
-            "specificity": "Alta",
-            "stance": "Defiende un rol estatal activo, progresividad tributaria y obra pública frente al ajuste nacional, reclamando $20,7 billones adeudados por la Nación. Sin embargo, en el tercer trimestre de 2026 alcanzó superávit primario (6,8%) y financiero (1,4%) mediante un ajuste real del gasto primario del 10% y del gasto de capital de entre 30,8% y 34%.",
-            "deepAnalysis": "El oficialismo bonaerense reivindica haber reestructurado en 2021 cerca del 98% de la deuda externa heredada y haber reducido su peso del 9% al 5,0% del PBG al 30 de junio de 2026 (USD 12.112 millones), aunque casi el 80% sigue nominado en moneda extranjera y más del 85,5% vence a mediano y largo plazo. Frente al discurso de expansión estatal, la oposición liberal y Chequeado señalaron que la Provincia tuvo déficit financiero todos los años entre 2012 y 2024, y que cerró el primer semestre de 2026 con un rojo financiero de $917.000 millones.\n\nAl contrastar los balances oficiales analizados por Facimex e iProfesional se observa un giro práctico: en el tercer trimestre de 2026 los gastos operativos cayeron 8% real interanual (con recortes en bienes y servicios del 25% y salarios del 4%) y la inversión de capital se desplomó entre 30,8% y 34% real. Para 2027, la Legislatura aprobó un presupuesto de $58,65 billones con un recorte real del 57,9% en obra pública y vivienda respecto de 2021, dejando en suspenso un pedido de endeudamiento por USD 1.400 millones, mientras ARBA propuso actualizar el Inmobiliario Urbano un 30,4% y bajar nominalmente la Patente al 88,6% de los vehículos sin reducir alícuotas de Ingresos Brutos.",
-            "evidence": [
-              "Stock de deuda al 30-jun-2026: USD 12.112 millones (5,0% del PBG), con caída de 1,7% en dólares en el semestre según Ministerio de Economía PBA.",
-              "Chequeado verificó déficit financiero anual ininterrumpido entre 2012 y 2024; el 1S 2026 cerró con déficit financiero de $917.000 millones.",
-              "En el 3T 2026 registró superávit primario de 6,8% y financiero de 1,4% de los ingresos, con recorte de capital de 30,8% a 34% real (Facimex / Rumbo Liberal).",
-              "Presupuesto 2027 aprobado por $58,65 billones con caída real de 57,9% en obra pública y vivienda frente a 2021 y suba de 25,3% en salud y asistencia social."
-            ],
-            "audioUrl": "/audio/axel-kicillof/axis_economia.mp3",
-            "audioDurationSec": 60.02,
-            "keyMeasures": [
-              {
-                "signal": "favorable",
-                "text": "Alcanzó superávit primario (6,8%) y financiero (1,4%) en el 3T 2026 tras cuatro años."
-              },
-              {
-                "signal": "mixto",
-                "text": "Para 2027 actualiza Inmobiliario 30,4% y baja Patentes, pero mantiene alícuotas de Ingresos Brutos."
-              },
-              {
-                "signal": "alerta",
-                "text": "Cerró el 1S 2026 con déficit financiero de $917.000 millones tras rojo ininterrumpido 2012-2024."
-              },
-              {
-                "signal": "alerta",
-                "text": "Recortó 30,8% real la inversión de capital en 1S 2026 y 57,9% en Presupuesto 2027."
-              }
-            ]
-          },
-          {
-            "id": "trabajo",
-            "label": "Trabajo",
-            "clarity": "Definida",
-            "specificity": "Media",
-            "stance": "Sostiene la defensa de las paritarias, la regularización del empleo estatal (más de 20.000 trabajadores) y la protección industrial frente a la caída de 9.452 empleadores en la Provincia entre noviembre de 2023 y septiembre de 2026. No obstante, en el tercer trimestre de 2026 el gasto salarial provincial cayó 4% real.",
-            "deepAnalysis": "Kicillof responsabiliza a la apertura y recesión nacional por lo que denomina una 'carnicería de empresas', apoyándose en datos de CEPA sobre registros de la SRT que muestran la pérdida de 9.452 empleadores en territorio bonaerense entre noviembre de 2023 y septiembre de 2026 (28,8% del total nacional de 32.862). En sus discursos también destacó la regularización de más de 20.000 contratos precarios estatales, aunque Chequeado calificó como engañosa su afirmación de marzo de 2025 al atribuir al Índice Salarial del INDEC una caída del 14% cuando el retroceso real había sido del 2% (aunque el salario mínimo sí cayó 30,3%).\n\nDesde la oposición del PRO y el sector liberal (Fundación Pensar y Rumbo Liberal) critican que sumó unos 70.000 empleados públicos desde 2019 y que proyecta 549.369 cargos para 2027, sin acompañar el recorte del 22% aplicado en Nación. Sin embargo, los datos comparativos oficiales a diciembre de 2025 demuestran que Buenos Aires posee 37,6 cargos provinciales cada 1.000 habitantes (excluidos contratados y becarios), la segunda proporción más baja del país detrás de Córdoba y muy por debajo del promedio nacional de 49,8.",
-            "evidence": [
-              "Pérdida de 9.452 empleadores registrados en PBA entre noviembre de 2023 y septiembre de 2026 (28,8% del país) según CEPA con datos de la SRT.",
-              "Planta estatal de 37,6 cargos cada 1.000 habitantes a diciembre de 2025 frente al promedio nacional de 49,8 (segunda más baja tras Córdoba).",
-              "Proyecto de Presupuesto 2027 prevé 549.369 cargos públicos, apenas 500 más que en 2026; la Fundación Pensar (PRO) denunció 70.000 altas desde 2019.",
-              "Chequeado calificó de engañosa su cita del Índice Salarial del INDEC en 2025 (afirmó -14% cuando fue -2%, aunque el salario mínimo cayó 30,3% real)."
-            ],
-            "audioUrl": "/audio/axel-kicillof/axis_trabajo.mp3",
-            "audioDurationSec": 53.2,
-            "keyMeasures": [
-              {
-                "signal": "favorable",
-                "text": "Mantiene la segunda planta estatal más baja del país: 37,6 cargos cada 1.000 habitantes."
-              },
-              {
-                "signal": "mixto",
-                "text": "Proyecta 549.369 cargos para 2027 (+500), frenando el crecimiento pero sin achicar la planta."
-              },
-              {
-                "signal": "alerta",
-                "text": "Entre noviembre de 2023 y septiembre de 2026, la Provincia perdió 9.452 empleadores registrados."
-              },
-              {
-                "signal": "alerta",
-                "text": "Chequeado calificó engañosa su cita salarial INDEC 2025: cayeron 2% real, no 14%."
-              }
-            ]
-          },
-          {
-            "id": "salud",
-            "label": "Salud",
-            "clarity": "Ambigua",
-            "specificity": "Alta",
-            "stance": "Reivindica un aumento presupuestario real del 18,8% en el Ministerio de Salud entre 2021 y 2027 para absorber medicamentos y demandas abandonadas por Nación. Sin embargo, el IOMA (con presupuesto superior a $2,4 billones y 2,13 millones de afiliados) atraviesa cortes de prestaciones, deudas millonarias y una causa penal.",
-            "deepAnalysis": "El oficialismo destaca la expansión de la infraestructura hospitalaria y el incremento de partidas para el ministerio de Nicolás Kreplak, argumentando que la Provincia debió cubrir programas sanitarios discontinuados por el Gobierno nacional. Frente a esto, bloques opositores de la UCR, el PRO, la Coalición Cívica y LLA denuncian que la crisis del IOMA trasladó costos financieros a los hospitales públicos municipales, cuyos aranceles permanecieron congelados desde 2023 pese a que los trabajadores aportan el 4,8% de su salario y los jubilados del IPS el 4,5%.\n\nLos registros documentales revelan deudas críticas: el Hospital Garrahan reclamó $8.278 millones por la atención de más de 44.000 niños en 2025-2026, y la institución platense IDANI denunció en diciembre de 2026 una deuda de $895 millones (con apenas $55 millones desembolsados) que pone en riesgo a 217 personas con discapacidad, pese a un expediente interno de abril que acreditaba su normal funcionamiento. Además, tramita en el Juzgado de Garantías N° 3 de La Plata una denuncia penal contra Homero Giles y Kicillof por presunta triangulación de fondos hacia policonsultorios mediante ACEAPP, aunque el IOMA sostiene que los pagos son directos y auditados mediante tokens.",
-            "evidence": [
-              "Presupuesto 2027 asigna un alza real del 18,8% al Ministerio de Salud respecto a 2021 (Infocielo).",
-              "IOMA gestiona más de $2,4 billones para 2,13 millones de afiliados, pero acumula reclamos como $8.278 millones del Hospital Garrahan (2025-2026).",
-              "La entidad de discapacidad IDANI reclamó $895 millones en diciembre de 2026 y recibió solo $55 millones, con riesgo de cierre en enero de 2027.",
-              "Causa penal en el Juzgado de Garantías N° 3 de La Plata investiga presunta triangulación de fondos de IOMA con la cámara ACEAPP (más de 300 policonsultorios)."
-            ],
-            "audioUrl": "/audio/axel-kicillof/axis_salud.mp3",
-            "audioDurationSec": 53.16,
-            "keyMeasures": [
-              {
-                "signal": "favorable",
-                "text": "Incrementa 25,3% real el presupuesto 2027 para salud y asistencia social frente a 2021."
-              },
-              {
-                "signal": "mixto",
-                "text": "IOMA defiende pagos directos con token, pero mantiene aranceles congelados en hospitales municipales desde 2023."
-              },
-              {
-                "signal": "alerta",
-                "text": "IOMA acumula deudas por $8.278 millones con el Garrahan y $895 millones con IDANI."
-              },
-              {
-                "signal": "alerta",
-                "text": "Causa penal en La Plata investiga presunta triangulación de fondos de IOMA mediante ACEAPP."
-              }
-            ]
-          },
-          {
-            "id": "educacion",
-            "label": "Educación",
-            "clarity": "Definida",
-            "specificity": "Alta",
-            "stance": "Prioriza la educación pública concentrando $14,47 billones para la DGCyE en el Presupuesto 2027 e inauguró más de 148 edificios escolares con cuatro inicios consecutivos sin paros en su primer mandato. No obstante, el salario docente bonaerense cayó 22,7% real desde fines de 2019 hasta marzo de 2026.",
-            "deepAnalysis": "La administración provincial resalta que la Dirección General de Cultura y Educación es la jurisdicción con mayor presupuesto (cerca de un cuarto del total provincial) y que se duplicó la construcción de edificios escolares respecto de la gestión de María Eugenia Vidal, sosteniendo el Servicio Alimentario Escolar pese a deudas nacionales superiores a $220.000 millones. Sin embargo, tanto la oposición como analistas educativos y sindicatos nacionales cuestionan el fuerte deterioro de las remuneraciones frente a la inflación y la pérdida de jerarquía salarial respecto de otras provincias.\n\nSegún el análisis de Chequeado sobre el Informe Indicativo del Salario Docente de la Secretaría de Educación de la Nación e INDEC, un maestro de primaria de jornada simple con 10 años de antigüedad cobró $891.493 de bolsillo en marzo de 2026, lo que representa una caída real del 22,7% frente al cuarto trimestre de 2019 y el nivel más bajo desde 2004 (y un retroceso del 40,3% desde el pico de 2021). Si bien el recorte del FONID por parte de Nación y la devaluación de fines de 2023 explican el inicio del desplome, el informe subraya que Kicillof no compensó ese componente con recursos propios como sí hicieron otros gobernadores, relegando a Buenos Aires al puesto 21 del país frente a la canasta básica regional.",
-            "evidence": [
-              "La DGCyE concentra $14,47 billones en el Presupuesto 2027, la partida más alta de los $58,65 billones totales.",
-              "Salario docente de bolsillo (10 años de antigüedad) fue de $891.493 en marzo de 2026: caída real de 22,7% desde fines de 2019 y peor nivel desde 2004 (Chequeado).",
-              "Comparado con la canasta básica regional, el salario docente bonaerense quedó en el puesto 21 entre las 24 jurisdicciones en marzo de 2026.",
-              "Inauguración de al menos 148 edificios escolares hasta 2023 y cuatro inicios consecutivos de clases el 1° de marzo sin paros en el primer mandato."
-            ],
-            "audioUrl": "/audio/axel-kicillof/axis_educacion.mp3",
-            "audioDurationSec": 58.91,
-            "keyMeasures": [
-              {
-                "signal": "favorable",
-                "text": "Inauguró 148 edificios escolares hasta 2023 y tuvo cuatro inicios consecutivos de clases sin paros."
-              },
-              {
-                "signal": "alerta",
-                "text": "Salarios docentes cayeron 22,7% real desde 2019 hasta marzo de 2026, peor nivel desde 2004."
-              },
-              {
-                "signal": "alerta",
-                "text": "No compensó el recorte del FONID y cayó al puesto 21 frente a canastas regionales."
-              }
-            ]
-          },
-          {
-            "id": "seguridad",
-            "label": "Seguridad",
-            "clarity": "Definida",
-            "specificity": "Alta",
-            "stance": "Reivindica la entrega de 7.300 patrulleros, la creación del Plan Integral de Seguridad tras la crisis policial de 2020 y una caída sostenida de los homicidios dolosos. La tasa provincial bajó a 4,4 cada 100.000 habitantes en 2024 y a 4,2 preliminar en 2025, aunque sigue por encima del promedio nacional de 3,6.",
-            "deepAnalysis": "Tras el conflicto salarial de la Policía Bonaerense de septiembre de 2020, que motivó la creación nacional del FOFOFI y una reestructuración salarial con incorporación de 10.000 agentes y obras penitenciarias, el oficialismo posicionó la baja de la criminalidad letal como su principal logro de gestión. Kicillof sostiene que en sus seis años de mandato se registraron niveles de homicidios inferiores a los 25 años anteriores y destacó que incluso el Ministerio de Seguridad nacional debió computar ese descenso en las estadísticas del país.\n\nChequeado verificó en marzo de 2026 como verdadera la afirmación del gobernador utilizando series del Sistema Nacional de Información Criminal (SNIC) e INDEC: entre 2020 y 2024 las tasas oscilaron entre 5,22 y 4,34 cada 100.000 habitantes (con 810 víctimas y tasa de 4,4 en 2024, y un piso de 740 víctimas y tasa de 4,1 en 2022), los registros más bajos desde 1995 salvo 2019 (5,05). Cifras preliminares bonaerenses para 2025 indican 751 homicidios (-7% y tasa de 4,2, con 89 víctimas en ocasión de robo y 120 delincuentes abatidos), aunque críticos liberales advierten que la Provincia continúa por encima de la tasa nacional oficial (3,6) y que otras jurisdicciones lograron descensos más pronunciados.",
-            "evidence": [
-              "Chequeado verificó con datos del SNIC que entre 2020 y 2024 las tasas de homicidios (5,22 a 4,34 cada 100.000 hab.) fueron las más bajas desde 1995 salvo 2019.",
-              "En 2024 se registraron 810 víctimas (tasa 4,4) y en 2022 un piso de 740 víctimas (tasa 4,1), según estadísticas oficiales del Ministerio de Seguridad.",
-              "Cifras preliminares bonaerenses de 2025 informan 751 homicidios (-7% anual, tasa de 4,2), frente a una tasa nacional oficial de 3,6 cada 100.000 habitantes.",
-              "Incorporación informada de 7.300 patrulleros entre 2019 y 2025 en los 135 municipios y Plan Integral con 5.000 plazas penitenciarias."
-            ],
-            "audioUrl": "/audio/axel-kicillof/axis_seguridad.mp3",
-            "audioDurationSec": 51.88,
-            "keyMeasures": [
-              {
-                "signal": "favorable",
-                "text": "Chequeado verificó tasas de homicidios entre 5,22 y 4,34 (2020-2024), las más bajas desde 1995."
-              },
-              {
-                "signal": "favorable",
-                "text": "Informó la incorporación de 7.300 patrulleros (2019-2025) y 751 homicidios preliminares en 2025 (-7%)."
-              },
-              {
-                "signal": "mixto",
-                "text": "La tasa de homicidios bajó a 4,2 en 2025, pero supera el 3,6 nacional."
-              },
-              {
-                "signal": "mixto",
-                "text": "Creó fondo municipal de $71.500 millones en 2025 tras derogación nacional del FOFOFI."
-              }
-            ]
-          },
-          {
-            "id": "institucionalidad",
-            "label": "Institucionalidad",
-            "clarity": "Definida",
-            "specificity": "Alta",
-            "stance": "Judicializó ante la Corte Suprema la eliminación del FOFOFI y reclama por la asimetría de coparticipación (aporta el 40% y recibe alrededor del 7% en masa primaria o 22% total). En el plano político interno, suspendió las PASO, desdobló las elecciones de 2025 y asumió la presidencia del PJ bonaerense en marzo de 2026.",
-            "deepAnalysis": "La relación institucional con el Gobierno nacional pasó de una coordinación absoluta durante la presidencia de Alberto Fernández a un conflicto abierto y judicializado bajo Javier Milei, a quien acusa de discriminación y de adeudar $20,7 billones. En marzo de 2024 la Procuración General de la Nación dictaminó la competencia originaria de la Corte Suprema para tramitar la demanda bonaerense por el decreto que eliminó el FOFOFI y el reintegro inicial de $89.000 millones.\n\nEn la arena política e institucional local, Kicillof impulsó la suspensión de las PASO (aprobada el 28 de abril de 2025) y desdobló los comicios provinciales el 7 de septiembre de 2025, obteniendo el 47,2% frente al 33,7% de La Libertad Avanza pese a la oposición de La Cámpora, lo que le permitió suceder a Máximo Kirchner en la presidencia del PJ provincial en marzo de 2026. En el frente internacional y de transparencia, la Corte de Apelaciones del Segundo Circuito de Nueva York revocó en marzo de 2026 la condena contra Argentina por YPF en favor de su gestión, aunque persisten cuestionamientos opositores y de Chequeado sobre la concentración de pauta oficial (18% en Indalo) y la demora legislativa en autorizar su ley de endeudamiento.",
-            "evidence": [
-              "La Procuración dictaminó en marzo de 2024 la competencia originaria de la Corte Suprema en la demanda por el FOFOFI ($89.000 millones iniciales).",
-              "Suspensión de las PASO (abril 2025) y triunfo en elecciones desdobladas (septiembre 2025): Fuerza Patria 47,2% vs. La Libertad Avanza 33,7%.",
-              "Asumió la presidencia del PJ bonaerense el 15 de marzo de 2026 en reemplazo de Máximo Kirchner, consolidando el Movimiento Derecho al Futuro.",
-              "El 27 de marzo de 2026 la Corte de Apelaciones de Nueva York revocó la sentencia contra Argentina por la estatización de YPF de 2012."
-            ],
-            "audioUrl": "/audio/axel-kicillof/axis_institucionalidad.mp3",
-            "audioDurationSec": 54.3,
-            "keyMeasures": [
-              {
-                "signal": "favorable",
-                "text": "Ganó elecciones desdobladas de 2025 con 47,2% y asumió la presidencia del PJ bonaerense."
-              },
-              {
-                "signal": "favorable",
-                "text": "Corte de Apelaciones de Nueva York suspendió y revocó la entrega accionaria de YPF."
-              },
-              {
-                "signal": "mixto",
-                "text": "Judicializó ante la Corte Suprema la eliminación del FOFOFI y reclama $89.000 millones iniciales."
-              },
-              {
-                "signal": "alerta",
-                "text": "Chequeado reveló que el grupo Indalo concentró el 18% de su pauta oficial."
-              }
-            ]
-          }
-        ],
-        "fallacies": [
-          {
-            "title": "Exageración de la caída del Índice Salarial del INDEC (14% frente a 2%)",
-            "fallacyType": "Engañoso",
-            "claim": "En la apertura de sesiones legislativas de 2025, Axel Kicillof afirmó que desde la llegada de Javier Milei el salario mínimo cayó un 30% respecto de noviembre de 2023 y el Índice Salarial del INDEC, un 14%.",
-            "shortDebunk": "Chequeado calificó la frase como engañosa: aunque el salario mínimo acumuló una caída real del 30,3% a diciembre de 2024, el Índice Salarial general del INDEC retrocedió solo un 2% en ese período y no un 14%.",
-            "deepAnalysis": "La afirmación mezcla un dato verdadero —el desplome del Salario Mínimo, Vital y Móvil medido en términos reales— con una cifra incorrecta para el promedio general de los salarios registrados y no registrados que releva el INDEC. Según la verificación de Chequeado publicada en marzo de 2025, al descontar el efecto de la inflación entre noviembre de 2023 y diciembre de 2024, el salario mínimo efectivamente perdió un 30,3% de su poder de compra. Sin embargo, al observar el Índice de Salarios completo del INDEC para el mismo lapso, la merma neta fue del 2%, ya que los especialistas registraron una recuperación salarial gradual a partir del segundo trimestre de 2024 que compensó buena parte del golpe inicial de la devaluación.",
-            "dataPoints": [
-              "Caída real del salario mínimo entre noviembre de 2023 y diciembre de 2024: 30,3% (Chequeado / datos oficiales).",
-              "Caída real del Índice Salarial del INDEC entre noviembre de 2023 y diciembre de 2024: 2% (y no 14%).",
-              "Tendencia salarial observada por especialistas desde el segundo trimestre de 2024: recuperación progresiva."
-            ],
-            "source": "Chequeado (7-mar-2025) / INDEC"
-          },
-          {
-            "title": "El mito del equilibrio fiscal histórico en la Provincia de Buenos Aires",
-            "fallacyType": "Afirmación falsa",
-            "claim": "El gobierno provincial sostuvo públicamente, a través del jefe de Gabinete Carlos Bianco, que en todos estos años la Provincia de Buenos Aires tuvo equilibrio fiscal.",
-            "shortDebunk": "Chequeado calificó esa afirmación oficial como falsa porque la Provincia registró déficit financiero todos los años entre 2012 y 2024. Incluso en el primer semestre de 2026 cerró con un rojo financiero de 917.000 millones de pesos.",
-            "deepAnalysis": "El discurso oficial suele omitir la diferencia entre el resultado primario —que excluye los intereses de la deuda— y el resultado financiero total, o bien extrapola resultados trimestrales aislados al conjunto de la gestión. La verificación de Chequeado citada en el relevamiento de Rumbo Liberal demostró que Buenos Aires acumuló déficit financiero ininterrumpido entre 2012 y 2024. Además, el informe de la consultora Facimex señala que la Provincia tuvo déficit primario en 16 de los últimos 21 años y nunca había logrado superávit financiero anual en ese lapso. En el primer semestre de 2026 el déficit primario fue de 142.000 millones de pesos y el financiero de 917.000 millones, mientras el Presupuesto 2027 aprobado en diciembre de 2026 prevé gastos por más de 58,65 billones frente a recursos cercanos a 56 billones.",
-            "dataPoints": [
-              "Déficit financiero provincial ininterrumpido entre 2012 y 2024 (Chequeado).",
-              "Primer semestre de 2026: déficit primario de 142.000 millones de pesos y déficit financiero de 917.000 millones de pesos (iProfesional / Rumbo Liberal).",
-              "Historial de 21 años: déficit primario en 16 períodos y deuda total de USD 12.112 millones al 30 de junio de 2026 (Ministerio de Economía PBA / Facimex)."
-            ],
-            "source": "Chequeado / Ministerio de Economía PBA / Facimex / Rumbo Liberal"
-          },
-          {
-            "title": "Rechazo discursivo al ajuste vs. recorte ortodoxo del gasto en 2026",
-            "fallacyType": "Contradicción",
-            "claim": "Kicillof rechaza la política de ajuste fiscal nacional y sostiene que la administración bonaerense debe funcionar como escudo y red ante la ausencia del Estado nacional.",
-            "shortDebunk": "En el tercer trimestre de 2026 la gestión bonaerense aplicó un ajuste ortodoxo que llevó el gasto primario y operativo a mínimos históricos desde 2011 para ese período. Así alcanzó un superávit primario del 6,8% y financiero del 1,4% recortando salarios, prestaciones y capital.",
-            "deepAnalysis": "Existe un contraste directo entre la retórica pública anti-ajuste del gobernador y la ejecución fiscal informada ante inversores por su propia administración durante 2026. De acuerdo con el informe de la consultora Facimex citado por BorderPeriodismo y El Economista en diciembre de 2026, en el tercer trimestre de 2026 los gastos operativos cayeron un 8% interanual real debido a recortes en bienes y servicios (-25% real), transferencias corrientes (-12% real), salarios (-4% real) y prestaciones de la seguridad social (-2% real). Sumado a una contracción del 34% real en el gasto de capital, el gasto primario total cayó un 10% real mientras los ingresos bajaron cerca del 3%, permitiendo mostrar un margen operativo del 11,4% y superávit primario por primera vez en cuatro años.",
-            "dataPoints": [
-              "Tercer trimestre de 2026: superávit primario de 6,8% y financiero de 1,4% de los ingresos (Facimex).",
-              "Caída real interanual en el 3T 2026: gasto primario -10%, gastos operativos -8%, bienes y servicios -25%, salarios -4% y seguridad social -2%.",
-              "Resultado acumulado en cuatro trimestres hasta septiembre de 2026: superávit primario de 0,7% y déficit financiero de 3,3%."
-            ],
-            "source": "BorderPeriodismo / El Economista / Informe Facimex"
-          },
-          {
-            "title": "Promesa de gran inversión en obra pública vs. desplome del gasto de capital",
-            "fallacyType": "Contradicción",
-            "claim": "Al presentar los lineamientos presupuestarios de 2026, el oficialismo bonaerense aseguró que sus presupuestos sostienen áreas estratégicas y priorizan una gran inversión en obra pública.",
-            "shortDebunk": "Las ejecuciones fiscales de 2026 demuestran que la inversión de capital fue la principal variable de ajuste, con caídas reales del 30,8% en el primer semestre y del 34% en el tercer trimestre. Además, el Presupuesto 2027 consolida una baja real del 32,8% en Infraestructura y Transporte frente a 2021.",
-            "deepAnalysis": "Aunque la Vicegobernación y el Ministerio de Economía bonaerense enfatizaron la continuidad de unas 1.200 obras y proyectaron inversiones de capital de 3,2 billones de pesos para 2026 y 2,19 billones de inversión real directa para 2027, la ejecución efectiva muestra una fuerte retracción frente a la estructura corriente del Estado. En el primer semestre de 2026, mientras el gasto en personal bajó apenas 0,8% real, la inversión de capital se desplomó 30,8% real; en el tercer trimestre el recorte se profundizó al 34% real. Al comparar a precios constantes el Presupuesto 2027 con el de 2021, el análisis de Infocielo muestra que el Ministerio de Infraestructura perdió casi el 63% de sus recursos (32,8% real sumando el nuevo Ministerio de Transporte), priorizando partidas de asistencia social y salud.",
-            "dataPoints": [
-              "Caída real de la inversión de capital en el primer semestre de 2026: -30,8% (iProfesional / Rumbo Liberal).",
-              "Caída real del gasto de capital en el tercer trimestre de 2026: -34% (Facimex / El Economista).",
-              "Recorte real acumulado 2021-2027 en Infraestructura y Transporte: -32,8% o 1,44 billones de pesos (Infocielo)."
-            ],
-            "source": "Senado BA / Infocielo / Rumbo Liberal / Facimex"
-          },
-          {
-            "title": "Relato de recuperación salarial docente frente al peor nivel desde 2004",
-            "fallacyType": "Contexto omitido",
-            "claim": "El gobernador destaca la defensa de las paritarias, la ausencia de paros al inicio del ciclo lectivo en su primer mandato y responsabiliza exclusivamente al recorte nacional del FONID por el deterioro educativo.",
-            "shortDebunk": "Datos oficiales de la Secretaría de Educación de la Nación e INDEC analizados por Chequeado revelan que los salarios docentes bonaerenses cayeron un 22,7% real desde fines de 2019 hasta marzo de 2026. A diferencia de otros gobernadores, Kicillof no compensó con fondos propios la quita del FONID.",
-            "deepAnalysis": "El deterioro salarial del magisterio bonaerense suele presentarse únicamente como consecuencia de la eliminación nacional del Fondo Nacional de Incentivo Docente (FONID) y la devaluación de diciembre de 2023. Sin embargo, el relevamiento de Chequeado sobre el Informe Indicativo del Salario Docente muestra que un maestro de grado de jornada simple con 10 años de antigüedad percibió 891.493 pesos de bolsillo en marzo de 2026, su nivel real más bajo desde 2004 y un 22,7% inferior al cuarto trimestre de 2019. Especialistas consultados señalaron que, mientras varios gobernadores compensaron el recorte del FONID con partidas provinciales, Buenos Aires no lo cubrió y cayó del puesto 13 en 2024 al puesto 21 entre las 24 jurisdicciones al comparar el sueldo con la canasta básica regional.",
-            "dataPoints": [
-              "Salario de bolsillo docente (10 años antigüedad) en marzo de 2026: 891.493 pesos, una caída real del 22,7% desde fines de 2019 (Chequeado).",
-              "Posición relativa frente a la canasta básica regional en marzo de 2026: puesto 21 de 24 jurisdicciones (38 puntos por debajo de Neuquén).",
-              "Pérdida promedio nacional del salario docente en la gestión Milei: -11,8% real frente a una caída mucho más pronunciada en PBA."
-            ],
-            "source": "Chequeado (5-ago-2026) / Secretaría de Educación de la Nación / INDEC"
-          },
-          {
-            "title": "Atribución total de la caída de ingresos a Nación cuando cayó la recaudación propia",
-            "fallacyType": "Dato incompleto",
-            "claim": "Kicillof sostiene que la asfixia financiera provincial en 2026 se debe a que el Gobierno nacional le cerró y recortó los envíos de fondos a la Provincia.",
-            "shortDebunk": "Aunque las transferencias discrecionales y el FOFOFI fueron eliminados en 2024, entre enero y septiembre de 2026 las transferencias automáticas nacionales se mantuvieron estables (-0,4% real). En cambio, la recaudación propia bonaerense cayó 3,5% real, proyectando una pérdida de 502.272 millones de pesos.",
-            "deepAnalysis": "El argumento oficial fusiona el recorte de transferencias no automáticas y fondos específicos ocurrido en 2024 (cuando las transferencias automáticas también cayeron 11% real) con la dinámica fiscal de 2026. Según un informe técnico del director del Banco Provincia Marcelo Daletto basado en datos oficiales a septiembre de 2026 y declaraciones del titular de ARBA Cristian Girard, los envíos automáticos nacionales sumaron 13,27 billones de pesos con una variación real interanual de apenas -0,4%. La contracción efectiva provino de los tributos propios (12,94 billones de pesos, con una caída real del 3,5%), explicada por la dependencia de Ingresos Brutos —que aporta casi el 77% de los recursos propios y cayó por la baja en construcción (-17%), industria (-10%) y comercio (-7%).",
-            "dataPoints": [
-              "Transferencias automáticas nacionales a PBA a septiembre de 2026: 13,27 billones de pesos (-0,4% real interanual).",
-              "Recaudación propia bonaerense a septiembre de 2026: 12,94 billones de pesos (-3,5% real interanual).",
-              "Pérdida proyectada de recaudación propia en 2026 por Ingresos Brutos: 502.272 millones de pesos (ARBA / La Política Online)."
-            ],
-            "source": "La Política Online (19-nov-2026) / ARBA / Banco Provincia"
-          },
-          {
-            "title": "Alternancia engañosa de cifras en el reparto de la coparticipación (22% vs. 7%)",
-            "fallacyType": "Dato incompleto",
-            "claim": "En sus discursos de 2024 a 2026, Kicillof y su gabinete afirman alternativamente que la Provincia aporta cerca del 40% de la recaudación pero recibe alrededor del 22% de la coparticipación o, en otras ocasiones, que recibe solo el 7% o 6,8%.",
-            "shortDebunk": "Las cifras mezclan dos etapas distintas de la distribución sin aclararlo al público: el 22% corresponde a la masa secundaria repartida solo entre provincias, mientras que el 6,8% o 7% mide la participación sobre la masa total de impuestos antes del reparto primario con Nación.",
-            "deepAnalysis": "El reclamo por la asimetría histórica de la Ley de Coparticipación Federal de 1988 tiene sustento técnico en las fuentes, pero la comunicación oficial suele intercambiar porcentajes de distinta base metodológica para enfatizar la magnitud de la quita. En la demanda ante la Corte Suprema y en su discurso de apertura de 2024, la Provincia citó que aporta el 40% de la recaudación y recibe cerca del 22% de la masa coparticipable secundaria; en noviembre de 2025, al presentar el Presupuesto 2026, Kicillof dijo que recibe solo el 7% y Verónica Magario habló del 6,8% frente al 38% del PBI. Como explicó el propio gobernador en la Legislatura en 2020, solo una parte de los impuestos nacionales se coparticipa en la distribución primaria, por lo que equiparar ambas proporciones sin distinguir la base induce a confusión.",
-            "dataPoints": [
-              "Participación en la masa coparticipable secundaria entre provincias: cerca del 22% a 23% (Chequeado / demanda ante la Corte Suprema).",
-              "Participación estimada sobre el total de recursos nacionales antes del reparto primario: 6,8% a 7% (Senado BA / discurso Presupuesto 2026).",
-              "Aporte económico y demográfico de PBA: 38,2% de la población y 35% a 38% del PBI nacional."
-            ],
-            "source": "Chequeado / Infocielo / Senado BA / Legislatura PBA"
-          },
-          {
-            "title": "Salud universal garantizada frente a la crisis financiera y judicial del IOMA",
-            "fallacyType": "Contradicción",
-            "claim": "El gobernador sostiene que su gestión protege la salud universal frente al abandono nacional y que el IOMA garantiza prestaciones trazables y transparentes mediante pagos directos.",
-            "shortDebunk": "Con un presupuesto de casi 2,5 billones de pesos y aportes obligatorios del 4,8% salarial, el IOMA acumula deudas millonarias, cortes en discapacidad y aranceles congelados desde 2023. Además, enfrenta una causa penal en La Plata por presunta triangulación con la cámara ACEAPP.",
-            "deepAnalysis": "Mientras el Presupuesto 2027 eleva en 18,8% real los fondos del Ministerio de Salud respecto de 2021, la obra social bonaerense (2,13 millones de afiliados) exhibe graves fallas de gestión y pagos. El Hospital Garrahan reclamó 8.278 millones de pesos por la atención de más de 44.000 niños en 2025-2026 (con solo 1.200 millones abonados), la Agremiación Médica Platense disputó 900 millones y la entidad de discapacidad IDANI reclamó 895 millones en diciembre de 2026 tras recibir apenas 55 millones, pese a que el expediente oficial EX-2026-19278335 de abril acreditaba su normal funcionamiento. Paralelamente, la fiscalía de La Plata investiga una denuncia penal contra Homero Giles y Kicillof por presuntos pagos ágiles y conflicto de intereses con ACEAPP y RM Salud S.R.L. en más de 300 policonsultorios sin informes específicos del Tribunal de Cuentas.",
-            "dataPoints": [
-              "Presupuesto IOMA 2026: casi 2,5 billones de pesos para 2,13 millones de afiliados, financiado con aportes obligatorios del 4,8% a estatales y 4,5% a jubilados del IPS.",
-              "Deuda reclamada por el Hospital Garrahan (2025-2026): 8.278 millones de pesos (El Cronista).",
-              "Deuda reclamada por IDANI en diciembre de 2026: 895 millones de pesos frente a 55 millones pagados (Primera Página)."
-            ],
-            "source": "El Cronista / La Tecla / Primera Página"
-          },
-          {
-            "title": "Presentación de la baja de homicidios como modelo omitiendo la media nacional",
-            "fallacyType": "Contexto omitido",
-            "claim": "Kicillof exhibe los datos de homicidios dolosos de sus seis años de gestión como prueba de un modelo exitoso de seguridad en comparación con el resto del país.",
-            "shortDebunk": "Es verdadero que la Provincia registró sus tasas de homicidios más bajas en 25 años (4,34 en 2024 y 4,2 preliminar en 2025). Sin embargo, el relato oficial omite que la tasa bonaerense continúa por encima del promedio nacional oficial de 3,6 cada 100.000 habitantes.",
-            "deepAnalysis": "La verificación de Chequeado de marzo de 2026 confirmó con datos del Sistema Nacional de Información Criminal (SNIC) que entre 2020 y 2024 la provincia de Buenos Aires redujo sus tasas de homicidios a un rango de entre 5,22 y 4,34 cada 100.000 habitantes (810 víctimas en 2024 y 740 en 2022), los registros más bajos de la serie iniciada en 1995 salvo 2019 (5,05). No obstante, como señala el análisis de Rumbo Liberal sobre cifras preliminares bonaerenses de 2025 (751 homicidios, tasa de 4,2 con 89 víctimas en ocasión de robo), el descenso se dio en un contexto de caída generalizada en la Argentina, donde la tasa nacional oficial cerró en 3,6 cada 100.000 habitantes, dejando a Buenos Aires todavía por encima del promedio del país.",
-            "dataPoints": [
-              "Tasa de homicidios en PBA según SNIC: 5,05 (2019), 5,22 (2020), 4,59 (2021), 3,97 (2022), 4,46 (2023) y 4,34 (2024).",
-              "Cifras preliminares de PBA para 2025: 751 homicidios (-7% anual) y tasa de 4,2 cada 100.000 habitantes.",
-              "Tasa nacional oficial de homicidios en 2025: 3,6 cada 100.000 habitantes (Ministerio de Seguridad de la Nación)."
-            ],
-            "source": "Chequeado (3-mar-2026) / SNIC / Rumbo Liberal"
-          },
-          {
-            "title": "El RIGI bonaerense como alternativa competitiva frente al bajo flujo de inversiones",
-            "fallacyType": "Dato incompleto",
-            "claim": "Frente a la negativa de adherir al RIGI nacional, Kicillof impulsó un régimen provincial propio de incentivos presentado como una herramienta para competir y atraer grandes inversiones industriales.",
-            "shortDebunk": "El régimen bonaerense se sancionó en noviembre de 2024 pero recién se reglamentó en febrero de 2026 con exigencias de desarrollo de proveedores locales. Al 2 de noviembre de 2026, Buenos Aires captó solo 4.961 millones de dólares en proyectos RIGI frente a 24.859 millones de Neuquén.",
-            "deepAnalysis": "La estrategia oficial frente al Régimen de Incentivo para Grandes Inversiones (RIGI) nacional consistió en rechazar la adhesión automática y crear un régimen provincial propio (RPIE) con un piso de 5 millones de dólares y la obligación de presentar programas de desarrollo de proveedores bonaerenses para proyectos superiores a 50 millones. Sin embargo, entre la sanción legislativa de noviembre de 2024 y su reglamentación efectiva en febrero de 2026 transcurrió más de un año, mientras la Ley Impositiva 2027 mantuvo intactas las alícuotas generales de Ingresos Brutos. Al 2 de noviembre de 2026, el mapa oficial de proyectos RIGI aprobados mostraba 5 iniciativas en Buenos Aires por 4.961 millones de dólares, muy rezagada frente a Neuquén (24.859 millones), Río Negro (19.721 millones) y San Juan (13.510 millones).",
-            "dataPoints": [
-              "Demora de implementación del RIGI bonaerense: aprobado en noviembre de 2024 y reglamentado recién en febrero de 2026.",
-              "Proyectos RIGI aprobados en PBA al 2 de noviembre de 2026: 5 iniciativas por USD 4.961 millones (El Cronista / Rumbo Liberal).",
-              "Comparativa con otras provincias al 2 de noviembre de 2026: Neuquén USD 24.859 millones, Río Negro USD 19.721 millones y San Juan USD 13.510 millones."
-            ],
-            "source": "Rumbo Liberal (19-dic-2026) / El Cronista / Axel Kicillof - Wikipedia"
-          }
-        ],
-        "archiveComparisons": [
-          {
-            "topic": "Expropiación y juicio por YPF",
-            "pastDate": "Abril 2012",
-            "pastQuote": "Como viceministro de Economía defendió ante el Senado la expropiación del 51% de las acciones de Repsol y rechazó el artículo 7° del estatuto interno de la compañía: '¡Porque los tarados son los que piensan que el Estado tiene que ser estúpido y comprar todo según la ley de la propia YPF, respetando su estatuto!'.",
-            "presentDate": "Marzo 2026",
-            "presentQuote": "Sostiene que la estatización fue una decisión 'muy valiente' y soberana; tras la revocatoria en apelación de la sentencia de Loretta Preska en Nueva York el 27 de marzo de 2026, afirmó que el fallo 'deja en evidencia años de mentiras'.",
-            "verdict": "Consistente",
-            "source": "¿Cómo es el juicio por la expropiación de YPF y cómo podría afectar a la Argentina? - Chequeado; Axel Kicillof - Wikipedia"
-          },
-          {
-            "topic": "Política tributaria de ARBA e Ingresos Brutos",
-            "pastDate": "Diciembre 2023",
-            "pastQuote": "Impulsó y logró la aprobación de la Ley Impositiva 2024 con topes progresivos de incremento en el Impuesto Inmobiliario de hasta el 200% para las propiedades de mayor valuación.",
-            "presentDate": "Noviembre 2026",
-            "presentQuote": "En el proyecto de Ley Impositiva 2027 propuso actualizar el Inmobiliario Urbano en línea con la inflación (30,4% promedio), reducir nominalmente la Patente para el 88,6% de los vehículos y actualizar tramos de Ingresos Brutos un 31% para 38.000 pymes, sin modificar las alícuotas.",
-            "verdict": "Matizó",
-            "source": "Axel Kicillof - Wikipedia; Patentes más baratas y suba del 30% en el Inmobiliario: qué propone Kicillof"
-          },
-          {
-            "topic": "Gasto público, obra pública y equilibrio fiscal",
-            "pastDate": "Noviembre 2025",
-            "pastQuote": "Afirmó que la Provincia debía actuar como 'escudo y red ante la ausencia del Estado nacional' y envió el Presupuesto 2026 priorizando 'una gran inversión en obra pública' por $3,2 billones.",
-            "presentDate": "Diciembre 2026",
-            "presentQuote": "En el tercer trimestre de 2026 alcanzó superávit primario (6,8%) y financiero (1,4%) recortando el gasto de capital entre 30,8% y 34% real, mientras el Presupuesto 2027 consolida una caída real del 57,9% en obra pública y vivienda frente a 2021.",
-            "verdict": "Contradicción",
-            "source": "Verónica Magario - Senado BA; Kicillof ajustó el gasto y logró el superávit primario en la Provincia - BorderPeriodismo; Menos cemento, más asistencia social | Infocielo"
-          },
-          {
-            "topic": "Salarios docentes y paritarias en PBA",
-            "pastDate": "Marzo 2023",
-            "pastQuote": "En la apertura de sesiones ordinarias destacó los acuerdos paritarios provinciales asegurando que entre diciembre de 2019 y diciembre de 2022 los salarios estatales recuperaron poder adquisitivo en términos reales.",
-            "presentDate": "Agosto 2026",
-            "presentQuote": "Tras la devaluación de fines de 2023 y la eliminación del FONID nacional, no compensó ese recorte con recursos propios; en marzo de 2026 un maestro con 10 años de antigüedad cobró $891.493, acumulando una caída real del 22,7% desde 2019 y el peor nivel desde 2004.",
-            "verdict": "Contradicción",
-            "source": "EN VIVO | Apertura de Sesiones Ordinarias: habla Axel Kicillof; Los salarios de los docentes bonaerenses cayeron 22,7% en la gestión de Axel Kicillof - Chequeado"
-          },
-          {
-            "topic": "Conducción interna del peronismo bonaerense",
-            "pastDate": "Mayo 2023",
-            "pastQuote": "Encabezó la boleta provincial de Unión por la Patria en sintonía con el liderazgo nacional de Cristina Fernández de Kirchner, señalando que existía una demanda para que volviera a ser candidata presidencial.",
-            "presentDate": "Marzo 2026",
-            "presentQuote": "Tras lanzar el Movimiento Derecho al Futuro en 2025, suspender las PASO y desdoblar los comicios provinciales pese a las críticas de La Cámpora, asumió la presidencia del PJ bonaerense el 15 de marzo de 2026 en reemplazo de Máximo Kirchner.",
-            "verdict": "Matizó",
-            "source": "Axel Kicillof: 'Hay una demanda para que Cristina vuelva a ser presidenta'; Axel Kicillof - Wikipedia"
-          }
-        ],
-        "promises": [
-          {
-            "title": "Reducir los niveles de homicidios dolosos en la Provincia de Buenos Aires",
-            "status": "Cumplida",
-            "detail": "Chequeado verificó como verdadera la afirmación de Kicillof con datos del SNIC: entre 2020 y 2024 la tasa bonaerense se ubicó entre 5,22 y 4,34 homicidios cada 100.000 habitantes (810 víctimas y tasa de 4,4 en 2024; 740 y 4,1 en 2022), los valores más bajos desde 1995 con excepción de 2019 (5,05), tras la entrega informada de 7.300 patrulleros.",
-            "source": "Chequeado (3-mar-2026); Axel Kicillof - Wikipedia"
-          },
-          {
-            "title": "Recuperar el poder adquisitivo del salario docente mediante paritarias",
-            "status": "Incumplida",
-            "detail": "Según datos de la Secretaría de Educación de la Nación e INDEC analizados por Chequeado, en marzo de 2026 un maestro de grado con 10 años de antigüedad cobró $891.493 de bolsillo, lo que representa una caída real del 22,7% frente al cuarto trimestre de 2019 (el nivel más bajo desde 2004) y ubica a la Provincia en el puesto 21 del país frente a la canasta básica regional.",
-            "source": "Los salarios de los docentes bonaerenses cayeron 22,7% en la gestión de Axel Kicillof - Chequeado"
-          },
-          {
-            "title": "Sostener la inversión en obra pública e infraestructura frente al ajuste nacional",
-            "status": "Parcial",
-            "detail": "Aunque el Presupuesto 2027 mantiene una inversión real directa de $2,19 billones para obras como la autovía de la Ruta 11 y el Plan Maestro del Río Salado, el gasto de capital cayó entre 30,8% y 34% real en 2026 para alcanzar superávit primario y el presupuesto de obra pública y vivienda 2027 acumula un recorte real del 57,9% respecto de 2021.",
-            "source": "Rumbo Liberal (19-dic-2026); BorderPeriodismo (3-dic-2026); Infocielo (10-dic-2026)"
-          },
-          {
-            "title": "Garantizar la cobertura de salud y prestaciones del IOMA",
-            "status": "Incumplida",
-            "detail": "Con más de 2,13 millones de afiliados y un presupuesto superior a $2,4 billones, el IOMA acumula cortes de cobertura, aranceles congelados en hospitales municipales desde 2023, reclamos de $8.278 millones del Hospital Garrahan y $895 millones de IDANI (con solo $55 millones desembolsados), además de una causa penal en La Plata por presunta triangulación con ACEAPP.",
-            "source": "El Cronista (18-ago-2026); Agencia DIB (11-jun-2026); Primera Página (16-dic-2026); La Tecla"
-          },
-          {
-            "title": "Mantener la deuda pública en niveles sostenibles y cumplir los vencimientos",
-            "status": "En curso",
-            "detail": "Al 30 de junio de 2026 el stock de deuda bajó 1,7% en dólares en el semestre hasta USD 12.112 millones (5,0% del PBG, con 85,5% a mediano y largo plazo) y en 2025 cerró los litigios con bonistas que no habían entrado al canje de 2021; sin embargo, casi el 80% sigue en moneda extranjera y tras un déficit financiero de $917.000 millones en el 1S 2026, recién logró superávit en el 3T 2026.",
-            "source": "Ministerio de Economía PBA (30-jun-2026); Axel Kicillof - Wikipedia; Rumbo Liberal (19-dic-2026)"
-          },
-          {
-            "title": "Recuperar por vía judicial el Fondo de Fortalecimiento Fiscal (FOFOFI) y deudas nacionales",
-            "status": "En curso",
-            "detail": "En marzo de 2024 la Procuración nacional dictaminó la competencia originaria de la Corte Suprema ante la demanda bonaerense contra Javier Milei por la eliminación del FOFOFI y el reintegro inicial de $89.000 millones; hacia diciembre de 2026 el reclamo provincial por deudas nacionales escaló a $20,7 billones sin sentencia definitiva.",
-            "source": "Quita de fondos: El reclamo de Axel Kicillof contra Javier Milei se encamina hacia la Corte Suprema | Infocielo; Menos cemento, más asistencia social | Infocielo"
-          }
-        ],
-        "notebook": {
-          "id": "42699d29-9f63-4632-861c-a3289728f261",
-          "title": "VotoClaro · Axel Kicillof (Archivo Completo 2023–2026)",
-          "sourceCount": 42
-        },
-        "crossAccusations": [
-          {
-            "topic": "Inseguridad, pedido de renuncia y amenaza de intervención federal",
-            "fromId": "javier-milei",
-            "fromName": "Javier Milei",
-            "accusation": "En febrero de 2025, tras crímenes de alto impacto en la Provincia de Buenos Aires, Javier Milei calificó la situación provincial como un baño de sangre, pidió públicamente la renuncia de Axel Kicillof y amenazó con una intervención federal.",
-            "accusationSource": "AXEL KICILLOF: “MILEI es HIJO de DOS FRACASOS” | Con Pedro ROSEMBLAT en Industria Nacional (GELATINA)",
-            "response": "Kicillof rechazó el pedido de renuncia calificándolo como un uso político-electoral, convocó al Presidente a reunirse para coordinar soluciones en lugar de tuitear mapas con sangre y señaló que la seguridad involucra también al Poder Judicial y al narcotráfico federal.",
-            "responseSource": "AXEL KICILLOF: “MILEI es HIJO de DOS FRACASOS” | Con Pedro ROSEMBLAT en Industria Nacional (GELATINA)",
-            "factCheck": "Se confirma que en 2025 la tasa bonaerense de homicidios (4,2 cada 100.000 habitantes en cifras preliminares) siguió por encima del promedio nacional oficial (3,6). Sin embargo, Chequeado verificó como verdadera la afirmación de Kicillof con datos del SNIC: entre 2020 y 2024 la Provincia tuvo tasas de entre 5,22 y 4,34 (810 víctimas en 2024 y 740 en 2022), los valores más bajos desde 1995 salvo 2019 (5,05).",
-            "factSource": "Chequeado / Sistema Nacional de Información Criminal (SNIC) / Ministerio de Seguridad PBA"
-          },
-          {
-            "topic": "Estatización de YPF, riesgo país y freno a inversiones ('riesgo kuka')",
-            "fromId": "javier-milei",
-            "fromName": "Javier Milei",
-            "accusation": "Javier Milei responsabilizó al kirchnerismo y a Kicillof por la condena en el juicio de YPF usando argumentos coincidentes con los fondos demandantes, afirmó ante el Citibank que el riesgo kuka explica al menos 450 puntos básicos del riesgo país y sostuvo que no habría inversiones en la Provincia porque la gobierna un comunista.",
-            "accusationSource": "A favor de Argentina y contra la presión buitre - Página/12; ARGENTINA está cada vez más AISLADA | AXEL KICILLOF habló con GUSTAVO SYLVESTRE (C5N)",
-            "response": "Kicillof sostuvo que la estatización del 51% de YPF fue aprobada por 208 votos sobre 237 en el Congreso para revertir el déficit energético de Repsol, calificó los dichos presidenciales como ridículos y afirmó que en su viaje a Nueva York empresas estadounidenses le detallaron inversiones en territorio bonaerense.",
-            "responseSource": "“Si Trump se entera, lo mata a Milei” (CNN en Español); ARGENTINA está cada vez más AISLADA (C5N); Axel Kicillof - Wikipedia",
-            "factCheck": "Se confirma que Burford Capital utilizó la exposición de Kicillof de abril de 2012 contra el estatuto de YPF como argumento en Nueva York y que Buenos Aires captó menos proyectos del RIGI que otras provincias. No obstante, el 27 de marzo de 2026 la Corte de Apelaciones del Segundo Circuito de Nueva York revocó la sentencia de primera instancia de Loretta Preska contra Argentina.",
-            "factSource": "Chequeado / Corte de Apelaciones del Segundo Circuito de Nueva York / Rumbo Liberal"
-          },
-          {
-            "topic": "Déficit fiscal, tamaño del Estado y modelo de gasto público sin ajuste",
-            "fromId": "javier-milei",
-            "fromName": "Javier Milei",
-            "accusation": "Javier Milei y referentes liberales cuestionan que la Provincia mantenga déficit fiscal, presión impositiva y pedidos de endeudamiento con un gasto público desbocado mientras el Gobierno nacional aplicó un ajuste del 30% del gasto y alcanzó superávit fiscal.",
-            "accusationSource": "ARGENTINA está cada vez más AISLADA (C5N); Kicillof gestión bonaerense crítica política: los datos que el relato esconde - Rumbo Liberal",
-            "response": "Kicillof rechaza el déficit cero nacional por considerarlo un recorte sobre escuelas, hospitales, jubilados y obra pública, y atribuye las restricciones financieras bonaerenses a la quita del FOFOFI y de transferencias por 20,7 billones de pesos adeudados por la Nación.",
-            "responseSource": "RUMBO a las PASO 2023 (C5N); Menos cemento, más asistencia social | Infocielo; Axel Kicillof - Wikipedia",
-            "factCheck": "Se confirma con Chequeado que la Provincia tuvo déficit financiero todos los años entre 2012 y 2024 y cerró el primer semestre de 2026 con un rojo financiero de 917.000 millones de pesos. En cambio, se desmiente una planta estatal sobredimensionada: a diciembre de 2025 tenía 37,6 cargos cada 1.000 habitantes (la segunda más baja del país frente al promedio de 49,8) y en el tercer trimestre de 2026 alcanzó superávit primario (6,8%) y financiero (1,4%) recortando entre 30,8% y 34% real la inversión de capital.",
-            "factSource": "Chequeado / Ministerio de Economía PBA / Facimex / Rumbo Liberal"
-          },
-          {
-            "topic": "Inseguridad en el conurbano y baja de la edad de imputabilidad",
-            "fromId": "patricia-bullrich",
-            "fromName": "Patricia Bullrich",
-            "accusation": "Patricia Bullrich caracterizó la seguridad bonaerense como un baño de sangre, cuestionó a Kicillof por no avanzar con la baja de la edad de imputabilidad tras homicidios cometidos por menores de 17 años y sostuvo que el ajuste económico es inexorable.",
-            "accusationSource": "AXEL KICILLOF: “MILEI es HIJO de DOS FRACASOS” | Con Pedro ROSEMBLAT en Industria Nacional (GELATINA); Entrevista a AXEL KICILLOF en BROTES VERDES (C5N)",
-            "response": "Kicillof replicó que el propio Ministerio de Seguridad de Bullrich celebró el descenso nacional de homicidios —imposible sin la baja registrada en la provincia que concentra el 40% del país— y aclaró que la edad de imputabilidad es materia del Código Penal nacional y que las excarcelaciones corresponden a jueces y fiscales.",
-            "responseSource": "AXEL KICILLOF: “MILEI es HIJO de DOS FRACASOS” | Con Pedro ROSEMBLAT en Industria Nacional (GELATINA)",
-            "factCheck": "Se confirma que en los cuatro años previos a 2019 (con Bullrich en Seguridad nacional) la Provincia promedió más de 1.000 homicidios anuales, mientras que en 2024 bajó a 810 víctimas (tasa 4,4) y en 2025 a 751 (tasa 4,2 preliminar), una reducción verificada por Chequeado con el SNIC. Asimismo, la reforma de la edad de imputabilidad y las decisiones de detención corresponden al Congreso Nacional y al Poder Judicial.",
-            "factSource": "Chequeado / Sistema Nacional de Información Criminal (SNIC) / Ministerio de Seguridad de la Nación"
-          },
-          {
-            "topic": "Desdoblamiento electoral 2025 y autonomía en el peronismo bonaerense",
-            "fromId": "cristina-fernandez-de-kirchner",
-            "fromName": "Cristina Fernández de Kirchner",
-            "accusation": "Como presidenta del PJ nacional, Cristina Fernández de Kirchner —junto a Máximo Kirchner y La Cámpora— se opuso y criticó la decisión de Kicillof de desdoblar las elecciones provinciales de 2025 respecto de las nacionales y lanzar el Movimiento Derecho al Futuro.",
-            "accusationSource": "AXEL KICILLOF: “MILEI es HIJO de DOS FRACASOS” | Con Pedro ROSEMBLAT en Industria Nacional (GELATINA); Axel Kicillof - Wikipedia",
-            "response": "Kicillof ratificó el desdoblamiento argumentando que votar de forma concurrente con boleta única nacional y boleta partidaria provincial sería un caos, impulsó la suspensión de las PASO y afirmó que el único adversario es Javier Milei y está afuera, no adentro.",
-            "responseSource": "Axel Kicillof - Wikipedia, la enciclopedia libre",
-            "factCheck": "Los datos electorales e institucionales confirman que la apuesta de Kicillof se impuso: la Legislatura suspendió las PASO el 28 de abril de 2025, en los comicios desdoblados del 7 de septiembre de 2025 Fuerza Patria ganó con el 47,2% frente al 33,7% de La Libertad Avanza, y el 15 de marzo de 2026 Kicillof asumió la presidencia del PJ bonaerense en reemplazo de Máximo Kirchner.",
-            "factSource": "Junta Electoral Provincia de Buenos Aires / Chequeado / Axel Kicillof - Wikipedia"
-          }
-        ],
-        "crossPerspective": {
-          "oppositionPositive": "Analistas y referentes opositores del sector liberal reconocen que la Provincia de Buenos Aires mantiene la segunda planta estatal más baja por habitante del país (37,6 cargos cada 1.000 habitantes frente a un promedio de 49,8) y que la tasa de homicidios descendió de forma sostenida hasta ubicarse entre las más bajas desde 1995. Asimismo, informes financieros de mercado como Facimex destacan que en el tercer trimestre de 2026 su administración aplicó una contención ortodoxa del gasto que le permitió alcanzar un superávit primario del 6,8% y financiero del 1,4% de sus ingresos.",
-          "alliesNegative": "Dentro del peronismo enfrentó fuertes tensiones con Cristina Fernández de Kirchner, Máximo Kirchner y La Cámpora, quienes cuestionaron la creación del Movimiento Derecho al Futuro y el desdoblamiento electoral de 2025 que finalmente consolidó su liderazgo en el PJ bonaerense en 2026. En la Legislatura, sectores aliados mantuvieron roces por el financiamiento y, en junio de 2026, un sector del oficialismo dio quórum a la oposición en Diputados para intentar interpelar al IOMA, mientras gremios docentes como CTERA realizaron paros en agosto de 2026 ante la pérdida salarial provocada por la no compensación provincial del FONID."
-        },
-        "summaryAudioUrl": "/audio/axel-kicillof/global.mp3",
-        "summaryAudioDurationSec": 106.84
-      }
-    },
-    {
       "id": "cristina-fernandez-de-kirchner",
-      "displayOrder": 3,
+      "displayOrder": 2,
       "name": "Cristina Fernández de Kirchner",
       "party": "Partido Justicialista",
       "role": "Expresidenta · Titular del PJ",
@@ -1574,7 +1065,7 @@
     },
     {
       "id": "mauricio-macri",
-      "displayOrder": 4,
+      "displayOrder": 3,
       "name": "Mauricio Macri",
       "party": "PRO",
       "role": "Expresidente · Presidente del PRO",
@@ -2079,6 +1570,515 @@
         },
         "summaryAudioUrl": "/audio/mauricio-macri/global.mp3",
         "summaryAudioDurationSec": 809.38
+      }
+    },
+    {
+      "id": "axel-kicillof",
+      "displayOrder": 4,
+      "name": "Axel Kicillof",
+      "party": "Unión por la Patria",
+      "role": "Gobernador de Buenos Aires",
+      "district": "Provincia de Buenos Aires",
+      "photoUrl": "https://votoclaro-app.web.app/avatars/axel-kicillof.jpg",
+      "bio": "Economista, exministro de Economía (2013–2015) y Gobernador de la Provincia de Buenos Aires desde 2019.",
+      "attributeIds": [
+        "economia",
+        "trabajo",
+        "seguridad",
+        "educacion",
+        "salud",
+        "institucionalidad"
+      ],
+      "preserveExistingAnalysis": false,
+      "analysis": {
+        "executiveSummary": "Economista y doctor por la UBA, Axel Kicillof fue subgerente general de Aerolíneas Argentinas (2009-2011), secretario de Política Económica y director de YPF (2011-2013), ministro de Economía de la Nación (2013-2015), diputado nacional (2015-2019), y se desempeña como gobernador de la Provincia de Buenos Aires desde diciembre de 2019 (reelecto en 2023 con el 44,84%) y presidente del PJ bonaerense desde marzo de 2026. Reivindica la reducción histórica de los homicidios dolosos a una tasa de 4,34 cada 100.000 habitantes en 2024 (verificada por Chequeado con datos del SNIC), el triunfo legislativo de Fuerza Patria en 2025 (47,2%) y la revocatoria en apelación de Nueva York a favor de YPF en marzo de 2026. Desde el sector liberal y opositor (PRO, UCR, LLA) le critican un déficit financiero recurrente hasta el primer semestre de 2026 ($917.000 millones), la presión de Ingresos Brutos, una deuda de USD 12.112 millones al 30 de junio de 2026 y la crisis prestacional del IOMA con causa penal por presunta triangulación con ACEAPP. Los datos oficiales y auditorías muestran matices clave: si bien tiene la segunda planta estatal más baja por habitante (37,6 cargos cada 1.000 habitantes) y alcanzó superávit primario en el tercer trimestre de 2026, lo logró recortando entre 30,8% y 34% real la inversión de capital mientras los salarios docentes cayeron 22,7% real desde 2019.",
+        "axes": [
+          {
+            "id": "economia",
+            "label": "Economía",
+            "clarity": "Parcial",
+            "specificity": "Alta",
+            "stance": "Defiende un rol estatal activo, progresividad tributaria y obra pública frente al ajuste nacional, reclamando $20,7 billones adeudados por la Nación. Sin embargo, en el tercer trimestre de 2026 alcanzó superávit primario (6,8%) y financiero (1,4%) mediante un ajuste real del gasto primario del 10% y del gasto de capital de entre 30,8% y 34%.",
+            "deepAnalysis": "El oficialismo bonaerense reivindica haber reestructurado en 2021 cerca del 98% de la deuda externa heredada y haber reducido su peso del 9% al 5,0% del PBG al 30 de junio de 2026 (USD 12.112 millones), aunque casi el 80% sigue nominado en moneda extranjera y más del 85,5% vence a mediano y largo plazo. Frente al discurso de expansión estatal, la oposición liberal y Chequeado señalaron que la Provincia tuvo déficit financiero todos los años entre 2012 y 2024, y que cerró el primer semestre de 2026 con un rojo financiero de $917.000 millones.\n\nAl contrastar los balances oficiales analizados por Facimex e iProfesional se observa un giro práctico: en el tercer trimestre de 2026 los gastos operativos cayeron 8% real interanual (con recortes en bienes y servicios del 25% y salarios del 4%) y la inversión de capital se desplomó entre 30,8% y 34% real. Para 2027, la Legislatura aprobó un presupuesto de $58,65 billones con un recorte real del 57,9% en obra pública y vivienda respecto de 2021, dejando en suspenso un pedido de endeudamiento por USD 1.400 millones, mientras ARBA propuso actualizar el Inmobiliario Urbano un 30,4% y bajar nominalmente la Patente al 88,6% de los vehículos sin reducir alícuotas de Ingresos Brutos.",
+            "evidence": [
+              "Stock de deuda al 30-jun-2026: USD 12.112 millones (5,0% del PBG), con caída de 1,7% en dólares en el semestre según Ministerio de Economía PBA.",
+              "Chequeado verificó déficit financiero anual ininterrumpido entre 2012 y 2024; el 1S 2026 cerró con déficit financiero de $917.000 millones.",
+              "En el 3T 2026 registró superávit primario de 6,8% y financiero de 1,4% de los ingresos, con recorte de capital de 30,8% a 34% real (Facimex / Rumbo Liberal).",
+              "Presupuesto 2027 aprobado por $58,65 billones con caída real de 57,9% en obra pública y vivienda frente a 2021 y suba de 25,3% en salud y asistencia social."
+            ],
+            "audioUrl": "/audio/axel-kicillof/axis_economia.mp3",
+            "audioDurationSec": 60.02,
+            "keyMeasures": [
+              {
+                "signal": "favorable",
+                "text": "Alcanzó superávit primario (6,8%) y financiero (1,4%) en el 3T 2026 tras cuatro años."
+              },
+              {
+                "signal": "mixto",
+                "text": "Para 2027 actualiza Inmobiliario 30,4% y baja Patentes, pero mantiene alícuotas de Ingresos Brutos."
+              },
+              {
+                "signal": "alerta",
+                "text": "Cerró el 1S 2026 con déficit financiero de $917.000 millones tras rojo ininterrumpido 2012-2024."
+              },
+              {
+                "signal": "alerta",
+                "text": "Recortó 30,8% real la inversión de capital en 1S 2026 y 57,9% en Presupuesto 2027."
+              }
+            ]
+          },
+          {
+            "id": "trabajo",
+            "label": "Trabajo",
+            "clarity": "Definida",
+            "specificity": "Media",
+            "stance": "Sostiene la defensa de las paritarias, la regularización del empleo estatal (más de 20.000 trabajadores) y la protección industrial frente a la caída de 9.452 empleadores en la Provincia entre noviembre de 2023 y septiembre de 2026. No obstante, en el tercer trimestre de 2026 el gasto salarial provincial cayó 4% real.",
+            "deepAnalysis": "Kicillof responsabiliza a la apertura y recesión nacional por lo que denomina una 'carnicería de empresas', apoyándose en datos de CEPA sobre registros de la SRT que muestran la pérdida de 9.452 empleadores en territorio bonaerense entre noviembre de 2023 y septiembre de 2026 (28,8% del total nacional de 32.862). En sus discursos también destacó la regularización de más de 20.000 contratos precarios estatales, aunque Chequeado calificó como engañosa su afirmación de marzo de 2025 al atribuir al Índice Salarial del INDEC una caída del 14% cuando el retroceso real había sido del 2% (aunque el salario mínimo sí cayó 30,3%).\n\nDesde la oposición del PRO y el sector liberal (Fundación Pensar y Rumbo Liberal) critican que sumó unos 70.000 empleados públicos desde 2019 y que proyecta 549.369 cargos para 2027, sin acompañar el recorte del 22% aplicado en Nación. Sin embargo, los datos comparativos oficiales a diciembre de 2025 demuestran que Buenos Aires posee 37,6 cargos provinciales cada 1.000 habitantes (excluidos contratados y becarios), la segunda proporción más baja del país detrás de Córdoba y muy por debajo del promedio nacional de 49,8.",
+            "evidence": [
+              "Pérdida de 9.452 empleadores registrados en PBA entre noviembre de 2023 y septiembre de 2026 (28,8% del país) según CEPA con datos de la SRT.",
+              "Planta estatal de 37,6 cargos cada 1.000 habitantes a diciembre de 2025 frente al promedio nacional de 49,8 (segunda más baja tras Córdoba).",
+              "Proyecto de Presupuesto 2027 prevé 549.369 cargos públicos, apenas 500 más que en 2026; la Fundación Pensar (PRO) denunció 70.000 altas desde 2019.",
+              "Chequeado calificó de engañosa su cita del Índice Salarial del INDEC en 2025 (afirmó -14% cuando fue -2%, aunque el salario mínimo cayó 30,3% real)."
+            ],
+            "audioUrl": "/audio/axel-kicillof/axis_trabajo.mp3",
+            "audioDurationSec": 53.2,
+            "keyMeasures": [
+              {
+                "signal": "favorable",
+                "text": "Mantiene la segunda planta estatal más baja del país: 37,6 cargos cada 1.000 habitantes."
+              },
+              {
+                "signal": "mixto",
+                "text": "Proyecta 549.369 cargos para 2027 (+500), frenando el crecimiento pero sin achicar la planta."
+              },
+              {
+                "signal": "alerta",
+                "text": "Entre noviembre de 2023 y septiembre de 2026, la Provincia perdió 9.452 empleadores registrados."
+              },
+              {
+                "signal": "alerta",
+                "text": "Chequeado calificó engañosa su cita salarial INDEC 2025: cayeron 2% real, no 14%."
+              }
+            ]
+          },
+          {
+            "id": "salud",
+            "label": "Salud",
+            "clarity": "Ambigua",
+            "specificity": "Alta",
+            "stance": "Reivindica un aumento presupuestario real del 18,8% en el Ministerio de Salud entre 2021 y 2027 para absorber medicamentos y demandas abandonadas por Nación. Sin embargo, el IOMA (con presupuesto superior a $2,4 billones y 2,13 millones de afiliados) atraviesa cortes de prestaciones, deudas millonarias y una causa penal.",
+            "deepAnalysis": "El oficialismo destaca la expansión de la infraestructura hospitalaria y el incremento de partidas para el ministerio de Nicolás Kreplak, argumentando que la Provincia debió cubrir programas sanitarios discontinuados por el Gobierno nacional. Frente a esto, bloques opositores de la UCR, el PRO, la Coalición Cívica y LLA denuncian que la crisis del IOMA trasladó costos financieros a los hospitales públicos municipales, cuyos aranceles permanecieron congelados desde 2023 pese a que los trabajadores aportan el 4,8% de su salario y los jubilados del IPS el 4,5%.\n\nLos registros documentales revelan deudas críticas: el Hospital Garrahan reclamó $8.278 millones por la atención de más de 44.000 niños en 2025-2026, y la institución platense IDANI denunció en diciembre de 2026 una deuda de $895 millones (con apenas $55 millones desembolsados) que pone en riesgo a 217 personas con discapacidad, pese a un expediente interno de abril que acreditaba su normal funcionamiento. Además, tramita en el Juzgado de Garantías N° 3 de La Plata una denuncia penal contra Homero Giles y Kicillof por presunta triangulación de fondos hacia policonsultorios mediante ACEAPP, aunque el IOMA sostiene que los pagos son directos y auditados mediante tokens.",
+            "evidence": [
+              "Presupuesto 2027 asigna un alza real del 18,8% al Ministerio de Salud respecto a 2021 (Infocielo).",
+              "IOMA gestiona más de $2,4 billones para 2,13 millones de afiliados, pero acumula reclamos como $8.278 millones del Hospital Garrahan (2025-2026).",
+              "La entidad de discapacidad IDANI reclamó $895 millones en diciembre de 2026 y recibió solo $55 millones, con riesgo de cierre en enero de 2027.",
+              "Causa penal en el Juzgado de Garantías N° 3 de La Plata investiga presunta triangulación de fondos de IOMA con la cámara ACEAPP (más de 300 policonsultorios)."
+            ],
+            "audioUrl": "/audio/axel-kicillof/axis_salud.mp3",
+            "audioDurationSec": 53.16,
+            "keyMeasures": [
+              {
+                "signal": "favorable",
+                "text": "Incrementa 25,3% real el presupuesto 2027 para salud y asistencia social frente a 2021."
+              },
+              {
+                "signal": "mixto",
+                "text": "IOMA defiende pagos directos con token, pero mantiene aranceles congelados en hospitales municipales desde 2023."
+              },
+              {
+                "signal": "alerta",
+                "text": "IOMA acumula deudas por $8.278 millones con el Garrahan y $895 millones con IDANI."
+              },
+              {
+                "signal": "alerta",
+                "text": "Causa penal en La Plata investiga presunta triangulación de fondos de IOMA mediante ACEAPP."
+              }
+            ]
+          },
+          {
+            "id": "educacion",
+            "label": "Educación",
+            "clarity": "Definida",
+            "specificity": "Alta",
+            "stance": "Prioriza la educación pública concentrando $14,47 billones para la DGCyE en el Presupuesto 2027 e inauguró más de 148 edificios escolares con cuatro inicios consecutivos sin paros en su primer mandato. No obstante, el salario docente bonaerense cayó 22,7% real desde fines de 2019 hasta marzo de 2026.",
+            "deepAnalysis": "La administración provincial resalta que la Dirección General de Cultura y Educación es la jurisdicción con mayor presupuesto (cerca de un cuarto del total provincial) y que se duplicó la construcción de edificios escolares respecto de la gestión de María Eugenia Vidal, sosteniendo el Servicio Alimentario Escolar pese a deudas nacionales superiores a $220.000 millones. Sin embargo, tanto la oposición como analistas educativos y sindicatos nacionales cuestionan el fuerte deterioro de las remuneraciones frente a la inflación y la pérdida de jerarquía salarial respecto de otras provincias.\n\nSegún el análisis de Chequeado sobre el Informe Indicativo del Salario Docente de la Secretaría de Educación de la Nación e INDEC, un maestro de primaria de jornada simple con 10 años de antigüedad cobró $891.493 de bolsillo en marzo de 2026, lo que representa una caída real del 22,7% frente al cuarto trimestre de 2019 y el nivel más bajo desde 2004 (y un retroceso del 40,3% desde el pico de 2021). Si bien el recorte del FONID por parte de Nación y la devaluación de fines de 2023 explican el inicio del desplome, el informe subraya que Kicillof no compensó ese componente con recursos propios como sí hicieron otros gobernadores, relegando a Buenos Aires al puesto 21 del país frente a la canasta básica regional.",
+            "evidence": [
+              "La DGCyE concentra $14,47 billones en el Presupuesto 2027, la partida más alta de los $58,65 billones totales.",
+              "Salario docente de bolsillo (10 años de antigüedad) fue de $891.493 en marzo de 2026: caída real de 22,7% desde fines de 2019 y peor nivel desde 2004 (Chequeado).",
+              "Comparado con la canasta básica regional, el salario docente bonaerense quedó en el puesto 21 entre las 24 jurisdicciones en marzo de 2026.",
+              "Inauguración de al menos 148 edificios escolares hasta 2023 y cuatro inicios consecutivos de clases el 1° de marzo sin paros en el primer mandato."
+            ],
+            "audioUrl": "/audio/axel-kicillof/axis_educacion.mp3",
+            "audioDurationSec": 58.91,
+            "keyMeasures": [
+              {
+                "signal": "favorable",
+                "text": "Inauguró 148 edificios escolares hasta 2023 y tuvo cuatro inicios consecutivos de clases sin paros."
+              },
+              {
+                "signal": "alerta",
+                "text": "Salarios docentes cayeron 22,7% real desde 2019 hasta marzo de 2026, peor nivel desde 2004."
+              },
+              {
+                "signal": "alerta",
+                "text": "No compensó el recorte del FONID y cayó al puesto 21 frente a canastas regionales."
+              }
+            ]
+          },
+          {
+            "id": "seguridad",
+            "label": "Seguridad",
+            "clarity": "Definida",
+            "specificity": "Alta",
+            "stance": "Reivindica la entrega de 7.300 patrulleros, la creación del Plan Integral de Seguridad tras la crisis policial de 2020 y una caída sostenida de los homicidios dolosos. La tasa provincial bajó a 4,4 cada 100.000 habitantes en 2024 y a 4,2 preliminar en 2025, aunque sigue por encima del promedio nacional de 3,6.",
+            "deepAnalysis": "Tras el conflicto salarial de la Policía Bonaerense de septiembre de 2020, que motivó la creación nacional del FOFOFI y una reestructuración salarial con incorporación de 10.000 agentes y obras penitenciarias, el oficialismo posicionó la baja de la criminalidad letal como su principal logro de gestión. Kicillof sostiene que en sus seis años de mandato se registraron niveles de homicidios inferiores a los 25 años anteriores y destacó que incluso el Ministerio de Seguridad nacional debió computar ese descenso en las estadísticas del país.\n\nChequeado verificó en marzo de 2026 como verdadera la afirmación del gobernador utilizando series del Sistema Nacional de Información Criminal (SNIC) e INDEC: entre 2020 y 2024 las tasas oscilaron entre 5,22 y 4,34 cada 100.000 habitantes (con 810 víctimas y tasa de 4,4 en 2024, y un piso de 740 víctimas y tasa de 4,1 en 2022), los registros más bajos desde 1995 salvo 2019 (5,05). Cifras preliminares bonaerenses para 2025 indican 751 homicidios (-7% y tasa de 4,2, con 89 víctimas en ocasión de robo y 120 delincuentes abatidos), aunque críticos liberales advierten que la Provincia continúa por encima de la tasa nacional oficial (3,6) y que otras jurisdicciones lograron descensos más pronunciados.",
+            "evidence": [
+              "Chequeado verificó con datos del SNIC que entre 2020 y 2024 las tasas de homicidios (5,22 a 4,34 cada 100.000 hab.) fueron las más bajas desde 1995 salvo 2019.",
+              "En 2024 se registraron 810 víctimas (tasa 4,4) y en 2022 un piso de 740 víctimas (tasa 4,1), según estadísticas oficiales del Ministerio de Seguridad.",
+              "Cifras preliminares bonaerenses de 2025 informan 751 homicidios (-7% anual, tasa de 4,2), frente a una tasa nacional oficial de 3,6 cada 100.000 habitantes.",
+              "Incorporación informada de 7.300 patrulleros entre 2019 y 2025 en los 135 municipios y Plan Integral con 5.000 plazas penitenciarias."
+            ],
+            "audioUrl": "/audio/axel-kicillof/axis_seguridad.mp3",
+            "audioDurationSec": 51.88,
+            "keyMeasures": [
+              {
+                "signal": "favorable",
+                "text": "Chequeado verificó tasas de homicidios entre 5,22 y 4,34 (2020-2024), las más bajas desde 1995."
+              },
+              {
+                "signal": "favorable",
+                "text": "Informó la incorporación de 7.300 patrulleros (2019-2025) y 751 homicidios preliminares en 2025 (-7%)."
+              },
+              {
+                "signal": "mixto",
+                "text": "La tasa de homicidios bajó a 4,2 en 2025, pero supera el 3,6 nacional."
+              },
+              {
+                "signal": "mixto",
+                "text": "Creó fondo municipal de $71.500 millones en 2025 tras derogación nacional del FOFOFI."
+              }
+            ]
+          },
+          {
+            "id": "institucionalidad",
+            "label": "Institucionalidad",
+            "clarity": "Definida",
+            "specificity": "Alta",
+            "stance": "Judicializó ante la Corte Suprema la eliminación del FOFOFI y reclama por la asimetría de coparticipación (aporta el 40% y recibe alrededor del 7% en masa primaria o 22% total). En el plano político interno, suspendió las PASO, desdobló las elecciones de 2025 y asumió la presidencia del PJ bonaerense en marzo de 2026.",
+            "deepAnalysis": "La relación institucional con el Gobierno nacional pasó de una coordinación absoluta durante la presidencia de Alberto Fernández a un conflicto abierto y judicializado bajo Javier Milei, a quien acusa de discriminación y de adeudar $20,7 billones. En marzo de 2024 la Procuración General de la Nación dictaminó la competencia originaria de la Corte Suprema para tramitar la demanda bonaerense por el decreto que eliminó el FOFOFI y el reintegro inicial de $89.000 millones.\n\nEn la arena política e institucional local, Kicillof impulsó la suspensión de las PASO (aprobada el 28 de abril de 2025) y desdobló los comicios provinciales el 7 de septiembre de 2025, obteniendo el 47,2% frente al 33,7% de La Libertad Avanza pese a la oposición de La Cámpora, lo que le permitió suceder a Máximo Kirchner en la presidencia del PJ provincial en marzo de 2026. En el frente internacional y de transparencia, la Corte de Apelaciones del Segundo Circuito de Nueva York revocó en marzo de 2026 la condena contra Argentina por YPF en favor de su gestión, aunque persisten cuestionamientos opositores y de Chequeado sobre la concentración de pauta oficial (18% en Indalo) y la demora legislativa en autorizar su ley de endeudamiento.",
+            "evidence": [
+              "La Procuración dictaminó en marzo de 2024 la competencia originaria de la Corte Suprema en la demanda por el FOFOFI ($89.000 millones iniciales).",
+              "Suspensión de las PASO (abril 2025) y triunfo en elecciones desdobladas (septiembre 2025): Fuerza Patria 47,2% vs. La Libertad Avanza 33,7%.",
+              "Asumió la presidencia del PJ bonaerense el 15 de marzo de 2026 en reemplazo de Máximo Kirchner, consolidando el Movimiento Derecho al Futuro.",
+              "El 27 de marzo de 2026 la Corte de Apelaciones de Nueva York revocó la sentencia contra Argentina por la estatización de YPF de 2012."
+            ],
+            "audioUrl": "/audio/axel-kicillof/axis_institucionalidad.mp3",
+            "audioDurationSec": 54.3,
+            "keyMeasures": [
+              {
+                "signal": "favorable",
+                "text": "Ganó elecciones desdobladas de 2025 con 47,2% y asumió la presidencia del PJ bonaerense."
+              },
+              {
+                "signal": "favorable",
+                "text": "Corte de Apelaciones de Nueva York suspendió y revocó la entrega accionaria de YPF."
+              },
+              {
+                "signal": "mixto",
+                "text": "Judicializó ante la Corte Suprema la eliminación del FOFOFI y reclama $89.000 millones iniciales."
+              },
+              {
+                "signal": "alerta",
+                "text": "Chequeado reveló que el grupo Indalo concentró el 18% de su pauta oficial."
+              }
+            ]
+          }
+        ],
+        "fallacies": [
+          {
+            "title": "Exageración de la caída del Índice Salarial del INDEC (14% frente a 2%)",
+            "fallacyType": "Engañoso",
+            "claim": "En la apertura de sesiones legislativas de 2025, Axel Kicillof afirmó que desde la llegada de Javier Milei el salario mínimo cayó un 30% respecto de noviembre de 2023 y el Índice Salarial del INDEC, un 14%.",
+            "shortDebunk": "Chequeado calificó la frase como engañosa: aunque el salario mínimo acumuló una caída real del 30,3% a diciembre de 2024, el Índice Salarial general del INDEC retrocedió solo un 2% en ese período y no un 14%.",
+            "deepAnalysis": "La afirmación mezcla un dato verdadero —el desplome del Salario Mínimo, Vital y Móvil medido en términos reales— con una cifra incorrecta para el promedio general de los salarios registrados y no registrados que releva el INDEC. Según la verificación de Chequeado publicada en marzo de 2025, al descontar el efecto de la inflación entre noviembre de 2023 y diciembre de 2024, el salario mínimo efectivamente perdió un 30,3% de su poder de compra. Sin embargo, al observar el Índice de Salarios completo del INDEC para el mismo lapso, la merma neta fue del 2%, ya que los especialistas registraron una recuperación salarial gradual a partir del segundo trimestre de 2024 que compensó buena parte del golpe inicial de la devaluación.",
+            "dataPoints": [
+              "Caída real del salario mínimo entre noviembre de 2023 y diciembre de 2024: 30,3% (Chequeado / datos oficiales).",
+              "Caída real del Índice Salarial del INDEC entre noviembre de 2023 y diciembre de 2024: 2% (y no 14%).",
+              "Tendencia salarial observada por especialistas desde el segundo trimestre de 2024: recuperación progresiva."
+            ],
+            "source": "Chequeado (7-mar-2025) / INDEC"
+          },
+          {
+            "title": "El mito del equilibrio fiscal histórico en la Provincia de Buenos Aires",
+            "fallacyType": "Afirmación falsa",
+            "claim": "El gobierno provincial sostuvo públicamente, a través del jefe de Gabinete Carlos Bianco, que en todos estos años la Provincia de Buenos Aires tuvo equilibrio fiscal.",
+            "shortDebunk": "Chequeado calificó esa afirmación oficial como falsa porque la Provincia registró déficit financiero todos los años entre 2012 y 2024. Incluso en el primer semestre de 2026 cerró con un rojo financiero de 917.000 millones de pesos.",
+            "deepAnalysis": "El discurso oficial suele omitir la diferencia entre el resultado primario —que excluye los intereses de la deuda— y el resultado financiero total, o bien extrapola resultados trimestrales aislados al conjunto de la gestión. La verificación de Chequeado citada en el relevamiento de Rumbo Liberal demostró que Buenos Aires acumuló déficit financiero ininterrumpido entre 2012 y 2024. Además, el informe de la consultora Facimex señala que la Provincia tuvo déficit primario en 16 de los últimos 21 años y nunca había logrado superávit financiero anual en ese lapso. En el primer semestre de 2026 el déficit primario fue de 142.000 millones de pesos y el financiero de 917.000 millones, mientras el Presupuesto 2027 aprobado en diciembre de 2026 prevé gastos por más de 58,65 billones frente a recursos cercanos a 56 billones.",
+            "dataPoints": [
+              "Déficit financiero provincial ininterrumpido entre 2012 y 2024 (Chequeado).",
+              "Primer semestre de 2026: déficit primario de 142.000 millones de pesos y déficit financiero de 917.000 millones de pesos (iProfesional / Rumbo Liberal).",
+              "Historial de 21 años: déficit primario en 16 períodos y deuda total de USD 12.112 millones al 30 de junio de 2026 (Ministerio de Economía PBA / Facimex)."
+            ],
+            "source": "Chequeado / Ministerio de Economía PBA / Facimex / Rumbo Liberal"
+          },
+          {
+            "title": "Rechazo discursivo al ajuste vs. recorte ortodoxo del gasto en 2026",
+            "fallacyType": "Contradicción",
+            "claim": "Kicillof rechaza la política de ajuste fiscal nacional y sostiene que la administración bonaerense debe funcionar como escudo y red ante la ausencia del Estado nacional.",
+            "shortDebunk": "En el tercer trimestre de 2026 la gestión bonaerense aplicó un ajuste ortodoxo que llevó el gasto primario y operativo a mínimos históricos desde 2011 para ese período. Así alcanzó un superávit primario del 6,8% y financiero del 1,4% recortando salarios, prestaciones y capital.",
+            "deepAnalysis": "Existe un contraste directo entre la retórica pública anti-ajuste del gobernador y la ejecución fiscal informada ante inversores por su propia administración durante 2026. De acuerdo con el informe de la consultora Facimex citado por BorderPeriodismo y El Economista en diciembre de 2026, en el tercer trimestre de 2026 los gastos operativos cayeron un 8% interanual real debido a recortes en bienes y servicios (-25% real), transferencias corrientes (-12% real), salarios (-4% real) y prestaciones de la seguridad social (-2% real). Sumado a una contracción del 34% real en el gasto de capital, el gasto primario total cayó un 10% real mientras los ingresos bajaron cerca del 3%, permitiendo mostrar un margen operativo del 11,4% y superávit primario por primera vez en cuatro años.",
+            "dataPoints": [
+              "Tercer trimestre de 2026: superávit primario de 6,8% y financiero de 1,4% de los ingresos (Facimex).",
+              "Caída real interanual en el 3T 2026: gasto primario -10%, gastos operativos -8%, bienes y servicios -25%, salarios -4% y seguridad social -2%.",
+              "Resultado acumulado en cuatro trimestres hasta septiembre de 2026: superávit primario de 0,7% y déficit financiero de 3,3%."
+            ],
+            "source": "BorderPeriodismo / El Economista / Informe Facimex"
+          },
+          {
+            "title": "Promesa de gran inversión en obra pública vs. desplome del gasto de capital",
+            "fallacyType": "Contradicción",
+            "claim": "Al presentar los lineamientos presupuestarios de 2026, el oficialismo bonaerense aseguró que sus presupuestos sostienen áreas estratégicas y priorizan una gran inversión en obra pública.",
+            "shortDebunk": "Las ejecuciones fiscales de 2026 demuestran que la inversión de capital fue la principal variable de ajuste, con caídas reales del 30,8% en el primer semestre y del 34% en el tercer trimestre. Además, el Presupuesto 2027 consolida una baja real del 32,8% en Infraestructura y Transporte frente a 2021.",
+            "deepAnalysis": "Aunque la Vicegobernación y el Ministerio de Economía bonaerense enfatizaron la continuidad de unas 1.200 obras y proyectaron inversiones de capital de 3,2 billones de pesos para 2026 y 2,19 billones de inversión real directa para 2027, la ejecución efectiva muestra una fuerte retracción frente a la estructura corriente del Estado. En el primer semestre de 2026, mientras el gasto en personal bajó apenas 0,8% real, la inversión de capital se desplomó 30,8% real; en el tercer trimestre el recorte se profundizó al 34% real. Al comparar a precios constantes el Presupuesto 2027 con el de 2021, el análisis de Infocielo muestra que el Ministerio de Infraestructura perdió casi el 63% de sus recursos (32,8% real sumando el nuevo Ministerio de Transporte), priorizando partidas de asistencia social y salud.",
+            "dataPoints": [
+              "Caída real de la inversión de capital en el primer semestre de 2026: -30,8% (iProfesional / Rumbo Liberal).",
+              "Caída real del gasto de capital en el tercer trimestre de 2026: -34% (Facimex / El Economista).",
+              "Recorte real acumulado 2021-2027 en Infraestructura y Transporte: -32,8% o 1,44 billones de pesos (Infocielo)."
+            ],
+            "source": "Senado BA / Infocielo / Rumbo Liberal / Facimex"
+          },
+          {
+            "title": "Relato de recuperación salarial docente frente al peor nivel desde 2004",
+            "fallacyType": "Contexto omitido",
+            "claim": "El gobernador destaca la defensa de las paritarias, la ausencia de paros al inicio del ciclo lectivo en su primer mandato y responsabiliza exclusivamente al recorte nacional del FONID por el deterioro educativo.",
+            "shortDebunk": "Datos oficiales de la Secretaría de Educación de la Nación e INDEC analizados por Chequeado revelan que los salarios docentes bonaerenses cayeron un 22,7% real desde fines de 2019 hasta marzo de 2026. A diferencia de otros gobernadores, Kicillof no compensó con fondos propios la quita del FONID.",
+            "deepAnalysis": "El deterioro salarial del magisterio bonaerense suele presentarse únicamente como consecuencia de la eliminación nacional del Fondo Nacional de Incentivo Docente (FONID) y la devaluación de diciembre de 2023. Sin embargo, el relevamiento de Chequeado sobre el Informe Indicativo del Salario Docente muestra que un maestro de grado de jornada simple con 10 años de antigüedad percibió 891.493 pesos de bolsillo en marzo de 2026, su nivel real más bajo desde 2004 y un 22,7% inferior al cuarto trimestre de 2019. Especialistas consultados señalaron que, mientras varios gobernadores compensaron el recorte del FONID con partidas provinciales, Buenos Aires no lo cubrió y cayó del puesto 13 en 2024 al puesto 21 entre las 24 jurisdicciones al comparar el sueldo con la canasta básica regional.",
+            "dataPoints": [
+              "Salario de bolsillo docente (10 años antigüedad) en marzo de 2026: 891.493 pesos, una caída real del 22,7% desde fines de 2019 (Chequeado).",
+              "Posición relativa frente a la canasta básica regional en marzo de 2026: puesto 21 de 24 jurisdicciones (38 puntos por debajo de Neuquén).",
+              "Pérdida promedio nacional del salario docente en la gestión Milei: -11,8% real frente a una caída mucho más pronunciada en PBA."
+            ],
+            "source": "Chequeado (5-ago-2026) / Secretaría de Educación de la Nación / INDEC"
+          },
+          {
+            "title": "Atribución total de la caída de ingresos a Nación cuando cayó la recaudación propia",
+            "fallacyType": "Dato incompleto",
+            "claim": "Kicillof sostiene que la asfixia financiera provincial en 2026 se debe a que el Gobierno nacional le cerró y recortó los envíos de fondos a la Provincia.",
+            "shortDebunk": "Aunque las transferencias discrecionales y el FOFOFI fueron eliminados en 2024, entre enero y septiembre de 2026 las transferencias automáticas nacionales se mantuvieron estables (-0,4% real). En cambio, la recaudación propia bonaerense cayó 3,5% real, proyectando una pérdida de 502.272 millones de pesos.",
+            "deepAnalysis": "El argumento oficial fusiona el recorte de transferencias no automáticas y fondos específicos ocurrido en 2024 (cuando las transferencias automáticas también cayeron 11% real) con la dinámica fiscal de 2026. Según un informe técnico del director del Banco Provincia Marcelo Daletto basado en datos oficiales a septiembre de 2026 y declaraciones del titular de ARBA Cristian Girard, los envíos automáticos nacionales sumaron 13,27 billones de pesos con una variación real interanual de apenas -0,4%. La contracción efectiva provino de los tributos propios (12,94 billones de pesos, con una caída real del 3,5%), explicada por la dependencia de Ingresos Brutos —que aporta casi el 77% de los recursos propios y cayó por la baja en construcción (-17%), industria (-10%) y comercio (-7%).",
+            "dataPoints": [
+              "Transferencias automáticas nacionales a PBA a septiembre de 2026: 13,27 billones de pesos (-0,4% real interanual).",
+              "Recaudación propia bonaerense a septiembre de 2026: 12,94 billones de pesos (-3,5% real interanual).",
+              "Pérdida proyectada de recaudación propia en 2026 por Ingresos Brutos: 502.272 millones de pesos (ARBA / La Política Online)."
+            ],
+            "source": "La Política Online (19-nov-2026) / ARBA / Banco Provincia"
+          },
+          {
+            "title": "Alternancia engañosa de cifras en el reparto de la coparticipación (22% vs. 7%)",
+            "fallacyType": "Dato incompleto",
+            "claim": "En sus discursos de 2024 a 2026, Kicillof y su gabinete afirman alternativamente que la Provincia aporta cerca del 40% de la recaudación pero recibe alrededor del 22% de la coparticipación o, en otras ocasiones, que recibe solo el 7% o 6,8%.",
+            "shortDebunk": "Las cifras mezclan dos etapas distintas de la distribución sin aclararlo al público: el 22% corresponde a la masa secundaria repartida solo entre provincias, mientras que el 6,8% o 7% mide la participación sobre la masa total de impuestos antes del reparto primario con Nación.",
+            "deepAnalysis": "El reclamo por la asimetría histórica de la Ley de Coparticipación Federal de 1988 tiene sustento técnico en las fuentes, pero la comunicación oficial suele intercambiar porcentajes de distinta base metodológica para enfatizar la magnitud de la quita. En la demanda ante la Corte Suprema y en su discurso de apertura de 2024, la Provincia citó que aporta el 40% de la recaudación y recibe cerca del 22% de la masa coparticipable secundaria; en noviembre de 2025, al presentar el Presupuesto 2026, Kicillof dijo que recibe solo el 7% y Verónica Magario habló del 6,8% frente al 38% del PBI. Como explicó el propio gobernador en la Legislatura en 2020, solo una parte de los impuestos nacionales se coparticipa en la distribución primaria, por lo que equiparar ambas proporciones sin distinguir la base induce a confusión.",
+            "dataPoints": [
+              "Participación en la masa coparticipable secundaria entre provincias: cerca del 22% a 23% (Chequeado / demanda ante la Corte Suprema).",
+              "Participación estimada sobre el total de recursos nacionales antes del reparto primario: 6,8% a 7% (Senado BA / discurso Presupuesto 2026).",
+              "Aporte económico y demográfico de PBA: 38,2% de la población y 35% a 38% del PBI nacional."
+            ],
+            "source": "Chequeado / Infocielo / Senado BA / Legislatura PBA"
+          },
+          {
+            "title": "Salud universal garantizada frente a la crisis financiera y judicial del IOMA",
+            "fallacyType": "Contradicción",
+            "claim": "El gobernador sostiene que su gestión protege la salud universal frente al abandono nacional y que el IOMA garantiza prestaciones trazables y transparentes mediante pagos directos.",
+            "shortDebunk": "Con un presupuesto de casi 2,5 billones de pesos y aportes obligatorios del 4,8% salarial, el IOMA acumula deudas millonarias, cortes en discapacidad y aranceles congelados desde 2023. Además, enfrenta una causa penal en La Plata por presunta triangulación con la cámara ACEAPP.",
+            "deepAnalysis": "Mientras el Presupuesto 2027 eleva en 18,8% real los fondos del Ministerio de Salud respecto de 2021, la obra social bonaerense (2,13 millones de afiliados) exhibe graves fallas de gestión y pagos. El Hospital Garrahan reclamó 8.278 millones de pesos por la atención de más de 44.000 niños en 2025-2026 (con solo 1.200 millones abonados), la Agremiación Médica Platense disputó 900 millones y la entidad de discapacidad IDANI reclamó 895 millones en diciembre de 2026 tras recibir apenas 55 millones, pese a que el expediente oficial EX-2026-19278335 de abril acreditaba su normal funcionamiento. Paralelamente, la fiscalía de La Plata investiga una denuncia penal contra Homero Giles y Kicillof por presuntos pagos ágiles y conflicto de intereses con ACEAPP y RM Salud S.R.L. en más de 300 policonsultorios sin informes específicos del Tribunal de Cuentas.",
+            "dataPoints": [
+              "Presupuesto IOMA 2026: casi 2,5 billones de pesos para 2,13 millones de afiliados, financiado con aportes obligatorios del 4,8% a estatales y 4,5% a jubilados del IPS.",
+              "Deuda reclamada por el Hospital Garrahan (2025-2026): 8.278 millones de pesos (El Cronista).",
+              "Deuda reclamada por IDANI en diciembre de 2026: 895 millones de pesos frente a 55 millones pagados (Primera Página)."
+            ],
+            "source": "El Cronista / La Tecla / Primera Página"
+          },
+          {
+            "title": "Presentación de la baja de homicidios como modelo omitiendo la media nacional",
+            "fallacyType": "Contexto omitido",
+            "claim": "Kicillof exhibe los datos de homicidios dolosos de sus seis años de gestión como prueba de un modelo exitoso de seguridad en comparación con el resto del país.",
+            "shortDebunk": "Es verdadero que la Provincia registró sus tasas de homicidios más bajas en 25 años (4,34 en 2024 y 4,2 preliminar en 2025). Sin embargo, el relato oficial omite que la tasa bonaerense continúa por encima del promedio nacional oficial de 3,6 cada 100.000 habitantes.",
+            "deepAnalysis": "La verificación de Chequeado de marzo de 2026 confirmó con datos del Sistema Nacional de Información Criminal (SNIC) que entre 2020 y 2024 la provincia de Buenos Aires redujo sus tasas de homicidios a un rango de entre 5,22 y 4,34 cada 100.000 habitantes (810 víctimas en 2024 y 740 en 2022), los registros más bajos de la serie iniciada en 1995 salvo 2019 (5,05). No obstante, como señala el análisis de Rumbo Liberal sobre cifras preliminares bonaerenses de 2025 (751 homicidios, tasa de 4,2 con 89 víctimas en ocasión de robo), el descenso se dio en un contexto de caída generalizada en la Argentina, donde la tasa nacional oficial cerró en 3,6 cada 100.000 habitantes, dejando a Buenos Aires todavía por encima del promedio del país.",
+            "dataPoints": [
+              "Tasa de homicidios en PBA según SNIC: 5,05 (2019), 5,22 (2020), 4,59 (2021), 3,97 (2022), 4,46 (2023) y 4,34 (2024).",
+              "Cifras preliminares de PBA para 2025: 751 homicidios (-7% anual) y tasa de 4,2 cada 100.000 habitantes.",
+              "Tasa nacional oficial de homicidios en 2025: 3,6 cada 100.000 habitantes (Ministerio de Seguridad de la Nación)."
+            ],
+            "source": "Chequeado (3-mar-2026) / SNIC / Rumbo Liberal"
+          },
+          {
+            "title": "El RIGI bonaerense como alternativa competitiva frente al bajo flujo de inversiones",
+            "fallacyType": "Dato incompleto",
+            "claim": "Frente a la negativa de adherir al RIGI nacional, Kicillof impulsó un régimen provincial propio de incentivos presentado como una herramienta para competir y atraer grandes inversiones industriales.",
+            "shortDebunk": "El régimen bonaerense se sancionó en noviembre de 2024 pero recién se reglamentó en febrero de 2026 con exigencias de desarrollo de proveedores locales. Al 2 de noviembre de 2026, Buenos Aires captó solo 4.961 millones de dólares en proyectos RIGI frente a 24.859 millones de Neuquén.",
+            "deepAnalysis": "La estrategia oficial frente al Régimen de Incentivo para Grandes Inversiones (RIGI) nacional consistió en rechazar la adhesión automática y crear un régimen provincial propio (RPIE) con un piso de 5 millones de dólares y la obligación de presentar programas de desarrollo de proveedores bonaerenses para proyectos superiores a 50 millones. Sin embargo, entre la sanción legislativa de noviembre de 2024 y su reglamentación efectiva en febrero de 2026 transcurrió más de un año, mientras la Ley Impositiva 2027 mantuvo intactas las alícuotas generales de Ingresos Brutos. Al 2 de noviembre de 2026, el mapa oficial de proyectos RIGI aprobados mostraba 5 iniciativas en Buenos Aires por 4.961 millones de dólares, muy rezagada frente a Neuquén (24.859 millones), Río Negro (19.721 millones) y San Juan (13.510 millones).",
+            "dataPoints": [
+              "Demora de implementación del RIGI bonaerense: aprobado en noviembre de 2024 y reglamentado recién en febrero de 2026.",
+              "Proyectos RIGI aprobados en PBA al 2 de noviembre de 2026: 5 iniciativas por USD 4.961 millones (El Cronista / Rumbo Liberal).",
+              "Comparativa con otras provincias al 2 de noviembre de 2026: Neuquén USD 24.859 millones, Río Negro USD 19.721 millones y San Juan USD 13.510 millones."
+            ],
+            "source": "Rumbo Liberal (19-dic-2026) / El Cronista / Axel Kicillof - Wikipedia"
+          }
+        ],
+        "archiveComparisons": [
+          {
+            "topic": "Expropiación y juicio por YPF",
+            "pastDate": "Abril 2012",
+            "pastQuote": "Como viceministro de Economía defendió ante el Senado la expropiación del 51% de las acciones de Repsol y rechazó el artículo 7° del estatuto interno de la compañía: '¡Porque los tarados son los que piensan que el Estado tiene que ser estúpido y comprar todo según la ley de la propia YPF, respetando su estatuto!'.",
+            "presentDate": "Marzo 2026",
+            "presentQuote": "Sostiene que la estatización fue una decisión 'muy valiente' y soberana; tras la revocatoria en apelación de la sentencia de Loretta Preska en Nueva York el 27 de marzo de 2026, afirmó que el fallo 'deja en evidencia años de mentiras'.",
+            "verdict": "Consistente",
+            "source": "¿Cómo es el juicio por la expropiación de YPF y cómo podría afectar a la Argentina? - Chequeado; Axel Kicillof - Wikipedia"
+          },
+          {
+            "topic": "Política tributaria de ARBA e Ingresos Brutos",
+            "pastDate": "Diciembre 2023",
+            "pastQuote": "Impulsó y logró la aprobación de la Ley Impositiva 2024 con topes progresivos de incremento en el Impuesto Inmobiliario de hasta el 200% para las propiedades de mayor valuación.",
+            "presentDate": "Noviembre 2026",
+            "presentQuote": "En el proyecto de Ley Impositiva 2027 propuso actualizar el Inmobiliario Urbano en línea con la inflación (30,4% promedio), reducir nominalmente la Patente para el 88,6% de los vehículos y actualizar tramos de Ingresos Brutos un 31% para 38.000 pymes, sin modificar las alícuotas.",
+            "verdict": "Matizó",
+            "source": "Axel Kicillof - Wikipedia; Patentes más baratas y suba del 30% en el Inmobiliario: qué propone Kicillof"
+          },
+          {
+            "topic": "Gasto público, obra pública y equilibrio fiscal",
+            "pastDate": "Noviembre 2025",
+            "pastQuote": "Afirmó que la Provincia debía actuar como 'escudo y red ante la ausencia del Estado nacional' y envió el Presupuesto 2026 priorizando 'una gran inversión en obra pública' por $3,2 billones.",
+            "presentDate": "Diciembre 2026",
+            "presentQuote": "En el tercer trimestre de 2026 alcanzó superávit primario (6,8%) y financiero (1,4%) recortando el gasto de capital entre 30,8% y 34% real, mientras el Presupuesto 2027 consolida una caída real del 57,9% en obra pública y vivienda frente a 2021.",
+            "verdict": "Contradicción",
+            "source": "Verónica Magario - Senado BA; Kicillof ajustó el gasto y logró el superávit primario en la Provincia - BorderPeriodismo; Menos cemento, más asistencia social | Infocielo"
+          },
+          {
+            "topic": "Salarios docentes y paritarias en PBA",
+            "pastDate": "Marzo 2023",
+            "pastQuote": "En la apertura de sesiones ordinarias destacó los acuerdos paritarios provinciales asegurando que entre diciembre de 2019 y diciembre de 2022 los salarios estatales recuperaron poder adquisitivo en términos reales.",
+            "presentDate": "Agosto 2026",
+            "presentQuote": "Tras la devaluación de fines de 2023 y la eliminación del FONID nacional, no compensó ese recorte con recursos propios; en marzo de 2026 un maestro con 10 años de antigüedad cobró $891.493, acumulando una caída real del 22,7% desde 2019 y el peor nivel desde 2004.",
+            "verdict": "Contradicción",
+            "source": "EN VIVO | Apertura de Sesiones Ordinarias: habla Axel Kicillof; Los salarios de los docentes bonaerenses cayeron 22,7% en la gestión de Axel Kicillof - Chequeado"
+          },
+          {
+            "topic": "Conducción interna del peronismo bonaerense",
+            "pastDate": "Mayo 2023",
+            "pastQuote": "Encabezó la boleta provincial de Unión por la Patria en sintonía con el liderazgo nacional de Cristina Fernández de Kirchner, señalando que existía una demanda para que volviera a ser candidata presidencial.",
+            "presentDate": "Marzo 2026",
+            "presentQuote": "Tras lanzar el Movimiento Derecho al Futuro en 2025, suspender las PASO y desdoblar los comicios provinciales pese a las críticas de La Cámpora, asumió la presidencia del PJ bonaerense el 15 de marzo de 2026 en reemplazo de Máximo Kirchner.",
+            "verdict": "Matizó",
+            "source": "Axel Kicillof: 'Hay una demanda para que Cristina vuelva a ser presidenta'; Axel Kicillof - Wikipedia"
+          }
+        ],
+        "promises": [
+          {
+            "title": "Reducir los niveles de homicidios dolosos en la Provincia de Buenos Aires",
+            "status": "Cumplida",
+            "detail": "Chequeado verificó como verdadera la afirmación de Kicillof con datos del SNIC: entre 2020 y 2024 la tasa bonaerense se ubicó entre 5,22 y 4,34 homicidios cada 100.000 habitantes (810 víctimas y tasa de 4,4 en 2024; 740 y 4,1 en 2022), los valores más bajos desde 1995 con excepción de 2019 (5,05), tras la entrega informada de 7.300 patrulleros.",
+            "source": "Chequeado (3-mar-2026); Axel Kicillof - Wikipedia"
+          },
+          {
+            "title": "Recuperar el poder adquisitivo del salario docente mediante paritarias",
+            "status": "Incumplida",
+            "detail": "Según datos de la Secretaría de Educación de la Nación e INDEC analizados por Chequeado, en marzo de 2026 un maestro de grado con 10 años de antigüedad cobró $891.493 de bolsillo, lo que representa una caída real del 22,7% frente al cuarto trimestre de 2019 (el nivel más bajo desde 2004) y ubica a la Provincia en el puesto 21 del país frente a la canasta básica regional.",
+            "source": "Los salarios de los docentes bonaerenses cayeron 22,7% en la gestión de Axel Kicillof - Chequeado"
+          },
+          {
+            "title": "Sostener la inversión en obra pública e infraestructura frente al ajuste nacional",
+            "status": "Parcial",
+            "detail": "Aunque el Presupuesto 2027 mantiene una inversión real directa de $2,19 billones para obras como la autovía de la Ruta 11 y el Plan Maestro del Río Salado, el gasto de capital cayó entre 30,8% y 34% real en 2026 para alcanzar superávit primario y el presupuesto de obra pública y vivienda 2027 acumula un recorte real del 57,9% respecto de 2021.",
+            "source": "Rumbo Liberal (19-dic-2026); BorderPeriodismo (3-dic-2026); Infocielo (10-dic-2026)"
+          },
+          {
+            "title": "Garantizar la cobertura de salud y prestaciones del IOMA",
+            "status": "Incumplida",
+            "detail": "Con más de 2,13 millones de afiliados y un presupuesto superior a $2,4 billones, el IOMA acumula cortes de cobertura, aranceles congelados en hospitales municipales desde 2023, reclamos de $8.278 millones del Hospital Garrahan y $895 millones de IDANI (con solo $55 millones desembolsados), además de una causa penal en La Plata por presunta triangulación con ACEAPP.",
+            "source": "El Cronista (18-ago-2026); Agencia DIB (11-jun-2026); Primera Página (16-dic-2026); La Tecla"
+          },
+          {
+            "title": "Mantener la deuda pública en niveles sostenibles y cumplir los vencimientos",
+            "status": "En curso",
+            "detail": "Al 30 de junio de 2026 el stock de deuda bajó 1,7% en dólares en el semestre hasta USD 12.112 millones (5,0% del PBG, con 85,5% a mediano y largo plazo) y en 2025 cerró los litigios con bonistas que no habían entrado al canje de 2021; sin embargo, casi el 80% sigue en moneda extranjera y tras un déficit financiero de $917.000 millones en el 1S 2026, recién logró superávit en el 3T 2026.",
+            "source": "Ministerio de Economía PBA (30-jun-2026); Axel Kicillof - Wikipedia; Rumbo Liberal (19-dic-2026)"
+          },
+          {
+            "title": "Recuperar por vía judicial el Fondo de Fortalecimiento Fiscal (FOFOFI) y deudas nacionales",
+            "status": "En curso",
+            "detail": "En marzo de 2024 la Procuración nacional dictaminó la competencia originaria de la Corte Suprema ante la demanda bonaerense contra Javier Milei por la eliminación del FOFOFI y el reintegro inicial de $89.000 millones; hacia diciembre de 2026 el reclamo provincial por deudas nacionales escaló a $20,7 billones sin sentencia definitiva.",
+            "source": "Quita de fondos: El reclamo de Axel Kicillof contra Javier Milei se encamina hacia la Corte Suprema | Infocielo; Menos cemento, más asistencia social | Infocielo"
+          }
+        ],
+        "notebook": {
+          "id": "42699d29-9f63-4632-861c-a3289728f261",
+          "title": "VotoClaro · Axel Kicillof (Archivo Completo 2023–2026)",
+          "sourceCount": 42
+        },
+        "crossAccusations": [
+          {
+            "topic": "Inseguridad, pedido de renuncia y amenaza de intervención federal",
+            "fromId": "javier-milei",
+            "fromName": "Javier Milei",
+            "accusation": "En febrero de 2025, tras crímenes de alto impacto en la Provincia de Buenos Aires, Javier Milei calificó la situación provincial como un baño de sangre, pidió públicamente la renuncia de Axel Kicillof y amenazó con una intervención federal.",
+            "accusationSource": "AXEL KICILLOF: “MILEI es HIJO de DOS FRACASOS” | Con Pedro ROSEMBLAT en Industria Nacional (GELATINA)",
+            "response": "Kicillof rechazó el pedido de renuncia calificándolo como un uso político-electoral, convocó al Presidente a reunirse para coordinar soluciones en lugar de tuitear mapas con sangre y señaló que la seguridad involucra también al Poder Judicial y al narcotráfico federal.",
+            "responseSource": "AXEL KICILLOF: “MILEI es HIJO de DOS FRACASOS” | Con Pedro ROSEMBLAT en Industria Nacional (GELATINA)",
+            "factCheck": "Se confirma que en 2025 la tasa bonaerense de homicidios (4,2 cada 100.000 habitantes en cifras preliminares) siguió por encima del promedio nacional oficial (3,6). Sin embargo, Chequeado verificó como verdadera la afirmación de Kicillof con datos del SNIC: entre 2020 y 2024 la Provincia tuvo tasas de entre 5,22 y 4,34 (810 víctimas en 2024 y 740 en 2022), los valores más bajos desde 1995 salvo 2019 (5,05).",
+            "factSource": "Chequeado / Sistema Nacional de Información Criminal (SNIC) / Ministerio de Seguridad PBA"
+          },
+          {
+            "topic": "Estatización de YPF, riesgo país y freno a inversiones ('riesgo kuka')",
+            "fromId": "javier-milei",
+            "fromName": "Javier Milei",
+            "accusation": "Javier Milei responsabilizó al kirchnerismo y a Kicillof por la condena en el juicio de YPF usando argumentos coincidentes con los fondos demandantes, afirmó ante el Citibank que el riesgo kuka explica al menos 450 puntos básicos del riesgo país y sostuvo que no habría inversiones en la Provincia porque la gobierna un comunista.",
+            "accusationSource": "A favor de Argentina y contra la presión buitre - Página/12; ARGENTINA está cada vez más AISLADA | AXEL KICILLOF habló con GUSTAVO SYLVESTRE (C5N)",
+            "response": "Kicillof sostuvo que la estatización del 51% de YPF fue aprobada por 208 votos sobre 237 en el Congreso para revertir el déficit energético de Repsol, calificó los dichos presidenciales como ridículos y afirmó que en su viaje a Nueva York empresas estadounidenses le detallaron inversiones en territorio bonaerense.",
+            "responseSource": "“Si Trump se entera, lo mata a Milei” (CNN en Español); ARGENTINA está cada vez más AISLADA (C5N); Axel Kicillof - Wikipedia",
+            "factCheck": "Se confirma que Burford Capital utilizó la exposición de Kicillof de abril de 2012 contra el estatuto de YPF como argumento en Nueva York y que Buenos Aires captó menos proyectos del RIGI que otras provincias. No obstante, el 27 de marzo de 2026 la Corte de Apelaciones del Segundo Circuito de Nueva York revocó la sentencia de primera instancia de Loretta Preska contra Argentina.",
+            "factSource": "Chequeado / Corte de Apelaciones del Segundo Circuito de Nueva York / Rumbo Liberal"
+          },
+          {
+            "topic": "Déficit fiscal, tamaño del Estado y modelo de gasto público sin ajuste",
+            "fromId": "javier-milei",
+            "fromName": "Javier Milei",
+            "accusation": "Javier Milei y referentes liberales cuestionan que la Provincia mantenga déficit fiscal, presión impositiva y pedidos de endeudamiento con un gasto público desbocado mientras el Gobierno nacional aplicó un ajuste del 30% del gasto y alcanzó superávit fiscal.",
+            "accusationSource": "ARGENTINA está cada vez más AISLADA (C5N); Kicillof gestión bonaerense crítica política: los datos que el relato esconde - Rumbo Liberal",
+            "response": "Kicillof rechaza el déficit cero nacional por considerarlo un recorte sobre escuelas, hospitales, jubilados y obra pública, y atribuye las restricciones financieras bonaerenses a la quita del FOFOFI y de transferencias por 20,7 billones de pesos adeudados por la Nación.",
+            "responseSource": "RUMBO a las PASO 2023 (C5N); Menos cemento, más asistencia social | Infocielo; Axel Kicillof - Wikipedia",
+            "factCheck": "Se confirma con Chequeado que la Provincia tuvo déficit financiero todos los años entre 2012 y 2024 y cerró el primer semestre de 2026 con un rojo financiero de 917.000 millones de pesos. En cambio, se desmiente una planta estatal sobredimensionada: a diciembre de 2025 tenía 37,6 cargos cada 1.000 habitantes (la segunda más baja del país frente al promedio de 49,8) y en el tercer trimestre de 2026 alcanzó superávit primario (6,8%) y financiero (1,4%) recortando entre 30,8% y 34% real la inversión de capital.",
+            "factSource": "Chequeado / Ministerio de Economía PBA / Facimex / Rumbo Liberal"
+          },
+          {
+            "topic": "Inseguridad en el conurbano y baja de la edad de imputabilidad",
+            "fromId": "patricia-bullrich",
+            "fromName": "Patricia Bullrich",
+            "accusation": "Patricia Bullrich caracterizó la seguridad bonaerense como un baño de sangre, cuestionó a Kicillof por no avanzar con la baja de la edad de imputabilidad tras homicidios cometidos por menores de 17 años y sostuvo que el ajuste económico es inexorable.",
+            "accusationSource": "AXEL KICILLOF: “MILEI es HIJO de DOS FRACASOS” | Con Pedro ROSEMBLAT en Industria Nacional (GELATINA); Entrevista a AXEL KICILLOF en BROTES VERDES (C5N)",
+            "response": "Kicillof replicó que el propio Ministerio de Seguridad de Bullrich celebró el descenso nacional de homicidios —imposible sin la baja registrada en la provincia que concentra el 40% del país— y aclaró que la edad de imputabilidad es materia del Código Penal nacional y que las excarcelaciones corresponden a jueces y fiscales.",
+            "responseSource": "AXEL KICILLOF: “MILEI es HIJO de DOS FRACASOS” | Con Pedro ROSEMBLAT en Industria Nacional (GELATINA)",
+            "factCheck": "Se confirma que en los cuatro años previos a 2019 (con Bullrich en Seguridad nacional) la Provincia promedió más de 1.000 homicidios anuales, mientras que en 2024 bajó a 810 víctimas (tasa 4,4) y en 2025 a 751 (tasa 4,2 preliminar), una reducción verificada por Chequeado con el SNIC. Asimismo, la reforma de la edad de imputabilidad y las decisiones de detención corresponden al Congreso Nacional y al Poder Judicial.",
+            "factSource": "Chequeado / Sistema Nacional de Información Criminal (SNIC) / Ministerio de Seguridad de la Nación"
+          },
+          {
+            "topic": "Desdoblamiento electoral 2025 y autonomía en el peronismo bonaerense",
+            "fromId": "cristina-fernandez-de-kirchner",
+            "fromName": "Cristina Fernández de Kirchner",
+            "accusation": "Como presidenta del PJ nacional, Cristina Fernández de Kirchner —junto a Máximo Kirchner y La Cámpora— se opuso y criticó la decisión de Kicillof de desdoblar las elecciones provinciales de 2025 respecto de las nacionales y lanzar el Movimiento Derecho al Futuro.",
+            "accusationSource": "AXEL KICILLOF: “MILEI es HIJO de DOS FRACASOS” | Con Pedro ROSEMBLAT en Industria Nacional (GELATINA); Axel Kicillof - Wikipedia",
+            "response": "Kicillof ratificó el desdoblamiento argumentando que votar de forma concurrente con boleta única nacional y boleta partidaria provincial sería un caos, impulsó la suspensión de las PASO y afirmó que el único adversario es Javier Milei y está afuera, no adentro.",
+            "responseSource": "Axel Kicillof - Wikipedia, la enciclopedia libre",
+            "factCheck": "Los datos electorales e institucionales confirman que la apuesta de Kicillof se impuso: la Legislatura suspendió las PASO el 28 de abril de 2025, en los comicios desdoblados del 7 de septiembre de 2025 Fuerza Patria ganó con el 47,2% frente al 33,7% de La Libertad Avanza, y el 15 de marzo de 2026 Kicillof asumió la presidencia del PJ bonaerense en reemplazo de Máximo Kirchner.",
+            "factSource": "Junta Electoral Provincia de Buenos Aires / Chequeado / Axel Kicillof - Wikipedia"
+          }
+        ],
+        "crossPerspective": {
+          "oppositionPositive": "Analistas y referentes opositores del sector liberal reconocen que la Provincia de Buenos Aires mantiene la segunda planta estatal más baja por habitante del país (37,6 cargos cada 1.000 habitantes frente a un promedio de 49,8) y que la tasa de homicidios descendió de forma sostenida hasta ubicarse entre las más bajas desde 1995. Asimismo, informes financieros de mercado como Facimex destacan que en el tercer trimestre de 2026 su administración aplicó una contención ortodoxa del gasto que le permitió alcanzar un superávit primario del 6,8% y financiero del 1,4% de sus ingresos.",
+          "alliesNegative": "Dentro del peronismo enfrentó fuertes tensiones con Cristina Fernández de Kirchner, Máximo Kirchner y La Cámpora, quienes cuestionaron la creación del Movimiento Derecho al Futuro y el desdoblamiento electoral de 2025 que finalmente consolidó su liderazgo en el PJ bonaerense en 2026. En la Legislatura, sectores aliados mantuvieron roces por el financiamiento y, en junio de 2026, un sector del oficialismo dio quórum a la oposición en Diputados para intentar interpelar al IOMA, mientras gremios docentes como CTERA realizaron paros en agosto de 2026 ante la pérdida salarial provocada por la no compensación provincial del FONID."
+        },
+        "summaryAudioUrl": "/audio/axel-kicillof/global.mp3",
+        "summaryAudioDurationSec": 106.84
       }
     },
     {

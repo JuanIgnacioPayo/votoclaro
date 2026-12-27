@@ -9,9 +9,9 @@ import { CURRENT_GESTION } from '../data/gestiones';
 
 const BASE_TOP9 = [
   { id: 'javier-milei', displayOrder: 1, name: 'Javier Milei', role: 'Presidente de la Nación' },
-  { id: 'axel-kicillof', displayOrder: 2, name: 'Axel Kicillof', role: 'Gobernador de Buenos Aires' },
-  { id: 'cristina-fernandez-de-kirchner', displayOrder: 3, name: 'Cristina Fernández de Kirchner', role: 'Expresidenta · PJ' },
-  { id: 'mauricio-macri', displayOrder: 4, name: 'Mauricio Macri', role: 'Expresidente · PRO' },
+  { id: 'cristina-fernandez-de-kirchner', displayOrder: 2, name: 'Cristina Fernández de Kirchner', role: 'Expresidenta · PJ' },
+  { id: 'mauricio-macri', displayOrder: 3, name: 'Mauricio Macri', role: 'Expresidente · PRO' },
+  { id: 'axel-kicillof', displayOrder: 4, name: 'Axel Kicillof', role: 'Gobernador de Buenos Aires' },
   { id: 'victoria-villarruel', displayOrder: 5, name: 'Victoria Villarruel', role: 'Vicepresidenta de la Nación' },
   { id: 'patricia-bullrich', displayOrder: 6, name: 'Patricia Bullrich', role: 'Ministra de Seguridad' },
   { id: 'guillermo-moreno', displayOrder: 7, name: 'Guillermo Moreno', role: 'Exsecretario de Comercio' },
@@ -255,7 +255,7 @@ export default function HomePage() {
       (a) => a.clarity && a.clarity !== 'Sin datos',
     ).length;
     const hasFullMaterial = definedAxes >= 3;
-    const imgSrc = `/avatars/${pol.id}.jpg`;
+    const imgSrc = `/avatars/${pol.id}.jpg?v=2`;
     const globalAudioUrl = pol?.analysis?.summaryAudioUrl || audioIndex?.[pol.id]?.global?.url || '';
     const globalDurationSec =
       Number(pol?.analysis?.summaryAudioDurationSec) ||
