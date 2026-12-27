@@ -5728,7 +5728,380 @@
       "photoUrl": "https://votoclaro-app.web.app/avatars/maximiliano-pullaro.jpg",
       "attributeIds": [],
       "preserveExistingAnalysis": false,
-      "analysis": {}
+      "analysis": {
+        "executiveSummary": "Maximiliano Pullaro, exministro de Seguridad de Santa Fe y exdiputado provincial, asumió la gobernación en diciembre de 2023 tras imponerse con el 58,4% de los votos por Unidos para Cambiar Santa Fe, revalidó su liderazgo en abril de 2025 encabezando la lista de convencionales constituyentes con cerca del 35% de los sufragios y proyectó el bloque federal Provincias Unidas junto a otros gobernadores. Su gestión reivindica una caída histórica de la violencia letal —de 399 homicidios provinciales en 2023 a 210 en 2025, y de 262 a 115 en Rosario según el Observatorio de Seguridad—, el recorte del déficit mensual de la Caja de Jubilaciones del 28,75% al 11,91%, un convenio con ANSES por $120.000 millones, la expansión del Plan de Alfabetización Raíz a 104.827 alumnos y un aumento del 377% en docentes sin inasistencias. En contrapartida, los gremios estatales y docentes (ATE, AMSAFE y Judiciales) denuncian un ajuste regresivo mediante la reforma previsional Ley 14.283 y califican el presentismo como una 'política de crueldad', reclamos parcialmente respaldados por fallos de juzgados laborales y de la Corte Suprema provincial que declararon inconstitucionales el aporte solidario, los topes y el diferimiento de haberes en casos concretos. A la vez, el justicialismo y el Frente Amplio por la Soberanía cuestionan sus acuerdos fiscales con la Nación por desistir de litigios coparticipables, mientras que especialistas y verificaciones de Chequeado matizan la atribución exclusiva del Plan Bandera en Rosario al señalar que el descenso de homicidios era previo y que 6 de cada 10 crímenes siguen ligados a economías ilegales.",
+        "axes": [
+          {
+            "id": "economia",
+            "label": "Economía",
+            "clarity": "Definida",
+            "specificity": "Alta",
+            "stance": "Pullaro orientó su gestión a equilibrar cuentas fiscales mediante una reforma previsional que recortó a la mitad el déficit de la Caja de Jubilaciones y a sostener obra pública contracíclica por $70.000 millones en infraestructura vial y portuaria frente al retiro de la Nación. Tras más de dos años de corte de transferencias nacionales por el Decreto 280/2024, acordó con ANSES envíos por $120.000 millones en 12 cuotas, aunque bajo fuertes críticas opositoras por suspender demandas judiciales.",
+            "deepAnalysis": "La estrategia económica combinó ajuste del gasto previsional con inversión en infraestructura productiva ante la recesión nacional y la quita de fondos como el Fondo Compensador del Transporte ($1.500 millones mensuales menos para Santa Fe) y el FONID. Según el secretario de Seguridad Social, Jorge Boasso, el desequilibrio mensual de la Caja bajó del 28,75% en julio de 2024 al 11,91% en agosto de 2026, cerrando 2025 con un rojo de $311.000 millones y proyectando $420.000 millones para 2026, frente a los $2 billones que habría alcanzado sin la Ley 14.283.\n\nEn abril de 2026, Pullaro firmó un acuerdo con ANSES para restablecer giros por $10.000 millones mensuales durante un año y auditar los ejercicios 2020-2025, suspendiendo por 180 días los litigios en la Corte Suprema por un stock de deuda estimado por la provincia entre $1,5 y $2 billones. Mientras el oficialismo destacó el triunfo financiero y la concesión de accesos a las 29 terminales portuarias del Gran Rosario, el PJ y el Frente Amplio por la Soberanía rechazaron en diciembre de 2026 dos decretos con Nación, acusando al Ejecutivo de desistir de un reclamo de 2019 por coparticipación de Ganancias y usar anticipos para cubrir déficit corriente y salarios. Según el INDEC, Santa Fe registró una desocupación del 5,5% y un 28% de pobreza en Rosario.",
+            "evidence": [
+              "La Caja de Jubilaciones cerró 2025 con un déficit de $311.000 millones y proyecta $420.000 millones en 2026, tras bajar el desequilibrio mensual del 28,75% al 11,91%.",
+              "Convenio con ANSES firmado en abril de 2026 por $120.000 millones ($10.000 millones mensuales por un año) con tregua judicial de 180 días por una deuda estimada de $1,5 a $2 billones.",
+              "Inversión provincial de $70.000 millones en la autopista Rosario-Santa Fe y quita nacional de $1.500 millones mensuales en subsidios al transporte, compensada parcialmente con $2.000 millones provinciales.",
+              "Según datos oficiales del INDEC difundidos por Chequeado en octubre de 2025, la desocupación provincial se ubicó en 5,5% y la pobreza en Rosario alcanzó el 28%."
+            ]
+          },
+          {
+            "id": "trabajo",
+            "label": "Trabajo",
+            "clarity": "Definida",
+            "specificity": "Alta",
+            "stance": "La política laboral y salarial del Ejecutivo se caracterizó por la confrontación con gremios estatales y docentes tras la reforma previsional de 2024 y el régimen de Asistencia Perfecta. Frente a protestas sindicales, reveses judiciales y un conflicto policial en febrero de 2026, el Gobierno debió conceder un piso salarial de $1.350.000 para las fuerzas de seguridad, eliminar la prórroga del aporte solidario y flexibilizar causales del presentismo.",
+            "deepAnalysis": "El 5 de septiembre de 2024 la Legislatura sancionó la Ley 14.283, que elevó los aportes de los trabajadores activos del 16% al 21%, fijó un aporte solidario de entre 3% y 6% sobre jubilaciones superiores a tres haberes mínimos por dos años y difirió hasta 60 días los aumentos paritarios a pasivos. ATE Rosario, AMSAFE y Judiciales denunciaron la pérdida del 82% móvil real, allanamientos y detenciones durante las protestas; posteriormente, juzgados laborales de Rosario y Reconquista declararon inconstitucionales artículos de la norma en amparos docentes y la Corte Suprema provincial invalidó por 4 a 3 el tope de 20 haberes mínimos para una camarista jubilada.\n\nEn el sector docente, AMSAFE (Rodrigo Alonso) calificó el plus de Asistencia Perfecta como una 'extorsión' aplicada sobre salarios insuficientes —citando un sueldo testigo de $1.115.000 por debajo de la línea de pobreza—, lo que llevó al Gobierno en noviembre de 2026 a exceptuar licencias por maternidad, enfermedades crónicas y duelo. En paralelo, tras el suicidio de un agente y protestas policiales en febrero de 2026, Pullaro fijó por decreto un salario mínimo de $1.350.000 sin contar plus, duplicó la Tarjeta Alimentaria Policial a $160.000 y otorgó adicionales de hasta $500.000.",
+            "evidence": [
+              "La Ley 14.283 elevó aportes personales activos del 16% al 21%, retuvo entre 3% y 6% a pasivos por dos años y postergó aumentos 60 días (luego reducido a 30 días en 2026).",
+              "Juzgados laborales de Rosario y Vera/Reconquista declararon inconstitucionales los artículos 1, 2 y 10 de la Ley 14.283 en amparos de docentes jubiladas, ordenando cesar descuentos.",
+              "En febrero de 2026, tras protestas policiales, el Ejecutivo decretó un piso salarial de $1.350.000 (sin plus) y duplicó la Tarjeta Alimentaria Policial de $80.000 a $160.000.",
+              "AMSAFE denunció en noviembre de 2026 que a un salario docente de $1.115.000 le faltan más de $600.000 para cubrir la canasta básica de pobreza."
+            ]
+          },
+          {
+            "id": "salud",
+            "label": "Salud",
+            "clarity": "Parcial",
+            "specificity": "Media",
+            "stance": "Las fuentes reflejan una gestión sanitaria centrada en la digitalización y control prestacional de la obra social estatal IAPOS, junto a programas específicos de salud mental policial y compensación de medicamentos para jubilados. Sin embargo, los gremios estatales cuestionan el traspaso de IAPOS a la órbita del Ministerio de Economía y denuncian el desvío de $57.000 millones hacia rentas generales.",
+            "deepAnalysis": "El eje sanitario aparece en los registros oficiales principalmente a través de la administración del Instituto Autárquico Provincial de Obra Social (IAPOS). En el plano operativo, el ministro de Economía, Pablo Olivares, y la dirección del organismo informaron durante el primer trimestre de 2026 la cobertura de 889.930 consultas ambulatorias (296.643 por mes), más de 27.000 cirugías y 176.076 prácticas de diagnóstico por imagen, con una inversión de $15.720.272.801, sumado al lanzamiento de bonos digitales con 25% de descuento en la aplicación Mi IAPOS para frenar el cobro de plus médico.\n\nNo obstante, ATE Rosario formuló una dura crítica institucional y financiera: denunció que al sacar a IAPOS del Ministerio de Salud para subordinarlo a Economía, la salud pasó a tratarse como un gasto, y acusó a Pullaro de dictar un decreto para apropiarse de $57.000.000.000 del presupuesto de la obra social y transferirlos a una cuenta de libre disponibilidad sin plazo de devolución. En paralelo, el Gobierno mantuvo compensaciones por medicamentos para pasivos que superen el 5% del haber y lanzó cobertura gratuita de salud mental policial tras revelarse que 560 agentes están bajo seguimiento psicológico y unos 460 abandonaron el tratamiento.",
+            "evidence": [
+              "En el primer trimestre de 2026, IAPOS cubrió 889.930 órdenes de consulta, más de 27.000 cirugías y 176.076 estudios por imagen, destinando $15.720.272.801 a prestaciones.",
+              "ATE Rosario denunció el traslado de IAPOS a la órbita de Economía y un decreto de Pullaro para transferir $57.000.000.000 de su presupuesto a recursos de libre disponibilidad.",
+              "Implementación de bonos y órdenes digitales en Mi IAPOS con 25% de descuento sobre el coseguro y compensación a jubilados cuando el gasto en medicamentos supere el 5% del haber.",
+              "Según el Ministerio de Seguridad en febrero de 2026, 560 policías están bajo seguimiento psicológico sin copago y alrededor de 460 abandonaron voluntariamente el tratamiento."
+            ]
+          },
+          {
+            "id": "educacion",
+            "label": "Educación",
+            "clarity": "Definida",
+            "specificity": "Alta",
+            "stance": "Con el 30% del presupuesto provincial y el 45% de la masa salarial asignados al área según el ministro José Goity, la gestión eliminó la 'no repitencia' secundaria, desplegó el Plan de Alfabetización Raíz y consolidó el inicio de clases tras 14 años. Sin embargo, el programa Asistencia Perfecta abrió un prolongado conflicto con AMSAFE y SADOP, obligando al Gobierno a moderar sus criterios en noviembre de 2026.",
+            "deepAnalysis": "Desde su primer día de mandato, el 11 de diciembre de 2023, Pullaro suprimió la 'no repitencia' en el nivel secundario, medida que Goity defendió como un sinceramiento educativo pese a admitir que incrementó la repitencia y las materias adeudadas. En primaria, el Plan Raíz pasó de 53.000 alumnos de 1er grado y 6.300 docentes en 1.476 escuelas en 2024 a 104.827 niños de 1º y 2º grado en 2025, con 300.000 libros, 7.396 docentes capacitados y tutorías personalizadas de 20 minutos para 4.500 estudiantes de 3er grado que no sabían leer tras las pruebas censales. También se inauguraron 25 edificios escolares y se mantienen 32 obras en ejecución.\n\nEn materia laboral educativa, el oficialismo exhibió estadísticas de fuerte impacto del programa Asistencia Perfecta: los docentes sin inasistencias crecieron un 377%, de 4.404 en 2023 a 21.015 en 2026, con asignaciones especiales de $8.711.641.372 para 31.860 educadores. Frente a esto, AMSAFE y SADOP denunciaron el deterioro salarial y el carácter punitivo del incentivo, logrando en noviembre de 2026 que Goity admitiera injusticias y sumara excepciones por maternidad, enfermedades crónicas graves y fallecimiento de familiares.",
+            "evidence": [
+              "Educación y Cultura concentra el 30% de los recursos provinciales y el 45% de los salarios públicos pagados por Santa Fe, según informó el ministro José Goity en diciembre de 2026.",
+              "El Plan de Alfabetización Raíz se duplicó en 2025 a 104.827 alumnos de 1º y 2º grado con 300.000 libros, además de tutorías remediales para 4.500 chicos de 3er grado.",
+              "Los docentes sin ausencias pasaron de 4.404 en 2023 a 21.015 en 2026 (+377%), con pagos especiales por $8.711.641.372 que alcanzaron a 31.860 educadores.",
+              "Inauguración de 25 edificios escolares e institutos docentes, 32 obras en ejecución e inicio del ciclo lectivo 2025 en término tras 14 años de conflictos."
+            ]
+          },
+          {
+            "id": "seguridad",
+            "label": "Seguridad",
+            "clarity": "Definida",
+            "specificity": "Alta",
+            "stance": "La seguridad constituye el principal activo reivindicado por Pullaro, quien exhibe una caída provincial de homicidios de 399 casos en 2023 a 210 en 2025 y el control estricto de las cárceles. No obstante, verificaciones de Chequeado y especialistas señalan que el descenso en Rosario era previo al Plan Bandera y que 6 de cada 10 crímenes en esa ciudad siguen ligados a economías ilegales, mientras la fuerza policial protagonizó protestas salariales en 2026.",
+            "deepAnalysis": "Articulando el Plan Bandera con Patricia Bullrich desde diciembre de 2023 (1.800 efectivos federales y Comité de Crisis), la gestión provincial incorporó 2.000 policías, 2.500 móviles, 7.000 cámaras de videovigilancia, el sistema Lince con inteligencia artificial, la demolición de 106 búnkeres y una inversión de $119.000 millones en infraestructura penitenciaria. Según datos del Observatorio de Seguridad de Santa Fe citados por Chequeado, los homicidios en la provincia bajaron a 210 en 2025 (el registro más bajo junto a 2024 desde el año 2000), mientras que en Rosario cayeron de 262 en 2023 a 115 en 2025, un 56% menos (por debajo del 65% afirmado por Javier Milei en 2026).\n\nSin embargo, Chequeado y criminólogos de ILSED y la UNL advirtieron que la tendencia a la baja había comenzado antes del Plan Bandera, que la difusión de requisas carcelarias al estilo Bukele en marzo de 2024 desató represalias narco con cuatro trabajadores civiles asesinados y amenazas directas al gobernador, y que Santa Fe mantuvo en 2024 la tasa de homicidios más alta del país (4,64 cada 100.000 habitantes según el SNIC, aunque los robos bajaron a 42.022 hechos). En febrero de 2026, el suicidio de un agente detonó protestas policiales que obligaron a Pullaro a reordenar escalas salariales por decreto.",
+            "evidence": [
+              "Según el Observatorio de Seguridad de Santa Fe, los homicidios provinciales bajaron de 399 en 2023 a 210 en 2025; en Rosario cayeron de 262 a 115 (-56%).",
+              "Según estadísticas del SNIC analizadas por Chequeado, en 2024 Santa Fe tuvo la tasa de homicidios más alta del país (4,64 cada 100.000 hab.) y 42.022 robos (tasa bajó de 1.326 a 1.153).",
+              "Inversión de $119.000 millones en infraestructura penitenciaria, incorporación de 2.000 agentes, 2.500 móviles, 7.000 cámaras y demolición de 106 búnkeres narco.",
+              "El 60% de los homicidios en Rosario (6 de cada 10) y el 40% en la provincia continúan vinculados a economías ilegales u organizaciones criminales, según datos oficiales."
+            ]
+          },
+          {
+            "id": "institucionalidad",
+            "label": "Institucionalidad",
+            "clarity": "Definida",
+            "specificity": "Alta",
+            "stance": "Pullaro impulsó la primera reforma constitucional de Santa Fe en 63 años, encabezando la lista oficialista en abril de 2025 para habilitar debates como la reelección del gobernador y adelantar las sesiones legislativas a febrero. Su gestión combina amplio predominio territorial en el interior provincial con cuestionamientos opositores por el uso de decretos, sanciones exprés y la derrota oficialista en Rosario en junio de 2025.",
+            "deepAnalysis": "El gobernador logró reunir mayorías especiales para declarar la necesidad de la reforma constitucional y obtuvo cerca del 35% de los votos (30 a 32 convencionales sobre 69) en las elecciones del 13 de abril de 2025, superando al peronista Juan Monteverde (15%) y al libertario Nicolás Mayoraz (14%). En las generales locales de junio de 2025, Unidos para Cambiar Santa Fe ganó en 247 de 304 localidades, aunque quedó tercero en la ciudad de Rosario (25,63%) detrás de Monteverde y La Libertad Avanza, en comicios marcados por una baja participación del 46% en Santa Fe y 48% en Rosario.\n\nTras la reforma, Pullaro inauguró el 144° período de sesiones el 15 de febrero de 2026 anunciando proyectos para renovar la Corte Suprema provincial, sancionar una ley de Municipios y reformar el sistema electoral. No obstante, sectores opositores como el PJ, el Frente Amplio por la Soberanía y Amalia Granata criticaron su estilo de conducción: desde la sanción exprés de la Ley 14.283 bajo fuerte operativo policial hasta la aprobación legislativa de dos decretos con Nación en diciembre de 2026 cuestionados por ceder litigios ante la Corte. En el plano nacional, tras cruzar al Gobierno libertario por la caída de la Ley Ómnibus, su frente Provincias Unidas obtuvo un magro 7,4% en octubre de 2025.",
+            "evidence": [
+              "En las elecciones de convencionales constituyentes del 13 de abril de 2025, Pullaro obtuvo ~35% de los votos (30-32 bancas sobre 69) frente al 15% del PJ y 14% de LLA.",
+              "En junio de 2025 Unidos ganó en 247 de 304 localidades, pero cayó al tercer lugar en Rosario (25,63%) con una participación electoral del 46% en la capital y 48% en Rosario.",
+              "La reforma constitucional de 2025 adelantó la apertura de sesiones ordinarias al 15 de febrero y habilitó el debate sobre la reelección del gobernador y la renovación de la Corte.",
+              "En las legislativas nacionales de octubre de 2025, el frente federal Provincias Unidas impulsado por Pullaro y otros cuatro gobernadores alcanzó el 7,4% en 16 provincias."
+            ]
+          }
+        ],
+        "fallacies": [
+          {
+            "title": "El Plan Bandera y la gestión propia como causa única de la baja de homicidios en Rosario",
+            "fallacyType": "Contexto omitido",
+            "claim": "El oficialismo provincial y nacional atribuye de manera directa la caída de los homicidios en Rosario a la implementación del Plan Bandera desde diciembre de 2023, las requisas carcelarias y el patrullaje coordinado.",
+            "shortDebunk": "Las estadísticas oficiales de Santa Fe demuestran que la tendencia descendente de los homicidios en Rosario había comenzado en 2023, antes de la puesta en marcha del Plan Bandera. Además, en 2024 la provincia mantuvo la tasa de homicidios más alta del país y 6 de cada 10 crímenes en Rosario siguen ligados a economías ilegales.",
+            "deepAnalysis": "La atribución exclusiva al operativo conjunto omite la evolución previa de los indicadores criminales y la multicausalidad del fenómeno. Según el Observatorio de Seguridad Pública de Santa Fe y el Ministerio Público de la Acusación, los homicidios en el departamento Rosario ya habían descendido de 288 en 2022 a 262 en 2023 (mientras la tasa provincial bajó de 11,34 a 10,98 cada 100.000 habitantes), es decir, antes de que asumiera Pullaro o desembarcaran los 1.800 efectivos federales del Plan Bandera.\n\nEspecialistas en criminología del ILSED y la Universidad Nacional del Litoral consultados por Chequeado advirtieron que reducir los homicidios dolosos no equivale a desarticular el negocio ni el poder territorial de las bandas narcocriminales, y cuestionaron la falta de datos públicos históricos sobre patrullajes. De hecho, tras caer a 91 víctimas en 2024, Rosario registró un repunte a 115 homicidios en 2025, y en 2024 Santa Fe continuó liderando el ranking nacional del SNIC con una tasa de 4,64 homicidios cada 100.000 habitantes.",
+            "dataPoints": [
+              "Homicidios en Rosario según el Observatorio de Seguridad de Santa Fe: 288 en 2022, 262 en 2023, 91 en 2024 y 115 en 2025.",
+              "Según el SNIC (Ministerio de Seguridad de la Nación), en 2024 Santa Fe registró la tasa más alta del país: 4,64 homicidios cada 100.000 habitantes.",
+              "El 60% de los homicidios en Rosario (6 de cada 10) y el 40% en la provincia continúan vinculados a economías ilegales u organizaciones criminales."
+            ],
+            "source": "Chequeado, Observatorio de Seguridad Pública de Santa Fe, Sistema Nacional de Información Criminal (SNIC)"
+          },
+          {
+            "title": "Recortes porcentuales de hasta el 75% u 80% en la caída de homicidios en Rosario",
+            "fallacyType": "Dato incompleto",
+            "claim": "En el marco del operativo conjunto de seguridad, se difundieron reducciones de homicidios en Rosario del 65%, 70%, 75% y hasta el 80% como indicador general de la ciudad.",
+            "shortDebunk": "Chequeado verificó que los porcentajes superiores al 73% correspondían únicamente a homicidios en la vía pública dentro de zonas acotadas con presencia federal durante los primeros ocho meses de 2024. Al tomar todo el departamento Rosario y el año 2025 completo frente a 2023, la caída real fue del 56%.",
+            "deepAnalysis": "La maniobra estadística consiste en tomar un subconjunto geográfico y temporal favorable —las zonas de intervención directa de fuerzas federales en la vía pública entre enero y agosto de 2024, donde la baja fue del 73,2% al 74,4%— y presentarlo como el descenso total de la ciudad o de toda la gestión. Ya en enero de 2024, Chequeado advirtió que mientras la caída en vía pública de zonas federales era del 57%, al incluir domicilios particulares bajaba al 29% y en toda la ciudad de Rosario era apenas del 9%.\n\nAl consolidar las cifras anuales del Observatorio de Seguridad de Santa Fe (que triangula datos policiales, judiciales y de salud), en 2023 hubo 262 homicidios en el departamento Rosario y en 2025 se registraron 115, lo que arroja una disminución efectiva del 56%. Por ello, Chequeado calificó como 'exagerada' la afirmación de una baja del 65% sostenida en 2026 y señaló que no existen datos nacionales consolidados del SNIC para 2025.",
+            "dataPoints": [
+              "Caída real de homicidios en el departamento Rosario entre 2023 (262) y 2025 (115): 56%, según el Observatorio de Seguridad de Santa Fe.",
+              "En enero de 2024, la baja fue del 57% en vía pública de zonas federales, pero del 9% en toda la ciudad de Rosario.",
+              "Entre enero y agosto de 2024 la baja fue del 73,2% solo en zonas de despliegue federal, frente al 65,3% en todo el departamento Rosario."
+            ],
+            "source": "Chequeado, Observatorio de Seguridad Pública de Santa Fe, Ministerio de Seguridad de la Nación"
+          },
+          {
+            "title": "La reforma previsional (Ley 14.283) 'salvó el sistema' y equilibró la Caja de Jubilaciones",
+            "fallacyType": "Engañoso",
+            "claim": "Pullaro y el secretario de Seguridad Social, Jorge Boasso, sostienen que la reforma previsional de 2024 salvó el sistema y redujo a la mitad el déficit de la Caja de Jubilaciones.",
+            "shortDebunk": "Si bien el desequilibrio mensual porcentual bajó del 28,75% al 11,91%, la Caja cerró 2025 con un rojo de 311.000 millones de pesos y proyecta un déficit de 420.000 millones en 2026 cubierto por Rentas Generales. Además, los topes a jubilaciones de privilegio fueron frenados por la Corte Suprema provincial.",
+            "deepAnalysis": "El relato oficial confunde la reducción relativa del déficit mensual con el saneamiento estructural del sistema previsional. Según los propios registros informados por la Secretaría de Seguridad Social en noviembre de 2026, en agosto de ese año la Caja abonó prestaciones por 230.000 millones de pesos con un déficit mensual de 27.000 millones (11,91%), proyectando cerrar 2026 con un rojo acumulado de 420.000 millones de pesos que debe financiar el Tesoro provincial con impuestos generales.\n\nAl mismo tiempo, el principal argumento político de equidad de la reforma —limitar las jubilaciones más altas— chocó con reveses judiciales: en agosto de 2026, la Corte Suprema de Justicia de Santa Fe declaró inconstitucional por 4 votos contra 3 el artículo 9 de la Ley 14.283 en el caso de una ex camarista penal, al entender que congelar haberes por encima de 20 jubilaciones mínimas vulneraba la movilidad. Como resultado, el propio Boasso admitió que persisten jubilaciones de bolsillo de exmagistrados y exfuncionarios de entre 11,1 millones y más de 18 millones de pesos, frente a una mínima provincial de 655.047 pesos en noviembre de 2026.",
+            "dataPoints": [
+              "Déficit anual de la Caja de Jubilaciones de Santa Fe: $311.000 millones en 2025 y proyección de $420.000 millones en 2026.",
+              "Desequilibrio mensual: pasó del 28,75% en julio de 2024 al 11,91% ($27.000 millones sobre $230.000 millones) en agosto de 2026.",
+              "Fallo 4 a 3 de la Corte Suprema de Santa Fe (agosto de 2026) que invalidó el tope de 20 haberes mínimos, manteniendo jubilaciones judiciales de $11,1 a más de $18 millones."
+            ],
+            "source": "RosarioPlus, Uno Santa Fe, Secretaría de Seguridad Social de Santa Fe, Corte Suprema de Justicia de Santa Fe"
+          },
+          {
+            "title": "La emergencia previsional justificaba el 'aporte solidario' y el diferimiento de aumentos a pasivos",
+            "fallacyType": "Afirmación falsa",
+            "claim": "El Poder Ejecutivo fundamentó la Ley 14.283 en una emergencia previsional inevitable que obligaba a retener entre el 2% y el 6% de los haberes jubilatorios y diferir 60 días los aumentos paritarios.",
+            "shortDebunk": "Múltiples juzgados laborales y civiles de Santa Fe declararon inconstitucionales los artículos centrales de la ley en amparos docentes, concluyendo que el Gobierno no demostró una emergencia económica provincial que impidiera cubrir el déficit con Rentas Generales. Los fallos calificaron el descuento como una doble tributación ilegal.",
+            "deepAnalysis": "La narrativa de la inevitabilidad jurídica y económica fue refutada en sede judicial. En abril de 2025, los Juzgados Laborales N° 1 y N° 10 de Rosario (a cargo de Bárbara Serrat y Paula Colace Vigo) y luego el Juzgado Civil y Comercial de Vera (en subrogancia en Reconquista) declararon inconstitucionales los artículos 1, 2 y 10 de la Ley 14.283 en demandas promovidas por docentes jubiladas.\n\nEn sus fundamentos, la jueza Colace Vigo señaló que la invocada emergencia era 'insuficiente para justificar el detraimiento', ya que la provincia contaba con recursos corrientes en Rentas Generales para compensar el déficit y no acreditó una situación económica generalizada y grave del Estado provincial. Asimismo, determinó que el 'aporte solidario' creaba un auténtico impuesto y obligaba a las jubiladas a realizar nuevos aportes sobre derechos ya adquiridos, violando las garantías constitucionales de propiedad, igualdad y progresividad. Ante la presión gremial y judicial, en febrero de 2026 Pullaro debió anunciar que no prorrogaría el aporte solidario y redujo el diferimiento de aumentos de 60 a 30 días.",
+            "dataPoints": [
+              "Sentencias de abril y septiembre de 2025 (Juzgados Laborales N° 1 y N° 10 de Rosario y Juzgado de Vera/Reconquista) declararon inconstitucionales los artículos 1, 2 y 10 de la Ley 14.283.",
+              "La Ley 14.283 elevó los aportes de activos del 16% al 21%, retuvo del 2% al 6% a pasivos por dos años y difirió aumentos hasta 60 días.",
+              "En febrero de 2026, el Ejecutivo desistió de prorrogar el aporte solidario (vigente hasta septiembre de 2026) y bajó la demora de aumentos a 30 días."
+            ],
+            "source": "30 Días de Noticias, Mirador Provincial, ATE Rosario, Parlamentario"
+          },
+          {
+            "title": "El acuerdo con ANSES por $120.000 millones fue un 'triunfo' que resuelve el flujo sin ceder reclamos",
+            "fallacyType": "Contexto omitido",
+            "claim": "Pullaro celebró el convenio de abril de 2026 con ANSES por 120.000 millones de pesos como un triunfo de todos los santafesinos que restablece la deuda nacional sin renunciar a los juicios en la Corte Suprema.",
+            "shortDebunk": "El monto acordado ($10.000 millones mensuales) representa menos de la mitad de lo que según el propio Ejecutivo debe girar Nación cada mes y apenas entre el 6% y el 8% de la deuda histórica estimada. Además, bajo el Régimen de Extinción de Obligaciones Recíprocas (REOR), Santa Fe terminó reconocida como deudora neta y desistió de un reclamo de 2019 por Ganancias.",
+            "deepAnalysis": "El anuncio oficial omitió la desproporción entre los montos percibidos y las acreencias reales de la provincia, así como las concesiones procesales pactadas. Mientras el Gobierno destacó que los 10.000 millones de pesos mensuales triplicaban en términos nominales lo recibido durante la gestión de Alberto Fernández, el propio secretario de Seguridad Social, Jorge Boasso, había cifrado en febrero de 2026 entre 20.000 y 25.000 millones mensuales la transferencia legal que correspondía a Santa Fe, y el stock de deuda acumulado en entre 1,5 y 2 billones de pesos.\n\nA cambio de ese anticipo de 120.000 millones en 12 cuotas, Santa Fe suspendió por 180 días (prorrogables) sus demandas en la Corte Suprema. En diciembre de 2026, al convalidarse los decretos del REOR en Diputados, la oposición (Walter Agosto y Fabián Palo Oliver) exhibió las cifras taquigráficas del convenio: la provincia reconoció una deuda con Nación de 436.650 millones frente a acreencias por 167.500 millones, quedando con un saldo deudor de 269.150 millones garantizado con coparticipación y desistiendo de un juicio de 2019 avalado por la Corte por la baja de Ganancias.",
+            "dataPoints": [
+              "Convenio ANSES (abril 2026): $120.000 millones en 12 cuotas de $10.000 millones, frente a $20.000-$25.000 millones mensuales que según Jorge Boasso adeuda Nación y un stock de $1,5 a $2 billones.",
+              "Convenio REOR (diciembre 2026): Santa Fe reconoció $436.650 millones de deuda con Nación frente a $167.500 millones a favor, dejando un saldo deudor de $269.150 millones.",
+              "Tregua judicial de 180 días (prorrogable) en la Corte Suprema y desistimiento del reclamo de 2019 por coparticipación de Ganancias denunciado por la oposición."
+            ],
+            "source": "Noticias del Gobierno de Santa Fe, La Política Online, El Litoral, Uno Santa Fe"
+          },
+          {
+            "title": "'Asistencia Perfecta no es presentismo, sino un premio justo por sobre el salario'",
+            "fallacyType": "Contradicción",
+            "claim": "Durante casi tres años, Pullaro y el ministro de Educación José Goity negaron que el programa Asistencia Perfecta funcionara como un presentismo punitivo y lo defendieron como un incentivo justo al mérito.",
+            "shortDebunk": "En noviembre de 2026, el propio ministro Goity admitió públicamente que 'no siempre tratamos bien al docente' y reconoció que el esquema generaba situaciones injustas, debiendo incorporar excepciones por maternidad, enfermedades crónicas y duelo. Con salarios testigo por debajo de la línea de pobreza, el plus operó como presión económica sobre las licencias.",
+            "deepAnalysis": "La contradicción quedó expuesta el 30 de noviembre de 2026, cuando la cartera educativa debió reformular el régimen tras casi tres años de conflicto con AMSAFE y SADOP. Hasta ese momento, una docente que hacía uso de licencia por complicaciones de embarazo, un maestro con una enfermedad crónica grave o un trabajador que asistía al velorio de un familiar directo perdían el beneficio económico, pese a tratarse de contingencias ajenas a la voluntad laboral.\n\nAunque el oficialismo exhibió como éxito que los docentes sin inasistencias crecieron un 377% (de 4.404 en 2023 a 21.015 en 2026), con asignaciones especiales por 8.711.641.372 pesos para 31.860 educadores, Rodrigo Alonso (AMSAFE) demostró que sobre un salario testigo de 1.115.000 pesos —más de 600.000 pesos por debajo de la canasta básica— el incentivo de entre 181.000 y 362.000 pesos funcionaba como una coerción para asistir enfermo a trabajar, obligando finalmente al Gobierno a ablandar las causales de pérdida del plus.",
+            "dataPoints": [
+              "El 30 de noviembre de 2026, el ministro José Goity admitió: 'No siempre tratamos bien al docente' e incorporó excepciones por maternidad, enfermedades crónicas y duelo.",
+              "Los docentes sin inasistencias subieron de 4.404 en 2023 a 21.015 en 2026 (+377%), con pagos de $8.711.641.372 para 31.860 docentes.",
+              "AMSAFE denunció un salario docente testigo de $1.115.000 en noviembre de 2026, más de $600.000 por debajo de la canasta básica."
+            ],
+            "source": "ReconquistaHOY, Politicadesantafe, Página 12, LT9"
+          },
+          {
+            "title": "Atribución de la protesta policial de febrero de 2026 a sectores que querían 'volver al pasado oscuro'",
+            "fallacyType": "Contexto omitido",
+            "claim": "Al inaugurar las sesiones legislativas el 15 de febrero de 2026, Pullaro denunció que hubo sectores que intentaron usar el reclamo policial para 'volver al pasado oscuro de Santa Fe y recuperar privilegios'.",
+            "shortDebunk": "La movilización policial se originó tras el suicidio del agente Oscar Valdez en la Jefatura de Rosario en un cuadro de salarios básicos de 200.000 pesos y grave deterioro en salud mental, con 560 efectivos bajo seguimiento psicológico. El propio Gobierno terminó validando la urgencia del reclamo al decretar un piso salarial de 1.350.000 pesos sin plus.",
+            "deepAnalysis": "El encuadre político del conflicto omitió las condiciones estructurales verificadas dentro de la fuerza de seguridad santafesina. Según reveló Chequeado a partir del petitorio firmado por efectivos de Rosario y datos oficiales del Ministerio de Seguridad, el 2 de febrero de 2026 el policía Oscar Valdez intentó quitarse la vida dentro de la Jefatura de la Unidad Regional II y falleció 48 horas después, detonando sirenazos de familiares, retirados y personal en actividad.\n\nLos documentos gremiales informales expusieron que existían sueldos básicos de alrededor de 200.000 pesos, por lo que ingresos totales de entre 700.000 y 900.000 pesos dependían de adicionales transitorios sin impacto jubilatorio, junto a recargos horarios incompatibles con el descanso. Además, el propio ministro Pablo Cococcioni informó que 560 agentes estaban bajo tratamiento psicológico y unos 460 habían abandonado la terapia. Lejos de tratarse de una mera maniobra de 'privilegios', Pullaro debió firmar un decreto garantizando un piso de 1.350.000 pesos sin contar adicionales y duplicando la Tarjeta Alimentaria Policial de 80.000 a 160.000 pesos.",
+            "dataPoints": [
+              "Salarios previos al conflicto: básicos cercanos a $200.000 e ingresos mensuales de $700.000 a $900.000 dependientes de adicionales.",
+              "Salud mental oficial: 560 policías bajo seguimiento psicológico y alrededor de 460 agentes que abandonaron voluntariamente el tratamiento.",
+              "Respuesta oficial por decreto (febrero de 2026): piso salarial de $1.350.000 sin plus, duplicación de la TAP ($80.000 a $160.000) y plus de hasta $500.000."
+            ],
+            "source": "Chequeado, Parlamentario, Ministerio de Justicia y Seguridad de Santa Fe"
+          },
+          {
+            "title": "Éxito educativo integral ocultando el alza de repitencia secundaria y el déficit de lectura en primaria",
+            "fallacyType": "Dato incompleto",
+            "claim": "El Gobierno provincial presenta el fin de la 'no repitencia' y el Plan Raíz (con 104.827 alumnos alcanzados y 87% de mejora en tutorías) como una reversión integral de la crisis educativa.",
+            "shortDebunk": "El propio ministro José Goity reconoció que eliminar la promoción automática incrementó la repitencia y las materias adeudadas en secundaria, sin haber implementado aún una reforma curricular en ese nivel. En primaria, las pruebas censales mostraron que el 40% de los alumnos de 2do grado no sabía leer o apenas leía palabras sencillas y que su línea de base no es comparable.",
+            "deepAnalysis": "La comunicación oficial enfatiza la cobertura masiva de libros (300.000 volúmenes) y la recuperación de alumnos en tutorías remediales, pero omite las limitaciones metodológicas y los problemas persistentes en ambos niveles. En secundaria, la supresión de la 'no repitencia' el 11 de diciembre de 2023 fue presentada como el fin de 'la mentira', pero el propio Goity admitió que la medida generó más repitencia y más materias previas, manteniéndose sin resolver el abandono y el ausentismo a la espera de una reforma futura.\n\nEn primaria, la evaluación censal provincial reveló que el 40% de los estudiantes de 2do grado no sabía leer o apenas leía palabras sencillas, lo que obligó a lanzar tutorías personalizadas de 20 minutos para 4.500 chicos de 3er grado (y luego sobre 11.000 alumnos). Además, las autoridades educativas debieron aclarar que la prueba inicial 'no es comparable con otras' por haberse aplicado sobre cohortes que no habían pasado por el Plan Raíz.",
+            "dataPoints": [
+              "Pruebas censales provinciales: el 40% de los alumnos de 2do grado no sabía leer o apenas leía palabras sencillas.",
+              "Plan remedial de alfabetización: tutorías de 20 minutos para 4.500 chicos de 3er grado que no sabían leer (ampliado luego a 11.000).",
+              "El ministro José Goity admitió aumento de repitencia y materias adeudadas en secundaria tras la eliminación de la 'no repitencia' en diciembre de 2023."
+            ],
+            "source": "El Litoral, ReconquistaHOY, La Lupa Medios"
+          },
+          {
+            "title": "Hegemonía electoral en Santa Fe y proyección nacional de Provincias Unidas en 2025",
+            "fallacyType": "Dato incompleto",
+            "claim": "Pullaro exhibió el triunfo de Unidos para Cambiar Santa Fe en 247 de 304 localidades en junio de 2025 y lideró la alianza Provincias Unidas para disputar el Congreso nacional como voz del interior productivo.",
+            "shortDebunk": "El triunfo territorial en pequeñas comunas ocultó la derrota oficialista al tercer lugar en la ciudad de Rosario (25,63%) y una abstención récord superior al 50%. En las legislativas nacionales de octubre de 2025, Provincias Unidas quedó tercera a nivel país, muy por debajo de La Libertad Avanza y Fuerza Patria.",
+            "deepAnalysis": "El recorte estadístico de '247 de 304 localidades ganadas' asigna el mismo peso político a pequeñas comunas rurales que a los grandes aglomerados urbanos donde se concentra el electorado santafesino. Según los datos del escrutinio provisorio analizados por Chequeado tras los comicios del 29 de junio de 2025, Unidos para Cambiar Santa Fe ganó en la capital provincial con el 32,73% de los votos, pero en Rosario cayó al tercer puesto con el 25,63%, superado por Juan Monteverde (Más para Santa Fe) y La Libertad Avanza.\n\nEse resultado estuvo atravesado además por una participación electoral históricamente baja: apenas votó el 46% del padrón en la ciudad de Santa Fe y el 48% en Rosario. Meses después, el 26 de octubre de 2025, la apuesta nacional de Pullaro junto a los gobernadores Schiaretti, Torres, Sadir y Vidal bajo el sello Provincias Unidas quedó relegada al tercer lugar nacional en las elecciones legislativas, frente al 40,84% de La Libertad Avanza y el 31,67% de Fuerza Patria.",
+            "dataPoints": [
+              "Elecciones locales del 29 de junio de 2025: Unidos ganó en 247 de 304 localidades, pero quedó tercero en Rosario (25,63%) detrás de Más para Santa Fe y LLA.",
+              "Participación electoral del 29 de junio de 2025: 46% en la ciudad de Santa Fe y 48% en Rosario.",
+              "Legislativas nacionales del 26 de octubre de 2025 (95,42% escrutado): La Libertad Avanza 40,84%, Fuerza Patria 31,67% y Provincias Unidas en tercer lugar."
+            ],
+            "source": "Chequeado, Escrutinio Provisorio Electoral 2025"
+          },
+          {
+            "title": "Confrontación fiscal con Javier Milei vs. cesión vial de la Ruta A012 y uso de fondos de IAPOS",
+            "fallacyType": "Contradicción",
+            "claim": "Pullaro confrontó públicamente con el Gobierno nacional tras la caída de la Ley Ómnibus en 2024 exigiendo respeto por los recursos del interior productivo frente a los recortes y el abandono de rutas nacionales.",
+            "shortDebunk": "En diciembre de 2026, el oficialismo provincial validó convenios con Nación por los cuales Santa Fe asumió durante 20 años el mantenimiento de la Ruta Nacional A012 con fondos propios sin contrapartida central. En paralelo, mientras reclamaba fondos a Nación, el Ejecutivo trasladó la obra social IAPOS a Economía y transfirió 57.000 millones de pesos de su presupuesto a Rentas Generales.",
+            "deepAnalysis": "Existe una tensión evidente entre el discurso federalista de rechazo a la transferencia de costos nacionales y los acuerdos suscriptos en 2026. Tras denunciar en febrero de 2024 el corte de 1.500 millones de pesos mensuales en subsidios al transporte y exigir el arreglo de rutas nacionales estratégicas para la cosecha (como las rutas 11 y 33), Pullaro firmó convenios en julio y octubre de 2026 para hacerse cargo de la obra, conservación y mantenimiento de la Ruta Nacional A012 —acceso clave a las 29 terminales portuarias del Gran Rosario— financiándola por 20 años con presupuesto provincial.\n\nAl mismo tiempo, mientras el Gobierno provincial justificaba los ajustes previsionales y salariales por el desfinanciamiento nacional y la recesión, ATE Rosario denunció que el Ejecutivo retiró al IAPOS de la órbita del Ministerio de Salud para subordinarlo al Ministerio de Economía y dictó un decreto transfiriendo 57.000.000.000 de pesos de la obra social estatal hacia una cuenta de recursos de libre disponibilidad sin plazo de devolución.",
+            "dataPoints": [
+              "Decreto provincial validado en diciembre de 2026: Santa Fe asume el mantenimiento de la Ruta Nacional A012 con recursos propios (diputados opositores advirtieron financiamiento por 20 años).",
+              "Corte nacional de $1.500 millones mensuales en subsidios al transporte en 2024 y deterioro persistente de las rutas nacionales 11 y 33.",
+              "Denuncia de ATE Rosario: transferencia por decreto de $57.000.000.000 del presupuesto de IAPOS a una cuenta de libre disponibilidad sin plazo de devolución."
+            ],
+            "source": "El Litoral, Venado 24, ATE Rosario, Más Noticias, La Política Online"
+          }
+        ],
+        "archiveComparisons": [
+          {
+            "topic": "Relación y reclamos fiscales frente al Gobierno nacional (Javier Milei)",
+            "pastDate": "Febrero 2024",
+            "pastQuote": "Tras la caída de la Ley Ómnibus y el corte de fondos nacionales (como subsidios al transporte y transferencias a la Caja de Jubilaciones), Pullaro comparó al Gobierno de Milei con el kirchnerismo por sus formas, exigió respeto por el interior productivo y judicializó en la Corte Suprema la deuda previsional de entre $1,5 y $2 billones.",
+            "presentDate": "Abril - Diciembre 2026",
+            "presentQuote": "Firmó un convenio con ANSES por $120.000 millones ($10.000 millones mensuales durante un año) suspendiendo por 180 días las demandas en la Corte, y suscribió acuerdos bajo el REOR y por la ruta nacional A012 que el justicialismo y el Frente Amplio por la Soberanía cuestionaron por dejar a Santa Fe con saldo deudor y desistir de reclamos coparticipables de 2019.",
+            "verdict": "Matizó",
+            "source": "Venado 24, La Política Online, Noticias del Gobierno de Santa Fe, El Litoral"
+          },
+          {
+            "topic": "Aporte solidario y diferimiento de aumentos a jubilados (Ley 14.283)",
+            "pastDate": "Septiembre 2024",
+            "pastQuote": "El Ejecutivo impulsó la sanción exprés de la Ley 14.283, imponiendo un aporte solidario del 2% al 6% a pasivos por dos años (prorrogable un año más) y un diferimiento de hasta 60 días para trasladar los aumentos paritarios de trabajadores activos a jubilados.",
+            "presentDate": "Febrero 2026",
+            "presentQuote": "En la apertura de sesiones ordinarias y a través de Jorge Boasso, Pullaro descartó prorrogar el aporte solidario extraordinario (confirmando su fin desde septiembre de 2026) y redujo la demora en el pago de aumentos a 30 días, tras fallos judiciales adversos y la caída del déficit mensual de la Caja del 28,75% al 11,91%.",
+            "verdict": "Matizó",
+            "source": "Politicadesantafe, Uno Santa Fe, Parlamentario, 30 Días de Noticias"
+          },
+          {
+            "topic": "Régimen de presentismo docente (Asistencia Perfecta)",
+            "pastDate": "Abril 2024",
+            "pastQuote": "El Gobierno implementó el premio a la Asistencia Perfecta sin contemplar excepciones por enfermedades crónicas graves, licencias por maternidad o duelo familiar, defendiendo el incentivo como reconocimiento a la regularidad en el aula pese a las presentaciones legales de AMSAFE y protestas de SADOP.",
+            "presentDate": "Noviembre 2026",
+            "presentQuote": "El ministro de Educación José Goity admitió públicamente que 'no siempre tratamos bien al docente' y que detectaron situaciones injustas, incorporando asignaciones especiales para cubrir maternidad, enfermedades crónicas de larga duración y fallecimiento de familiares, aunque mantuvo vigente el esquema de presentismo.",
+            "verdict": "Matizó",
+            "source": "El Litoral, ReconquistaHOY, Politicadesantafe, Página 12, LT9"
+          },
+          {
+            "topic": "Política de seguridad y combate al narcotráfico en Rosario",
+            "pastDate": "Diciembre 2023 - Marzo 2024",
+            "pastQuote": "Al asumir y coordinar el Plan Bandera con Patricia Bullrich, Pullaro prometió no convivir ni pactar con el delito, dispuso requisas carcelarias estrictas y enfrentó represalias narco con cuatro asesinatos de trabajadores civiles y amenazas directas en marzo y diciembre de 2024.",
+            "presentDate": "Febrero 2026",
+            "presentQuote": "En la apertura del 144° período de sesiones ratificó el rumbo ('No vinimos a convivir con el delito'), exhibiendo la demolición de 106 búnkeres y una baja de homicidios provinciales a 15 casos en el inicio de 2026 frente a 65 en 2023, aunque reconociendo reclamos salariales tras el conflicto policial de febrero.",
+            "verdict": "Consistente",
+            "source": "Parlamentario, Chequeado, Wikipedia (Patricia Bullrich)"
+          },
+          {
+            "topic": "Fin de la no repitencia y alfabetización primaria",
+            "pastDate": "Diciembre 2023",
+            "pastQuote": "En sus primeras horas de gestión, el 11 de diciembre de 2023, Pullaro tomó como primera medida eliminar la 'no repitencia' en el nivel secundario para revertir la caída de aprendizajes.",
+            "presentDate": "2025 - 2026",
+            "presentQuote": "Sostuvo el fin de la promoción automática y escaló el Plan de Alfabetización Raíz de 53.000 alumnos en 2024 a 104.827 niños de 1º y 2º grado en 2025, sumando tutorías remediales en 3er grado y anunciando en 2026 reformas curriculares en lengua, matemática y tecnología.",
+            "verdict": "Consistente",
+            "source": "El Santafesino, La Lupa Medios, El Litoral, Parlamentario"
+          }
+        ],
+        "promises": [
+          {
+            "title": "Terminar con la 'no repitencia' escolar desde el inicio de la gestión",
+            "status": "Cumplida",
+            "detail": "Fue la primera decisión adoptada por Pullaro el 11 de diciembre de 2023 al asumir el cargo, eliminando la promoción automática en el nivel secundario.",
+            "source": "El Santafesino, El Litoral, La Lupa Medios"
+          },
+          {
+            "title": "Expandir el Plan de Alfabetización 'Raíz' en escuelas primarias",
+            "status": "Cumplida",
+            "detail": "Iniciado en junio de 2024 para 53.000 alumnos de 1er grado y 6.300 docentes en 1.476 escuelas, en 2025 se duplicó y alcanzó a 104.827 estudiantes de 1º y 2º grado con 300.000 libros, sumando tutorías personalizadas para 4.500 chicos de 3er grado.",
+            "source": "La Lupa Medios, El Litoral"
+          },
+          {
+            "title": "Reducir la violencia letal y desarticular búnkeres narco en Santa Fe y Rosario",
+            "status": "Cumplida",
+            "detail": "En coordinación con el Plan Bandera, se demolieron 106 búnkeres y los homicidios en Rosario cayeron de 262 en 2023 a 91 en 2024 según cifras oficiales citadas por Chequeado, aunque especialistas advierten que la baja era previa y que 6 de cada 10 crímenes siguen ligados a economías ilegales.",
+            "source": "Chequeado, Parlamentario"
+          },
+          {
+            "title": "Sostener la obra pública y subsidios provinciales ante el corte de fondos nacionales",
+            "status": "En curso",
+            "detail": "Frente a la quita de $1.500 millones mensuales en subsidios al transporte, mantuvo y actualizó el aporte provincial de $2.000 millones y ejecutó obras como el tercer carril de la autopista Rosario-Santa Fe, el puente Santa Fe-Santo Tomé, 25 escuelas inauguradas y 32 en ejecución, aunque asumió el mantenimiento de la ruta nacional A012 bajo críticas opositoras.",
+            "source": "Más Noticias, Parlamentario, El Litoral"
+          },
+          {
+            "title": "Equilibrar la Caja de Jubilaciones y recuperar los envíos de ANSES",
+            "status": "Parcial",
+            "detail": "La Ley 14.283 redujo el desequilibrio mensual del 28,75% al 11,91% y en abril de 2026 se acordaron giros de ANSES por $120.000 millones en 12 cuotas, pero la Caja cerrará 2026 con un déficit de $420.000 millones cubierto por el Tesoro provincial y la deuda histórica de $1,5 a $2 billones sigue pendiente de auditoría.",
+            "source": "RosarioPlus, Noticias del Gobierno de Santa Fe, La Política Online"
+          },
+          {
+            "title": "Impulsar la reforma constitucional y la renovación institucional de Santa Fe",
+            "status": "En curso",
+            "detail": "Logró sancionar la reforma constitucional tras imponerse con cerca del 35% de los votos en abril de 2025 y adelantó la apertura de sesiones legislativas al 15 de febrero de 2026, quedando en agenda parlamentaria los proyectos de ley de Municipios, reforma electoral y renovación de la Corte Suprema provincial.",
+            "source": "Chequeado, Parlamentario, El Litoral"
+          }
+        ],
+        "notebook": {
+          "id": "95cf949c-898d-4123-af50-759dddcbb725",
+          "title": "VotoClaro · Maximiliano Pullaro (Archivo Completo 2023–2026)",
+          "sourceCount": 52
+        },
+        "crossAccusations": [
+          {
+            "topic": "Responsabilidad por la caída de la Ley Ómnibus y disputa por el Plan Bandera",
+            "fromId": "javier-milei",
+            "fromName": "Javier Milei (La Libertad Avanza)",
+            "accusation": "Tras el fracaso de la votación en particular de la Ley Ómnibus en febrero de 2024, La Libertad Avanza apuntó a Pullaro como uno de los responsables de la caída del proyecto y dispuso represalias fiscales contra las provincias. Asimismo, el presidente atribuyó reiteradamente al Plan Bandera nacional reducciones del 65% al 75% en los homicidios de Rosario sin acreditar la gestión provincial.",
+            "accusationSource": "Venado 24, Wikipedia (Presidencia de Javier Milei), Chequeado",
+            "response": "Pullaro rechazó los señalamientos comparando las formas libertarias con el kirchnerismo al exigir respeto por el interior productivo y las instituciones, denunció discriminación por la quita de 1.500 millones de pesos mensuales en subsidios al transporte que compensó con 2.000 millones provinciales, y reivindicó el despliegue policial y carcelario propio en Santa Fe.",
+            "responseSource": "Venado 24, Más Noticias, Parlamentario",
+            "factCheck": "Chequeado confirmó que los homicidios en Rosario bajaron de 262 en 2023 a 91 en 2024 y 115 en 2025 (-56% entre 2023 y 2025), pero precisó que la tendencia descendente era previa al Plan Bandera, que el 73,2%-74,4% citado por Nación correspondía solo a zonas específicas de despliegue federal entre enero y agosto de 2024, y que la provincia incorporó 2.000 agentes e invirtió 119.000 millones de pesos en cárceles.",
+            "factSource": "Chequeado, Observatorio de Seguridad de Santa Fe, Ministerio de Seguridad de la Nación"
+          },
+          {
+            "topic": "Acuerdos fiscales con la Nación (REOR) y sumisión al ajuste",
+            "fromId": "walter-agosto",
+            "fromName": "Walter Agosto / Fuerza Patria Santa Fe (PJ)",
+            "accusation": "El frente peronista Fuerza Patria Santa Fe acusó a Pullaro de sumisión frente a la crueldad del ajuste impuesto por Javier Milei, y en diciembre de 2026 el diputado justicialista Walter Agosto denunció que los convenios bajo el REOR dejaron a Santa Fe como deudora de la Nación poniendo la coparticipación como garantía y desistiendo de un juicio de 2019 por Ganancias.",
+            "accusationSource": "Chequeado, El Litoral",
+            "response": "El oficialismo de Unidos (mediante el diputado radical José Corral) defendió los decretos como una de las compensaciones de créditos y deudas más importantes de la historia provincial, mientras el Ejecutivo destacó el convenio con ANSES por 120.000 millones de pesos asegurando que la suspensión de litigios por 180 días no implica renunciar al reclamo de fondo.",
+            "responseSource": "El Litoral, Noticias del Gobierno de Santa Fe, La Política Online",
+            "factCheck": "Se confirma que Nación cortó las transferencias a la Caja de Jubilaciones desde 2024 acumulando una deuda estimada por la provincia entre 1,5 y 2 billones de pesos, que el acuerdo de abril de 2026 cubre 120.000 millones en 12 cuotas mientras la Caja proyecta un déficit de 420.000 millones en 2026, y que en 2019 la Corte Suprema había ordenado a Nación compensar a 14 provincias por la caída de IVA y Ganancias.",
+            "factSource": "RosarioPlus, La Política Online, El Litoral"
+          },
+          {
+            "topic": "Uso de anticipos financieros nacionales para cubrir el déficit provincial",
+            "fromId": "fabian-palo-oliver",
+            "fromName": "Fabián Palo Oliver (Frente Amplio por la Soberanía)",
+            "accusation": "En la Legislatura santafesina, Palo Oliver acusó al gobierno de Pullaro de construir un relato y vender espejitos de colores con los decretos firmados con la Nación, señalando que el acuerdo es más ventajoso para el Gobierno central y que el Ejecutivo provincial utilizó el anticipo financiero para cubrir el déficit de 2026 y pagar sueldos en vez de sostener los juicios avalados por la Corte.",
+            "accusationSource": "El Litoral",
+            "response": "La coalición Unidos reunió más de 30 votos en Diputados junto a bloques aliados para convalidar ambos decretos frente a los 12 votos de rechazo, defendiendo la compensación recíproca y la asunción del mantenimiento de accesos portuarios como una herramienta necesaria para destrabar fondos y sostener la gestión.",
+            "responseSource": "El Litoral, La Política Online",
+            "factCheck": "Los registros fiscales muestran que, pese al ajuste previsional, la Caja de Jubilaciones cerró 2025 con un déficit de 311.000 millones de pesos y proyecta 420.000 millones en 2026 cubiertos por el Tesoro provincial; además, la Cámara de Diputados aprobó ambos decretos con más de 30 votos afirmativos frente a 12 rechazos del justicialismo y el FAS.",
+            "factSource": "El Litoral, RosarioPlus"
+          },
+          {
+            "topic": "Régimen de presentismo docente (Asistencia Perfecta) y deterioro salarial",
+            "fromId": "rodrigo-alonso",
+            "fromName": "Rodrigo Alonso (AMSAFE) y Martín Lucero (SADOP)",
+            "accusation": "Los referentes de la docencia pública y privada calificaron el premio por Asistencia Perfecta como una extorsión y una política de crueldad hacia embarazadas, enfermos crónicos y trabajadores en duelo, denunciando salarios testigo de 1.115.000 pesos por debajo de la canasta básica y una pérdida del 40% del poder adquisitivo.",
+            "accusationSource": "Politicadesantafe, Página 12, El Litoral",
+            "response": "Pullaro y el ministro José Goity sostuvieron que no se trata de presentismo sino de un reconocimiento por sobre el salario para premiar la regularidad en el aula, aunque en noviembre de 2026 Goity admitió que no siempre trataron bien al docente y anunció excepciones por maternidad, enfermedades crónicas graves y duelo familiar.",
+            "responseSource": "ReconquistaHOY, El Litoral, Página 12",
+            "factCheck": "Las estadísticas oficiales confirman que los docentes sin inasistencias aumentaron un 377% (de 4.404 en 2023 a 21.015 en 2026), con asignaciones especiales por 8.711.641.372 pesos para 31.860 educadores, y que Educación representa el 30% del presupuesto y el 45% de la masa salarial; sin embargo, el propio Ejecutivo reconoció injusticias en el diseño inicial del programa.",
+            "factSource": "Página 12, ReconquistaHOY, El Litoral"
+          },
+          {
+            "topic": "Estilo de conducción, reforma previsional y reforma constitucional",
+            "fromId": "amalia-granata",
+            "fromName": "Amalia Granata (Somos Vida)",
+            "accusation": "Durante la sanción exprés de la Ley 14.283 y el impulso a la reforma de la Constitución provincial en septiembre de 2024, Granata rompió con el oficialismo, tildó en varias ocasiones a Pullaro de monarca, cuestionó los gastos del Poder Ejecutivo y respaldó junto al peronismo el ingreso de representantes gremiales a la barra legislativa.",
+            "accusationSource": "El Litoral",
+            "response": "Pullaro y la conducción de Unidos defendieron la sanción de la emergencia previsional como indispensable para evitar el colapso financiero de la Caja de Jubilaciones y sostuvieron la necesidad de modernizar la Carta Magna tras 63 años, habilitando el debate sobre la renovación de la Corte Suprema y la reelección del gobernador.",
+            "responseSource": "El Litoral, Chequeado, Parlamentario",
+            "factCheck": "La lista encabezada por Pullaro obtuvo cerca del 35% de los votos en abril de 2025 (30 a 32 convencionales sobre 69) concretando la reforma constitucional que adelantó las sesiones al 15 de febrero; en paralelo, la Ley 14.283 redujo el déficit mensual de la Caja del 28,75% al 11,91%, pero acumuló fallos adversos en juzgados laborales y la Corte Suprema provincial que declararon inconstitucionales el aporte solidario, el diferimiento y el tope de haberes en casos concretos.",
+            "factSource": "Chequeado, 30 Días de Noticias, Mirador Provincial, Uno Santa Fe"
+          }
+        ],
+        "crossPerspective": {
+          "oppositionPositive": "Incluso desde el Gobierno nacional de Javier Milei y el Ministerio de Seguridad conducido por Patricia Bullrich —competidores electorales de Pullaro en 2025 y en disputa por fondos federales— se destacó públicamente la coordinación en el Plan Bandera y la baja histórica de homicidios en Rosario como modelo de gestión. Asimismo, referentes industriales de la UIA valoraron el sostén provincial de la obra pública logística frente al freno nacional, y los gremios docentes AMSAFE y SADOP reconocieron que el Ejecutivo terminó admitiendo injusticias del régimen de Asistencia Perfecta al incorporar excepciones por maternidad, duelo y enfermedades graves.",
+          "alliesNegative": "Dentro de su propio espacio no peronista, Pullaro debió superar una dura interna en 2023 frente a Carolina Losada y Mónica Fein y enfrentó luego la ruptura de Amalia Granata, quien tras acercamientos iniciales lo tildó de 'monarca' ante el debate por la reforma constitucional. En el plano nacional, la apuesta aliada de Provincias Unidas apenas alcanzó el 7,4% de los votos en 16 provincias en octubre de 2025, mientras que la vicegobernadora Gisela Scaglia debió desmentir pactos ocultos con Javier Milei frente a cuestionamientos internos y opositores por su ausencia en sesiones clave y los acuerdos fiscales con la Casa Rosada."
+        },
+        "summaryAudioUrl": "",
+        "summaryAudioDurationSec": 0
+      }
     },
     {
       "id": "martin-llaryora",
