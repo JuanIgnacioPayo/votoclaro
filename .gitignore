@@ -9,8 +9,11 @@ dist-ssr
 .env.*
 !.env.example
 service-account*.json
+serviceAccountKey*.json
 *-credentials.json
 client_secret*.json
+*.key
+*.pem
 
 # firebase
 .firebase/

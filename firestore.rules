@@ -162,7 +162,9 @@ service cloud.firestore {
         && request.resource.data.email is string
         && request.resource.data.email.size() >= 6
         && request.resource.data.email.size() <= 160
-        && request.resource.data.email.matches('^[^@\\s]+@[^@\\s]+\\.[^@\\s]+$');
+        && request.resource.data.email.matches('^[^@\\s]+@[^@\\s]+\\.[^@\\s]+$')
+        && request.resource.data.source is string
+        && request.resource.data.source.size() <= 40;
       allow update: if false;
     }
 
@@ -206,7 +208,11 @@ service cloud.firestore {
     match /revision_requests/{id} {
       allow get: if true;
       allow list: if isAdmin();
-      allow create: if request.resource.data.status == 'pending_ai'
+      allow create: if request.resource.data.keys().hasOnly([
+          'politicianId', 'politicianName', 'itemId', 'kind',
+          'claimTitle', 'claimText', 'argument', 'sourceUrl', 'status', 'createdAt'
+        ])
+        && request.resource.data.status == 'pending_ai'
         && request.resource.data.politicianId is string
         && request.resource.data.politicianId.size() >= 1
         && request.resource.data.politicianId.size() <= 120
