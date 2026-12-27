@@ -18,14 +18,16 @@ export default function ProfilesPage() {
     () =>
       politicians.map((p) => {
         const axes = p?.analysis?.axes ?? [];
-        const definedAxes = axes.filter((a) => a?.clarity && a.clarity !== 'Sin datos' && (a.summary || a.quote)).length;
+        const definedAxes = axes.filter(
+          (a) => a?.clarity && a.clarity !== 'Sin datos' && (a.summary || a.stance || a.quote),
+        ).length;
         return {
           ...p,
           attrs: getProfileAttributes(p, statements, attributesById),
-          clipCount: statements.filter((s) => s.politicianId === p.id).length,
+          clipCount: statements.filter((s) => s.politicianId === p.id && Boolean(s?.videoUrl)).length,
           definedAxes,
           totalAxes: axes.length || 6,
-          sourcesCount: Number(p?.analysis?.notebook?.sourcesCount ?? 0),
+          sourcesCount: Number(p?.analysis?.notebook?.sourcesCount ?? p?.analysis?.notebook?.sourceCount ?? 0),
         };
       }),
     [politicians, statements, attributesById],

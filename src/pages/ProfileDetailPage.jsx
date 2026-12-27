@@ -66,7 +66,10 @@ export default function ProfileDetailPage() {
     };
   }, [id]);
 
-  const own = useMemo(() => statements.filter((s) => s.politicianId === id), [statements, id]);
+  const own = useMemo(
+    () => statements.filter((s) => s.politicianId === id && Boolean(s?.videoUrl)),
+    [statements, id],
+  );
   const ownById = useMemo(() => Object.fromEntries(own.map((s) => [s.id, s])), [own]);
   const attrs = useMemo(() => getProfileAttributes(politician, statements, attributesById), [politician, statements, attributesById]);
   const evidence = useMemo(
@@ -77,11 +80,18 @@ export default function ProfileDetailPage() {
 
   const analysis = politician?.analysis ?? null;
   const definedAxes = useMemo(
-    () => (analysis?.axes ?? []).filter((a) => a.clarity !== 'Sin datos' && (a.summary || a.quote)).length,
+    () =>
+      (analysis?.axes ?? []).filter(
+        (a) => a?.clarity && a.clarity !== 'Sin datos' && (a.summary || a.stance || a.quote),
+      ).length,
     [analysis],
   );
-  const totalAxes = analysis?.axes?.length ?? 6;
-  const findingsCount = (analysis?.promises?.length ?? 0) + (analysis?.archiveComparisons?.length ?? 0);
+  const totalAxes = analysis?.axes?.length || 6;
+  const findingsCount =
+    (analysis?.fallacies?.length ?? 0) +
+    (analysis?.crossAccusations?.length ?? 0) +
+    (analysis?.promises?.length ?? 0) +
+    (analysis?.archiveComparisons?.length ?? 0);
 
   // Si tiene videos pero ningún eje analizado, abrir en Videos por defecto
   useEffect(() => {
@@ -173,7 +183,7 @@ export default function ProfileDetailPage() {
             {[
               { k: `${definedAxes}/${totalAxes}`, l: 'Ejes' },
               { k: own.length, l: 'Videos' },
-              { k: findingsCount, l: 'Promesas y archivo' },
+              { k: findingsCount, l: 'Chequeos y archivo' },
             ].map((s) => (
               <div key={s.l} className="rounded-xl border border-white/[0.08] bg-black/25 px-3 py-2.5 text-center md:flex md:items-center md:justify-between md:text-left">
                 <p className="text-base font-extrabold text-white md:order-2">{s.k}</p>
