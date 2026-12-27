@@ -6883,7 +6883,380 @@
       "bio": "Abogado, presidente y referente nacional del Frente Patriota Federal.",
       "attributeIds": [],
       "preserveExistingAnalysis": false,
-      "analysis": {}
+      "analysis": {
+        "executiveSummary": "César Biondini (Alejandro César Biondini) es abogado, apoderado y secretario general del Frente Patriota Federal (FPF), sin haber ejercido nunca cargos ejecutivos ni legislativos, manteniéndose su fuerza en un estatus extraparlamentario con cero bancas nacionales y locales. Su trayectoria electoral incluye una postulación en 2005 por Acción Ciudadana, el liderazgo visible de Bandera Vecinal tras la disolución del Partido Nuevo Triunfo en 2009, su precandidatura presidencial en las PASO 2023 (51.850 votos, 0,21%, sin superar el piso del 1,5%) y sus candidaturas en CABA en 2025 (0,2% con 2.585 votos en mayo y 0,27% en octubre). Reivindica un plan de 14 propuestas para CABA —que incluye generar 150.000 empleos en cuatro años, reformar la Policía de la Ciudad, lograr autonomía energética mediante microredes y frenar la especulación inmobiliaria—, además de la defensa de la soberanía en Vaca Muerta y un fallo favorable de la Corte Suprema en 2020 sobre fondos de boletas de 2017. Sus opositores, como Leandro Santoro en el debate porteño de 2025, lo interpelan por los vínculos históricos de su espacio con el neonazismo —documentados en el fallo de la Corte Suprema de 2009 que proscribió al Partido Nuevo Triunfo por apología del odio—, mientras que Chequeado expuso en noviembre de 2026 su amplificación de la narrativa engañosa sobre la venta de carne de paloma.",
+        "axes": [
+          {
+            "id": "economia",
+            "label": "Economía",
+            "clarity": "Parcial",
+            "specificity": "Media",
+            "stance": "Propone un nacionalismo económico enfocado en la soberanía sobre recursos estratégicos como Vaca Muerta, la autonomía energética mediante microredes y el freno a la especulación inmobiliaria en CABA. Al no haber ocupado cargos ejecutivos, no cuenta con gestión económica verificable y sus críticas a la crisis fueron cuestionadas por Chequeado al difundir datos engañosos.",
+            "deepAnalysis": "El discurso económico de César Biondini se articula en torno a la crítica tanto al gobierno de Javier Milei como a la administración porteña del PRO, aunque sin presentar en las fuentes un programa macroeconómico integral con metas fiscales o monetarias. En febrero de 2026, tras el conflicto entre Milei y el grupo Techint, advirtió que la disputa de intereses corporativos ponía en riesgo la soberanía en Vaca Muerta, sosteniendo que el peor empresario argentino es preferible al capital extranjero en sectores estratégicos. En el plano porteño, incluyó entre sus 14 propuestas de 2025 la creación de microredes para autonomía energética y medidas contra la especulación inmobiliaria.\n\nAl contrastar su diagnóstico económico con datos oficiales y verificaciones independientes, surgen inconsistencias relevantes. En noviembre de 2026, Chequeado documentó que Biondini amplificó en la red social X la narrativa engañosa de que la crisis económica había llevado a las carnicerías a vender carne de paloma como sustituto barato; la verificación oficial demostró que se trataba de un único comercio en Alem, Misiones, y que según el informe de octubre de 2026 de la Cámara de la Industria y el Comercio de Carnes y Derivados (CICCRA), el kilo de pollo ($4.734,2) era más económico que dos pichones de paloma ($4.999). Asimismo, frente al discurso de parálisis inmobiliaria, el Colegio de Escribanos de CABA reportó en mayo de 2025 un alza interanual del 22% en escrituras.",
+            "evidence": [
+              "En febrero de 2026 advirtió en Radio Realpolitik FM que la pelea entre Javier Milei y Techint pone en riesgo la soberanía en Vaca Muerta.",
+              "En marzo de 2025 presentó 14 propuestas para CABA incluyendo autonomía energética con microredes y medidas contra la especulación inmobiliaria.",
+              "Chequeado (noviembre de 2026) lo identificó como difusor de la narrativa engañosa sobre venta de carne de paloma por la crisis, desmentida con datos de CICCRA (pollo a $4.734,2/kg vs. $4.999 por 2 pichones).",
+              "El Colegio de Escribanos de CABA registró 5.610 escrituras en mayo de 2025 por $782.636 millones (+22% interanual en cantidad)."
+            ]
+          },
+          {
+            "id": "trabajo",
+            "label": "Trabajo",
+            "clarity": "Parcial",
+            "specificity": "Media",
+            "stance": "Identifica la falta de empleo como una de las dos principales preocupaciones porteñas y promete generar unos 150.000 puestos de trabajo en cuatro años mediante su paquete de 14 propuestas. Sin embargo, las fuentes no registran el detalle técnico ni el financiamiento de esa meta, y su fuerza carece de bancas legislativas para impulsarla.",
+            "deepAnalysis": "En materia laboral, César Biondini colocó la creación de empleo en el centro de su campaña a legislador porteño en 2025. Durante su intervención en La Ciudad Debate el 29 de abril de 2025, afirmó que la falta de empleo y la inseguridad son los dos grandes problemas de los porteños y comprometió una meta cuantitativa concreta: generar aproximadamente 150.000 puestos de trabajo en un plazo de cuatro años como parte de sus 14 propuestas legislativas.\n\nNo obstante, los registros de sus intervenciones en el cuaderno no detallan los instrumentos fiscales, sectoriales o presupuestarios para alcanzar esos 150.000 empleos desde una Legislatura local, lo que limita la evaluabilidad técnica de la promesa frente a propuestas de otros espacios —como la reducción de impuestos para contratar mayores de 50 años o la creación de un organismo local de conciliación laboral proyectado para resolver más de la mitad de los conflictos sin juicio—. Además, con un resultado del 0,2% (2.585 votos) en mayo de 2025, Biondini quedó muy lejos del umbral del 3% necesario para acceder a una banca y traducir sus iniciativas en proyectos parlamentarios.",
+            "evidence": [
+              "En La Ciudad Debate (29/04/2025) señaló la falta de empleo como una de las dos grandes preocupaciones de CABA.",
+              "Prometió generar unos 150.000 puestos de trabajo en cuatro años dentro de su paquete de 14 propuestas.",
+              "El Frente Patriota Federal mantiene 0 bancas en la Legislatura porteña y el Congreso Nacional, tras obtener 0,2% en CABA en mayo de 2025.",
+              "El gobierno porteño proyectó con su nuevo organismo laboral resolver más del 50% de los conflictos sin llegar a juicio."
+            ]
+          },
+          {
+            "id": "salud",
+            "label": "Salud",
+            "clarity": "Ambigua",
+            "specificity": "Baja",
+            "stance": "No presenta propuestas sanitarias estructuradas en las fuentes de su campaña, limitándose su espacio a una postura estrictamente provida y contraria a la Ley 27.610 de Interrupción Voluntaria del Embarazo. Históricamente, figuras antivacunas y negacionistas de la pandemia como Chinda Brandolino llamaron a votar por el frente familiar, cuyas afirmaciones fueron refutadas por Chequeado y la OMS.",
+            "deepAnalysis": "Las fuentes disponibles no contienen iniciativas específicas de César Biondini sobre gestión hospitalaria, financiamiento sanitario o políticas de atención primaria en CABA o a nivel nacional. Su plataforma y la del Frente Patriota Federal se expresan principalmente en el plano bioético y cultural, definiéndose como un espacio provida opuesto a la Ley 27.610; de hecho, en octubre de 2025 su compañero de boleta para el Senado por CABA fue Ángel Romero, abogado de la Fundación Más Vida que patrocinó amparos contra la constitucionalidad de dicha norma.\n\nEn el entorno político del biondinismo, el antecedente sanitario más documentado en las fuentes es el respaldo público de la médica Chinda Brandolino —referente de Médicos por la Verdad— al Frente Patriótico en 2019 tras fracasar en su propia candidatura. Chequeado y organismos científicos refutaron las afirmaciones de Brandolino sobre la supuesta falsedad de la pandemia de COVID-19, el vínculo falso entre vacunas y autismo —recordando que según la OMS las vacunas salvan 2,5 millones de vidas al año— y la promoción del dióxido de cloro, sustancia que provocó la muerte de un niño en Neuquén e intoxicaciones graves en Mendoza. En CABA, mientras el oficialismo destaca 46 CESACs, 2 CEMAR y el SAME (1.300 profesionales), la oposición denuncia déficit hospitalario y falta de pediatras.",
+            "evidence": [
+              "César Biondini y el FPF se definen como provida; en octubre de 2025 postuló al Senado por CABA a Ángel Romero, patrocinante de amparos contra la Ley 27.610.",
+              "En 2019, Chinda Brandolino (Médicos por la Verdad) llamó a votar al Frente Patriótico de Alejandro Biondini.",
+              "Chequeado refutó las desinformaciones sanitarias de Brandolino, citando a la OMS (2,5 millones de vidas salvadas al año por vacunas) y muertes por dióxido de cloro en Neuquén.",
+              "Las fuentes oficiales porteñas reportan 46 CESACs, 2 CEMAR y un SAME con 1.300 profesionales que asiste a 250.000 personas por año."
+            ]
+          },
+          {
+            "id": "educacion",
+            "label": "Educación",
+            "clarity": "Ambigua",
+            "specificity": "Baja",
+            "stance": "El cuaderno no registra propuestas educativas concretas de César Biondini durante sus campañas presidenciales de 2023 ni legislativas de 2025. Su agenda pública priorizó seguridad, empleo, vivienda y soberanía energética, dejando sin definiciones verificables el debate sobre presupuesto escolar, vacantes o formación docente.",
+            "deepAnalysis": "A diferencia de otros ejes de su plataforma porteña y nacional, la educación aparece ausente en las intervenciones documentadas de César Biondini en medios y debates entre 2023 y 2026. Tanto en su presentación presidencial de 2023 como en sus entrevistas de campaña de 2025 en Radio Realpolitik FM, Frecuencia Zero y La Ciudad Debate, el dirigente concentró sus 14 propuestas en seguridad, generación de empleo, microredes energéticas y mercado inmobiliario, sin explicitar metas presupuestarias, curriculares o de infraestructura escolar.\n\nEsta falta de definiciones contrasta con la centralidad que el tema tuvo en la discusión porteña reflejada en las fuentes. Por un lado, el oficialismo local reivindicó la construcción de 54 a más de 100 escuelas, 16 establecimientos públicos bilingües y una inversión de $146.600 millones para 627 obras escolares; por otro, sectores opositores como Jorge Adaro y Lula Levy denunciaron una caída del presupuesto educativo del 27% en 2007 al 17%, la falta de una ley de educación en CABA y conflictos por la UniCABA y los 29 profesorados. Frente a ese debate, la postura de Biondini permanece sin especificar en el archivo.",
+            "evidence": [
+              "Las fuentes sobre las 14 propuestas de César Biondini en 2025 no registran medidas específicas en materia educativa.",
+              "En CABA, el oficialismo reportó $146.600 millones en 627 obras escolares y la creación de 16 escuelas públicas bilingües.",
+              "Sectores opositores (Adaro y Levy) denunciaron en las fuentes una caída del presupuesto educativo porteño del 27% al 17% y la ausencia de una ley de educación local.",
+              "En encuestas de CABA citadas en Parlamentario, la inversión en educación figuraba segunda entre las prioridades vecinales (38,5%)."
+            ]
+          },
+          {
+            "id": "seguridad",
+            "label": "Seguridad",
+            "clarity": "Definida",
+            "specificity": "Media",
+            "stance": "Propone una reforma integral de la Policía de la Ciudad y la creación de una policía judicial especializada como eje central de su campaña porteña de 2025, en línea con la doctrina de tolerancia cero y servicio militar obligatorio del FPF. Sus críticas a la gestión de seguridad se contraponen a las cifras oficiales del gobierno porteño, aunque informes del Congreso y de la Nación exponen fugas de presos y falencias estadísticas.",
+            "deepAnalysis": "La seguridad constituye uno de los pilares discursivos más nítidos de César Biondini. En marzo y abril de 2025, tanto en Radio Realpolitik FM como en La Ciudad Debate, planteó la necesidad de reformar la Policía de la Ciudad y crear una policía judicial especializada para transformar el paradigma de seguridad en CABA. A nivel partidario, el Frente Patriota Federal sostiene históricamente una agenda de tolerancia cero frente al delito, militarismo y restablecimiento del servicio militar obligatorio.\n\nAl contrastar su diagnóstico crítico con los datos oficiales, el gobierno porteño exhibe una fuerza de 26.000 policías (más 1.000 agentes sumados), cobertura del 75% de la ciudad con más de 15.000 cámaras, 740 lectoras de patentes en el Anillo Digital, pistolas Taser y Byrna, y sostiene tener la tasa delictiva más baja en 27 años. Sin embargo, las propias fuentes oficiales y parlamentarias confirman vulnerabilidades significativas señaladas por la oposición y por la ministra Patricia Bullrich: en 2023 CABA fue el único distrito que no remitió datos oficiales al Sistema Nacional de Información Criminal, 12 de los 13 policías porteños asesinados en cuatro años cayeron en la provincia de Buenos Aires, y se registraron fugas recurrentes de detenidos —como el escape de 17 presos en Liniers— por una cárcel inconclusa tras tres años de demora.",
+            "evidence": [
+              "En La Ciudad Debate (29/04/2025) y Radio Realpolitik FM (10/03/2025) propuso la reforma de la Policía de la Ciudad y una policía judicial especializada.",
+              "El FPF promueve programáticamente la tolerancia cero, el militarismo y la reinstauración del servicio militar obligatorio.",
+              "Datos oficiales de CABA indican 26.000 policías, 75% de videovigilancia y 118 puntos seguros, pero en 2023 la Ciudad no envió estadísticas al Sistema Nacional de Información Criminal.",
+              "La ministra Patricia Bullrich denunció la fuga de 17 presos en una alcaidía de Liniers y 3 años de demora en terminar una cárcel porteña."
+            ]
+          },
+          {
+            "id": "institucionalidad",
+            "label": "Institucionalidad",
+            "clarity": "Definida",
+            "specificity": "Alta",
+            "stance": "Se define como nacionalista, provida y heredero de una cuarta posición peronista, rechazando la etiqueta de nazi pese a las interpelaciones opositoras y al antecedente judicial de 2009 contra el partido de su padre. En el plano electoral y jurídico, su frente logró personería nacional y un fallo favorable de la Corte en 2020, pero acumula derrotas por debajo del 0,3% en CABA y del 1,5% en las PASO.",
+            "deepAnalysis": "La trayectoria institucional de César Biondini está marcada por la continuidad orgánica con el espacio fundado por su padre, Alejandro Biondini. Tras la disolución del Partido Nuevo Triunfo (PNT) en marzo de 2009 —cuando la Corte Suprema de Justicia confirmó la denegación de personería por incurrir en apología del odio, incitación indirecta a la violencia y simbología nazi y antisemita según el fallo previo del juez Canicoba Corral—, César Biondini asumió el liderazgo visible de Bandera Vecinal y luego la secretaría general y apoderamiento del Frente Patriota Federal, que obtuvo personería nacional en cinco distritos con 14.440 afiliados registrados en 2022.\n\nEn el terreno institucional, el frente obtuvo un triunfo judicial en febrero de 2020 cuando la Corte Suprema revocó una resolución de la Cámara Nacional Electoral que le había recortado $20 millones para impresión de boletas en las PASO 2017. Sin embargo, su desempeño en las urnas ha sido sistemáticamente marginal: en las PASO presidenciales de 2023 la fórmula César Biondini - Mariel Avendaño obtuvo 51.850 votos (0,21%, puesto 15 de 27 en el escrutinio definitivo), quedando fuera de las generales; en mayo de 2025 sumó 2.585 votos (0,2%, puesto 16 de 17) en CABA y en octubre de 2025 el FPF alcanzó 0,27% en la Ciudad (y 1,3% con 105.900 votos en PBA encabezado por Alberto Samid), permaneciendo sin representación parlamentaria. En el debate porteño de 2025, ante la exigencia de Leandro Santoro de aclarar si era nazi, respondió ser orgullosamente nacionalista, de tierra y sangre, lejos de cualquier cuestión extranjera, mientras en 2025-2026 acusó a Javier Milei de querer convertir a la Argentina en un protectorado de Estados Unidos.",
+            "evidence": [
+              "En 2009 la Corte Suprema denegó personería al Partido Nuevo Triunfo de Alejandro Biondini por apología del odio; en 2020 falló a favor del Frente Patriota revocando la quita de fondos de boletas de 2017.",
+              "En las PASO presidenciales 2023, la fórmula César Biondini - Mariel Avendaño obtuvo 51.850 votos (0,21%, puesto 15/27) sin superar el 1,5%.",
+              "En las elecciones de CABA 2025 obtuvo 2.585 votos (0,2%) en mayo y el FPF sacó 0,27% en octubre, manteniéndose con 0 bancas legislativas.",
+              "En La Ciudad Debate (29/04/2025), interpelado por Leandro Santoro sobre si es nazi, se definió como orgullosamente nacionalista, como mi padre."
+            ]
+          }
+        ],
+        "fallacies": [
+          {
+            "title": "Narrativa engañosa sobre la venta generalizada de carne de paloma por la crisis",
+            "fallacyType": "Engañoso",
+            "claim": "En noviembre de 2026, César Biondini amplificó en la red social X el relato de que las carnicerías argentinas comenzaron a vender carne de paloma debido a la crisis económica y al encarecimiento de la carne vacuna.",
+            "shortDebunk": "Chequeado verificó que el video correspondía a un único comercio puntual en la ciudad de Alem, Misiones, y no a un fenómeno nacional. Además, según datos de CICCRA, el pollo resultaba más barato que los pichones de paloma.",
+            "deepAnalysis": "La maniobra discursiva consiste en tomar un recorte televisivo aislado de Crónica TV sobre una carnicería específica de Misiones que ofrecía pichones de paloma criados para consumo y presentarlo como una tendencia nacional provocada por el deterioro del poder adquisitivo. Según el monitoreo de BrandWatch citado por Chequeado, la narrativa acumuló 4.100 menciones en X impulsadas por cuentas opositoras y por el propio César Biondini.\n\nAl contrastar la afirmación con datos sectoriales oficiales, la tesis del sustituto económico se desarma: no existe evidencia de venta generalizada en el resto del país y, de acuerdo con el informe de octubre de 2026 de la Cámara de la Industria y el Comercio de Carnes y Derivados de la República Argentina (CICCRA), el kilo de pollo costaba 4.734,2 pesos frente a los 4.999 pesos que costaban apenas dos pichones de paloma. La paloma no era, por tanto, una alternativa más económica dentro de la canasta cárnica.",
+            "dataPoints": [
+              "Informe de CICCRA (octubre de 2026): kilo de pollo a $4.734,2 vs. $4.999 por dos pichones de paloma.",
+              "Monitoreo BrandWatch (noviembre de 2026): 4.100 menciones en X replicando el recorte de un solo local en Alem, Misiones.",
+              "Verificación de Chequeado (24/11/2026): calificó la narrativa difundida por César Biondini como 'Engañoso'."
+            ],
+            "source": "Chequeado; Cámara de la Industria y el Comercio de Carnes y Derivados (CICCRA)"
+          },
+          {
+            "title": "Negación de vínculos históricos con el nazismo bajo el rótulo de mero nacionalismo",
+            "fallacyType": "Contradicción",
+            "claim": "En La Ciudad Debate 2025, ante la pregunta de Leandro Santoro sobre si era nazi, César Biondini respondió ser 'orgullosamente nacionalista, como mi padre', negando su espacio cualquier promoción de ideología neonazi.",
+            "shortDebunk": "La afirmación omite que la Corte Suprema disolvió en 2009 el partido predecesor liderado por su padre por apología del odio, incitación indirecta a la violencia y simbología nazi. Ese año, el liderazgo visible de su sucesor Bandera Vecinal recayó en el propio César Biondini.",
+            "deepAnalysis": "El recurso retórico consiste en presentar la trayectoria familiar exclusivamente como un nacionalismo patriótico tradicional, disociándola de los expedientes judiciales que definieron su historia partidaria. Si bien en 2018 la jueza federal María Romilda Servini rechazó una impugnación contra el Frente Patriota al evaluar que sus estatutos formales no violaban la Constitución, el contexto histórico completo muestra una continuidad orgánica directa.\n\nEn 2003, el juez federal Rodolfo Canicoba Corral denegó la personería al Partido Nuevo Triunfo (PNT) —antecesor directo del espacio— por su cercanía al nazismo y antisemitismo, fallo ratificado por la Corte Suprema el 17 de marzo de 2009 al sostener que no se puede legitimar a quienes incurren en apología del odio. El expediente judicial documentó que el PNT conmemoraba el 20 de abril (natalicio de Adolf Hitler), usaba el saludo nazi y el águila imperial, intentó llamarse Partido Nacional Socialista de los Trabajadores y llevaba el lema 'Una Nación, un Pueblo, un Líder'.",
+            "dataPoints": [
+              "Fallo de la Corte Suprema (17/03/2009): disolvió el PNT por 'apología del odio' e incitación indirecta a la violencia (Exp. 292.304).",
+              "Resolución del juez Rodolfo Canicoba Corral (2003): documentó uso de saludo nazi, águila imperial y celebración del 20 de abril.",
+              "Fallo de la jueza María Romilda Servini (2018): otorgó personería al Frente Patriota al no hallar cláusulas discriminatorias en sus documentos formales."
+            ],
+            "source": "Corte Suprema de Justicia de la Nación; Justicia Electoral; Partido Nuevo Triunfo y Frente Patriota Federal (Wikipedia); Parlamentario"
+          },
+          {
+            "title": "Reivindicación de un nacionalismo 'lejos de cualquier cuestión extranjera' frente a simbología europea",
+            "fallacyType": "Contradicción",
+            "claim": "En el debate porteño de abril de 2025, César Biondini afirmó: 'Soy nacionalista, orgulloso de mi tierra y sangre. Lejos de cualquier cuestión extranjera'.",
+            "shortDebunk": "El espacio político familiar que lidera hoy como secretario general tiene antecedentes documentados de adopción de símbolos, consignas y denominaciones del nacionalsocialismo alemán. Además, referentes que llamaron a votarlos en 2019 reivindicaron explícitamente a Adolf Hitler como 'Führer'.",
+            "deepAnalysis": "La frase busca proyectar un nacionalismo puramente vernáculo y desmarcado de influencias totalitarias europeas. Sin embargo, al revisar la historia del movimiento que César Biondini heredó y representó desde Bandera Vecinal (2009) hasta el Frente Patriota Federal, los registros judiciales y periodísticos muestran una fuerte impronta de simbología extranjera.\n\nSegún las resoluciones de la Justicia Electoral de la Capital Federal, el partido predecesor intentó inscribirse bajo el nombre 'Partido Nacional Socialista de los Trabajadores' —traducción directa del partido nazi alemán—, intentó utilizar la cruz esvástica como emblema y adoptó la denominación 'camisas pardas' para un sector partidario, además de referirse a Alejandro Biondini como 'el führer'. En la misma línea, Chinda Brandolino —quien en 2019 llamó a votar por el Frente Patriótico afirmando que 'son todos celestes'— fue registrada en video en 2015 durante el Congreso Internacional Identitario llamando 'Führer' a Adolf Hitler.",
+            "dataPoints": [
+              "Expediente 292.304: intentos de utilizar la cruz esvástica y el nombre 'Partido Nacional Socialista de los Trabajadores'.",
+              "Autodefinición histórica de un sector del PNT como 'camisas pardas' y uso del lema equivalente a 'Ein Volk, ein Reich, ein Führer'.",
+              "Congreso Internacional Identitario (2015): Chinda Brandolino, aliada electoral de 2019, llamó 'Führer' a Adolf Hitler."
+            ],
+            "source": "Justicia Electoral de la Capital Federal; Chequeado; Partido Nuevo Triunfo (Wikipedia); Parlamentario"
+          },
+          {
+            "title": "Promesa de 150.000 empleos en CABA sin respaldo técnico ni viabilidad parlamentaria",
+            "fallacyType": "Dato incompleto",
+            "claim": "En La Ciudad Debate (29/04/2025), César Biondini aseguró que su paquete de 14 propuestas busca generar aproximadamente 150.000 puestos de empleo en cuatro años en la Ciudad de Buenos Aires.",
+            "shortDebunk": "Las fuentes no registran ningún estudio de costos, esquema tributario ni proyecto de ley detallado que explique cómo crearía esa cantidad de empleos desde la Legislatura porteña. Además, su fuerza obtuvo apenas el 0,2% de los votos en mayo de 2025 y quedó con cero bancas.",
+            "deepAnalysis": "Presentar una meta cuantitativa llamativa de 150.000 nuevos empleos en un distrito subnacional funciona como un recurso de alto impacto comunicacional, pero carece de los elementos mínimos de verificabilidad técnica en el archivo. En sus intervenciones en Radio Realpolitik FM, Frecuencia Zero y La Ciudad Debate, Biondini no especificó qué sectores productivos absorberían esa demanda, qué incentivos fiscales se aplicarían ni cuál sería el impacto sobre el presupuesto de la Ciudad.\n\nA diferencia de otras propuestas debatidas en el mismo ciclo —como la exención impositiva para contratar mayores de 50 años o la creación de un organismo local de conciliación laboral proyectado para resolver más de la mitad de los litigios sin juicio—, la promesa de 150.000 empleos quedó en el plano declarativo. En los hechos, la elección del 18 de mayo de 2025 dejó al Frente Patriota Federal con 2.585 votos (0,2%, puesto 16 de 17), muy lejos del 3% necesario para acceder a una banca y sin capacidad legislativa alguna para impulsar el plan.",
+            "dataPoints": [
+              "La Ciudad Debate (29/04/2025): anuncio de 150.000 empleos en 4 años sin desglose presupuestario ni sectorial en las fuentes.",
+              "Elecciones CABA (18/05/2025): obtuvo 2.585 votos (0,2%), quedando en el puesto 16 de 17 listas.",
+              "Representación parlamentaria del FPF: 0 bancas en la Legislatura porteña y 0/257 en la Cámara de Diputados nacional."
+            ],
+            "source": "La Ciudad Debate 2025 - Parlamentario; Frente Patriota Federal (Wikipedia); Chequeado"
+          },
+          {
+            "title": "Diagnóstico de parálisis inmobiliaria en CABA omitiendo el récord de escrituraciones",
+            "fallacyType": "Contexto omitido",
+            "claim": "En marzo de 2025, César Biondini propuso cambiar el paradigma de vivienda en CABA mediante medidas contra la especulación inmobiliaria, sugiriendo un mercado bloqueado por esa dinámica.",
+            "shortDebunk": "Si bien el acceso al crédito hipotecario sufrió caídas pronunciadas en 2026, el diagnóstico omite que el mercado de compraventa porteño acumuló 36 meses consecutivos de crecimiento interanual hacia mediados de 2025. En agosto de 2025 registró su cuarto mejor desempeño histórico.",
+            "deepAnalysis": "El planteo sobre la especulación inmobiliaria apunta a una preocupación real en la Ciudad —donde también la oposición peronista denunció el encarecimiento de alquileres y la dolarización—, pero omite los indicadores oficiales de actividad del sector para sostener su diagnóstico. Lejos de una parálisis generalizada, los datos del Colegio de Escribanos de la Ciudad de Buenos Aires muestran un ciclo expansivo sostenido en 2025.\n\nEn mayo de 2025 se firmaron 5.610 escrituras (+22% interanual) por 782.636 millones de pesos, completando tres años ininterrumpidos de subas, y en agosto de 2025 se alcanzaron 6.370 operaciones (+20,2%), el mejor registro desde 2007. El punto crítico real del mercado, documentado en 2026 por la presidenta del Colegio, Magdalena Tato, no fue la falta de compraventas sino la contracción del crédito hipotecario, que cayó más de 37% interanual en los primeros cinco meses de 2026 y 38% en febrero.",
+            "dataPoints": [
+              "Colegio de Escribanos CABA (mayo de 2025): 5.610 escrituras (+22% interanual) por $782.636 millones.",
+              "Colegio de Escribanos CABA (agosto de 2025): 6.370 escrituras (+20,2% interanual), cuarto mejor registro histórico.",
+              "Colegio de Escribanos CABA (primeros 5 meses de 2026): caída superior al 37% interanual en escrituras con hipoteca."
+            ],
+            "source": "Colegio de Escribanos de la Ciudad de Buenos Aires (citado en Parlamentario); Radio Realpolitik FM"
+          },
+          {
+            "title": "Diagnóstico unilateral sobre inseguridad en CABA omitiendo estadísticas oficiales de descenso delictivo",
+            "fallacyType": "Contexto omitido",
+            "claim": "En marzo y abril de 2025, César Biondini señaló la inseguridad como una de las dos grandes crisis de CABA y exigió una reforma integral de la Policía de la Ciudad.",
+            "shortDebunk": "Aunque existen falencias graves documentadas como fugas de presos en comisarías y la falta de envío de estadísticas criminales a Nación en 2023, su diagnóstico omite las cifras oficiales porteñas sobre dotación y caída delictiva. CABA cuenta con 26.000 policías y reporta la tasa de delitos más baja en 27 años.",
+            "deepAnalysis": "La crítica a la seguridad porteña se apoya en problemas reales que también señalaron otros actores, como la fuga de 17 detenidos en una alcaidía de Liniers en diciembre de 2024 —atribuida por la ministra Patricia Bullrich a tres años de demora en terminar una cárcel— o el hecho de que en 2023 la Ciudad fue el único distrito que no remitió sus datos al Sistema Nacional de Información Criminal.\n\nSin embargo, el discurso de Biondini omite el cuadro completo de la fuerza creada en 2016: según los reportes oficiales del gobierno porteño, la Policía de la Ciudad cuenta con 26.000 efectivos, 7.810 cadetes egresados, cobertura de videovigilancia en el 75% de la superficie con más de 15.000 cámaras, 740 lectoras de patentes en el Anillo Digital, reconocimiento facial con 1.695 prófugos detenidos y una caída sostenida de todos los delitos hasta alcanzar el nivel más bajo en 27 años. Asimismo, 12 de los 13 policías porteños asesinados en cuatro años cayeron fuera de la jurisdicción, en la provincia de Buenos Aires.",
+            "dataPoints": [
+              "Dotación oficial de CABA: 26.000 policías, 75% de videovigilancia con más de 15.000 cámaras y 740 lectoras en el Anillo Digital.",
+              "Registro oficial porteño: tasa delictiva más baja en 27 años y 64 búnkers narcos cerrados en dos años.",
+              "Vulnerabilidades confirmadas: fuga de 17 presos en Liniers (diciembre de 2024) y ausencia de envío de datos de CABA al Sistema Nacional de Información Criminal en 2023."
+            ],
+            "source": "Gobierno de la Ciudad de Buenos Aires; Ministerio de Seguridad de la Nación; Parlamentario"
+          },
+          {
+            "title": "Discurso de ruptura con 'la casta' vs. alianzas con figuras tradicionales y de la dictadura",
+            "fallacyType": "Contradicción",
+            "claim": "El Frente Patriota Federal se presenta bajo el eslogan 'Nacionalismo o más de lo mismo', reivindicando una alternativa nueva y ajena a las estructuras políticas tradicionales.",
+            "shortDebunk": "En 2005, César Biondini integró la lista de Acción Ciudadana encabezada por Jorge Colotto, excomisario vinculado a Emilio Massera y a la Triple A. Además, en octubre de 2025 su partido postuló como primer candidato en Buenos Aires al exdiputado y empresario peronista Alberto Samid.",
+            "deepAnalysis": "El contraste entre la retórica antipolítica de renovación ('más de lo mismo') y las listas electorales efectivamente conformadas por el espacio revela una contradicción práctica recurrente. Lejos de mantenerse al margen de figuras tradicionales o controvertidas del aparato estatal, el biondinismo recurrió a ellas en distintos momentos para competir.\n\nEn octubre de 2005, ante la falta de personería del Partido Nuevo Triunfo, Alejandro César Biondini y su madre Alicia María Quinodoz fueron candidatos por Acción Ciudadana en una boleta liderada por el excomisario general de la Policía Federal Jorge Colotto, señalado en las fuentes por sus vínculos con Emilio Eduardo Massera, la Triple A y su actuación durante la última dictadura militar. Veinte años después, en las elecciones legislativas de octubre de 2025, el Frente Patriota Federal apostó en la provincia de Buenos Aires por el empresario cárnico y dirigente peronista histórico Alberto Samid como cabeza de lista a diputado nacional.",
+            "dataPoints": [
+              "Elecciones legislativas de octubre de 2005: Alejandro César Biondini fue candidato en Acción Ciudadana detrás del excomisario Jorge Colotto.",
+              "Elecciones legislativas de octubre de 2025 (PBA): el FPF llevó como primer candidato a diputado nacional a Alberto Samid (105.900 votos, 1,3%).",
+              "Elecciones 2023 (PBA): el candidato a gobernador del FPF fue el dirigente peronista Mario Guarnieri."
+            ],
+            "source": "Partido Nuevo Triunfo (Wikipedia); Frente Patriota Federal (Wikipedia)"
+          },
+          {
+            "title": "Proyección de fuerza nacional competitiva frente a un desempeño electoral marginal",
+            "fallacyType": "Dato incompleto",
+            "claim": "El Frente Patriota Federal se presenta como una fuerza de orden nacional con capacidad de disputar el gobierno porteño y nacional frente a Milei, el PRO y el peronismo.",
+            "shortDebunk": "En todas las elecciones nacionales y porteñas desde 2017, el espacio quedó muy por debajo del umbral legal del 1,5% en las PASO o sin bancas en las generales. En 2023 César Biondini sacó 0,21% a nivel país y en mayo de 2025 obtuvo 0,2% en CABA.",
+            "deepAnalysis": "Aunque el Frente Patriota Federal obtuvo reconocimiento legal como partido de orden nacional en cinco distritos (Buenos Aires, CABA, Santiago del Estero, Catamarca y Tierra del Fuego) con 14.440 afiliados declarados en 2022, su peso real en las urnas contradice cualquier proyección de competitividad ejecutiva o parlamentaria.\n\nEn las PASO presidenciales de agosto de 2023, la fórmula encabezada por César Biondini y Mariel Avendaño cosechó 51.850 votos en todo el país (0,21%), ubicándose en el puesto 15 entre 27 listas y quedando eliminada antes de octubre. En mayo de 2025, en la elección porteña donde Biondini prometió 150.000 empleos, obtuvo 2.585 votos (0,2%, puesto 16 de 17), y en octubre de 2025 el frente sumó 0,27% en CABA. El resultado acumulado del partido es de cero diputados nacionales, cero senadores, cero gobernadores y cero legisladores.",
+            "dataPoints": [
+              "PASO Presidenciales 2023: 51.850 votos (0,21%), puesto 15 de 27, fuera de las elecciones generales.",
+              "Elecciones CABA (mayo de 2025): 2.585 votos (0,2%), puesto 16 de 17 listas.",
+              "Elecciones legislativas nacionales 2025 (CABA): 0,27%; total histórico de bancas obtenidas: 0."
+            ],
+            "source": "Dirección Nacional Electoral; Frente Patriota Federal (Wikipedia); Elecciones primarias de 2023 (Wikipedia); Chequeado"
+          },
+          {
+            "title": "Relato conspirativo sobre el 'Panteón de los Héroes' desmentido por la autopsia judicial",
+            "fallacyType": "Afirmación falsa",
+            "claim": "El Partido Nuevo Triunfo —antecesor directo del espacio en el que militó y heredó liderazgo César Biondini— sostuvo en su sitio oficial que la muerte de Alfredo Guereño en 1987 fue un 'crimen ritual judío' perpetrado por un comando sionista.",
+            "shortDebunk": "El expediente judicial citado en las fuentes refutó por completo la teoría del asesinato sionista. La autopsia determinó que Guereño tenía dos gramos de alcohol por litro de sangre y testigos confirmaron que cayó accidentalmente por el hueco de un ascensor descompuesto.",
+            "deepAnalysis": "La construcción de un relato persecutorio sin base probatoria fue documentada en la página electrónica oficial del Partido Nuevo Triunfo bajo la sección 'Panteón de los Héroes', donde bajo la leyenda 'Asesinado por el sionismo' se atribuía la muerte de Alfredo Guereño —segundo de Alejandro Biondini— a un supuesto secuestro, tortura y crimen ritual en julio de 1987.\n\nLas actuaciones judiciales desmienten esa versión punto por punto: según el expediente, Guereño había participado en un asado donde ingirió bebidas alcohólicas, arrojando la autopsia una concentración de 2 gramos de alcohol por litro de sangre (el doble del parámetro de estado de ebriedad). Testigos declararon que en un edificio de la calle Gascón se descompuso el ascensor entre los pisos 13 y 14 y que, al intentar salir por sus propios medios en ese estado, cayó al vacío.",
+            "dataPoints": [
+              "Autopsia del expediente judicial: 2 gramos de alcohol por litro de sangre en el cuerpo de Alfredo Guereño.",
+              "Declaraciones testimoniales: caída accidental al intentar salir de un ascensor detenido entre los pisos 13 y 14 en la calle Gascón.",
+              "Publicación partidaria del PNT: atribuía falsamente el hecho a un 'crimen ritual judío' sin sustento en la causa."
+            ],
+            "source": "Expediente judicial citado en Partido Nuevo Triunfo (Wikipedia)"
+          },
+          {
+            "title": "Reivindicación 'en defensa de la vida' mientras aliados electorales difundieron desinformación sanitaria letal",
+            "fallacyType": "Contexto omitido",
+            "claim": "El espacio biondinista se presenta sistemáticamente como defensor de la vida y provida, desmarcándose tardíamente en julio de 2021 de las posturas antivacunas.",
+            "shortDebunk": "En las elecciones de 2019 el frente recibió el respaldo público de la médica Chinda Brandolino, quien promovió argumentos antivacunas, negó la pandemia de COVID-19 y difundió el uso de dióxido de cloro. Chequeado y la OMS refutaron todas esas afirmaciones y documentaron muertes por dióxido de cloro en Argentina.",
+            "deepAnalysis": "La bandera 'en defensa de la vida' constituye uno de los ejes identitarios que César Biondini ratificó en octubre de 2025 al compartir boleta con Ángel Romero, abogado patrocinante de amparos contra la Ley 27.610. Sin embargo, ese posicionamiento convive con antecedentes de articulación electoral con referentes de la desinformación sanitaria que pusieron en riesgo la salud pública.\n\nEn 2019, tras fracasar en sus intentos de candidatura con Unite, Gómez Centurión y Espert, Chinda Brandolino llamó públicamente a votar por el Frente Patriótico de Alejandro Biondini destacando que 'son todos celestes'. Brandolino —referente de Médicos por la Verdad— sostuvo que las vacunas causan autismo, que la pandemia era falsa y que el dióxido de cloro combatía el coronavirus. Chequeado refutó esas afirmaciones con evidencia de la OMS (las vacunas salvan 2,5 millones de vidas anuales) y recordó que el consumo de dióxido de cloro provocó la muerte de un niño en Neuquén y dos intoxicaciones graves en Mendoza, recién produciéndose un distanciamiento verbal de Alejandro Biondini en julio de 2021.",
+            "dataPoints": [
+              "Organización Mundial de la Salud (OMS): las vacunas salvan 2,5 millones de vidas al año; vínculo con autismo desacreditado científicamente.",
+              "Registros sanitarios citados por Chequeado: el dióxido de cloro causó la muerte de un niño en Neuquén y dos intoxicaciones graves en Mendoza.",
+              "Campaña 2019: Chinda Brandolino llamó a votar al Frente Patriótico; Alejandro Biondini recién rechazó el movimiento antivacunas en julio de 2021."
+            ],
+            "source": "Chequeado; Organización Mundial de la Salud (OMS); Frente Patriota Federal (Wikipedia)"
+          }
+        ],
+        "archiveComparisons": [
+          {
+            "topic": "Identidad nacionalista y rechazo a la etiqueta de nazismo",
+            "pastDate": "Marzo 2009",
+            "pastQuote": "La Corte Suprema disolvió el Partido Nuevo Triunfo (liderado por su padre, Alejandro Biondini) por considerar que incurría en apología del odio e incitación indirecta a la violencia con simbología nazi y antisemita, acusación que sus dirigentes negaron reivindicando una identidad nacionalista y antisionista; ese año el liderazgo visible de su sucesor Bandera Vecinal recayó en César Biondini.",
+            "presentDate": "Abril 2025",
+            "presentQuote": "En La Ciudad Debate 2025, ante la exigencia de Leandro Santoro de aclarar si era nazi, respondió: 'Soy orgullosamente nacionalista, como mi padre. Soy nacionalista, orgulloso de mi tierra y sangre. Lejos de cualquier cuestión extranjera', y en octubre de 2025 volvió a definirse como 'pro vida' y 'nacionalista'.",
+            "verdict": "Consistente",
+            "source": "Partido Nuevo Triunfo - Wikipedia; Nacionalismo de derecha en la Argentina - Wikipedia; La Ciudad Debate 2025 - Parlamentario; Chequeado"
+          },
+          {
+            "topic": "Participación electoral bajo sello propio vs. listas prestadas",
+            "pastDate": "Octubre 2005",
+            "pastQuote": "Ante la falta de reconocimiento legal del Partido Nuevo Triunfo, Alejandro César Biondini fue candidato en las elecciones legislativas dentro del partido nacionalista Acción Ciudadana, en una lista encabezada por el excomisario Jorge Colotto.",
+            "presentDate": "2023–2025",
+            "presentQuote": "Compitió con sello partidario propio (Frente Patriota Federal, con personería nacional y 14.440 afiliados registrados en 2022) como precandidato presidencial en las PASO 2023 y primer candidato en CABA en mayo y octubre de 2025.",
+            "verdict": "Consistente",
+            "source": "Partido Nuevo Triunfo - Wikipedia; Frente Patriota Federal - Wikipedia; Chequeado"
+          },
+          {
+            "topic": "Nacionalismo económico y postura frente al FMI y el capital extranjero",
+            "pastDate": "Agosto 2023",
+            "pastQuote": "Como precandidato presidencial del Frente Patriota Federal en el programa 'El Pueblo quiere Saber' (Crónica TV), se definió como 'nacionalista y humanista' y manifestó su oposición a los acuerdos con el Fondo Monetario Internacional (FMI).",
+            "presentDate": "Febrero 2026",
+            "presentQuote": "En Radio Realpolitik FM, al analizar el conflicto entre Javier Milei y el grupo Techint, advirtió que la disputa pone en riesgo la soberanía en Vaca Muerta y sostuvo que 'el peor de los argentinos es mejor que cualquier extranjero' en sectores estratégicos.",
+            "verdict": "Consistente",
+            "source": "Cesar Biondini en El Pueblo quiere Saber - Crónica TV (YouTube); Radio Realpolitik FM (YouTube)"
+          },
+          {
+            "topic": "Rigor en el diagnóstico económico: propuestas técnicas vs. viralización en redes",
+            "pastDate": "Marzo 2025",
+            "pastQuote": "En Radio Realpolitik FM expuso un paquete de 14 propuestas para CABA enfocadas en seguridad, autonomía energética mediante microredes y medidas contra la especulación inmobiliaria.",
+            "presentDate": "Noviembre 2026",
+            "presentQuote": "Chequeado documentó que amplificó en la red social X la narrativa engañosa que atribuía a la crisis económica nacional la venta generalizada de 'carne de paloma' en carnicerías, afirmación refutada por tratarse de un único comercio en Alem (Misiones) y porque según CICCRA el kilo de pollo ($4.734,2) era más barato que dos pichones ($4.999).",
+            "verdict": "Matizó",
+            "source": "Radio Realpolitik FM (YouTube); Chequeado (24/11/2026)"
+          },
+          {
+            "topic": "Agenda provida y posición frente a la Ley 27.610",
+            "pastDate": "2019–2021",
+            "pastQuote": "El espacio liderado por su padre (Frente Patriótico) se definió 'en defensa de la vida' y recibió en 2019 el respaldo electoral de la médica Chinda Brandolino ('son todos celestes'), aunque en julio de 2021 Alejandro Biondini se distanció de posturas antivacunas.",
+            "presentDate": "Octubre 2025",
+            "presentQuote": "César Biondini ratificó su definición 'pro vida' como primer candidato a diputado nacional por CABA por el Frente Patriota Federal, compartiendo boleta con Ángel Romero (abogado de la Fundación Más Vida que patrocinó amparos contra la Ley 27.610) como candidato a senador.",
+            "verdict": "Consistente",
+            "source": "Quién es Chinda Brandolino - Chequeado; Frente Patriota Federal - Wikipedia; Elecciones 2025 en CABA - Chequeado"
+          }
+        ],
+        "promises": [
+          {
+            "title": "Generar aproximadamente 150.000 puestos de empleo en cuatro años en CABA",
+            "status": "Sin datos",
+            "detail": "Compromiso anunciado en La Ciudad Debate el 29 de abril de 2025 dentro de sus 14 propuestas para la Legislatura porteña. Las fuentes no registran el detalle técnico o presupuestario de la iniciativa, y el Frente Patriota Federal obtuvo 0 bancas en la Legislatura porteña.",
+            "source": "La Ciudad Debate 2025 - Parlamentario; Frente Patriota Federal - Wikipedia"
+          },
+          {
+            "title": "Reforma de la Policía de la Ciudad y creación de una policía judicial especializada",
+            "status": "Sin datos",
+            "detail": "Propuesta presentada en Radio Realpolitik FM (10/03/2025) y en La Ciudad Debate (29/04/2025) como eje para cambiar el paradigma de seguridad porteño. Al quedar sin representación legislativa en mayo de 2025 (0 bancas), no registra implementación ni tratamiento parlamentario en el archivo.",
+            "source": "Radio Realpolitik FM (YouTube); La Ciudad Debate 2025 - Parlamentario"
+          },
+          {
+            "title": "Autonomía energética de CABA mediante microredes",
+            "status": "Sin datos",
+            "detail": "Incluida entre las 14 propuestas expuestas en Radio Realpolitik FM el 10 de marzo de 2025. No figuran en las fuentes proyectos presentados, estudios de costos ni ejecución efectiva tras no acceder a bancas en CABA.",
+            "source": "Radio Realpolitik FM (YouTube); Frente Patriota Federal - Wikipedia"
+          },
+          {
+            "title": "Medidas para frenar la especulación inmobiliaria en CABA",
+            "status": "Sin datos",
+            "detail": "Mencionada el 10 de marzo de 2025 en Radio Realpolitik FM como parte de su plan de cambio de paradigma en vivienda para la Ciudad de Buenos Aires. Las fuentes no consignan proyectos específicos sancionados ni resultados verificables.",
+            "source": "Radio Realpolitik FM (YouTube)"
+          },
+          {
+            "title": "Superar las PASO 2023 para competir en las elecciones generales presidenciales",
+            "status": "Incumplida",
+            "detail": "La fórmula presidencial César Biondini - Mariel Avendaño compitió por el Frente Patriota Federal el 13 de agosto de 2023, pero obtuvo 51.850 votos (0,21%, puesto 15 de 27 en el escrutinio definitivo), sin alcanzar el piso legal del 1,5% requerido para pasar a octubre.",
+            "source": "Frente Patriota Federal - Wikipedia; Elecciones 2023 - Página|12; Chequeado"
+          },
+          {
+            "title": "Reclamo judicial por fondos de impresión de boletas retenidos en 2017",
+            "status": "Cumplida",
+            "detail": "Tras la resolución de la Cámara Nacional Electoral que redujo los fondos asignados al frente en 2017 (en torno a $20 millones en disputa), el espacio recurrió a la justicia y en febrero de 2020 la Corte Suprema de Justicia revocó la quita, ordenando el pago al frente nacionalista (más de $14 millones según La Nación citado en Wikipedia).",
+            "source": "Frente Patriota Federal - Wikipedia"
+          }
+        ],
+        "notebook": {
+          "id": "4381e408-1914-40f6-aafb-5ae139a5b38c",
+          "title": "VotoClaro · César Biondini (Archivo Completo 2023–2026)",
+          "sourceCount": 38
+        },
+        "crossAccusations": [
+          {
+            "topic": "Señalamiento por presunta filiación neonazi en La Ciudad Debate 2025",
+            "fromId": "leandro-santoro",
+            "fromName": "Leandro Santoro",
+            "accusation": "Durante el bloque de preguntas de La Ciudad Debate 2025, el entonces candidato a legislador porteño por Es Ahora Buenos Aires, Leandro Santoro, interpeló directamente a César Biondini exigiéndole que aclarara públicamente si es o no nazi.",
+            "accusationSource": "La Ciudad Debate 2025 archivos - Parlamentario",
+            "response": "César Biondini rechazó la acusación y respondió: 'Soy orgullosamente nacionalista, como mi padre. Soy nacionalista, orgulloso de mi tierra y sangre. Lejos de cualquier cuestión extranjera'. Asimismo, el Frente Patriota Federal niega promover el neonazismo y se define como nacionalista, provida y de cuarta posición.",
+            "responseSource": "La Ciudad Debate 2025 archivos - Parlamentario; Frente Patriota Federal - Wikipedia",
+            "factCheck": "Se confirma el antecedente judicial sobre el espacio familiar: en marzo de 2009 la Corte Suprema disolvió el Partido Nuevo Triunfo (liderado por su padre, Alejandro Biondini) por apología del odio, incitación indirecta a la violencia y simbología nazi y antisemita (Expediente 292.304). En sentido contrario, en 2018 la jueza federal María Romilda Servini rechazó una impugnación contra el Frente Patriota al considerar que de sus documentos partidarios no surgía ninguna disposición contraria a la Constitución ni discriminatoria.",
+            "factSource": "Corte Suprema de Justicia de la Nación / Justicia Electoral (citados en Partido Nuevo Triunfo y Frente Patriota Federal - Wikipedia)"
+          },
+          {
+            "topic": "Cuestionamiento al gasto estatal en boletas de fuerzas minoritarias en las PASO 2023",
+            "fromId": "silvia-lospennato",
+            "fromName": "Silvia Lospennato",
+            "accusation": "Si bien no mencionó a César Biondini por nombre propio, la diputada del PRO Silvia Lospennato criticó duramente el sistema de financiamiento estatal de boletas en las PASO 2023 —en las que compitieron 27 precandidatos presidenciales, incluido Biondini—, señalando que el Estado pagó millones de boletas a fuerzas que no superaron el corte y obtuvieron votaciones marginales ('Todos esos dineros se llevaron del Estado para sacar 23.000 votos').",
+            "accusationSource": "Silvia Lospennato archivos - Parlamentario",
+            "response": "César Biondini y el Frente Patriota Federal defendieron su derecho a competir con boleta propia en las PASO 2023 y sostuvieron en el litigio judicial por las PASO 2017 que la Justicia debía garantizarles la totalidad de los fondos legales para impresión de boletas.",
+            "responseSource": "Frente Patriota Federal - Wikipedia; Elecciones 2023 - Chequeado",
+            "factCheck": "Se confirma que de los 27 precandidatos presidenciales de las PASO 2023 solo 5 superaron el piso del 1,5% y César Biondini obtuvo 51.850 votos (0,21%, puesto 15 de 27), quedando fuera de las generales. Respecto al financiamiento de boletas, en febrero de 2020 la Corte Suprema revocó una resolución de la Cámara Nacional Electoral de 2017 y ordenó pagar al frente nacionalista más de 14 millones de pesos que habían sido retenidos.",
+            "factSource": "Dirección Nacional Electoral / Corte Suprema de Justicia de la Nación (citados en Frente Patriota Federal - Wikipedia)"
+          },
+          {
+            "topic": "Impugnación de personería jurídica por ideas totalitarias y discriminatorias",
+            "fromId": "claudio-avruj-y-daia",
+            "fromName": "Claudio Avruj y Delegación de Asociaciones Israelitas Argentinas (DAIA)",
+            "accusation": "Tras el otorgamiento de personería jurídica al partido de los Biondini, el entonces secretario de Derechos Humanos Claudio Avruj sostuvo que 'hay que prohibir a los partidos con ideas totalitarias y xenófobas', mientras que la DAIA impugnó judicialmente el reconocimiento del espacio calificándolo de racista, homofóbico, xenófobo y antidemocrático.",
+            "accusationSource": "Frente Patriota Federal - Wikipedia; Partido Nuevo Triunfo - Wikipedia",
+            "response": "Los dirigentes del Frente Patriota Federal rechazaron las acusaciones de discriminación y antisemitismo, reivindicaron una identidad nacionalista y antisionista, y sostuvieron que su estatuto y plataforma cumplen con todos los requisitos legales y constitucionales vigentes.",
+            "responseSource": "Frente Patriota Federal - Wikipedia; Partido Nuevo Triunfo - Wikipedia",
+            "factCheck": "Se confirma que en 2003 y 2009 la Justicia Electoral y la Corte Suprema denegaron personería al antecesor Partido Nuevo Triunfo por su simbología nazi (uso de saludo nazi, águila imperial y reivindicación del 20 de abril). Sin embargo, el Frente Patriota Federal obtuvo personería definitiva en 2018 y mantiene estatus de partido nacional en cinco distritos con 14.440 afiliados registrados en 2022.",
+            "factSource": "Cámara Nacional Electoral / Corte Suprema de Justicia (citados en Frente Patriota Federal - Wikipedia)"
+          },
+          {
+            "topic": "Amplificación de narrativa engañosa sobre venta de carne de paloma por la crisis",
+            "fromId": "chequeado",
+            "fromName": "Chequeado (verificador independiente)",
+            "accusation": "En noviembre de 2026, Chequeado identificó al excandidato César Biondini como uno de los principales difusores en la red social X de una narrativa calificada como engañosa, que aseguraba que las carnicerías argentinas habían comenzado a vender carne de paloma de forma generalizada como consecuencia de la crisis económica.",
+            "accusationSource": "Los datos detrás de la narrativa engañosa sobre la venta de 'carne de paloma' en Argentina - Chequeado",
+            "response": "Las fuentes del cuaderno no registran una rectificación o descargo público de César Biondini tras la publicación de la verificación.",
+            "responseSource": "Los datos detrás de la narrativa engañosa sobre la venta de 'carne de paloma' en Argentina - Chequeado",
+            "factCheck": "Se desmiente que el fenómeno fuera generalizado o una alternativa económica: el informe televisivo de Crónica TV correspondía a una única carnicería en Alem (Misiones), y según el informe de octubre de 2026 de CICCRA, el kilo de pollo costaba 4.734,2 pesos frente a 4.999 pesos por dos pichones de paloma.",
+            "factSource": "Chequeado / Cámara de la Industria y el Comercio de Carnes y Derivados (CICCRA)"
+          },
+          {
+            "topic": "Alianza electoral de 2005 con un excomisario vinculado a la dictadura y la Triple A",
+            "fromId": "sectores-opositores-y-organismos",
+            "fromName": "Sectores opositores a la lista de Acción Ciudadana (2005)",
+            "accusation": "En las elecciones legislativas de octubre de 2005, voces opositoras cuestionaron la lista del partido nacionalista Acción Ciudadana —que integraba Alejandro César Biondini junto a su madre, Alicia María Quinodoz— por estar encabezada por Jorge Colotto, excomisario general de la Policía Federal señalado por sus vínculos con Emilio Eduardo Massera, la Triple A y su actuación durante el Proceso de Reorganización Nacional.",
+            "accusationSource": "Partido Nuevo Triunfo - Wikipedia",
+            "response": "El espacio utilizó el sello de Acción Ciudadana como vía alternativa para competir electoralmente ante la falta de reconocimiento legal del Partido Nuevo Triunfo, negando posteriormente vinculaciones con prácticas antidemocráticas al conformar Bandera Vecinal y el Frente Patriota Federal.",
+            "responseSource": "Partido Nuevo Triunfo - Wikipedia; Nacionalismo de derecha en la Argentina - Wikipedia",
+            "factCheck": "Se confirma documentalmente en las fuentes que Alejandro César Biondini integró en octubre de 2005 la boleta de Acción Ciudadana encabezada por Jorge Colotto, y que tras la disolución definitiva del Partido Nuevo Triunfo por la Corte Suprema en marzo de 2009, el liderazgo visible de su sucesor Bandera Vecinal recayó en César Biondini.",
+            "factSource": "Justicia Electoral / Partido Nuevo Triunfo - Wikipedia / Nacionalismo de derecha en la Argentina - Wikipedia"
+          }
+        ],
+        "crossPerspective": {
+          "oppositionPositive": "Las fuentes no registran elogios programáticos de dirigentes opositores hacia César Biondini, aunque sí consignan su participación institucional en igualdad de condiciones en instancias oficiales como La Ciudad Debate 2025 junto a las 17 listas porteñas. Asimismo, el espacio que integra obtuvo el reconocimiento judicial de personería nacional y un fallo favorable de la Corte Suprema de Justicia en febrero de 2020 que revocó la reducción de fondos de impresión de boletas dispuesta por la Cámara Nacional Electoral en 2017.",
+          "alliesNegative": "Dentro y en torno a su propio espectro político, el liderazgo de César Biondini convive con la centralidad de su padre, Alejandro Biondini —quien retomó la presidencia formal del frente en 2017—, y con el lastre de las acusaciones de neonazismo que obligaron a sucesivos recambios de sello partidario. Ya en 2005, la lista de Acción Ciudadana que integró junto a Jorge Colotto generó rechazos por los vínculos de este último con la dictadura y la Triple A, a lo que se suma el estancamiento electoral crónico por debajo del 0,3% en CABA y del 1,5% en las PASO nacionales."
+        },
+        "summaryAudioUrl": "",
+        "summaryAudioDurationSec": 0
+      }
     }
   ],
   "statements": [
