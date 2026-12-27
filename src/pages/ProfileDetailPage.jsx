@@ -235,6 +235,8 @@ export default function ProfileDetailPage() {
             statementsById={ownById}
             onPlayStatement={openStatementById}
             audioByAxis={audioEntry?.axes ?? {}}
+            politicianId={politician.id}
+            politicianName={politician.name}
           />
         )}
 
@@ -339,6 +341,7 @@ export default function ProfileDetailPage() {
           <FallaciesPanel
             fallacies={analysis?.fallacies ?? []}
             crossAccusations={analysis?.crossAccusations ?? []}
+            politicianId={politician.id}
             politicianName={politician.name}
           />
         )}
@@ -360,6 +363,8 @@ export default function ProfileDetailPage() {
             crossAccusations={analysis?.crossAccusations ?? []}
             statementsById={ownById}
             onPlayStatement={openStatementById}
+            politicianId={politician.id}
+            politicianName={politician.name}
           />
         )}
 

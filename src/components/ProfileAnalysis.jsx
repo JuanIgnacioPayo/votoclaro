@@ -20,6 +20,7 @@ import { STANDARD_AXES } from '../../shared/analysisSchema';
 import { formatDateEs } from '../../shared/publishMeta';
 import { isSafeHttpUrl } from '../lib/video';
 import AudioSummaryPlayer from './AudioSummaryPlayer';
+import ClaimFeedbackBar from './ClaimFeedbackBar';
 
 const AXIS_META = Object.fromEntries(STANDARD_AXES.map((a) => [a.id, a]));
 
@@ -107,7 +108,14 @@ const MEASURE_SIGNAL_STYLE = {
 };
 
 /** Pestaña: Mapa de posturas por los 6 ejes temáticos (con punteo rápido visual + desarrollo extensible) */
-export function AxesPanel({ axes = [], statementsById = {}, onPlayStatement, audioByAxis = {} }) {
+export function AxesPanel({
+  axes = [],
+  statementsById = {},
+  onPlayStatement,
+  audioByAxis = {},
+  politicianId = '',
+  politicianName = '',
+}) {
   const [expanded, setExpanded] = useState({});
   const list = axes.length ? axes : STANDARD_AXES.map((a) => ({ axisId: a.id, label: a.label, clarity: 'Sin datos' }));
   const toggleExpand = (key) => setExpanded((prev) => ({ ...prev, [key]: !prev[key] }));
@@ -262,6 +270,16 @@ export function AxesPanel({ axes = [], statementsById = {}, onPlayStatement, aud
                 <PlayClipButton statementId={linkedStmt} onPlayStatement={onPlayStatement} />
               </div>
             )}
+
+            {hasData && (
+              <ClaimFeedbackBar
+                politicianId={politicianId}
+                politicianName={politicianName}
+                kind="eje"
+                claimTitle={ax.label || meta.label}
+                claimText={summaryText}
+              />
+            )}
           </article>
         );
       })}
@@ -276,6 +294,8 @@ export function ArchivePromisesPanel({
   crossAccusations = [],
   statementsById = {},
   onPlayStatement,
+  politicianId = '',
+  politicianName = '',
 }) {
   if (archiveComparisons.length === 0 && promises.length === 0 && crossAccusations.length === 0) {
     return (
@@ -355,6 +375,14 @@ export function ArchivePromisesPanel({
                     )}
                   </div>
                 )}
+
+                <ClaimFeedbackBar
+                  politicianId={politicianId}
+                  politicianName={politicianName}
+                  kind="critica"
+                  claimTitle={item.topic || 'Cruce'}
+                  claimText={item.factCheck || item.accusation || ''}
+                />
               </article>
             ))}
           </div>
@@ -773,7 +801,12 @@ const FALLACY_BADGE_STYLE = {
 };
 
 /** Pestaña: Falacias y afirmaciones engañosas desmontadas con desarrollo extensible a demanda */
-export function FallaciesPanel({ fallacies = [], crossAccusations = [], politicianName = '' }) {
+export function FallaciesPanel({
+  fallacies = [],
+  crossAccusations = [],
+  politicianId = '',
+  politicianName = '',
+}) {
   const [expanded, setExpanded] = useState({});
   const toggle = (k) => setExpanded((prev) => ({ ...prev, [k]: !prev[k] }));
 
@@ -889,6 +922,14 @@ export function FallaciesPanel({ fallacies = [], crossAccusations = [], politici
                   )}
                 </div>
               )}
+
+              <ClaimFeedbackBar
+                politicianId={politicianId}
+                politicianName={politicianName}
+                kind="falacia"
+                claimTitle={f.title || 'Chequeo'}
+                claimText={`${f.claim || ''} — ${f.shortDebunk || ''}`}
+              />
             </article>
           );
         })}

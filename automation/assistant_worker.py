@@ -31,6 +31,7 @@ from automation.notebooklm_bridge import run_nlm_workflow
 logger = logging.getLogger("votoclaro.assistant_worker")
 
 COLLECTION_MESSAGES = "assistant_messages"
+COLLECTION_REVISIONS = "revision_requests"
 HEARTBEAT_COLLECTION = "pipeline_state"
 HEARTBEAT_DOC = "assistant_worker"
 
@@ -444,6 +445,105 @@ def _process_pending_messages(db: Any, config: PipelineConfig) -> int:
     return processed
 
 
+def _process_pending_revision_requests(db: Any) -> int:
+    """Evalúa con NotebookLM ($0) solicitudes públicas de revisión en `revision_requests` (`status == pending_ai`).
+
+    Si el argumento tiene sustento verificable o plantea un matiz/error real, pasa a `needs_human_review`
+    para que el editor humano reciba notificación en `/estudio`. Si es spam/opinión sin sustento, marca `rejected_ai`.
+    """
+    import re
+    from firebase_admin import firestore as fb_fs
+
+    pending_docs = list(
+        db.collection(COLLECTION_REVISIONS)
+        .where("status", "==", "pending_ai")
+        .limit(5)
+        .stream()
+    )
+    if not pending_docs:
+        return 0
+
+    processed = 0
+    for snap in pending_docs:
+        doc_id = snap.id
+        data = snap.to_dict() or {}
+        pol_id = str(data.get("politicianId") or "").strip()
+        pol_name = str(data.get("politicianName") or pol_id).strip()
+        claim_title = str(data.get("claimTitle") or "").strip()
+        claim_text = str(data.get("claimText") or "").strip()
+        argument = str(data.get("argument") or "").strip()
+        source_url = str(data.get("sourceUrl") or "").strip()
+
+        logger.info("Evaluando solicitud de revisión %s (%s · %s)...", doc_id, pol_name, claim_title[:50])
+
+        # Buscar notebook_id del candidato en Firestore
+        nb_id = ""
+        if pol_id:
+            pol_snap = db.collection("politicians").document(pol_id).get()
+            if pol_snap.exists:
+                nb = ((pol_snap.to_dict() or {}).get("analysis") or {}).get("notebook") or {}
+                nb_id = str(nb.get("id") or nb.get("notebookId") or "").strip()
+
+        valid_for_human = False
+        reason = ""
+
+        # Heurística mínima anti-spam si no hay notebook_id
+        if not nb_id or not shutil.which("nlm"):
+            is_substantive = len(argument) >= 35 and (bool(source_url) or any(ch.isdigit() for ch in argument))
+            valid_for_human = is_substantive
+            reason = (
+                "El argumento aporta datos o fuente específica y fue derivado a revisión humana."
+                if is_substantive
+                else "El planteo no incluye datos verificables ni precisión concreta que permita revisar la afirmación."
+            )
+        else:
+            eval_prompt = f"""Sos el filtro verificador automático de VotoClaro. Un usuario solicitó revisar esta afirmación sobre {pol_name}:
+- Afirmación publicada: "{claim_title}" — {claim_text}
+- Argumento del usuario: "{argument}"
+- Fuente aportada por el usuario: {source_url or 'Ninguna'}
+
+Evaluá con estricto rigor periodístico e imparcialidad usando las fuentes del cuaderno:
+1. ¿El argumento del usuario es serio, específico y plantea un posible error fáctico, omisión relevante, actualización o matiz verificable (es decir, NO es spam, insulto ni pura opinión partidaria sin datos)?
+Respondé SOLO un JSON válido (sin markdown):
+{{"valid": true o false, "reason": "Explicación clara y respetuosa en 2 oraciones para el usuario y el editor humano."}}"""
+            try:
+                raw = _run_nlm_cmd(["notebook", "query", nb_id, eval_prompt, "--json"], timeout=120)
+                txt = raw
+                try:
+                    outer = json.loads(raw)
+                    if isinstance(outer, dict) and isinstance(outer.get("value"), dict) and "answer" in outer["value"]:
+                        txt = str(outer["value"]["answer"])
+                except Exception:
+                    pass
+                m = re.search(r"\{[\s\S]*\}", txt)
+                parsed = json.loads(m.group(0)) if m else {}
+                valid_for_human = bool(parsed.get("valid"))
+                reason = str(parsed.get("reason") or "").strip()[:600]
+            except Exception as exc:
+                logger.warning("Fallo filtro NLM en revisión %s (%s); escalando a revisión humana por seguridad.", doc_id, exc)
+                valid_for_human = len(argument) >= 25
+                reason = (
+                    "No pudimos completar el contraste automático en este momento; derivamos tu argumento a revisión humana."
+                    if valid_for_human
+                    else "Argumento demasiado breve para revisión."
+                )
+
+        new_status = "needs_human_review" if valid_for_human else "rejected_ai"
+        db.collection(COLLECTION_REVISIONS).document(doc_id).set(
+            {
+                "status": new_status,
+                "aiValid": valid_for_human,
+                "aiReason": reason or ("Derivado a revisión humana." if valid_for_human else "Desestimado por filtro automático."),
+                "aiReviewedAt": fb_fs.SERVER_TIMESTAMP,
+            },
+            merge=True,
+        )
+        logger.info("Revisión %s → %s", doc_id, new_status)
+        processed += 1
+
+    return processed
+
+
 def main() -> int:
     parser = argparse.ArgumentParser(description="Worker local del Chat Híbrido (Gemini + NotebookLM) de VotoClaro.")
     parser.add_argument("--once", action="store_true", help="Procesa mensajes pendientes una sola vez y termina.")
@@ -464,7 +564,8 @@ def main() -> int:
 
     if args.once:
         count = _process_pending_messages(db, config)
-        logger.info("Modo --once finalizado (%d mensajes procesados).", count)
+        rev_count = _process_pending_revision_requests(db)
+        logger.info("Modo --once finalizado (%d mensajes, %d revisiones procesadas).", count, rev_count)
         return 0
 
     # Heartbeat en hilo separado para que no se marque "desconectado" durante consultas largas de NotebookLM
@@ -481,6 +582,7 @@ def main() -> int:
         while True:
             try:
                 _process_pending_messages(db, config)
+                _process_pending_revision_requests(db)
             except Exception:
                 logger.exception("Error inesperado en ciclo del worker; reintentando en unos segundos…")
             time.sleep(max(1.0, args.poll_seconds))
