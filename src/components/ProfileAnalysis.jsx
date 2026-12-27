@@ -33,15 +33,19 @@ const CLARITY_STYLE = {
 const VERDICT_STYLE = {
   Consistente: 'border-emerald-400/35 bg-emerald-400/15 text-emerald-200',
   'Matizó postura': 'border-amber-400/35 bg-amber-400/15 text-amber-200',
+  Matizó: 'border-amber-400/35 bg-amber-400/15 text-amber-200',
   'Cambio de postura': 'border-rose-400/35 bg-rose-500/15 text-rose-200',
+  Contradicción: 'border-rose-400/35 bg-rose-500/15 text-rose-200',
 };
 
 const PROMISE_STYLE = {
   Vigente: 'border-sky-400/35 bg-sky-400/15 text-sky-200',
   'En curso': 'border-amber-400/35 bg-amber-400/15 text-amber-200',
+  Parcial: 'border-amber-400/35 bg-amber-400/15 text-amber-200',
   Cumplida: 'border-emerald-400/35 bg-emerald-400/15 text-emerald-200',
   Incumplida: 'border-rose-400/35 bg-rose-500/15 text-rose-200',
   Contradicha: 'border-rose-400/45 bg-rose-500/20 text-rose-200',
+  'Sin datos': 'border-white/15 bg-white/5 text-white/55',
 };
 
 export function SourcesSummaryBadge({ notebook }) {
@@ -320,8 +324,20 @@ export function ArchivePromisesPanel({
 
           <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
             {archiveComparisons.map((cmp, idx) => {
-              const beforeStmt = cmp?.before?.statementId && statementsById[cmp.before.statementId] ? cmp.before.statementId : null;
-              const afterStmt = cmp?.after?.statementId && statementsById[cmp.after.statementId] ? cmp.after.statementId : null;
+              const beforeItem = cmp.before ?? {
+                date: cmp.pastDate || '',
+                quote: cmp.pastQuote || '',
+                sourceName: cmp.pastSource || '',
+                sourceUrl: cmp.pastSourceUrl || '',
+              };
+              const afterItem = cmp.after ?? {
+                date: cmp.presentDate || '',
+                quote: cmp.presentQuote || '',
+                sourceName: cmp.presentSource || '',
+                sourceUrl: cmp.presentSourceUrl || '',
+              };
+              const beforeStmt = beforeItem?.statementId && statementsById[beforeItem.statementId] ? beforeItem.statementId : null;
+              const afterStmt = afterItem?.statementId && statementsById[afterItem.statementId] ? afterItem.statementId : null;
               return (
                 <article key={cmp.id || idx} className="card space-y-3 p-4">
                   <div className="flex items-start justify-between gap-2">
@@ -333,28 +349,34 @@ export function ArchivePromisesPanel({
 
                   <div className="grid gap-2.5 sm:grid-cols-2">
                     {[
-                      { label: 'Antes', item: cmp.before, stmtId: beforeStmt },
-                      { label: 'Después', item: cmp.after, stmtId: afterStmt },
+                      { label: 'Antes', item: beforeItem, stmtId: beforeStmt },
+                      { label: 'Después', item: afterItem, stmtId: afterStmt },
                     ].map(({ label, item, stmtId }) => (
                       <div key={label} className="rounded-xl border border-white/[0.07] bg-black/25 p-3">
                         <div className="flex items-center justify-between text-[10px] font-bold uppercase tracking-wider text-white/45">
                           <span>{label}</span>
-                          <span>{item?.date ? formatDateEs(item.date) : ''}</span>
+                          <span>{item?.date ? formatDateEs(item.date) || item.date : ''}</span>
                         </div>
                         <p className="mt-1.5 text-xs italic leading-relaxed text-white/80">“{item?.quote || '—'}”</p>
-                        <div className="mt-2 flex items-center justify-between gap-2 text-[10px] text-white/45">
-                          {isSafeHttpUrl(item?.sourceUrl) ? (
-                            <a href={item.sourceUrl} target="_blank" rel="noreferrer noopener" className="truncate underline hover:text-white">
-                              {item?.sourceName || 'Fuente'}
-                            </a>
-                          ) : (
-                            <span className="truncate">{item?.sourceName || ''}</span>
-                          )}
-                          <PlayClipButton statementId={stmtId} onPlayStatement={onPlayStatement} label="Ver" />
-                        </div>
+                        {(item?.sourceName || stmtId) && (
+                          <div className="mt-2 flex items-center justify-between gap-2 text-[10px] text-white/45">
+                            {isSafeHttpUrl(item?.sourceUrl) ? (
+                              <a href={item.sourceUrl} target="_blank" rel="noreferrer noopener" className="truncate underline hover:text-white">
+                                {item?.sourceName || 'Fuente'}
+                              </a>
+                            ) : (
+                              <span className="truncate">{item?.sourceName || ''}</span>
+                            )}
+                            <PlayClipButton statementId={stmtId} onPlayStatement={onPlayStatement} label="Ver" />
+                          </div>
+                        )}
                       </div>
                     ))}
                   </div>
+
+                  {cmp.source && !beforeItem?.sourceName && !afterItem?.sourceName && (
+                    <p className="text-[11px] text-white/45">Fuentes: {cmp.source}</p>
+                  )}
 
                   {cmp.note && (
                     <p className="flex items-start gap-1.5 text-xs text-white/60">
@@ -379,6 +401,8 @@ export function ArchivePromisesPanel({
           <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
             {promises.map((pr, idx) => {
               const linkedStmt = pr?.statementId && statementsById[pr.statementId] ? pr.statementId : null;
+              const promiseBody = pr.quote || pr.detail || '';
+              const promiseSource = pr.sourceName || pr.source || '';
               return (
                 <article key={pr.id || idx} className="card flex flex-col justify-between p-4">
                   <div>
@@ -388,23 +412,23 @@ export function ArchivePromisesPanel({
                         {pr.status || 'Vigente'}
                       </span>
                     </div>
-                    {pr.quote && (
-                      <blockquote className="mt-2.5 rounded-xl border-l-2 border-white/20 bg-black/25 px-3 py-2 text-xs italic leading-relaxed text-white/75">
-                        “{pr.quote}”
+                    {promiseBody && (
+                      <blockquote className="mt-2.5 rounded-xl border-l-2 border-white/20 bg-black/25 px-3 py-2 text-xs leading-relaxed text-white/80">
+                        {pr.quote ? `“${pr.quote}”` : promiseBody}
                       </blockquote>
                     )}
                   </div>
                   <div className="mt-3 flex flex-wrap items-center justify-between gap-2 border-t border-white/[0.06] pt-2.5 text-[11px] text-white/45">
                     <span>
                       {pr.specificity ? `${pr.specificity}` : ''}
-                      {pr.sourceName ? `${pr.specificity ? ' · ' : ''}` : ''}
-                      {pr.sourceName &&
+                      {promiseSource ? `${pr.specificity ? ' · ' : ''}` : ''}
+                      {promiseSource &&
                         (isSafeHttpUrl(pr.sourceUrl) ? (
                           <a href={pr.sourceUrl} target="_blank" rel="noreferrer noopener" className="underline hover:text-white">
-                            {pr.sourceName}
+                            {promiseSource}
                           </a>
                         ) : (
-                          pr.sourceName
+                          promiseSource
                         ))}
                     </span>
                     <PlayClipButton statementId={linkedStmt} onPlayStatement={onPlayStatement} />
