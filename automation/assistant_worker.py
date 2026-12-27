@@ -32,6 +32,8 @@ logger = logging.getLogger("votoclaro.assistant_worker")
 
 COLLECTION_MESSAGES = "assistant_messages"
 COLLECTION_REVISIONS = "revision_requests"
+COLLECTION_EDITORIAL_INBOX = "editorial_inbox"
+VISTOS_POR_JUAN_NOTEBOOK_ID = "de2307a9-810d-48ec-8321-dc572bc736e3"
 HEARTBEAT_COLLECTION = "pipeline_state"
 HEARTBEAT_DOC = "assistant_worker"
 
@@ -544,6 +546,73 @@ Respondé SOLO un JSON válido (sin markdown):
     return processed
 
 
+def _process_editorial_inbox(db: Any) -> int:
+    """Procesa links pegados por el admin en `editorial_inbox` → cuaderno NotebookLM 'Vistos por Juan' ($0)."""
+    import re
+    from firebase_admin import firestore as fb_fs
+
+    snaps = list(db.collection(COLLECTION_EDITORIAL_INBOX).where("status", "==", "pending").limit(5).stream())
+    if not snaps:
+        return 0
+
+    processed = 0
+    for snap in snaps:
+        doc_id = snap.id
+        data = snap.to_dict() or {}
+        url = str(data.get("url") or "").strip()
+        note = str(data.get("note") or "").strip()
+        if not is_safe_http_url(url):
+            db.collection(COLLECTION_EDITORIAL_INBOX).document(doc_id).set(
+                {"status": "error", "errorMessage": "URL inválida (debe empezar con https:// o http://)."},
+                merge=True,
+            )
+            continue
+
+        db.collection(COLLECTION_EDITORIAL_INBOX).document(doc_id).set({"status": "processing"}, merge=True)
+        try:
+            _run_nlm_cmd(["source", "add", VISTOS_POR_JUAN_NOTEBOOK_ID, "--url", url], timeout=180)
+            prompt = (
+                f"Se acaba de agregar la fuente {url} al cuaderno 'Vistos por Juan'. "
+                f"Nota del editor: {note or 'Sin nota adicional'}. "
+                "Resumí en 3 líneas concretas: 1) qué datos o afirmaciones clave aporta esta fuente; "
+                "2) a qué dirigente o sección de VotoClaro (Gestión Actual, Punto Ciego o ficha de candidato) conviene derivarla; "
+                "3) qué dato oficial (INDEC, BCRA, OPC, SIPA, Boletín Oficial) habría que contrastar para mantener neutralidad. "
+                "Respondé SOLO un JSON válido: {\"summary\": \"...\", \"suggestedTarget\": \"...\"}"
+            )
+            raw = _run_nlm_cmd(["notebook", "query", VISTOS_POR_JUAN_NOTEBOOK_ID, prompt, "--json"], timeout=150)
+            txt = raw
+            try:
+                outer = json.loads(raw)
+                if isinstance(outer, dict) and isinstance(outer.get("value"), dict) and "answer" in outer["value"]:
+                    txt = str(outer["value"]["answer"])
+            except Exception:
+                pass
+            m = re.search(r"\{[\s\S]*\}", txt)
+            parsed = json.loads(m.group(0)) if m else {}
+            summary = str(parsed.get("summary") or txt).strip()[:800]
+            target = str(parsed.get("suggestedTarget") or "Gestión Actual / Revisión editorial").strip()[:140]
+            db.collection(COLLECTION_EDITORIAL_INBOX).document(doc_id).set(
+                {
+                    "status": "processed",
+                    "notebookId": VISTOS_POR_JUAN_NOTEBOOK_ID,
+                    "aiSummary": summary,
+                    "suggestedTarget": target,
+                    "processedAt": fb_fs.SERVER_TIMESTAMP,
+                },
+                merge=True,
+            )
+            logger.info("Editorial inbox %s agregado a Vistos por Juan → %s", doc_id, target)
+            processed += 1
+        except Exception as exc:
+            logger.warning("Error procesando editorial_inbox %s: %s", doc_id, exc)
+            db.collection(COLLECTION_EDITORIAL_INBOX).document(doc_id).set(
+                {"status": "error", "errorMessage": str(exc)[:400]},
+                merge=True,
+            )
+
+    return processed
+
+
 def main() -> int:
     parser = argparse.ArgumentParser(description="Worker local del Chat Híbrido (Gemini + NotebookLM) de VotoClaro.")
     parser.add_argument("--once", action="store_true", help="Procesa mensajes pendientes una sola vez y termina.")
@@ -565,7 +634,13 @@ def main() -> int:
     if args.once:
         count = _process_pending_messages(db, config)
         rev_count = _process_pending_revision_requests(db)
-        logger.info("Modo --once finalizado (%d mensajes, %d revisiones procesadas).", count, rev_count)
+        inbox_count = _process_editorial_inbox(db)
+        logger.info(
+            "Modo --once finalizado (%d mensajes, %d revisiones, %d videos buzón procesados).",
+            count,
+            rev_count,
+            inbox_count,
+        )
         return 0
 
     # Heartbeat en hilo separado para que no se marque "desconectado" durante consultas largas de NotebookLM
@@ -583,6 +658,7 @@ def main() -> int:
             try:
                 _process_pending_messages(db, config)
                 _process_pending_revision_requests(db)
+                _process_editorial_inbox(db)
             except Exception:
                 logger.exception("Error inesperado en ciclo del worker; reintentando en unos segundos…")
             time.sleep(max(1.0, args.poll_seconds))

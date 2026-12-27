@@ -38,6 +38,7 @@ import { useData } from '../lib/DataContext';
 import { db } from '../lib/firebase';
 import Logo from '../components/Logo';
 import Avatar from '../components/Avatar';
+import EditorialInboxCard from './studio/EditorialInboxCard';
 import QuotaStatusCard from './studio/QuotaStatusCard';
 import AssistantChatTab from './studio/AssistantChatTab';
 import SocialHubTab from './studio/SocialHubTab';
@@ -852,6 +853,9 @@ export default function StudioPage() {
 
             {/* 1. Medidor de Consumo y Cupos en vivo */}
             <QuotaStatusCard isAdmin={isAdmin} isLocalMode={false} />
+
+            {/* 1b. Buzón editorial "Vistos por Juan" conectado 24/7 al VPS + NotebookLM */}
+            <EditorialInboxCard />
 
             {/* 2. Campo único automatizado para agregar candidato */}
             <section className="card p-5 md:p-6">
