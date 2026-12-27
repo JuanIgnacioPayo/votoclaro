@@ -14,6 +14,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { GESTIONES } from '../src/data/gestiones.js';
+import { COMPASS_QUESTIONS, TOP_COMPARISONS } from '../src/data/compassData.js';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const ROOT = path.resolve(__dirname, '..');
@@ -212,6 +213,8 @@ function generateLlmsFiles(politicians) {
 ## Secciones principales
 - [Inicio y grilla de dirigentes](${SITE_ORIGIN}/): Acceso a los 18 dirigentes analizados, resúmenes de audio y últimos informes en video.
 - [${currentGestion.title}](${SITE_ORIGIN}/gestion/${currentGestion.id}): Análisis macroeconómico independiente de la gestión actual (herencia 2023, ancla cambiaria y carry trade, devaluación e inflación en dólares, superávit fiscal, canasta IPC, economía dual y empleo).
+- [Brújula ¿A quién voto?](${SITE_ORIGIN}/brujula): Test ciudadano interactivo de 8 preguntas que cruza tus respuestas con las posturas públicas verificadas de los 18 dirigentes.
+- [Comparador cara a cara](${SITE_ORIGIN}/comparar/javier-milei-vs-axel-kicillof): Comparativa lado a lado de propuestas y medidas clave entre cualquier par de dirigentes.
 - [Cómo funciona y metodología abierta](${SITE_ORIGIN}/metodologia): Explicación del método verificable, fuentes públicas y sistema de revisión ciudadana.
 - [Base completa para IAs (llms-full.txt)](${SITE_ORIGIN}/llms-full.txt): Texto estructurado completo de la gestión actual y los 18 dirigentes.
 
@@ -315,6 +318,13 @@ Sitemap: ${SITE_ORIGIN}/sitemap.xml
   const urls = [
     { loc: `${SITE_ORIGIN}/`, priority: '1.0', changefreq: 'daily' },
     { loc: `${SITE_ORIGIN}/gestion/2023-2027`, priority: '0.95', changefreq: 'daily' },
+    { loc: `${SITE_ORIGIN}/brujula`, priority: '0.95', changefreq: 'weekly' },
+    { loc: `${SITE_ORIGIN}/comparar`, priority: '0.9', changefreq: 'weekly' },
+    ...TOP_COMPARISONS.map(([a, b]) => ({
+      loc: `${SITE_ORIGIN}/comparar/${a}-vs-${b}`,
+      priority: '0.85',
+      changefreq: 'weekly',
+    })),
     { loc: `${SITE_ORIGIN}/perfiles`, priority: '0.9', changefreq: 'daily' },
     { loc: `${SITE_ORIGIN}/videos`, priority: '0.85', changefreq: 'daily' },
     { loc: `${SITE_ORIGIN}/metodologia`, priority: '0.7', changefreq: 'monthly' },
@@ -503,7 +513,69 @@ function main() {
     );
   }
 
-  // 5. Metodología, Perfiles y Videos
+  // 5. Brújula ¿A quién voto? y Comparador cara a cara (15 duelos más buscados)
+  const polById = Object.fromEntries(politicians.map((p) => [p.id, p]));
+  writeRouteHtml(
+    '/brujula',
+    renderPageHtml(template, {
+      title: 'Brújula ¿A quién voto? Test político independiente | VotoClaro',
+      description: `Respondé 8 preguntas sobre economía, trabajo, tarifas, educación y seguridad y descubrí con qué dirigentes argentinos coincidís más. ${SLOGAN}.`,
+      canonicalPath: '/brujula',
+      jsonLdList: [orgSchema],
+      bodyHtml: `<h1>Brújula ¿A quién voto?</h1><p><strong>${escHtml(SLOGAN)}</strong></p><ol>${COMPASS_QUESTIONS.map((q) => `<li><strong>${escHtml(q.axis)}:</strong> ${escHtml(q.question)}</li>`).join('')}</ol>`,
+    }),
+  );
+
+  writeRouteHtml(
+    '/comparar',
+    renderPageHtml(template, {
+      title: 'Comparador cara a cara de candidatos argentinos | VotoClaro',
+      description: `Compará lado a lado las propuestas, medidas y datos oficiales de los 18 principales dirigentes argentinos. ${SLOGAN}.`,
+      canonicalPath: '/comparar',
+      jsonLdList: [orgSchema],
+      bodyHtml: `<h1>Comparador cara a cara de candidatos argentinos</h1><ul>${TOP_COMPARISONS.map(([a, b]) => `<li><a href="/comparar/${a}-vs-${b}">${escHtml(polById[a]?.name || a)} vs. ${escHtml(polById[b]?.name || b)}</a></li>`).join('')}</ul>`,
+    }),
+  );
+
+  for (const [idA, idB] of TOP_COMPARISONS) {
+    const pA = polById[idA];
+    const pB = polById[idB];
+    if (!pA || !pB) continue;
+    const slug = `${idA}-vs-${idB}`;
+    const url = `${SITE_ORIGIN}/comparar/${slug}`;
+    const cmpFaq = {
+      '@context': 'https://schema.org',
+      '@type': 'FAQPage',
+      mainEntity: [
+        {
+          '@type': 'Question',
+          name: `¿En qué se diferencian ${pA.name} y ${pB.name} en economía y Estado?`,
+          acceptedAnswer: {
+            '@type': 'Answer',
+            text: `${pA.name}: ${truncate(pA.analysis?.axes?.[0]?.summary || pA.analysis?.axes?.[0]?.stance || pA.bio || '', 220)} | ${pB.name}: ${truncate(pB.analysis?.axes?.[0]?.summary || pB.analysis?.axes?.[0]?.stance || pB.bio || '', 220)}`,
+          },
+        },
+      ],
+    };
+    const body = `
+      <h1>${escHtml(pA.name)} vs. ${escHtml(pB.name)}: diferencias y propuestas verificables</h1>
+      <p><em>${escHtml(SLOGAN)}</em></p>
+      <section><h2>${escHtml(pA.name)} (${escHtml(pA.role || pA.party || '')})</h2><p>${escHtml(pA.analysis?.executiveSummary || pA.bio || '')}</p></section>
+      <section><h2>${escHtml(pB.name)} (${escHtml(pB.role || pB.party || '')})</h2><p>${escHtml(pB.analysis?.executiveSummary || pB.bio || '')}</p></section>
+    `;
+    writeRouteHtml(
+      `/comparar/${slug}`,
+      renderPageHtml(template, {
+        title: `${pA.name} vs. ${pB.name}: diferencias, propuestas y datos oficiales | VotoClaro`,
+        description: `Comparativa cara a cara entre ${pA.name} y ${pB.name} en economía, trabajo, educación, seguridad e institucionalidad. ${SLOGAN}.`,
+        canonicalPath: `/comparar/${slug}`,
+        jsonLdList: [orgSchema, cmpFaq],
+        bodyHtml: body,
+      }),
+    );
+  }
+
+  // 6. Metodología, Perfiles y Videos
   writeRouteHtml(
     '/metodologia',
     renderPageHtml(template, {
@@ -539,7 +611,7 @@ function main() {
 
   console.log(
     `[SEO/AEO] Generados robots.txt, sitemap.xml, llms.txt, llms-full.txt y ${
-      1 + politicians.length + GESTIONES.length + 3
+      1 + politicians.length + GESTIONES.length + 5 + TOP_COMPARISONS.length
     } páginas HTML prerrenderizadas con JSON-LD.`,
   );
 }
