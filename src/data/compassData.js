@@ -164,21 +164,23 @@ import { IDEOLOGY_MODEL } from './ideologyModel.generated.js';
 
 /**
  * Calcula afinidad (0..100%) entre las respuestas del usuario y todos los candidatos
- * usando el modelo calibrado (votos reales en leyes clave + expedientes de 38–71 fuentes).
+ * usando el modelo calibrado (votos reales en leyes clave + expedientes de 38–71 fuentes)
+ * y aplicando cualquier curación editorial en vivo (`overrides` desde Firestore).
  */
-export function computeCompassMatches(answers) {
+export function computeCompassMatches(answers, overrides = {}) {
   const answeredKeys = Object.keys(answers).filter((k) => typeof answers[k] === 'number');
   if (answeredKeys.length === 0) return [];
 
   const maxDiffPerQ = 4; // de -2 a +2
   const results = Object.keys(CANDIDATE_STANCES).map((id) => {
     const modelEntry = IDEOLOGY_MODEL?.[id];
-    const vec = modelEntry?.scores || CANDIDATE_STANCES[id] || {};
+    const baseVec = modelEntry?.scores || CANDIDATE_STANCES[id] || {};
+    const ov = overrides?.[id] || {};
     let totalDiff = 0;
     const perAxis = [];
     for (const qId of answeredKeys) {
       const userVal = answers[qId];
-      const candVal = typeof vec[qId] === 'number' ? vec[qId] : 0;
+      const candVal = typeof ov[qId] === 'number' ? ov[qId] : typeof baseVec[qId] === 'number' ? baseVec[qId] : 0;
       const diff = Math.abs(userVal - candVal);
       totalDiff += diff;
       perAxis.push({ qId, diff, userVal, candVal });

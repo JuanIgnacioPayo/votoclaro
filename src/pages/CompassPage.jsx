@@ -11,6 +11,7 @@ import {
 } from 'lucide-react';
 import { COMPASS_QUESTIONS, computeCompassMatches } from '../data/compassData';
 import { useData } from '../lib/DataContext';
+import { useIdeologyOverrides } from '../lib/useIdeologyOverrides';
 import { usePageMeta } from '../lib/usePageMeta';
 
 const AXIS_LABEL = Object.fromEntries(COMPASS_QUESTIONS.map((q) => [q.id, q.axis]));
@@ -25,6 +26,7 @@ export default function CompassPage() {
 
   const navigate = useNavigate();
   const { politiciansById } = useData();
+  const overrides = useIdeologyOverrides();
   const [step, setStep] = useState(0);
   const [answers, setAnswers] = useState({});
   const [done, setDone] = useState(false);
@@ -36,11 +38,11 @@ export default function CompassPage() {
 
   const matches = useMemo(() => {
     if (!done) return [];
-    return computeCompassMatches(answers).map((m) => ({
+    return computeCompassMatches(answers, overrides).map((m) => ({
       ...m,
       pol: politiciansById?.[m.id] || { id: m.id, name: m.id, role: '' },
     }));
-  }, [done, answers, politiciansById]);
+  }, [done, answers, overrides, politiciansById]);
 
   const handleChoose = (val) => {
     const nextAnswers = { ...answers, [current.id]: val };

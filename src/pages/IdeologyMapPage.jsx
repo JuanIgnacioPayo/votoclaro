@@ -1,63 +1,86 @@
 import { useMemo, useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
-import { ArrowLeft, CheckCircle2, Compass, Map as MapIcon, Scale, Sparkles } from 'lucide-react';
+import { doc, serverTimestamp, setDoc } from 'firebase/firestore';
+import {
+  ArrowLeft,
+  CheckCircle2,
+  ChevronLeft,
+  ChevronRight,
+  Compass,
+  RotateCcw,
+  Scale,
+  ShieldCheck,
+  SlidersHorizontal,
+  Sparkles,
+} from 'lucide-react';
 import { CANDIDATE_STANCES } from '../data/compassData';
 import { IDEOLOGY_MODEL } from '../data/ideologyModel.generated';
 import { CANDIDATE_VOTES, KEY_LAWS, VOTE_BADGE } from '../data/legislativeVotes';
-import ClaimFeedbackBar from '../components/ClaimFeedbackBar';
+import { useAuth } from '../lib/AuthContext';
 import { useData } from '../lib/DataContext';
+import { db } from '../lib/firebase';
+import { useIdeologyOverrides } from '../lib/useIdeologyOverrides';
 import { usePageMeta } from '../lib/usePageMeta';
+import ClaimFeedbackBar from '../components/ClaimFeedbackBar';
 
 const COMPASS_STORAGE_KEY = 'vc_compass_answers_v1';
 
-const LENSES = [
+const TOPICS = [
   {
-    id: 'general',
-    label: 'Panorama general',
-    xLeft: 'Estado fuerte y proteccionismo',
-    xRight: 'Libre mercado y desregulación',
-    yTop: 'Orden y mano dura',
-    yBottom: 'Garantismo y control civil',
-    qTL: 'Proteccionismo + Orden',
-    qTR: 'Mercado + Orden',
-    qBL: 'Estado activo + Derechos',
-    qBR: 'Mercado + Institucionalismo',
-    compute: (v) => ({
-      x: (v.estado + v.industria + v.trabajo + v.tarifas + v.deuda) / 5,
-      y: v.seguridad,
-    }),
+    id: 'estado',
+    label: 'Rol del Estado',
+    leftLabel: 'Estado fuerte / Obra pública',
+    rightLabel: 'Estado mínimo / Desregulación',
+    zones: ['Estado muy fuerte', 'Estado activo', 'Centro / Mixto', 'Estado austero', 'Estado mínimo'],
   },
   {
     id: 'industria',
-    label: 'Estado vs. Industria',
-    xLeft: 'Estado planificador',
-    xRight: 'Estado mínimo',
-    yTop: 'Protección industrial',
-    yBottom: 'Apertura importadora',
-    qTL: 'Desarrollismo / Industrialismo',
-    qTR: 'Austero + Producción local',
-    qBL: 'Estado + Apertura',
-    qBR: 'Desregulación + Apertura',
-    compute: (v) => ({
-      x: (v.estado + v.tarifas) / 2,
-      y: -v.industria,
-    }),
+    label: 'Industria vs. Apertura',
+    leftLabel: 'Proteccionismo industrial',
+    rightLabel: 'Apertura importadora',
+    zones: ['Proteccionismo fuerte', 'Protección PyME', 'Equilibrio', 'Apertura gradual', 'Apertura amplia'],
+  },
+  {
+    id: 'trabajo',
+    label: 'Trabajo y salarios',
+    leftLabel: 'Paritarias y sindicatos',
+    rightLabel: 'Flexibilización laboral',
+    zones: ['Fuerte protección', 'Paritarias activas', 'Mixto', 'Modernización', 'Flexibilización plena'],
+  },
+  {
+    id: 'tarifas',
+    label: 'Tarifas y subsidios',
+    leftLabel: 'Tarifas reguladas / Subsidios',
+    rightLabel: 'Precios de mercado',
+    zones: ['Tarifas congeladas', 'Subsidios amplios', 'Tarifa social', 'Quita gradual', 'Sin subsidios'],
+  },
+  {
+    id: 'educacion',
+    label: 'Educación y salud',
+    leftLabel: '100% pública y gratuita',
+    rightLabel: 'Auditorías / Arancel / Vouchers',
+    zones: ['Pública blindada', 'Más presupuesto', 'Gratuita c/ control', 'Ajuste y auditoría', 'Arancel / Vouchers'],
+  },
+  {
+    id: 'seguridad',
+    label: 'Seguridad y justicia',
+    leftLabel: 'Garantismo / Control civil',
+    rightLabel: 'Mano dura / Orden',
+    zones: ['Garantismo fuerte', 'Prevención social', 'Intermedio', 'Firmeza policial', 'Mano dura plena'],
   },
   {
     id: 'exterior',
-    label: 'Bolsillo vs. Exterior',
-    xLeft: 'Tarifas y servicios regulados',
-    xRight: 'Precios de mercado',
-    yTop: 'Alineamiento EE.UU. / Occidente',
-    yBottom: 'Multilateralismo / Sur',
-    qTL: 'Mercado interno + Occidente',
-    qTR: 'Mercado + Occidente',
-    qBL: 'Mercado interno + Sur / BRICS',
-    qBR: 'Mercado + Multilateralismo',
-    compute: (v) => ({
-      x: (v.tarifas + v.educacion + v.trabajo) / 3,
-      y: v.exterior,
-    }),
+    label: 'Política exterior',
+    leftLabel: 'Mercosur / Sur / Soberanía',
+    rightLabel: 'EE.UU. / Israel / Occidente',
+    zones: ['Ruptura FMI / Sur', 'Multilateralismo', 'Pragmático', 'Pro-Occidente', 'Alineamiento pleno'],
+  },
+  {
+    id: 'deuda',
+    label: 'Dólar y deuda',
+    leftLabel: 'Control cambiario / Peso fuerte',
+    rightLabel: 'Dolarización / Mercado libre',
+    zones: ['Control estricto', 'Regulación cambiaria', 'BCRA independiente', 'Salida del cepo', 'Competencia / Dolarización'],
   },
 ];
 
@@ -66,122 +89,126 @@ function readSavedCompass() {
     const raw = localStorage.getItem(COMPASS_STORAGE_KEY);
     if (!raw) return null;
     const obj = JSON.parse(raw);
-    if (!obj || typeof obj !== 'object' || Object.keys(obj).length === 0) return null;
-    return obj;
+    return obj && typeof obj === 'object' && Object.keys(obj).length > 0 ? obj : null;
   } catch {
     return null;
   }
 }
 
-/** Convierte coordenadas (-2..+2) a píxeles dentro del SVG (600x460) con separación anti-solapamiento. */
-function layoutNodes(items) {
-  const W = 600;
-  const H = 460;
-  const PAD_X = 52;
-  const PAD_Y = 48;
-  const nodes = items.map((it) => ({
-    ...it,
-    px: PAD_X + ((Math.max(-2, Math.min(2, it.x)) + 2) / 4) * (W - PAD_X * 2),
-    py: PAD_Y + ((2 - Math.max(-2, Math.min(2, it.y))) / 4) * (H - PAD_Y * 2),
-  }));
-
-  // Repulsión iterativa suave para que ninguna foto se pise
-  const minDist = 38;
-  for (let iter = 0; iter < 18; iter += 1) {
-    for (let i = 0; i < nodes.length; i += 1) {
-      for (let j = i + 1; j < nodes.length; j += 1) {
-        const dx = nodes[j].px - nodes[i].px;
-        const dy = nodes[j].py - nodes[i].py;
-        const dist = Math.hypot(dx, dy) || 0.1;
-        if (dist < minDist) {
-          const push = (minDist - dist) / 2;
-          const ux = dx / dist;
-          const uy = dy / dist;
-          nodes[i].px = Math.max(PAD_X - 10, Math.min(W - PAD_X + 10, nodes[i].px - ux * push));
-          nodes[i].py = Math.max(PAD_Y - 10, Math.min(H - PAD_Y + 10, nodes[i].py - uy * push));
-          nodes[j].px = Math.max(PAD_X - 10, Math.min(W - PAD_X + 10, nodes[j].px + ux * push));
-          nodes[j].py = Math.max(PAD_Y - 10, Math.min(H - PAD_Y + 10, nodes[j].py + uy * push));
-        }
-      }
-    }
-  }
-  return nodes;
+/** Mapea un valor (-2..+2) a índice de zona 0..4 */
+function scoreToZone(val) {
+  if (val <= -1.25) return 0;
+  if (val <= -0.35) return 1;
+  if (val < 0.35) return 2;
+  if (val < 1.25) return 3;
+  return 4;
 }
+
+const ZONE_BG = [
+  'border-rose-400/20 bg-rose-500/[0.05]',
+  'border-amber-400/20 bg-amber-400/[0.04]',
+  'border-white/12 bg-white/[0.03]',
+  'border-sky-400/20 bg-sky-400/[0.05]',
+  'border-brand-400/25 bg-brand-400/[0.08]',
+];
 
 export default function IdeologyMapPage() {
   usePageMeta({
-    title: 'Mapa ideológico 2D y votos en leyes clave de Argentina | VotoClaro',
+    title: 'Espectro por tema y votos reales en leyes clave | VotoClaro',
     description:
-      'Visualizá en un mapa de cuadrantes dónde se ubica cada uno de los 18 dirigentes argentinos según sus posturas verificadas y cómo votaron en las leyes clave del Congreso. Sin baits, sin fakes, sin mentiras ni manipulaciones.',
+      'Mirá de forma simple dónde se ubica cada uno de los 18 dirigentes argentinos tema por tema (sin mezclar ejes) y cómo votaron en las leyes clave del Congreso. Sin baits, sin fakes, sin mentiras ni manipulaciones.',
     path: '/mapa',
   });
 
   const navigate = useNavigate();
+  const { isAdmin } = useAuth();
   const { politiciansById } = useData();
-  const [lensId, setLensId] = useState('general');
+  const overrides = useIdeologyOverrides();
+
+  const [topicId, setTopicId] = useState(TOPICS[0].id);
   const [selectedId, setSelectedId] = useState('javier-milei');
   const [activeLawId, setActiveLawId] = useState(KEY_LAWS[0].id);
+  const [curationMode, setCurationMode] = useState(false);
+  const [savingId, setSavingId] = useState('');
 
-  const lens = LENSES.find((l) => l.id === lensId) || LENSES[0];
+  const topic = TOPICS.find((t) => t.id === topicId) || TOPICS[0];
   const savedUserAnswers = useMemo(() => readSavedCompass(), []);
+  const userTopicVal = typeof savedUserAnswers?.[topic.id] === 'number' ? savedUserAnswers[topic.id] : null;
+  const userZone = userTopicVal !== null ? scoreToZone(userTopicVal) : null;
 
-  const nodes = useMemo(() => {
-    const raw = Object.keys(CANDIDATE_STANCES).map((id) => {
+  // Lista completa de los 18 dirigentes con puntaje vigente (curación admin > modelo calibrado)
+  const items = useMemo(() => {
+    return Object.keys(CANDIDATE_STANCES).map((id) => {
       const modelEntry = IDEOLOGY_MODEL?.[id];
-      const vec = modelEntry?.scores || CANDIDATE_STANCES[id];
-      const { x, y } = lens.compute(vec);
+      const baseScore =
+        typeof modelEntry?.scores?.[topic.id] === 'number'
+          ? modelEntry.scores[topic.id]
+          : CANDIDATE_STANCES[id]?.[topic.id] ?? 0;
+      const ov = overrides?.[id];
+      const isCurated = typeof ov?.[topic.id] === 'number';
+      const score = isCurated ? ov[topic.id] : baseScore;
       const pol = politiciansById?.[id] || { id, name: id, role: '' };
       return {
         id,
         pol,
-        x,
-        y,
+        score,
+        baseScore,
+        isCurated,
+        zone: scoreToZone(score),
         sourcesCount: modelEntry?.sourcesCount || 0,
         confidence: modelEntry?.confidence || 'Media',
-        breakdown: modelEntry?.breakdown || {},
+        breakdown: modelEntry?.breakdown?.[topic.id] || null,
       };
     });
-    return layoutNodes(raw);
-  }, [lens, politiciansById]);
+  }, [topic.id, overrides, politiciansById]);
 
-  const userPoint = useMemo(() => {
-    if (!savedUserAnswers) return null;
-    const filled = {
-      estado: savedUserAnswers.estado ?? 0,
-      industria: savedUserAnswers.industria ?? 0,
-      trabajo: savedUserAnswers.trabajo ?? 0,
-      tarifas: savedUserAnswers.tarifas ?? 0,
-      educacion: savedUserAnswers.educacion ?? 0,
-      seguridad: savedUserAnswers.seguridad ?? 0,
-      exterior: savedUserAnswers.exterior ?? 0,
-      deuda: savedUserAnswers.deuda ?? 0,
-    };
-    const { x, y } = lens.compute(filled);
-    const W = 600;
-    const H = 460;
-    const PAD_X = 52;
-    const PAD_Y = 48;
-    return {
-      x,
-      y,
-      px: PAD_X + ((Math.max(-2, Math.min(2, x)) + 2) / 4) * (W - PAD_X * 2),
-      py: PAD_Y + ((2 - Math.max(-2, Math.min(2, y))) / 4) * (H - PAD_Y * 2),
-    };
-  }, [savedUserAnswers, lens]);
+  const zonesBuckets = useMemo(() => {
+    const buckets = [[], [], [], [], []];
+    for (const it of items) {
+      buckets[it.zone].push(it);
+    }
+    for (const b of buckets) {
+      b.sort((a, b2) => a.score - b2.score);
+    }
+    return buckets;
+  }, [items]);
 
-  const selectedNode = nodes.find((n) => n.id === selectedId) || nodes[0];
+  const selectedItem = items.find((x) => x.id === selectedId) || items[0];
 
-  const nearestNeighbors = useMemo(() => {
-    if (!selectedNode) return [];
-    return nodes
-      .filter((n) => n.id !== selectedNode.id)
-      .map((n) => ({
-        ...n,
-        dist: Math.hypot(n.x - selectedNode.x, n.y - selectedNode.y),
-      }))
-      .sort((a, b) => a.dist - b.dist)
-      .slice(0, 3);
-  }, [nodes, selectedNode]);
+  const saveCuratedScore = async (polId, nextScore) => {
+    if (!db || !isAdmin) return;
+    const clamped = Math.max(-2, Math.min(2, Math.round(nextScore * 2) / 2));
+    setSavingId(polId);
+    try {
+      await setDoc(
+        doc(db, 'ideology_overrides', polId),
+        {
+          [topic.id]: clamped,
+          updatedAt: serverTimestamp(),
+        },
+        { merge: true },
+      );
+    } finally {
+      setSavingId('');
+    }
+  };
+
+  const resetCuratedScore = async (polId, baseScore) => {
+    if (!db || !isAdmin) return;
+    setSavingId(polId);
+    try {
+      await setDoc(
+        doc(db, 'ideology_overrides', polId),
+        {
+          [topic.id]: baseScore,
+          updatedAt: serverTimestamp(),
+        },
+        { merge: true },
+      );
+    } finally {
+      setSavingId('');
+    }
+  };
 
   const activeLaw = KEY_LAWS.find((l) => l.id === activeLawId) || KEY_LAWS[0];
 
@@ -212,11 +239,25 @@ export default function IdeologyMapPage() {
         </button>
 
         <div className="flex flex-wrap items-center gap-2">
+          {isAdmin && (
+            <button
+              type="button"
+              onClick={() => setCurationMode((v) => !v)}
+              className={`inline-flex items-center gap-1.5 rounded-xl border px-3 py-1.5 text-xs font-bold transition ${
+                curationMode
+                  ? 'border-emerald-400 bg-emerald-400 text-ink-950'
+                  : 'border-emerald-400/35 bg-emerald-400/10 text-emerald-200 hover:bg-emerald-400/20'
+              }`}
+            >
+              <SlidersHorizontal size={13} />
+              {curationMode ? 'Curación activa' : 'Curar posiciones (Admin)'}
+            </button>
+          )}
           <Link
             to="/brujula"
             className="inline-flex items-center gap-1.5 rounded-xl border border-brand-400/35 bg-brand-400/10 px-3 py-1.5 text-xs font-bold text-brand-200 hover:bg-brand-400/20"
           >
-            <Compass size={14} /> {userPoint ? 'Actualizar mi punto' : 'Ubicar mi punto (Brújula)'}
+            <Compass size={14} /> {savedUserAnswers ? 'Actualizar mi Brújula' : 'Hacer Brújula'}
           </Link>
           <Link
             to="/comparar"
@@ -230,268 +271,242 @@ export default function IdeologyMapPage() {
       {/* Header */}
       <header className="mb-6 text-center">
         <span className="inline-flex items-center gap-1.5 rounded-full border border-brand-400/35 bg-brand-400/10 px-3 py-1 text-[11px] font-bold text-brand-200">
-          <MapIcon size={13} /> Mapa político interactivo · 18 dirigentes
+          Espectro simple por tema · 1 eje a la vez
         </span>
         <h1 className="mt-3 text-xl font-extrabold tracking-tight text-white sm:text-3xl">
-          Mapa de tendencias y votos reales
+          Dónde está cada dirigente, tema por tema
         </h1>
         <p className="mt-1.5 text-xs text-white/60 sm:text-sm">
-          Sin baits, sin fakes, sin mentiras ni manipulaciones. Tocá cualquier foto para ver cercanías ideológicas y cómo votó en el Congreso.
+          Sin mezclar ejes ni etiquetas confusas. Elegí un tema concreto para ver el espectro completo de los 18 dirigentes y sus votos reales.
         </p>
       </header>
 
-      {/* Selector de lente (2D) */}
-      <div className="mb-4 flex flex-wrap items-center justify-center gap-1.5">
-        {LENSES.map((l) => (
+      {/* Selector de tema (1D) */}
+      <div className="mb-5 flex flex-wrap justify-center gap-1.5">
+        {TOPICS.map((t) => (
           <button
-            key={l.id}
+            key={t.id}
             type="button"
-            onClick={() => setLensId(l.id)}
+            onClick={() => setTopicId(t.id)}
             className={`rounded-xl px-3 py-1.5 text-xs font-bold transition ${
-              l.id === lens.id
+              t.id === topic.id
                 ? 'bg-brand-400 text-ink-950'
                 : 'border border-white/10 bg-white/[0.04] text-white/65 hover:bg-white/10 hover:text-white'
             }`}
           >
-            {l.label}
+            {t.label}
           </button>
         ))}
       </div>
 
-      {/* Mapa 2D + Tarjeta lateral/inferior del dirigente seleccionado */}
-      <div className="grid grid-cols-1 gap-4 lg:grid-cols-12">
-        <section className="card relative overflow-hidden p-3 sm:p-4 lg:col-span-8">
-          <svg
-            viewBox="0 0 600 460"
-            className="h-auto w-full select-none"
-            role="img"
-            aria-label={`Mapa ideológico 2D: ${lens.label}`}
-          >
-            <defs>
-              {nodes.map((n) => (
-                <clipPath key={`clip-${n.id}`} id={`clip-${n.id}`}>
-                  <circle cx={n.px} cy={n.py} r={n.id === selectedId ? 21 : 17} />
-                </clipPath>
-              ))}
-            </defs>
+      {/* Espectro 1D de 5 zonas */}
+      <section className="card space-y-4 p-4 sm:p-5">
+        <div className="flex flex-wrap items-center justify-between gap-2 border-b border-white/[0.07] pb-3 text-xs font-bold">
+          <span className="text-rose-200">← {topic.leftLabel}</span>
+          <span className="text-brand-200">{topic.rightLabel} →</span>
+        </div>
 
-            {/* 4 cuadrantes suaves */}
-            <rect x="30" y="28" width="270" height="202" rx="12" fill="rgba(251, 191, 36, 0.05)" />
-            <rect x="300" y="28" width="270" height="202" rx="12" fill="rgba(56, 189, 248, 0.06)" />
-            <rect x="30" y="230" width="270" height="202" rx="12" fill="rgba(244, 63, 94, 0.05)" />
-            <rect x="300" y="230" width="270" height="202" rx="12" fill="rgba(167, 139, 250, 0.05)" />
-
-            {/* Ejes centrales */}
-            <line x1="300" y1="28" x2="300" y2="432" stroke="rgba(255,255,255,0.16)" strokeWidth="1.2" strokeDasharray="4 4" />
-            <line x1="30" y1="230" x2="570" y2="230" stroke="rgba(255,255,255,0.16)" strokeWidth="1.2" strokeDasharray="4 4" />
-
-            {/* Etiquetas de cuadrantes */}
-            <text x="42" y="46" fill="rgba(253,230,138,0.55)" fontSize="10" fontWeight="700">{lens.qTL}</text>
-            <text x="558" y="46" textAnchor="end" fill="rgba(186,230,253,0.55)" fontSize="10" fontWeight="700">{lens.qTR}</text>
-            <text x="42" y="422" fill="rgba(254,205,211,0.55)" fontSize="10" fontWeight="700">{lens.qBL}</text>
-            <text x="558" y="422" textAnchor="end" fill="rgba(221,214,254,0.55)" fontSize="10" fontWeight="700">{lens.qBR}</text>
-
-            {/* Etiquetas de los 4 extremos */}
-            <text x="300" y="18" textAnchor="middle" fill="rgba(255,255,255,0.75)" fontSize="11" fontWeight="800">
-              ↑ {lens.yTop}
-            </text>
-            <text x="300" y="452" textAnchor="middle" fill="rgba(255,255,255,0.75)" fontSize="11" fontWeight="800">
-              ↓ {lens.yBottom}
-            </text>
-            <text x="34" y="224" fill="rgba(255,255,255,0.65)" fontSize="10" fontWeight="700">
-              ← {lens.xLeft}
-            </text>
-            <text x="566" y="224" textAnchor="end" fill="rgba(255,255,255,0.65)" fontSize="10" fontWeight="700">
-              {lens.xRight} →
-            </text>
-
-            {/* Nodos de los 18 dirigentes */}
-            {nodes.map((n) => {
-              const isSel = n.id === selectedId;
-              const r = isSel ? 21 : 17;
-              return (
-                <g
-                  key={n.id}
-                  onClick={() => setSelectedId(n.id)}
-                  className="cursor-pointer"
-                  role="button"
-                  tabIndex={0}
-                  aria-label={n.pol.name}
-                >
-                  <circle
-                    cx={n.px}
-                    cy={n.py}
-                    r={r + 2.5}
-                    fill={isSel ? '#38bdf8' : 'rgba(255,255,255,0.22)'}
-                  />
-                  <image
-                    href={`/avatars/${n.id}.jpg?v=2`}
-                    x={n.px - r}
-                    y={n.py - r}
-                    width={r * 2}
-                    height={r * 2}
-                    preserveAspectRatio="xMidYMin slice"
-                    clipPath={`url(#clip-${n.id})`}
-                  />
-                  <title>{n.pol.name}</title>
-                </g>
-              );
-            })}
-
-            {/* Punto del usuario si completó la Brújula */}
-            {userPoint && (
-              <g>
-                <circle cx={userPoint.px} cy={userPoint.py} r="14" fill="rgba(52,211,153,0.28)" />
-                <circle cx={userPoint.px} cy={userPoint.py} r="7" fill="#34d399" stroke="#05070d" strokeWidth="2" />
-                <text
-                  x={userPoint.px}
-                  y={userPoint.py - 12}
-                  textAnchor="middle"
-                  fill="#6ee7b7"
-                  fontSize="10"
-                  fontWeight="800"
-                >
-                  VOS
-                </text>
-              </g>
-            )}
-          </svg>
-
-          {!userPoint && (
-            <div className="mt-2 flex flex-wrap items-center justify-between gap-2 rounded-xl border border-brand-400/20 bg-brand-400/[0.06] px-3.5 py-2 text-[11px] text-white/75">
-              <span className="inline-flex items-center gap-1.5">
-                <Sparkles size={13} className="text-brand-300" />
-                ¿Querés ver en qué zona del mapa caés vos?
-              </span>
-              <Link to="/brujula" className="font-bold text-brand-300 hover:underline">
-                Hacer la Brújula (1 min) →
-              </Link>
-            </div>
-          )}
-        </section>
-
-        {/* Tarjeta del dirigente seleccionado */}
-        {selectedNode && (
-          <aside className="card flex flex-col justify-between gap-4 p-4 sm:p-5 lg:col-span-4">
-            <div className="space-y-4">
-              <div className="flex items-center gap-3">
-                <img
-                  src={`/avatars/${selectedNode.id}.jpg?v=2`}
-                  alt={selectedNode.pol.name}
-                  className="h-14 w-14 shrink-0 rounded-xl border border-brand-400/40 object-cover object-top"
-                />
-                <div className="min-w-0">
-                  <p className="truncate text-base font-extrabold text-white">{selectedNode.pol.name}</p>
-                  {selectedNode.pol.role && (
-                    <p className="truncate text-xs text-white/55">{selectedNode.pol.role}</p>
-                  )}
-                  {selectedNode.sourcesCount > 0 && (
-                    <span className="mt-1 inline-flex items-center rounded-full border border-emerald-400/30 bg-emerald-400/10 px-2 py-0.5 text-[10px] font-bold text-emerald-200">
-                      {selectedNode.sourcesCount} fuentes · Confianza {selectedNode.confidence}
+        <div className="grid grid-cols-1 gap-2.5 md:grid-cols-5">
+          {topic.zones.map((zoneLabel, zIdx) => {
+            const bucket = zonesBuckets[zIdx];
+            const isUserHere = userZone === zIdx;
+            return (
+              <div
+                key={zoneLabel}
+                className={`flex flex-col gap-2 rounded-2xl border p-3 ${ZONE_BG[zIdx]} ${
+                  isUserHere ? 'ring-2 ring-emerald-400/70' : ''
+                }`}
+              >
+                <div className="flex items-center justify-between gap-1 border-b border-white/[0.06] pb-1.5">
+                  <p className="text-[10px] font-extrabold uppercase tracking-wide text-white/70">
+                    {zoneLabel}
+                  </p>
+                  {isUserHere && (
+                    <span className="rounded-full bg-emerald-400 px-1.5 py-0.5 text-[9px] font-black text-ink-950">
+                      VOS
                     </span>
                   )}
                 </div>
-              </div>
 
-              {/* Bloque auditable: ¿Por qué está ubicado acá? */}
-              {selectedNode.breakdown?.estado?.excerpt && (
-                <div className="rounded-xl border border-white/[0.08] bg-black/30 p-3 text-[11px] leading-relaxed text-white/75">
-                  <p className="text-[10px] font-bold uppercase tracking-wider text-brand-300">
-                    ¿Por qué está ubicado acá?
-                  </p>
-                  <p className="mt-1 line-clamp-3">{selectedNode.breakdown.estado.excerpt}</p>
-                  <p className="mt-1.5 text-[10px] text-white/45">
-                    Cálculo auditable: 45% votos reales en leyes clave + 55% expediente de {selectedNode.sourcesCount} fuentes.
-                  </p>
-                </div>
-              )}
-
-              <div>
-                <p className="text-[10px] font-bold uppercase tracking-wider text-brand-300">
-                  Más cercanos en este lente
-                </p>
-                <div className="mt-2 space-y-1.5">
-                  {nearestNeighbors.map((nb) => (
-                    <div
-                      key={nb.id}
-                      className="flex items-center justify-between gap-2 rounded-xl border border-white/[0.07] bg-black/25 px-2.5 py-1.5"
-                    >
-                      <button
-                        type="button"
-                        onClick={() => setSelectedId(nb.id)}
-                        className="flex min-w-0 items-center gap-2 text-left text-xs font-semibold text-white/85 hover:text-brand-300"
-                      >
-                        <img
-                          src={`/avatars/${nb.id}.jpg?v=2`}
-                          alt=""
-                          className="h-6 w-6 shrink-0 rounded-full object-cover object-top"
-                        />
-                        <span className="truncate">{nb.pol.name}</span>
-                      </button>
-                      <Link
-                        to={`/comparar/${selectedNode.id}-vs-${nb.id}`}
-                        className="shrink-0 text-[10px] font-bold text-brand-300 hover:underline"
-                      >
-                        vs.
-                      </Link>
-                    </div>
-                  ))}
-                </div>
-              </div>
-
-              {/* Resumen de votos clave del seleccionado */}
-              {CANDIDATE_VOTES[selectedNode.id] && (
-                <div>
-                  <p className="text-[10px] font-bold uppercase tracking-wider text-brand-300">
-                    Leyes clave recientes
-                  </p>
-                  <ul className="mt-2 space-y-1.5">
-                    {KEY_LAWS.slice(0, 4).map((law) => {
-                      const v = CANDIDATE_VOTES[selectedNode.id]?.[law.id];
-                      if (!v) return null;
-                      const badge = VOTE_BADGE[v.code] || VOTE_BADGE.abstencion;
+                {bucket.length === 0 ? (
+                  <p className="py-2 text-center text-[11px] text-white/30">Sin dirigentes en esta zona</p>
+                ) : (
+                  <div className="flex flex-wrap gap-1.5 md:flex-col">
+                    {bucket.map((it) => {
+                      const isSel = it.id === selectedId;
+                      const shortName = it.pol.name.split(' ').slice(0, 2).join(' ');
                       return (
-                        <li
-                          key={law.id}
-                          className="flex items-center justify-between gap-2 text-[11px] text-white/75"
+                        <div
+                          key={it.id}
+                          className={`flex items-center justify-between gap-1.5 rounded-xl border px-2 py-1.5 transition ${
+                            isSel
+                              ? 'border-brand-400 bg-brand-400/20 text-white'
+                              : 'border-white/10 bg-black/35 text-white/85 hover:border-white/25'
+                          }`}
                         >
-                          <span className="truncate">{law.title.split('(')[0].trim()}</span>
-                          <span className={`shrink-0 rounded-full border px-1.5 py-0.5 text-[9px] font-bold ${badge.cls}`}>
-                            {badge.label}
-                          </span>
-                        </li>
+                          <button
+                            type="button"
+                            onClick={() => setSelectedId(it.id)}
+                            className="flex min-w-0 flex-1 items-center gap-2 text-left"
+                          >
+                            <img
+                              src={`/avatars/${it.id}.jpg?v=2`}
+                              alt={it.pol.name}
+                              className="h-7 w-7 shrink-0 rounded-full object-cover object-top"
+                            />
+                            <div className="min-w-0">
+                              <p className="truncate text-[11px] font-bold leading-tight">{shortName}</p>
+                              {it.isCurated && (
+                                <p className="text-[9px] font-semibold text-emerald-300">Curado</p>
+                              )}
+                            </div>
+                          </button>
+
+                          {isAdmin && curationMode && (
+                            <div className="flex shrink-0 items-center gap-0.5">
+                              <button
+                                type="button"
+                                disabled={savingId === it.id || it.score <= -2}
+                                onClick={() => saveCuratedScore(it.id, it.score - 0.5)}
+                                title="Mover hacia la izquierda (-0.5)"
+                                className="grid h-6 w-6 place-items-center rounded-md border border-white/15 bg-white/10 text-white hover:bg-brand-400 hover:text-ink-950 disabled:opacity-30"
+                              >
+                                <ChevronLeft size={12} />
+                              </button>
+                              <button
+                                type="button"
+                                disabled={savingId === it.id || it.score >= 2}
+                                onClick={() => saveCuratedScore(it.id, it.score + 0.5)}
+                                title="Mover hacia la derecha (+0.5)"
+                                className="grid h-6 w-6 place-items-center rounded-md border border-white/15 bg-white/10 text-white hover:bg-brand-400 hover:text-ink-950 disabled:opacity-30"
+                              >
+                                <ChevronRight size={12} />
+                              </button>
+                            </div>
+                          )}
+                        </div>
                       );
                     })}
-                  </ul>
+                  </div>
+                )}
+              </div>
+            );
+          })}
+        </div>
+
+        {!savedUserAnswers && (
+          <div className="flex flex-wrap items-center justify-between gap-2 rounded-xl border border-brand-400/20 bg-brand-400/[0.06] px-3.5 py-2 text-[11px] text-white/75">
+            <span className="inline-flex items-center gap-1.5">
+              <Sparkles size={13} className="text-brand-300" />
+              ¿Querés ver en qué zona caés vos en cada tema?
+            </span>
+            <Link to="/brujula" className="font-bold text-brand-300 hover:underline">
+              Hacer la Brújula (1 min) →
+            </Link>
+          </div>
+        )}
+      </section>
+
+      {/* Panel auditable del dirigente seleccionado */}
+      {selectedItem && (
+        <section className="card mt-4 space-y-4 p-4 sm:p-5">
+          <div className="flex flex-wrap items-center justify-between gap-3">
+            <div className="flex items-center gap-3">
+              <img
+                src={`/avatars/${selectedItem.id}.jpg?v=2`}
+                alt={selectedItem.pol.name}
+                className="h-12 w-12 shrink-0 rounded-xl border border-brand-400/40 object-cover object-top"
+              />
+              <div>
+                <h2 className="text-base font-extrabold text-white">{selectedItem.pol.name}</h2>
+                <p className="text-xs text-white/55">
+                  {selectedItem.pol.role || 'Dirigente'} · Zona en «{topic.label}»:{' '}
+                  <strong className="text-brand-200">{topic.zones[selectedItem.zone]}</strong> ({selectedItem.score > 0 ? `+${selectedItem.score}` : selectedItem.score})
+                </p>
+              </div>
+            </div>
+
+            <div className="flex flex-wrap items-center gap-2">
+              {selectedItem.sourcesCount > 0 && (
+                <span className="inline-flex items-center gap-1 rounded-full border border-emerald-400/30 bg-emerald-400/10 px-2.5 py-1 text-[10px] font-bold text-emerald-200">
+                  <ShieldCheck size={11} /> {selectedItem.sourcesCount} fuentes · Confianza {selectedItem.confidence}
+                </span>
+              )}
+              <Link to={`/perfiles/${selectedItem.id}`} className="btn-primary py-1.5 text-xs">
+                Ver ficha completa
+              </Link>
+            </div>
+          </div>
+
+          {/* Slider rápido de curación si es Admin */}
+          {isAdmin && curationMode && (
+            <div className="rounded-xl border border-emerald-400/30 bg-emerald-400/[0.07] p-3.5 text-xs">
+              <div className="flex flex-wrap items-center justify-between gap-2">
+                <p className="font-bold text-emerald-200">
+                  Curación rápida (Admin) · {selectedItem.pol.name} en «{topic.label}»
+                </p>
+                <button
+                  type="button"
+                  onClick={() => resetCuratedScore(selectedItem.id, selectedItem.baseScore)}
+                  className="inline-flex items-center gap-1 text-[11px] font-semibold text-white/70 hover:text-white"
+                >
+                  <RotateCcw size={11} /> Volver al cálculo automático ({selectedItem.baseScore})
+                </button>
+              </div>
+              <div className="mt-2.5 flex items-center gap-3">
+                <span className="text-[10px] text-white/60">-2</span>
+                <input
+                  type="range"
+                  min={-2}
+                  max={2}
+                  step={0.5}
+                  value={selectedItem.score}
+                  onChange={(e) => saveCuratedScore(selectedItem.id, Number(e.target.value))}
+                  className="flex-1 accent-emerald-400"
+                />
+                <span className="text-[10px] text-white/60">+2</span>
+                <span className="w-10 text-right font-mono font-bold text-emerald-200">
+                  {selectedItem.score > 0 ? `+${selectedItem.score}` : selectedItem.score}
+                </span>
+              </div>
+              <p className="mt-1.5 text-[10px] text-white/55">
+                Se guarda al instante en Firestore y actualiza tanto este espectro como el diagnóstico de la Brújula.
+              </p>
+            </div>
+          )}
+
+          {selectedItem.breakdown?.excerpt && (
+            <div className="rounded-xl border border-white/[0.08] bg-black/30 p-3.5 text-xs leading-relaxed text-white/80">
+              <p className="text-[10px] font-bold uppercase tracking-wider text-brand-300">
+                ¿Por qué está en esta zona en «{topic.label}»?
+              </p>
+              <p className="mt-1">{selectedItem.breakdown.excerpt}</p>
+              {selectedItem.breakdown.voteEvidence?.length > 0 && (
+                <div className="mt-2.5 flex flex-wrap gap-1.5 border-t border-white/[0.06] pt-2">
+                  {selectedItem.breakdown.voteEvidence.map((ve) => (
+                    <span
+                      key={ve.lawId}
+                      className="rounded-lg border border-white/10 bg-white/[0.04] px-2 py-0.5 text-[10px] text-white/75"
+                    >
+                      {ve.lawTitle}: <strong>{ve.badge}</strong>
+                    </span>
+                  ))}
                 </div>
               )}
             </div>
+          )}
 
-            <div className="flex flex-col gap-2 border-t border-white/[0.08] pt-3">
-              <Link to={`/perfiles/${selectedNode.id}`} className="btn-primary w-full py-2 text-center text-xs">
-                Ver ficha completa
-              </Link>
-              {nearestNeighbors[0] && (
-                <Link
-                  to={`/comparar/${selectedNode.id}-vs-${nearestNeighbors[0].id}`}
-                  className="btn-ghost w-full py-2 text-center text-xs"
-                >
-                  Comparar con {nearestNeighbors[0].pol.name.split(' ')[0]}
-                </Link>
-              )}
-              <ClaimFeedbackBar
-                politicianId={selectedNode.id}
-                politicianName={selectedNode.pol.name}
-                kind="mapa_ideologico"
-                claimTitle={`Ubicación en Mapa 2D (${lens.label})`}
-                claimText={`Ubicación calculada para ${selectedNode.pol.name} con ${selectedNode.sourcesCount} fuentes y votos reales en leyes clave.`}
-              />
-            </div>
-          </aside>
-        )}
-      </div>
+          <ClaimFeedbackBar
+            politicianId={selectedItem.id}
+            politicianName={selectedItem.pol.name}
+            kind={`espectro_${topic.id}`}
+            claimTitle={`Ubicación en «${topic.label}» (${topic.zones[selectedItem.zone]})`}
+            claimText={`${selectedItem.pol.name} figura en la zona "${topic.zones[selectedItem.zone]}" (${selectedItem.score}) en ${topic.label}.`}
+          />
+        </section>
+      )}
 
-      {/* Sección 2: Votos reales en leyes clave (comparativa global) */}
+      {/* Sección 2: Votos reales en leyes clave */}
       <section className="mt-10 space-y-4">
         <div className="space-y-1">
           <div className="flex items-center gap-2">
@@ -505,7 +520,6 @@ export default function IdeologyMapPage() {
           </p>
         </div>
 
-        {/* Selector de leyes */}
         <div className="flex flex-wrap gap-1.5">
           {KEY_LAWS.map((law) => (
             <button
@@ -530,7 +544,6 @@ export default function IdeologyMapPage() {
           </div>
 
           <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
-            {/* A favor / Apoyó */}
             <div className="rounded-xl border border-emerald-400/20 bg-emerald-400/[0.04] p-3.5">
               <p className="text-[11px] font-extrabold uppercase tracking-wider text-emerald-300">
                 A favor / Apoyó ({lawGroups.favor.length})
@@ -562,7 +575,6 @@ export default function IdeologyMapPage() {
               </ul>
             </div>
 
-            {/* En contra / Vetó / Rechazó */}
             <div className="rounded-xl border border-rose-500/20 bg-rose-500/[0.04] p-3.5">
               <p className="text-[11px] font-extrabold uppercase tracking-wider text-rose-300">
                 En contra / Vetó / Rechazó ({lawGroups.contra.length})
