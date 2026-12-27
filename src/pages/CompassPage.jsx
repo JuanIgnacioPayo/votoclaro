@@ -45,6 +45,11 @@ export default function CompassPage() {
   const handleChoose = (val) => {
     const nextAnswers = { ...answers, [current.id]: val };
     setAnswers(nextAnswers);
+    try {
+      localStorage.setItem('vc_compass_answers_v1', JSON.stringify(nextAnswers));
+    } catch {
+      // ignore
+    }
     if (step + 1 < COMPASS_QUESTIONS.length) {
       setStep(step + 1);
     } else {
@@ -293,14 +298,22 @@ export default function CompassPage() {
                     {showAll ? 'Mostrar solo el Top 3' : `Ver afinidad con los ${matches.length} dirigentes`}
                   </button>
 
-                  {top1 && top2 && (
+                  <div className="flex flex-wrap items-center gap-2">
                     <Link
-                      to={`/comparar/${top1.id}-vs-${top2.id}`}
-                      className="inline-flex items-center gap-1.5 rounded-xl border border-brand-400/35 bg-brand-400/15 px-3 py-1.5 text-xs font-bold text-brand-200 hover:bg-brand-400 hover:text-ink-950"
+                      to="/mapa"
+                      className="inline-flex items-center gap-1.5 rounded-xl border border-emerald-400/35 bg-emerald-400/15 px-3 py-1.5 text-xs font-bold text-emerald-200 hover:bg-emerald-400 hover:text-ink-950"
                     >
-                      <Scale size={13} /> Comparar {top1.pol.name.split(' ')[0]} vs. {top2.pol.name.split(' ')[0]}
+                      Ver mi punto en el Mapa 2D
                     </Link>
-                  )}
+                    {top1 && top2 && (
+                      <Link
+                        to={`/comparar/${top1.id}-vs-${top2.id}`}
+                        className="inline-flex items-center gap-1.5 rounded-xl border border-brand-400/35 bg-brand-400/15 px-3 py-1.5 text-xs font-bold text-brand-200 hover:bg-brand-400 hover:text-ink-950"
+                      >
+                        <Scale size={13} /> Comparar {top1.pol.name.split(' ')[0]} vs. {top2.pol.name.split(' ')[0]}
+                      </Link>
+                    )}
+                  </div>
                 </div>
               </div>
 

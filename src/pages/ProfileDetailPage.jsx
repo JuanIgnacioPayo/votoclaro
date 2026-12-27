@@ -18,6 +18,7 @@ import { formatDateEs } from '../../shared/publishMeta';
 import { isSafeHttpUrl, youTubeThumb, detectVideo } from '../lib/video';
 import { useModalBackClose } from '../lib/useModalBackClose';
 import { usePageMeta } from '../lib/usePageMeta';
+import { CANDIDATE_VOTES, KEY_LAWS, VOTE_BADGE } from '../data/legislativeVotes';
 
 function Thumb({ statement }) {
   const yt = statement?.youtubeId ?? detectVideo(statement?.videoUrl).youtubeId;
@@ -241,14 +242,61 @@ export default function ProfileDetailPage() {
       {/* Contenido de cada pestaña */}
       <div className="mt-6">
         {section === 'posturas' && (
-          <AxesPanel
-            axes={analysis?.axes ?? []}
-            statementsById={ownById}
-            onPlayStatement={openStatementById}
-            audioByAxis={audioEntry?.axes ?? {}}
-            politicianId={politician.id}
-            politicianName={politician.name}
-          />
+          <div className="space-y-6">
+            <AxesPanel
+              axes={analysis?.axes ?? []}
+              statementsById={ownById}
+              onPlayStatement={openStatementById}
+              audioByAxis={audioEntry?.axes ?? {}}
+              politicianId={politician.id}
+              politicianName={politician.name}
+            />
+
+            {CANDIDATE_VOTES[politician.id] && (
+              <section className="card space-y-3 p-4 sm:p-5">
+                <div className="flex flex-wrap items-center justify-between gap-2">
+                  <div>
+                    <h2 className="text-sm font-extrabold text-white sm:text-base">
+                      Hechos y votos reales en leyes clave
+                    </h2>
+                    <p className="text-[11px] text-white/50">
+                      Diferenciando voto efectivo en banca o acto del Ejecutivo de postura pública sin banca.
+                    </p>
+                  </div>
+                  <Link
+                    to="/mapa"
+                    className="rounded-lg border border-brand-400/35 bg-brand-400/10 px-2.5 py-1 text-[11px] font-bold text-brand-200 hover:bg-brand-400/20"
+                  >
+                    Ver mapa ideológico →
+                  </Link>
+                </div>
+
+                <div className="grid grid-cols-1 gap-2.5 sm:grid-cols-2">
+                  {KEY_LAWS.map((law) => {
+                    const entry = CANDIDATE_VOTES[politician.id]?.[law.id];
+                    if (!entry) return null;
+                    const badge = VOTE_BADGE[entry.code] || VOTE_BADGE.abstencion;
+                    return (
+                      <div
+                        key={law.id}
+                        className="rounded-xl border border-white/[0.07] bg-black/25 p-3 text-xs"
+                      >
+                        <div className="flex items-start justify-between gap-2">
+                          <p className="font-bold text-white">
+                            {law.title} <span className="font-normal text-white/45">({law.year})</span>
+                          </p>
+                          <span className={`shrink-0 rounded-full border px-2 py-0.5 text-[9px] font-bold ${badge.cls}`}>
+                            {badge.label}
+                          </span>
+                        </div>
+                        <p className="mt-1 text-[11px] leading-relaxed text-white/65">{entry.note}</p>
+                      </div>
+                    );
+                  })}
+                </div>
+              </section>
+            )}
+          </div>
         )}
 
         {section === 'videos' && (

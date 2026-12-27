@@ -15,6 +15,7 @@ import MethodologyPage from './pages/MethodologyPage';
 import GestionPage from './pages/GestionPage';
 import CompassPage from './pages/CompassPage';
 import ComparePage from './pages/ComparePage';
+import IdeologyMapPage from './pages/IdeologyMapPage';
 
 const StudioPage = lazy(() => import('./pages/StudioPage'));
 
@@ -86,6 +87,7 @@ function AppShell() {
           <Route path="/gestion" element={<GestionPage />} />
           <Route path="/gestion/:period" element={<GestionPage />} />
           <Route path="/brujula" element={<CompassPage />} />
+          <Route path="/mapa" element={<IdeologyMapPage />} />
           <Route path="/comparar" element={<ComparePage />} />
           <Route path="/comparar/:slug" element={<ComparePage />} />
           <Route

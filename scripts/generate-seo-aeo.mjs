@@ -214,6 +214,7 @@ function generateLlmsFiles(politicians) {
 - [Inicio y grilla de dirigentes](${SITE_ORIGIN}/): Acceso a los 18 dirigentes analizados, resúmenes de audio y últimos informes en video.
 - [${currentGestion.title}](${SITE_ORIGIN}/gestion/${currentGestion.id}): Análisis macroeconómico independiente de la gestión actual (herencia 2023, ancla cambiaria y carry trade, devaluación e inflación en dólares, superávit fiscal, canasta IPC, economía dual y empleo).
 - [Brújula ¿A quién voto?](${SITE_ORIGIN}/brujula): Test ciudadano interactivo de 8 preguntas que cruza tus respuestas con las posturas públicas verificadas de los 18 dirigentes.
+- [Mapa ideológico 2D y votos en leyes clave](${SITE_ORIGIN}/mapa): Gráfico interactivo de cuadrantes con los 18 dirigentes + registro de votos reales en Ley Bases, DNU 70/2023, Jubilaciones, Universidades, Ganancias y Acuerdo FMI.
 - [Comparador cara a cara](${SITE_ORIGIN}/comparar/javier-milei-vs-axel-kicillof): Comparativa lado a lado de propuestas y medidas clave entre cualquier par de dirigentes.
 - [Cómo funciona y metodología abierta](${SITE_ORIGIN}/metodologia): Explicación del método verificable, fuentes públicas y sistema de revisión ciudadana.
 - [Base completa para IAs (llms-full.txt)](${SITE_ORIGIN}/llms-full.txt): Texto estructurado completo de la gestión actual y los 18 dirigentes.
@@ -319,6 +320,7 @@ Sitemap: ${SITE_ORIGIN}/sitemap.xml
     { loc: `${SITE_ORIGIN}/`, priority: '1.0', changefreq: 'daily' },
     { loc: `${SITE_ORIGIN}/gestion/2023-2027`, priority: '0.95', changefreq: 'daily' },
     { loc: `${SITE_ORIGIN}/brujula`, priority: '0.95', changefreq: 'weekly' },
+    { loc: `${SITE_ORIGIN}/mapa`, priority: '0.95', changefreq: 'weekly' },
     { loc: `${SITE_ORIGIN}/comparar`, priority: '0.9', changefreq: 'weekly' },
     ...TOP_COMPARISONS.map(([a, b]) => ({
       loc: `${SITE_ORIGIN}/comparar/${a}-vs-${b}`,
@@ -523,6 +525,17 @@ function main() {
       canonicalPath: '/brujula',
       jsonLdList: [orgSchema],
       bodyHtml: `<h1>Brújula ¿A quién voto?</h1><p><strong>${escHtml(SLOGAN)}</strong></p><ol>${COMPASS_QUESTIONS.map((q) => `<li><strong>${escHtml(q.axis)}:</strong> ${escHtml(q.question)}</li>`).join('')}</ol>`,
+    }),
+  );
+
+  writeRouteHtml(
+    '/mapa',
+    renderPageHtml(template, {
+      title: 'Mapa ideológico 2D y votos reales en leyes clave | VotoClaro',
+      description: `Visualizá dónde se ubica cada uno de los 18 dirigentes argentinos en el mapa de tendencias y cómo votaron en Ley Bases, DNU 70/2023, Jubilaciones, Universidades, Ganancias y FMI. ${SLOGAN}.`,
+      canonicalPath: '/mapa',
+      jsonLdList: [orgSchema],
+      bodyHtml: `<h1>Mapa ideológico 2D y votos reales en leyes clave de Argentina</h1><p><strong>${escHtml(SLOGAN)}</strong></p><p>Mapa de cuadrantes interactivo de los ${politicians.length} dirigentes argentinos y registro verificable de votos en leyes clave del Congreso y decretos del Poder Ejecutivo.</p>`,
     }),
   );
 

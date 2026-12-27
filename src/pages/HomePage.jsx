@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
-import { ChevronLeft, ChevronRight, Clock, Compass, ExternalLink, Eye, Film, Landmark, Pause, Play, Scale, Volume2, X } from 'lucide-react';
+import { ChevronLeft, ChevronRight, Clock, Compass, ExternalLink, Eye, Film, Landmark, Map as MapIcon, Pause, Play, Scale, Volume2, X } from 'lucide-react';
 import { useData } from '../lib/DataContext';
 import { detectVideo, youTubeThumb } from '../lib/video';
 import { useModalBackClose } from '../lib/useModalBackClose';
@@ -438,8 +438,8 @@ export default function HomePage() {
           </span>
         </Link>
 
-        {/* Accesos rápidos de alto valor: Brújula y Comparador */}
-        <div className="mt-2.5 grid grid-cols-2 gap-2.5">
+        {/* Accesos rápidos de alto valor: Brújula, Mapa Ideológico y Comparador */}
+        <div className="mt-2.5 grid grid-cols-1 gap-2 sm:grid-cols-3 sm:gap-2.5">
           <Link
             to="/brujula"
             className="flex items-center justify-between gap-2 rounded-2xl border border-white/10 bg-white/[0.03] px-3.5 py-2.5 text-xs font-bold text-white/85 transition hover:border-brand-400/45 hover:bg-brand-400/10 hover:text-white"
@@ -447,6 +447,16 @@ export default function HomePage() {
             <span className="inline-flex items-center gap-2 truncate">
               <Compass size={15} className="shrink-0 text-brand-300" />
               <span className="truncate">Brújula: ¿A quién voto?</span>
+            </span>
+            <ChevronRight size={14} className="shrink-0 text-white/40" />
+          </Link>
+          <Link
+            to="/mapa"
+            className="flex items-center justify-between gap-2 rounded-2xl border border-white/10 bg-white/[0.03] px-3.5 py-2.5 text-xs font-bold text-white/85 transition hover:border-emerald-400/45 hover:bg-emerald-400/10 hover:text-white"
+          >
+            <span className="inline-flex items-center gap-2 truncate">
+              <MapIcon size={15} className="shrink-0 text-emerald-300" />
+              <span className="truncate">Mapa ideológico y votos</span>
             </span>
             <ChevronRight size={14} className="shrink-0 text-white/40" />
           </Link>
