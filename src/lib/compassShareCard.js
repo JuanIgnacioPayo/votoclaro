@@ -24,7 +24,12 @@ function roundRect(ctx, x, y, w, h, r) {
   ctx.closePath();
 }
 
-export async function generateCompassCardBlob({ matches = [], answeredCount = 8, axisLabels = {} }) {
+export async function generateCompassCardBlob({
+  matches = [],
+  answeredCount = 8,
+  axisLabels = {},
+  archetype = null,
+}) {
   const W = 1080;
   const H = 1350;
   const canvas = document.createElement('canvas');
@@ -62,12 +67,16 @@ export async function generateCompassCardBlob({ matches = [], answeredCount = 8,
 
   // Título principal
   ctx.fillStyle = '#ffffff';
-  ctx.font = '800 58px "Plus Jakarta Sans", system-ui, sans-serif';
-  ctx.fillText('Mi Brújula ¿A quién voto?', W / 2, 204);
+  ctx.font = '800 54px "Plus Jakarta Sans", system-ui, sans-serif';
+  ctx.fillText(archetype ? `${archetype.emoji} ${archetype.title}` : 'Mi Brújula ¿A quién voto?', W / 2, 204);
 
-  ctx.fillStyle = 'rgba(255,255,255,0.65)';
-  ctx.font = '600 26px "Plus Jakarta Sans", system-ui, sans-serif';
-  ctx.fillText('Sin baits, sin fakes, sin mentiras ni manipulaciones', W / 2, 252);
+  ctx.fillStyle = 'rgba(255,255,255,0.68)';
+  ctx.font = '600 24px "Plus Jakarta Sans", system-ui, sans-serif';
+  ctx.fillText(
+    archetype ? archetype.tagline : 'Sin baits, sin fakes, sin mentiras ni manipulaciones',
+    W / 2,
+    252,
+  );
 
   // Subtítulo
   ctx.fillStyle = '#7dd3fc';
