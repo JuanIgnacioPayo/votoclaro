@@ -1059,7 +1059,25 @@
               "En noviembre de 2025 recibió de nueve economistas del PJ un plan de desarrollo productivo de más de 400 páginas como alternativa al programa de Milei."
             ],
             "audioUrl": "/audio/cristina-fernandez-de-kirchner/axis_economia.mp3",
-            "audioDurationSec": 118.41
+            "audioDurationSec": 118.41,
+            "keyMeasures": [
+              {
+                "signal": "favorable",
+                "text": "Entre 2007 y 2015 la pobreza bajó de 34,8% a 26,9% y la indigencia a 4,7%."
+              },
+              {
+                "signal": "favorable",
+                "text": "Deuda pública bruta bajó de 62,1% del PBI en 2007 a 52,6% en 2015."
+              },
+              {
+                "signal": "mixto",
+                "text": "Matizó el Estado presente proponiendo en 2024 capital privado y bolsa para empresas estatales."
+              },
+              {
+                "signal": "alerta",
+                "text": "Segundo mandato cerró con déficit primario de -3,8% del PBI y reservas 44% menores."
+              }
+            ]
           },
           {
             "id": "trabajo",
@@ -1075,7 +1093,25 @@
               "La contrarreforma laboral de diciembre de 2025 propone reducir la jornada de 48 a 42 horas semanales, ampliar la licencia por paternidad de 2 a 90 días y equiparar el salario mínimo ($338.400) a la Canasta Básica Total (superior a $1.257.000)."
             ],
             "audioUrl": "/audio/cristina-fernandez-de-kirchner/axis_trabajo.mp3",
-            "audioDurationSec": 105.8
+            "audioDurationSec": 105.8,
+            "keyMeasures": [
+              {
+                "signal": "favorable",
+                "text": "Participación salarial en el PBI alcanzó su máximo histórico de 53,2% en 2015."
+              },
+              {
+                "signal": "favorable",
+                "text": "Desempleo bajó de 8,1% en 2007 a 5,9% en 2015 y salario real subió 30%."
+              },
+              {
+                "signal": "mixto",
+                "text": "Contrarreforma laboral propone salario mínimo igual a canasta básica, hoy cuatro veces mayor."
+              },
+              {
+                "signal": "alerta",
+                "text": "INDEC intervenido distorsionó la EPH reclasificando trabajadores desocupados como población inactiva."
+              }
+            ]
           },
           {
             "id": "salud",
@@ -1091,7 +1127,21 @@
               "Informes técnicos locales documentaron falencias de provisión en los botiquines del Programa Remediar y el abandono del proyecto de producción pública de medicamentos tras la salida de Graciela Ocaña."
             ],
             "audioUrl": "/audio/cristina-fernandez-de-kirchner/axis_salud.mp3",
-            "audioDurationSec": 88.24
+            "audioDurationSec": 88.24,
+            "keyMeasures": [
+              {
+                "signal": "favorable",
+                "text": "Plan Nacer superó 445.000 beneficiarios y transferencias sanitarias a Luján cuadruplicaron entre 2003 y 2009."
+              },
+              {
+                "signal": "mixto",
+                "text": "Propone replantear el sistema público por su fragmentación entre hospitales, obras sociales y prepagas."
+              },
+              {
+                "signal": "alerta",
+                "text": "Faltantes en botiquines de Remediar y más de 45% atendido en hospitales pese a cobertura."
+              }
+            ]
           },
           {
             "id": "educacion",
@@ -1107,7 +1157,25 @@
               "Estudios académicos de la Universidad Nacional de San Luis registraron un amesetamiento de la matrícula universitaria estatal y una tasa de abandono de primer año cercana al 60%."
             ],
             "audioUrl": "/audio/cristina-fernandez-de-kirchner/axis_educacion.mp3",
-            "audioDurationSec": 90.01
+            "audioDurationSec": 90.01,
+            "keyMeasures": [
+              {
+                "signal": "favorable",
+                "text": "Gasto educativo consolidado alcanzó 6,4% del PBI en 2009, superando la meta legal del 6%."
+              },
+              {
+                "signal": "favorable",
+                "text": "Creó 19 universidades nacionales y entregó más de 5 millones de netbooks de Conectar Igualdad."
+              },
+              {
+                "signal": "mixto",
+                "text": "Propone escuelas de jornada completa en barrios vulnerables y cuestiona causas del éxodo hacia privadas."
+              },
+              {
+                "signal": "alerta",
+                "text": "Spot educativo fue calificado exagerado por Chequeado y deserción universitaria inicial rondó el 60%."
+              }
+            ]
           },
           {
             "id": "seguridad",
@@ -1123,7 +1191,21 @@
               "Según el Ministerio de Seguridad Nacional (2026), en 2025 la tasa nacional de robos cayó 22,4% interanual, pero los robos agravados por lesiones o muerte aumentaron 72% desde 2023."
             ],
             "audioUrl": "/audio/cristina-fernandez-de-kirchner/axis_seguridad.mp3",
-            "audioDurationSec": 89.55
+            "audioDurationSec": 89.55,
+            "keyMeasures": [
+              {
+                "signal": "favorable",
+                "text": "Creó el Ministerio de Seguridad en 2010 con operativos federales y Prevención Barrial."
+              },
+              {
+                "signal": "mixto",
+                "text": "Propone inteligencia criminal, drones y cámaras con IA rechazando desigualdad social y gatillo fácil."
+              },
+              {
+                "signal": "alerta",
+                "text": "Gestiones combinaron retórica garantista con Leyes Blumberg sin resolver el autogobierno policial."
+              }
+            ]
           },
           {
             "id": "institucionalidad",
@@ -1139,7 +1221,25 @@
               "Entre 2007 y 2015 el INDEC intervenido subestimó el IPC, sobreestimó el PBI (+0,05% informado en 2009 frente a -5,9% real) y dejó de publicar la pobreza en 2013 (Chequeado)."
             ],
             "audioUrl": "/audio/cristina-fernandez-de-kirchner/axis_institucionalidad.mp3",
-            "audioDurationSec": 113.45
+            "audioDurationSec": 113.45,
+            "keyMeasures": [
+              {
+                "signal": "favorable",
+                "text": "Casación revocó en diciembre de 2026 la tobillera electrónica y restricciones de visitas."
+              },
+              {
+                "signal": "mixto",
+                "text": "Recurrió al Comité de Derechos Humanos de la ONU denunciando proscripción en causa Vialidad."
+              },
+              {
+                "signal": "alerta",
+                "text": "Corte Suprema ratificó en 2025 su condena a 6 años e inhabilitación perpetua por Vialidad."
+              },
+              {
+                "signal": "alerta",
+                "text": "INDEC intervenido subestimó inflación, sobreestimó PBI y ocultó pobreza desde 2013; PJ fracturado."
+              }
+            ]
           }
         ],
         "fallacies": [
@@ -1490,7 +1590,25 @@
               "La tasa de pobreza cerró el segundo semestre de 2019 en 35,5% de las personas y la indigencia en 8,0%, frente a registros de 26,9%-30,1% en 2015 y 31,4% en el semestre móvil 2T-3T de 2016 normalizado por Cedlas (INDEC; Cedlas; Datulis; Mandatos)."
             ],
             "audioUrl": "/audio/mauricio-macri/axis_economia.mp3",
-            "audioDurationSec": 136.39
+            "audioDurationSec": 136.39,
+            "keyMeasures": [
+              {
+                "signal": "favorable",
+                "text": "Déficit primario bajó de 3,8% (2015) a 0,4% del PBI en 2019."
+              },
+              {
+                "signal": "favorable",
+                "text": "Balanza comercial pasó de -US$ 3.400 millones a +US$ 16.000 millones; reservas subieron."
+              },
+              {
+                "signal": "alerta",
+                "text": "Inflación acumulada de 277,8% (52,1% interanual final) y caída del PBI de 4,2%."
+              },
+              {
+                "signal": "alerta",
+                "text": "Deuda bruta saltó de 52,6% a 89,8% del PBI tras acuerdo récord con el FMI."
+              }
+            ]
           },
           {
             "id": "trabajo",
@@ -1506,7 +1624,25 @@
               "En el Presupuesto 2019 las prestaciones sociales cayeron 0,3% real al descontar la inflación, su gestión enfrentó 4 paros generales y en julio de 2024 el PRO propuso una reforma laboral y el fin de bloqueos a empresas (Chequeado; Letra P)."
             ],
             "audioUrl": "/audio/mauricio-macri/axis_trabajo.mp3",
-            "audioDurationSec": 87.1
+            "audioDurationSec": 87.1,
+            "keyMeasures": [
+              {
+                "signal": "alerta",
+                "text": "Desempleo subió de 5,9% (3T 2015) a 8,9% (4T 2019), con pico de 9,7%."
+              },
+              {
+                "signal": "alerta",
+                "text": "Se perdieron 230 mil empleos asalariados privados registrados entre noviembre de 2015 y 2019."
+              },
+              {
+                "signal": "alerta",
+                "text": "Salario real cayó 20%-22% y jubilación mínima sin bonos retrocedió 25%."
+              },
+              {
+                "signal": "mixto",
+                "text": "PRO impulsa reforma laboral contra bloqueos sindicales en 2024; gestión enfrentó 4 paros generales."
+              }
+            ]
           },
           {
             "id": "salud",
@@ -1522,7 +1658,25 @@
               "A través del Compromiso Federal para la Modernización del Estado se impulsó la Cobertura Universal de Salud con historias clínicas digitales, telemedicina en el Hospital Garrahan y la reducción de plazos de ANMAT de 160 a menos de 70 días hábiles (Casa Rosada)."
             ],
             "audioUrl": "/audio/mauricio-macri/axis_salud.mp3",
-            "audioDurationSec": 83.9
+            "audioDurationSec": 83.9,
+            "keyMeasures": [
+              {
+                "signal": "favorable",
+                "text": "Cayeron la mortalidad infantil y mejoró la cobertura de agua y cloacas (2015-2019)."
+              },
+              {
+                "signal": "favorable",
+                "text": "Gasto nacional en Salud ejecutado en 2019 alcanzó 0,79% del PBI."
+              },
+              {
+                "signal": "mixto",
+                "text": "Acuerdo PAMI logró 14%-16% de descuento ambulatorio, pero mantuvo precios altos sin cobertura."
+              },
+              {
+                "signal": "favorable",
+                "text": "Impulsó Cobertura Universal de Salud, historias clínicas digitales y telemedicina en el Garrahan."
+              }
+            ]
           },
           {
             "id": "educacion",
@@ -1538,7 +1692,21 @@
               "En julio de 2024, el bloque de diputados del PRO ubicó la declaración de la 'Educación esencial' como el segundo punto prioritario de su agenda legislativa enviada al gobierno de Javier Milei (Letra P)."
             ],
             "audioUrl": "/audio/mauricio-macri/axis_educacion.mp3",
-            "audioDurationSec": 67.84
+            "audioDurationSec": 67.84,
+            "keyMeasures": [
+              {
+                "signal": "mixto",
+                "text": "Propuso escolaridad desde los 3 años mediante acuerdo nacional con Esteban Bullrich en 2016."
+              },
+              {
+                "signal": "alerta",
+                "text": "Inversión nacional en Educación cerró 2019 en 1,1% del PBI, menor al 1,4% de 2023."
+              },
+              {
+                "signal": "mixto",
+                "text": "Bloque del PRO priorizó en 2024 declarar la educación como servicio esencial en el Congreso."
+              }
+            ]
           },
           {
             "id": "seguridad",
@@ -1554,7 +1722,25 @@
               "CORREPI atribuyó 1.206 muertes al aparato estatal en 1.110 días de gobierno de Cambiemos y el CELS cuestionó el protocolo de protesta; en julio de 2024 el PRO propuso bajar la edad de imputabilidad y crear una agencia antinarcotráfico (Wikipedia; Letra P)."
             ],
             "audioUrl": "/audio/mauricio-macri/axis_seguridad.mp3",
-            "audioDurationSec": 123.62
+            "audioDurationSec": 123.62,
+            "keyMeasures": [
+              {
+                "signal": "favorable",
+                "text": "Homicidios dolosos bajaron 22,7% nacional (6,6 a 5,1) y 29,4% en Rosario (2015-2019)."
+              },
+              {
+                "signal": "alerta",
+                "text": "Chequeado desmintió baja nacional del 30% y el piso histórico, ocurrido en 2021."
+              },
+              {
+                "signal": "alerta",
+                "text": "En Buenos Aires subieron causas por robos (27%), hurtos (57%) y estafas (97%)."
+              },
+              {
+                "signal": "alerta",
+                "text": "CORREPI atribuyó 1.206 muertes a fuerzas estatales; CELS criticó el protocolo de protesta."
+              }
+            ]
           },
           {
             "id": "institucionalidad",
@@ -1570,7 +1756,25 @@
               "Entre 2024 y 2026, el PRO presidido por Macri impulsó la boleta única, ficha limpia y suspensión de las PASO, obtuvo un fallo del Tribunal Electoral porteño ordenando a X remover en dos horas un video falso con IA en 2025 y negocia con Karina Milei un acuerdo para 2027 (Letra P; FATPREN; Diario PERFIL)."
             ],
             "audioUrl": "/audio/mauricio-macri/axis_institucionalidad.mp3",
-            "audioDurationSec": 82.15
+            "audioDurationSec": 82.15,
+            "keyMeasures": [
+              {
+                "signal": "favorable",
+                "text": "Normalizó estadísticas del INDEC en 2016 e implementó más de un millón de expedientes electrónicos."
+              },
+              {
+                "signal": "favorable",
+                "text": "Emitió Decretos de Necesidad y Urgencia con menor frecuencia que Milei y Alberto Fernández."
+              },
+              {
+                "signal": "alerta",
+                "text": "Diputados opositores denunciaron que Gendarmería impidió su ingreso al Congreso en diciembre de 2017."
+              },
+              {
+                "signal": "mixto",
+                "text": "PRO impulsó boleta única, ficha limpia y fin de PASO obligatorias en 2024-2026."
+              }
+            ]
           }
         ],
         "fallacies": [
@@ -1895,7 +2099,21 @@
               "En diciembre de 2026 afirmó en X que 'el tiempo ha sido insuficiente' para estudiar el ARTI y la sesión especial cayó por falta de quórum (Chequeado)."
             ],
             "audioUrl": "/audio/victoria-villarruel/axis_economia.mp3",
-            "audioDurationSec": 97.58
+            "audioDurationSec": 97.58,
+            "keyMeasures": [
+              {
+                "signal": "mixto",
+                "text": "Desempató la Ley Bases (37 a 36) y facultades delegadas tras recortes en privatizaciones."
+              },
+              {
+                "signal": "mixto",
+                "text": "Pactó con la UCR dilatar la movilidad previsional, valuada en 0,43% del PBI por OPC."
+              },
+              {
+                "signal": "favorable",
+                "text": "Cuestionó falta de tiempo para analizar el acuerdo ARTI (1.675 productos argentinos y 221 estadounidenses)."
+              }
+            ]
           },
           {
             "id": "trabajo",
@@ -1911,7 +2129,25 @@
               "Presidió la sesión del 10 de julio de 2025 en la que se sancionaron el aumento del 7,2% a jubilados y la moratoria previsional con el oficialismo ausente (Chequeado)."
             ],
             "audioUrl": "/audio/victoria-villarruel/axis_trabajo.mp3",
-            "audioDurationSec": 101.58
+            "audioDurationSec": 101.58,
+            "keyMeasures": [
+              {
+                "signal": "mixto",
+                "text": "Condujo la media sanción de la reforma laboral (42 a 30) en febrero de 2026."
+              },
+              {
+                "signal": "alerta",
+                "text": "Defendió subas de dietas senatoriales, proyectadas en $13 millones brutos para enero de 2027."
+              },
+              {
+                "signal": "alerta",
+                "text": "Según Chequeado, cada dieta senatorial equivale a casi 8 sueldos privados y 25 jubilaciones."
+              },
+              {
+                "signal": "mixto",
+                "text": "Presidió la sanción del aumento del 7,2% a jubilados y moratoria con oficialismo ausente."
+              }
+            ]
           },
           {
             "id": "salud",
@@ -1927,7 +2163,21 @@
               "En diciembre de 2026, Javier Milei declaró que el Presupuesto contempla el financiamiento de la emergencia en discapacidad ratificada por dos tercios sin resignar equilibrio fiscal (InfoBaires24)."
             ],
             "audioUrl": "/audio/victoria-villarruel/axis_salud.mp3",
-            "audioDurationSec": 114.64
+            "audioDurationSec": 114.64,
+            "keyMeasures": [
+              {
+                "signal": "alerta",
+                "text": "Sin propuestas sanitarias propias registradas en fuentes; su rol se limitó a presidir sesiones."
+              },
+              {
+                "signal": "favorable",
+                "text": "Presidió la insistencia de la Ley 27.796 de emergencia pediátrica (59 votos a 7)."
+              },
+              {
+                "signal": "favorable",
+                "text": "Condujo el rechazo al decreto 681/25 sobre emergencia en discapacidad por 58 votos contra 9."
+              }
+            ]
           },
           {
             "id": "educacion",
@@ -1943,7 +2193,21 @@
               "Referentes de La Libertad Avanza atribuyeron a Villarruel responsabilidad política por las derrotas oficialistas en el Senado, incluido el financiamiento universitario (Infobae)."
             ],
             "audioUrl": "/audio/victoria-villarruel/axis_educacion.mp3",
-            "audioDurationSec": 107.6
+            "audioDurationSec": 107.6,
+            "keyMeasures": [
+              {
+                "signal": "alerta",
+                "text": "Sin definiciones programáticas educativas propias en archivo; intervino solo conduciendo debates del Senado."
+              },
+              {
+                "signal": "favorable",
+                "text": "Presidió la insistencia de la Ley 27.795 de financiamiento universitario (58 votos a 7)."
+              },
+              {
+                "signal": "mixto",
+                "text": "El proyecto universitario implicaba $738.595 millones (0,14% del PBI) en 2024 según la OPC."
+              }
+            ]
           },
           {
             "id": "seguridad",
@@ -1959,7 +2223,21 @@
               "Bajo la normativa vigente, Defensa limitó su despliegue en Rosario a apoyo logístico con 5 helicópteros y aviones Hércules sin combate directo (El Litoral / Vía País)."
             ],
             "audioUrl": "/audio/victoria-villarruel/axis_seguridad.mp3",
-            "audioDurationSec": 87.63
+            "audioDurationSec": 87.63,
+            "keyMeasures": [
+              {
+                "signal": "favorable",
+                "text": "Rechazó militarizar Rosario: la ley vigente impide a militares combatir civiles sin estado de sitio."
+              },
+              {
+                "signal": "favorable",
+                "text": "Chequeado verificó su dato: octava extensión mundial (IGN) con gasto militar regional mínimo (0,4% PBI)."
+              },
+              {
+                "signal": "mixto",
+                "text": "Pese al debate con Bullrich, Defensa solo aportó apoyo logístico con 5 helicópteros y Hércules."
+              }
+            ]
           },
           {
             "id": "institucionalidad",
@@ -1975,7 +2253,25 @@
               "Karina Milei debió reunirse de urgencia con el embajador Romain Nadal en julio de 2024 por los dichos de Villarruel sobre Francia, y Javier Milei la acusó de haberlo traicionado 'absolutamente' (Infobae / Diario El Sol Mendoza)."
             ],
             "audioUrl": "/audio/victoria-villarruel/axis_institucionalidad.mp3",
-            "audioDurationSec": 125.27
+            "audioDurationSec": 125.27,
+            "keyMeasures": [
+              {
+                "signal": "favorable",
+                "text": "Firmó la Resolución 32/2024 oficializando el primer rechazo histórico bicameral al DNU SIDE ($100.000 millones)."
+              },
+              {
+                "signal": "favorable",
+                "text": "Presidió el rechazo del Senado al DNU 70/2023 por 42 votos negativos contra 25."
+              },
+              {
+                "signal": "alerta",
+                "text": "Omitió crímenes dictatoriales en actos de 'memoria completa' y nombró familiares de represores condenados."
+              },
+              {
+                "signal": "alerta",
+                "text": "Sus dichos sobre Francia exigieron disculpas de Karina Milei y Milei la llamó 'traidora'."
+              }
+            ]
           }
         ],
         "fallacies": [
@@ -2326,7 +2622,25 @@
               "En julio de 2024 respaldó la postura del Gobierno nacional frente al reclamo de Mauricio Macri por la coparticipación de CABA, pidiendo que la Ciudad realice un esfuerzo para bajar el gasto."
             ],
             "audioUrl": "/audio/patricia-bullrich/axis_economia.mp3",
-            "audioDurationSec": 73.19
+            "audioDurationSec": 73.19,
+            "keyMeasures": [
+              {
+                "signal": "mixto",
+                "text": "Respalda el programa económico de Milei tras haber criticado su dolarización como insostenible en 2023."
+              },
+              {
+                "signal": "mixto",
+                "text": "Resolución 943/2023 ordena cobrar operativos antipiquetes a organizaciones, sin datos de montos recuperados."
+              },
+              {
+                "signal": "alerta",
+                "text": "Exageró suba impositiva de 20 puntos en 25 años; la presión fiscal subió 9,2 puntos."
+              },
+              {
+                "signal": "mixto",
+                "text": "Exigió a CABA bajar gastos frente al reclamo de Macri por fondos de coparticipación."
+              }
+            ]
           },
           {
             "id": "trabajo",
@@ -2342,7 +2656,25 @@
               "En julio de 2025 acusó a Axel Kicillof de 'pura persecución política' por apartar a 24 policías bonaerenses, mientras el ministro Javier Alonso denunció una presunta confabulación partidaria en oficinas oficiales."
             ],
             "audioUrl": "/audio/patricia-bullrich/axis_trabajo.mp3",
-            "audioDurationSec": 81.22
+            "audioDurationSec": 81.22,
+            "keyMeasures": [
+              {
+                "signal": "favorable",
+                "text": "Respaldó reforma laboral con dato cierto: empleo privado formal cayó 6% entre 2010 y 2025."
+              },
+              {
+                "signal": "mixto",
+                "text": "Relanzó Servicio Cívico voluntario en 11 ciudades para jóvenes ni-ni (12,09% según INDEC en 2024)."
+              },
+              {
+                "signal": "alerta",
+                "text": "Afirmó falsamente que Télam superaba 1.000 empleados (tenía 810) y Reuters tenía 200 (supera 2.500)."
+              },
+              {
+                "signal": "alerta",
+                "text": "Sostuvo falsamente que solo Argentina tiene paros generales; Grecia tuvo tres en 2025."
+              }
+            ]
           },
           {
             "id": "salud",
@@ -2358,7 +2690,21 @@
               "Las orientaciones de la ONU sobre armas menos letales advierten expresamente que no deben dispararse proyectiles irritantes contra las personas ni contra el rostro o la cabeza."
             ],
             "audioUrl": "/audio/patricia-bullrich/axis_salud.mp3",
-            "audioDurationSec": 59.28
+            "audioDurationSec": 59.28,
+            "keyMeasures": [
+              {
+                "signal": "alerta",
+                "text": "Sin agenda sanitaria propia; operativos antipiquetes dejaron 1.155 heridos en 15 marchas según Amnistía."
+              },
+              {
+                "signal": "alerta",
+                "text": "Marcha de jubilados del 12/03/2025 dejó 670 heridos y a Pablo Grillo en estado crítico."
+              },
+              {
+                "signal": "alerta",
+                "text": "Derogó norma de 2011 que prohibía lanza gases, contraviniendo pautas ONU contra disparos faciales."
+              }
+            ]
           },
           {
             "id": "educacion",
@@ -2374,7 +2720,21 @@
               "Según el INDEC, la proporción de jóvenes 'ni-ni' de 18 a 24 años aumentó del 11,65% al 12,09% entre el segundo trimestre de 2023 y el segundo trimestre de 2024."
             ],
             "audioUrl": "/audio/patricia-bullrich/axis_educacion.mp3",
-            "audioDurationSec": 60.57
+            "audioDurationSec": 60.57,
+            "keyMeasures": [
+              {
+                "signal": "favorable",
+                "text": "En octubre de 2023 rechazó la privatización de la educación pública por considerarla insostenible."
+              },
+              {
+                "signal": "mixto",
+                "text": "Sin programa educativo propio; impulsó Servicio Cívico voluntario para jóvenes fuera de escuela y trabajo."
+              },
+              {
+                "signal": "alerta",
+                "text": "Protocolo antipiquetes dispuso sancionar a quienes lleven niños en edad escolar a manifestaciones."
+              }
+            ]
           },
           {
             "id": "seguridad",
@@ -2390,7 +2750,25 @@
               "En octubre de 2024, Maximiliano Acosta permaneció 21 días preso en Mendoza luego de que Bullrich celebrara su detención por 2 kg de supuesta cocaína que un segundo peritaje demostró que era talco."
             ],
             "audioUrl": "/audio/patricia-bullrich/axis_seguridad.mp3",
-            "audioDurationSec": 87.25
+            "audioDurationSec": 87.25,
+            "keyMeasures": [
+              {
+                "signal": "favorable",
+                "text": "Tasa nacional de homicidios cayó 13% en 2024 a 3,7 cada 100 mil habitantes (SNIC)."
+              },
+              {
+                "signal": "favorable",
+                "text": "En 2015–2019 redujo 29,4% la tasa de homicidios en Rosario (de 18,64 a 13,16)."
+              },
+              {
+                "signal": "mixto",
+                "text": "Rosario bajó de 262 homicidios en 2023 a 115 en 2025 (-56%, bajo 65% oficial)."
+              },
+              {
+                "signal": "alerta",
+                "text": "Piquetes bajaron 27% en 2024 (5.996), lejos de cero; hubo 21 días presos por talco."
+              }
+            ]
           },
           {
             "id": "institucionalidad",
@@ -2406,7 +2784,25 @@
               "La vicepresidenta Victoria Villarruel rechazó públicamente la intervención de las Fuerzas Armadas en Rosario promovida por Bullrich y Luis Petri señalando que la ley vigente impide combatir a civiles."
             ],
             "audioUrl": "/audio/patricia-bullrich/axis_institucionalidad.mp3",
-            "audioDurationSec": 77.88
+            "audioDurationSec": 77.88,
+            "keyMeasures": [
+              {
+                "signal": "alerta",
+                "text": "Juez Cormick declaró nulo el protocolo antipiquetes por usurpar facultades del Congreso; sigue por apelación."
+              },
+              {
+                "signal": "alerta",
+                "text": "Justicia sobreseyó 16 detenidos de Ley Bases y liberó 114 manifestantes por fallas policiales."
+              },
+              {
+                "signal": "alerta",
+                "text": "Vicepresidenta Villarruel rechazó su envío militar a Rosario por impedirlo la ley vigente."
+              },
+              {
+                "signal": "mixto",
+                "text": "Rompió con Macri en Asamblea PRO de julio 2024 tras ser rechazada fusión con LLA."
+              }
+            ]
           }
         ],
         "fallacies": [
@@ -2767,7 +3163,25 @@
               "Informe CSIRA (BCRA): balanza comercial superavitaria en USD 1.987 millones en enero de 2026, pero cuenta corriente cambiaria deficitaria en -USD 919 millones."
             ],
             "audioUrl": "/audio/guillermo-moreno/axis_economia.mp3",
-            "audioDurationSec": 29.48
+            "audioDurationSec": 29.48,
+            "keyMeasures": [
+              {
+                "signal": "favorable",
+                "text": "Sostuvo superávit comercial y crecimiento 2003–2013 como secretario de Comercio Interior."
+              },
+              {
+                "signal": "mixto",
+                "text": "Propone Ley de Arrendamientos (tope 2%) y retenciones en zona núcleo para pagar deuda."
+              },
+              {
+                "signal": "alerta",
+                "text": "Admitió déficit fiscal en 2009 y fin de superávits gemelos al cierre kirchnerista."
+              },
+              {
+                "signal": "alerta",
+                "text": "Su pronóstico de déficit de 7%–10% mensual choca con datos OPC (-$1,6B en 2025)."
+              }
+            ]
           },
           {
             "id": "trabajo",
@@ -2783,7 +3197,25 @@
               "CEPA en base a INDEC (ENGHo 2017/18): caída real del 16,5% en salarios registrados privados y del 35,2% en salarios públicos nacionales (nov-23 a dic-25)."
             ],
             "audioUrl": "/audio/guillermo-moreno/axis_trabajo.mp3",
-            "audioDurationSec": 28.17
+            "audioDurationSec": 28.17,
+            "keyMeasures": [
+              {
+                "signal": "favorable",
+                "text": "Defiende paritarias libres y meta distributiva 60% trabajo / 40% capital con desocupación <3%."
+              },
+              {
+                "signal": "mixto",
+                "text": "Su espacio reabrió escuelas técnicas y leyes laborales pro-trabajador entre 2003 y 2013."
+              },
+              {
+                "signal": "alerta",
+                "text": "SIPA confirma pérdida de 294.384 empleos registrados y cierre de 21.938 empleadores (2023–2025)."
+              },
+              {
+                "signal": "alerta",
+                "text": "CEPA registra caída real del 16,5% en salarios privados y 35,2% en públicos nacionales."
+              }
+            ]
           },
           {
             "id": "salud",
@@ -2799,7 +3231,21 @@
               "Dato oficial faltante en el cuaderno: no figuran series de ejecución presupuestaria específica del Ministerio de Salud ni del Hospital Garrahan."
             ],
             "audioUrl": "/audio/guillermo-moreno/axis_salud.mp3",
-            "audioDurationSec": 21.23
+            "audioDurationSec": 21.23,
+            "keyMeasures": [
+              {
+                "signal": "favorable",
+                "text": "Corte Suprema declaró inconstitucionales artículos del DNU 70/23 y restituyó auditoría a prepagas."
+              },
+              {
+                "signal": "alerta",
+                "text": "Uno Santa Fe: deuda flotante subió $2 billones en marzo afectando prestadores de salud."
+              },
+              {
+                "signal": "alerta",
+                "text": "Denuncia falta de financiamiento en Garrahan y medicamentos PAMI; faltan series oficiales en cuaderno."
+              }
+            ]
           },
           {
             "id": "educacion",
@@ -2815,7 +3261,21 @@
               "Dato oficial faltante en el cuaderno: no hay series de ejecución presupuestaria de la Secretaría de Educación ni estadísticas educativas oficiales cargadas."
             ],
             "audioUrl": "/audio/guillermo-moreno/axis_educacion.mp3",
-            "audioDurationSec": 22.51
+            "audioDurationSec": 22.51,
+            "keyMeasures": [
+              {
+                "signal": "favorable",
+                "text": "Su espacio impulsó universidades nacionales y educación técnica durante los gobiernos kirchneristas."
+              },
+              {
+                "signal": "mixto",
+                "text": "Propone cátedras de economía peronista frente a la escuela austríaca, sin plan educativo detallado."
+              },
+              {
+                "signal": "alerta",
+                "text": "Critica vetos y desinversión universitaria; el cuaderno carece de ejecución presupuestaria educativa oficial."
+              }
+            ]
           },
           {
             "id": "seguridad",
@@ -2831,7 +3291,21 @@
               "Dato oficial faltante en el cuaderno: no hay estadísticas oficiales de criminalidad, homicidios ni narcotráfico del Ministerio de Seguridad."
             ],
             "audioUrl": "/audio/guillermo-moreno/axis_seguridad.mp3",
-            "audioDurationSec": 21.68
+            "audioDurationSec": 21.68,
+            "keyMeasures": [
+              {
+                "signal": "mixto",
+                "text": "Propone emergencia en seguridad, mando policial presidencial unificado y reequipamiento de Fuerzas Armadas."
+              },
+              {
+                "signal": "mixto",
+                "text": "Rechaza bajar edad de imputabilidad a 13 años por falta de infraestructura carcelaria provincial."
+              },
+              {
+                "signal": "alerta",
+                "text": "Controversia por avalar 'robar con códigos' y prometer fin narco en Nordelta en un día."
+              }
+            ]
           },
           {
             "id": "institucionalidad",
@@ -2847,7 +3321,25 @@
               "Causa INDEC (#OnTheRecord): juicio oral en curso en el fuero federal citado por Moreno sin sentencia firme registrada en las fuentes del cuaderno."
             ],
             "audioUrl": "/audio/guillermo-moreno/axis_institucionalidad.mp3",
-            "audioDurationSec": 22.53
+            "audioDurationSec": 22.53,
+            "keyMeasures": [
+              {
+                "signal": "favorable",
+                "text": "Defiende la primacía del Congreso frente a vetos y DNU presupuestarios del Ejecutivo."
+              },
+              {
+                "signal": "mixto",
+                "text": "Afronta juicio oral por el INDEC (2007–2015) sin sentencia firme registrada en fuentes."
+              },
+              {
+                "signal": "alerta",
+                "text": "Confirmó condena judicial en la causa Moreno-Magnetto tras el testimonio de Patricia Bullrich."
+              },
+              {
+                "signal": "alerta",
+                "text": "Contradicción: defendió su INDEC 2007–2015 pero critica hoy la canasta 2004/05 (11,1% brecha)."
+              }
+            ]
           }
         ],
         "fallacies": [
@@ -3198,7 +3690,25 @@
               "En 2024 propuso un plan habitacional a 8 años de USD 3.000 millones anuales (USD 24.000 millones) más USD 15.000 millones en crédito blando, y en 2026 lanzó el reparto de tierras frutihortícolas en La Plata y Mar del Plata."
             ],
             "audioUrl": "/audio/juan-grabois/axis_economia.mp3",
-            "audioDurationSec": 68.71
+            "audioDurationSec": 68.71,
+            "keyMeasures": [
+              {
+                "signal": "favorable",
+                "text": "Sus tres diputados rechazaron votar a favor del acuerdo con el FMI en 2022."
+              },
+              {
+                "signal": "mixto",
+                "text": "Propuso un plan habitacional de USD 39.000 millones sin detallar fuentes de financiamiento fiscal."
+              },
+              {
+                "signal": "mixto",
+                "text": "Planteó reforma agraria frutihortícola en La Plata y Mar del Plata sin proyecto legislativo."
+              },
+              {
+                "signal": "alerta",
+                "text": "Pobreza INDEC alcanzó 32,3% en el primer semestre de 2026, con 7,5% de indigencia."
+              }
+            ]
           },
           {
             "id": "trabajo",
@@ -3214,7 +3724,25 @@
               "Auditorías preliminares de 2024 mostraron que el FISU tenía unas 1.200 obras por unos $230.000 millones, con fuerte participación de cooperativas vinculadas al MTE y la UTEP (Infobae)."
             ],
             "audioUrl": "/audio/juan-grabois/axis_trabajo.mp3",
-            "audioDurationSec": 79.39
+            "audioDurationSec": 79.39,
+            "keyMeasures": [
+              {
+                "signal": "favorable",
+                "text": "Participó en la redacción de la Ley 27.345 de Emergencia Social para trabajadores informales."
+              },
+              {
+                "signal": "mixto",
+                "text": "El FISU ejecutó 1.200 obras con cooperativas UTEP, pero recibió críticas por discrecionalidad."
+              },
+              {
+                "signal": "alerta",
+                "text": "Su proyecto de Salario Básico Universal para 7,5 millones no alcanzó estado parlamentario."
+              },
+              {
+                "signal": "alerta",
+                "text": "Chequeado calificó como falso su dato de que el empleo registrado estancó en 6 millones."
+              }
+            ]
           },
           {
             "id": "salud",
@@ -3230,7 +3758,25 @@
               "En diciembre de 2026 cuestionó que los bonaerenses deban hacer cola 'a las cinco de la mañana' en las guardias hospitalarias, sin precisar metas presupuestarias (Letra P)."
             ],
             "audioUrl": "/audio/juan-grabois/axis_salud.mp3",
-            "audioDurationSec": 49.18
+            "audioDurationSec": 49.18,
+            "keyMeasures": [
+              {
+                "signal": "favorable",
+                "text": "Obtuvo fallos de Casanello y Lara Correa ordenando entregar alimentos a comedores populares."
+              },
+              {
+                "signal": "favorable",
+                "text": "Chequeado validó que más del 40% de hogares carece de gas natural (51% oficial)."
+              },
+              {
+                "signal": "mixto",
+                "text": "Criticó colas desde las cinco de la mañana en guardias bonaerenses sin metas presupuestarias."
+              },
+              {
+                "signal": "alerta",
+                "text": "Documentación judicial detectó 5,9 millones de kilos de alimentos retenidos en depósitos oficiales."
+              }
+            ]
           },
           {
             "id": "educacion",
@@ -3246,7 +3792,21 @@
               "En diciembre de 2026 calificó el sistema educativo bonaerense como 'muy mal', criticando los 'programas del siglo XIX' y la repitencia en escuelas estatales y privadas (Letra P)."
             ],
             "audioUrl": "/audio/juan-grabois/axis_educacion.mp3",
-            "audioDurationSec": 60.59
+            "audioDurationSec": 60.59,
+            "keyMeasures": [
+              {
+                "signal": "favorable",
+                "text": "Docente UBA que encabezó clases públicas en defensa del presupuesto universitario estatal."
+              },
+              {
+                "signal": "mixto",
+                "text": "Reclamó reforma educativa bonaerense contra programas del siglo XIX, sin detallar currícula ni fondos."
+              },
+              {
+                "signal": "alerta",
+                "text": "Pobreza infantil INDEC llegó al 44,5% en el primer semestre de 2026 (0-14 años)."
+              }
+            ]
           },
           {
             "id": "seguridad",
@@ -3262,7 +3822,21 @@
               "En 2025 impulsó la denuncia contra José Luis Espert por un giro de USD 200.000 de un fideicomiso de Fred Machado, derivando en la imputación de Espert por blanqueo el 7 de octubre de 2025."
             ],
             "audioUrl": "/audio/juan-grabois/axis_seguridad.mp3",
-            "audioDurationSec": 53.55
+            "audioDurationSec": 53.55,
+            "keyMeasures": [
+              {
+                "signal": "favorable",
+                "text": "Su denuncia contra José Luis Espert por presunto financiamiento de Fred Machado derivó en renuncia."
+              },
+              {
+                "signal": "mixto",
+                "text": "Lanzó campaña a gobernador con discurso de mano dura contra narcos en Puerto Madero."
+              },
+              {
+                "signal": "alerta",
+                "text": "Atribuyó a Nación el allanamiento a Fernanda Miño; fue ejecutado por Policía bonaerense."
+              }
+            ]
           },
           {
             "id": "institucionalidad",
@@ -3278,7 +3852,25 @@
               "Actúa como querellante en la causa $LIBRA (habilitado el 20/03/2025), impulsó los fallos contra Capital Humano por alimentos y fue detenido el 07/06/2025 tras ocupar el Instituto Perón."
             ],
             "audioUrl": "/audio/juan-grabois/axis_institucionalidad.mp3",
-            "audioDurationSec": 77.64
+            "audioDurationSec": 77.64,
+            "keyMeasures": [
+              {
+                "signal": "favorable",
+                "text": "Juez Ariel Lijo lo sobreseyó en julio de 2025 en la causa FISU sin apelación fiscal."
+              },
+              {
+                "signal": "favorable",
+                "text": "Auditorías SIGEN y de Sebastián Pareja descartaron delitos en más de 1.200 obras FISU."
+              },
+              {
+                "signal": "alerta",
+                "text": "La planta del FISU creció de 63 a 613 empleados entre 2019 y 2023."
+              },
+              {
+                "signal": "alerta",
+                "text": "Detenido en junio de 2025 tras ocupar el edificio del disuelto Instituto Perón."
+              }
+            ]
           }
         ],
         "fallacies": [
@@ -3603,7 +4195,25 @@
               "Chequeado calificó como Verdadera su afirmación sobre 4 años consecutivos de caída salarial y 50% de inflación en 2021, pero Insostenible su comparación de pobreza entre 1974 (hogares en GBA) y 2021 (personas en todo el país)."
             ],
             "audioUrl": "/audio/myriam-bregman/axis_economia.mp3",
-            "audioDurationSec": 114.49
+            "audioDurationSec": 114.49,
+            "keyMeasures": [
+              {
+                "signal": "favorable",
+                "text": "Chequeado validó su denuncia de cuatro años seguidos de caída salarial con 50% de inflación."
+              },
+              {
+                "signal": "mixto",
+                "text": "Defiende moratorias que explican el 59% de beneficios 2024, aunque con costo fiscal del 0,165% PBI."
+              },
+              {
+                "signal": "alerta",
+                "text": "No logró frenar la caída real previsional: el bono siguió congelado en $70.000 desde 2024."
+              },
+              {
+                "signal": "alerta",
+                "text": "Chequeado calificó como insostenible su comparación de pobreza 1974 (4,6% GBA) versus 2021 (40,6%)."
+              }
+            ]
           },
           {
             "id": "trabajo",
@@ -3619,7 +4229,25 @@
               "Presentó el proyecto 6561-D-2026 (03/12/2026) para derogar la Ley 27.802 de Modernización Laboral y el proyecto 3372-D-2026 para reformar la Ley de Contrato de Trabajo 20.744."
             ],
             "audioUrl": "/audio/myriam-bregman/axis_trabajo.mp3",
-            "audioDurationSec": 101.93
+            "audioDurationSec": 101.93,
+            "keyMeasures": [
+              {
+                "signal": "favorable",
+                "text": "Chequeado verificó su dato de que más del 70% de los jóvenes sufre precarización laboral."
+              },
+              {
+                "signal": "favorable",
+                "text": "Presentó el proyecto 6561-D-2026 para derogar completamente la Ley 27.802 de Modernización Laboral."
+              },
+              {
+                "signal": "mixto",
+                "text": "Propone jornada de 6 horas para crear 1.200.000 empleos, cifra teórica ante 42% de informalidad."
+              },
+              {
+                "signal": "alerta",
+                "text": "Chequeado calificó como exagerado su 56% de mujeres porteñas precarizadas; el INDEC midió 47,6%."
+              }
+            ]
           },
           {
             "id": "salud",
@@ -3635,7 +4263,21 @@
               "Acompañó en diciembre de 2026 los reclamos de trabajadores del Hospital Garrahan y presentó el proyecto 2757-D-2026 para interpelar al Ejecutivo por políticas de género."
             ],
             "audioUrl": "/audio/myriam-bregman/axis_salud.mp3",
-            "audioDurationSec": 92.31
+            "audioDurationSec": 92.31,
+            "keyMeasures": [
+              {
+                "signal": "favorable",
+                "text": "Chequeado validó sus denuncias sobre recorte del presupuesto COVID, quita del IFE y caso Tucumán."
+              },
+              {
+                "signal": "favorable",
+                "text": "Respaldó la legalización del aborto (2018) y acompañó reclamos salariales del Hospital Garrahan en 2026."
+              },
+              {
+                "signal": "mixto",
+                "text": "Cuestionó restricciones de medicamentos gratuitos en PAMI, pero registra baja densidad de proyectos sanitarios propios."
+              }
+            ]
           },
           {
             "id": "educacion",
@@ -3651,7 +4293,21 @@
               "Durante el tratamiento de la Ley Bases (2024), el bloque de Bregman rechazó la esencialidad educativa y propuso sin éxito un capítulo de garantía presupuestaria universitaria."
             ],
             "audioUrl": "/audio/myriam-bregman/axis_educacion.mp3",
-            "audioDurationSec": 85.5
+            "audioDurationSec": 85.5,
+            "keyMeasures": [
+              {
+                "signal": "favorable",
+                "text": "Respaldó la Ley 27.795 universitaria, cuyo decreto suspensivo fue declarado inconstitucional por la Justicia Federal."
+              },
+              {
+                "signal": "mixto",
+                "text": "Rechazó declarar esencial la educación en Ley Bases para resguardar huelgas docentes frente al oficialismo."
+              },
+              {
+                "signal": "alerta",
+                "text": "Su capítulo de garantía presupuestaria universitaria en Ley Bases fue rechazado por la mayoría oficialista."
+              }
+            ]
           },
           {
             "id": "seguridad",
@@ -3667,7 +4323,25 @@
               "Denunció penalmente a José Luis Espert en diciembre de 2023 por amenazas, incitación a la violencia y apología del delito tras sus dichos de 'cárcel o bala'."
             ],
             "audioUrl": "/audio/myriam-bregman/axis_seguridad.mp3",
-            "audioDurationSec": 107.11
+            "audioDurationSec": 107.11,
+            "keyMeasures": [
+              {
+                "signal": "favorable",
+                "text": "Impugnó el Protocolo Antipiquetes (Resolución 943/23), declarado nulo por la Justicia Federal en diciembre 2025."
+              },
+              {
+                "signal": "mixto",
+                "text": "Rechaza bajar la imputabilidad a 14 años; el oficialismo exhibe baja del 17% en homicidios."
+              },
+              {
+                "signal": "alerta",
+                "text": "En marzo 2019 la Cámara Contencioso porteña rechazó su amparo y convalidó el protocolo de armas."
+              },
+              {
+                "signal": "alerta",
+                "text": "Chequeado calificó como exagerado su 97% de alza carcelaria; el SNEEP registró 72% en 2012-2022."
+              }
+            ]
           },
           {
             "id": "institucionalidad",
@@ -3683,7 +4357,25 @@
               "La Justicia Laboral suspendió el capítulo laboral del DNU 70/23 y el juez porteño Roberto Gallardo suspendió el Sistema de Reconocimiento Facial de Prófugos (SRFP) en CABA."
             ],
             "audioUrl": "/audio/myriam-bregman/axis_institucionalidad.mp3",
-            "audioDurationSec": 101.56
+            "audioDurationSec": 101.56,
+            "keyMeasures": [
+              {
+                "signal": "favorable",
+                "text": "Cumplió las rotaciones del FIT-U en 2016 y 2024 y registra 100% de presentismo (72/72 sesiones)."
+              },
+              {
+                "signal": "favorable",
+                "text": "Chequeado desmintió como falso el bulo viral sobre un proyecto de enchufes macho y hembra."
+              },
+              {
+                "signal": "mixto",
+                "text": "Cofirmó el proyecto 3609-D-2026 para equiparar dietas legislativas al salario docente, aún sin sanción."
+              },
+              {
+                "signal": "alerta",
+                "text": "Chequeado calificó como engañosa su denuncia de 2023 sobre recorte de espacios gratuitos en medios."
+              }
+            ]
           }
         ],
         "fallacies": [
@@ -3999,6 +4691,24 @@
               "Patrimonio declarado ante la OA creció 1.827,1% en términos reales (ajustado por INDEC) entre diciembre de 2023 y fines de 2025.",
               "Valuación fiscal de su inmueble en Vicente López subió 605,33% en 2025, pasando de $3.992.825,14 a $28.162.492,74.",
               "Sobreseimiento judicial en primera instancia en la causa $LIBRA dictado el 23 de octubre de 2026 por el juez Marcelo Martínez de Giorgi."
+            ],
+            "keyMeasures": [
+              {
+                "signal": "favorable",
+                "text": "Sobreseída en la causa $LIBRA en octubre de 2026, fallo ratificado por Cámara Federal."
+              },
+              {
+                "signal": "mixto",
+                "text": "Absorbió Agencia de Inversiones y Marca País, centralizando áreas comerciales bajo su Secretaría General."
+              },
+              {
+                "signal": "mixto",
+                "text": "Su patrimonio declarado saltó 209,73% nominal en 2025 por revaluación fiscal de su departamento."
+              },
+              {
+                "signal": "alerta",
+                "text": "Presupuesto de la Secretaría General subió 219% en ocho meses pese al ajuste fiscal."
+              }
             ]
           },
           {
@@ -4013,6 +4723,20 @@
               "Designación de allegados y familiares de militantes en su cartera tras la reforma del decreto 93/2018 mediante el decreto 12/2023.",
               "Investigación interna anunciada por el titular nacional del PAMI en abril de 2025 por presunto uso indebido de recursos y pedidos de retornos salariales en delegaciones ligadas a Sebastián Pareja.",
               "Fracaso en la sanción de la reforma laboral proyectada para sesiones extraordinarias de 2026, aprobándose únicamente el Presupuesto."
+            ],
+            "keyMeasures": [
+              {
+                "signal": "alerta",
+                "text": "Secretaría General incorporó 269 empleados en ocho meses pese al recorte estatal general."
+              },
+              {
+                "signal": "alerta",
+                "text": "Designó en su cartera a familiares de militantes cercanos y a allegados de exfuncionarios."
+              },
+              {
+                "signal": "alerta",
+                "text": "Delegaciones bonaerenses del PAMI ligadas a Pareja investigadas por presuntos retornos salariales de $1 millón."
+              }
             ]
           },
           {
@@ -4027,6 +4751,20 @@
               "Secuestro de US$266.000 y $7 millones distribuidos en sobres al dueño de Droguería Suizo Argentina, Emmanuel Kovalivker, en los allanamientos de agosto de 2025.",
               "Peritajes de BlackVOX para Chequeado y de Gendarmería Nacional respaldaron la autenticidad de la voz de Diego Spagnuolo frente a la hipótesis oficial de audios falsos con IA.",
               "El Juzgado Federal N.º 11 dictó el procesamiento de 38 personas incluyendo a Spagnuolo, sin imputación formal contra Karina Milei hasta la fecha."
+            ],
+            "keyMeasures": [
+              {
+                "signal": "favorable",
+                "text": "Ejecutivo desplazó a Diego Spagnuolo por decreto 599/25 e inició auditoría interna en ANDIS."
+              },
+              {
+                "signal": "mixto",
+                "text": "Causa ANDIS suma 38 procesados por fraude, sin imputación formal contra Karina Milei."
+              },
+              {
+                "signal": "alerta",
+                "text": "Auditoría oficial confirmó sobreprecios en 21 licitaciones de ANDIS por más de $30.000 millones."
+              }
             ]
           },
           {
@@ -4040,6 +4778,20 @@
               "Lanzamiento en 2025 de la agrupación estudiantil Bases para escuelas medias, orientada a 'combatir el adoctrinamiento'.",
               "Absorción de la Secretaría de Cultura desde el Ministerio de Capital Humano hacia la Secretaría General de la Presidencia.",
               "Ausencia en las fuentes de propuestas presupuestarias, estadísticas educativas o declaraciones de Karina Milei sobre universidades o paritarias docentes."
+            ],
+            "keyMeasures": [
+              {
+                "signal": "mixto",
+                "text": "Lanzó la agrupación estudiantil Bases en 2025 para combatir presunto adoctrinamiento en escuelas secundarias."
+              },
+              {
+                "signal": "mixto",
+                "text": "Absorbió la Secretaría de Cultura desde Capital Humano hacia la Secretaría General."
+              },
+              {
+                "signal": "mixto",
+                "text": "Sin definiciones documentadas sobre presupuesto universitario, paritarias docentes ni indicadores educativos en fuentes."
+              }
             ]
           },
           {
@@ -4054,6 +4806,20 @@
               "Designación de Sebastián Pareja, hombre de confianza de Karina Milei, como presidente de la Comisión Bicameral de Inteligencia en mayo de 2026.",
               "Convocatoria en agosto de 2026 al titular de la SIDE, Cristian Auguadra, ante la Bicameral para rendir cuentas sobre gastos reservados y custodia a Santiago Caputo.",
               "Ausencia en las fuentes de propuestas de política criminal, cifras de delito o gestión operativa de fuerzas de seguridad atribuidas a Karina Milei."
+            ],
+            "keyMeasures": [
+              {
+                "signal": "mixto",
+                "text": "Promovió a Sebastián Pareja como presidente de la Comisión Bicameral de Inteligencia en mayo 2026."
+              },
+              {
+                "signal": "mixto",
+                "text": "Convocó a Cristian Auguadra ante la Bicameral por gastos reservados del Plan de Inteligencia."
+              },
+              {
+                "signal": "alerta",
+                "text": "Desplazó a Victoria Villarruel del control prometido en Seguridad y Defensa tras acuerdo electoral."
+              }
             ]
           },
           {
@@ -4068,6 +4834,24 @@
               "Reconocimiento nacional de La Libertad Avanza como partido político por la jueza María Servini en noviembre de 2024 y armado en los 24 distritos.",
               "Denuncia ante el juez Alejo Ramos Padilla por presuntas irregularidades en más del 50% de las fichas de afiliación de legisladores de LLA en Buenos Aires.",
               "Medida cautelar del juez Patricio Maraniello en septiembre de 2025 ordenando el cese de difusión de audios sobre Karina Milei, criticada por la oposición como censura."
+            ],
+            "keyMeasures": [
+              {
+                "signal": "favorable",
+                "text": "Logró personería nacional de La Libertad Avanza ante Servini en noviembre de 2024."
+              },
+              {
+                "signal": "favorable",
+                "text": "Realizó gestión diplomática en embajada de Francia para contener crisis por dichos de Villarruel."
+              },
+              {
+                "signal": "alerta",
+                "text": "Decreto 12/2023 limitó norma antinepotismo 93/2018 para designarla Secretaria General de Presidencia."
+              },
+              {
+                "signal": "alerta",
+                "text": "Denuncia ante Ramos Padilla señala más del 50% de legisladores bonaerenses sin afiliación válida."
+              }
             ]
           }
         ],
@@ -4385,6 +5169,24 @@
               "Autor del proyecto 3445-D-2026 (24/07/2026) de emergencia crediticia de hogares por dos años prorrogables frente a la crisis de morosidad.",
               "Interpelación a Martín Guzmán (07/03/2022) por el Memorándum del FMI sobre la deuda de US$ 45.000 millones.",
               "Chequeo de Chequeado (28/10/2019): 3 millones de nuevos pobres entre H1 2015 (30,1% CEDLAS) y H1 2019 (35,4% INDEC), y 4,5 millones desde H2 2017."
+            ],
+            "keyMeasures": [
+              {
+                "signal": "favorable",
+                "text": "Presentó en julio de 2026 el proyecto 3445-D-2026 de emergencia crediticia para hogares endeudados."
+              },
+              {
+                "signal": "mixto",
+                "text": "Votó contra el Presupuesto 2027 (144 a 6), que fijó superávit primario del 1,1% del PBI."
+              },
+              {
+                "signal": "alerta",
+                "text": "Chequeado calificó exagerada su cifra de 4 millones de nuevos pobres; fueron 3 millones (2015-2019)."
+              },
+              {
+                "signal": "mixto",
+                "text": "Cuestionó ante Guzmán en 2022 el acuerdo con el FMI por US$ 45.000 millones sin bloquearlo."
+              }
             ]
           },
           {
@@ -4399,6 +5201,24 @@
               "Voto negativo en la aprobación en general de la Ley de Modernización Laboral (135 a favor, 115 en contra, 6 ausentes).",
               "Verificación de Chequeado (03/09/2021): el 73% de los jóvenes de 16 a 29 años estaba precarizado en el cuarto trimestre de 2020.",
               "Datos oficiales citados por Clarín (04/08/2025): caída de más de 130.000 asalariados privados formales desde noviembre de 2023 y 40% de empleo informal."
+            ],
+            "keyMeasures": [
+              {
+                "signal": "favorable",
+                "text": "Chequeado verificó su denuncia sobre precarización juvenil: alcanzó el 73% entre 16 y 29 años."
+              },
+              {
+                "signal": "mixto",
+                "text": "Impulsa jornada de 6 horas en 12.000 grandes empresas; economistas advierten mayores costos fijos laborales."
+              },
+              {
+                "signal": "alerta",
+                "text": "Integró los 115 votos negativos contra la Ley de Modernización Laboral, aprobada por 135 votos."
+              },
+              {
+                "signal": "alerta",
+                "text": "Su proyecto de 6 horas no avanzó mientras se perdieron 130.000 asalariados privados desde 2023."
+              }
             ]
           },
           {
@@ -4413,6 +5233,20 @@
               "Sesión con quórum de 131 diputados (04/06/2025) para tratar suba del 7,2% a jubilados, Emergencia en Discapacidad hasta 2027 y emergencia del Hospital Garrahan.",
               "Veto presidencial de agosto de 2025 a la suba jubilatoria y confirmación oficial ante el FMI de una reforma previsional para diciembre de 2026.",
               "Reclamo de una jubilación mínima equivalente a la canasta básica del jubilado, estimada por su bloque en torno a $1.000.000."
+            ],
+            "keyMeasures": [
+              {
+                "signal": "favorable",
+                "text": "Dio quórum (131 diputados) en junio de 2025 por suba del 7,2% jubilatoria y Garrahan."
+              },
+              {
+                "signal": "favorable",
+                "text": "Denunció el congelamiento del bono previsional en $70.000 desde marzo de 2024 frente a inflación."
+              },
+              {
+                "signal": "alerta",
+                "text": "El Ejecutivo vetó en agosto de 2025 la suba previsional y pactó reforma con el FMI."
+              }
             ]
           },
           {
@@ -4427,6 +5261,20 @@
               "Presencia en la sesión fallida del 24/04/2024 (124 diputados, a 5 del quórum) para restituir el FONID y fondos universitarios.",
               "Defensa del régimen jubilatorio especial docente bajo la Ley 27.546 frente a la revisión pactada en el Memorándum con el FMI (2022).",
               "Reclamo de salarios docentes de $700.000, actualización automática por inflación y denuncia por falta de alimentos en escuelas bonaerenses."
+            ],
+            "keyMeasures": [
+              {
+                "signal": "favorable",
+                "text": "Dio presente en abril de 2024 (124 diputados) para restituir el FONID y fondos universitarios."
+              },
+              {
+                "signal": "mixto",
+                "text": "Votó contra el Presupuesto 2027 pese al acuerdo con rectores que asignó $9,3 billones universitarios."
+              },
+              {
+                "signal": "favorable",
+                "text": "Defendió el régimen docente Ley 27.546 ante el FMI y propuso pisos de $700.000."
+              }
             ]
           },
           {
@@ -4441,6 +5289,20 @@
               "Relevamiento de CPM y CELS sobre el 12/06/2024 (Ley Bases): al menos 638 heridos, 35 detenidos y 5 alojados en cárceles federales.",
               "Informe CPM (05/02/2024) sobre protestas de Ley Bases: 23 detenciones arbitrarias, 285 lesionados, 35 periodistas y 5 defensores de DD.HH. agredidos.",
               "Chequeo de Chequeado (07/09/2021): denuncias por violencia policial subieron 441% diario (de 0,71 a 3,79 por día), no 600%."
+            ],
+            "keyMeasures": [
+              {
+                "signal": "favorable",
+                "text": "Encabezó rechazo al protocolo Bullrich; Amnistía registró 5.600 heridos y 550 detenidos hasta octubre 2026."
+              },
+              {
+                "signal": "favorable",
+                "text": "Respaldó denuncias de CPM y CELS por 638 heridos y 35 detenidos el 12/06/2024."
+              },
+              {
+                "signal": "alerta",
+                "text": "Chequeado calificó exagerado su dato de +600% en violencia policial; el alza diaria fue 441%."
+              }
             ]
           },
           {
@@ -4455,6 +5317,24 @@
               "Chequeo de Chequeado (2019): verdadero que la reforma de mayo de 2019 habilitó el financiamiento empresarial en campañas, prohibido desde 2009.",
               "Cumplimiento de rotación de bancas en sus mandatos 2013-2015 (por Mendoza), 2017-2021 y 2021-2025 (por Buenos Aires), renovada en 2025.",
               "Proyectos presentados desde 2014/2015 para igualar dietas de diputados y funcionarios al salario de una maestra y reclamo sostenido de derogación del DNU 70/23."
+            ],
+            "keyMeasures": [
+              {
+                "signal": "favorable",
+                "text": "Declaró patrimonio de $5,8 millones en 2025 ante la OA, sin autos, donando su dieta."
+              },
+              {
+                "signal": "favorable",
+                "text": "Chequeado confirmó su denuncia de 2019 sobre habilitación legal de aportes empresariales a campañas."
+              },
+              {
+                "signal": "alerta",
+                "text": "Política Obrera criticó en 2026 su unidad opositora con peronistas y consignas nacionalistas sobre Malvinas."
+              },
+              {
+                "signal": "alerta",
+                "text": "Sus proyectos para igualar dietas a docentes y derogar el DNU 70/23 no prosperaron."
+              }
             ]
           }
         ],
@@ -4758,6 +5638,24 @@
               "Reservas brutas del BCRA cayeron de US$ 37.819 millones (3 de agosto de 2022) a US$ 25.646 millones al cumplirse un año de gestión.",
               "Déficit primario anual de 2023 del 2,9% del PIB (sin ingresos 5G) frente a la meta del 1,9% acordada con el FMI.",
               "Pasivos remunerados del BCRA alcanzaron $24,8 billones (9,8% del PBI), triplicando la base monetaria de $7,8 billones hacia noviembre de 2023."
+            ],
+            "keyMeasures": [
+              {
+                "signal": "favorable",
+                "text": "Cumplió meta fiscal 2022 con 2,4% de déficit primario y recortó 9,8% real el gasto."
+              },
+              {
+                "signal": "mixto",
+                "text": "Implementó Compre sin IVA hasta $18.800 mensuales, con costo proyectado de 1,1% del PBI."
+              },
+              {
+                "signal": "alerta",
+                "text": "Cerró 2023 con 211,4% de inflación anual y 2,9% de déficit primario, incumpliendo al FMI."
+              },
+              {
+                "signal": "alerta",
+                "text": "Reservas brutas cayeron de US$ 37.819 millones a US$ 25.646 millones en su primer año."
+              }
             ]
           },
           {
@@ -4772,6 +5670,24 @@
               "Chequeado verificó que solo el 21,4% de los 1,3 millones de empleos creados respecto a 2019 fueron asalariados registrados.",
               "Caída salarial real entre agosto de 2022 y septiembre de 2023 del 4,2% según el RIPTE y del 1,98% según el Índice de Variación Salarial del INDEC.",
               "Sanción de la Ley 27.725 (septiembre de 2023) que eliminó la cuarta categoría del Impuesto a las Ganancias para trabajadores y jubilados."
+            ],
+            "keyMeasures": [
+              {
+                "signal": "favorable",
+                "text": "Sancionó Ley 27.725 eliminando Ganancias cuarta categoría y reduciendo alcanzados a 88.000 contribuyentes."
+              },
+              {
+                "signal": "favorable",
+                "text": "Alcanzó 48,3% de tasa de actividad, 45% de empleo y 6,9% de desocupación en 2023."
+              },
+              {
+                "signal": "mixto",
+                "text": "Sumó 1,3 millones de ocupados desde 2019, pero solo 21,4% fueron asalariados registrados."
+              },
+              {
+                "signal": "alerta",
+                "text": "Salarios reales cayeron 4,2% según RIPTE y 1,98% según INDEC hasta septiembre de 2023."
+              }
             ]
           },
           {
@@ -4786,6 +5702,20 @@
               "Reasignación en abril de 2020 de $200 millones provenientes de recortes operativos en la Cámara de Diputados hacia la emergencia sanitaria.",
               "Propuesta en el debate 2023 de integrar los subsistemas público, de seguridad social y privado y defender el INCUCAI.",
               "Denuncia del diputado Gabriel Solano (PO) por un recorte presupuestario de $210.000 millones en 2022 con impacto en salud y discapacidad."
+            ],
+            "keyMeasures": [
+              {
+                "signal": "favorable",
+                "text": "Presidió Diputados al sancionarse Ley Silvio, recetas electrónicas y compra de vacunas COVID-19."
+              },
+              {
+                "signal": "mixto",
+                "text": "Propuso integrar subsistemas público, privado y obras sociales, y defender el INCUCAI."
+              },
+              {
+                "signal": "alerta",
+                "text": "El Partido Obrero denunció recortes por $210.000 millones en 2022 afectando salud y discapacidad."
+              }
             ]
           },
           {
@@ -4800,6 +5730,20 @@
               "Sanción de la Ley 27.550 durante su presidencia en Diputados para habilitar la educación a distancia en emergencias.",
               "Cifras opositoras citadas en el debate 2023: solo el 16% termina el secundario en tiempo y forma, 30% no lo finaliza y 50% no comprende lo que lee.",
               "Chequeado verificó como falso el recorte viral que atribuía a Massa proponer el arancelamiento de la universidad pública."
+            ],
+            "keyMeasures": [
+              {
+                "signal": "favorable",
+                "text": "Chequeado desmintió como falso el recorte viral que le atribuía querer arancelar universidades públicas."
+              },
+              {
+                "signal": "mixto",
+                "text": "Propuso elevar inversión educativa al 8% del PBI, 700 jardines maternales y duplicar escuelas técnicas."
+              },
+              {
+                "signal": "alerta",
+                "text": "Oposición señaló que solo 16% termina la secundaria en tiempo y forma tras 16 años."
+              }
             ]
           },
           {
@@ -4814,6 +5758,24 @@
               "Reivindicación de una reducción del 80% en el delito automotor y del 47% en todos los delitos en Tigre, reconocida por Milei en el debate 2023.",
               "Propuesta nacional de replicar el monitoreo satelital en 140 ciudades de más de 50.000 habitantes e instalar una agencia federal en Rosario.",
               "Críticas locales a su gestión en Tigre por la habilitación de barrios cerrados (\"countries\") que bloquearon el acceso a ríos del Delta."
+            ],
+            "keyMeasures": [
+              {
+                "signal": "favorable",
+                "text": "Creó el COT en Tigre con 800 cámaras y redujo 69,8% el robo automotor (CESVI)."
+              },
+              {
+                "signal": "favorable",
+                "text": "Implementó en Tigre el dispositivo DAMA de alerta georreferenciada para mujeres víctimas de violencia."
+              },
+              {
+                "signal": "mixto",
+                "text": "Propuso replicar monitoreo en 140 ciudades y abrir agencia federal en Rosario contra narcotráfico."
+              },
+              {
+                "signal": "alerta",
+                "text": "Milei criticó falta de policías presos o muertos en narcotráfico y avance sobre provincias."
+              }
             ]
           },
           {
@@ -4828,6 +5790,24 @@
               "Derrota en el balotaje presidencial de noviembre de 2023 con el 44,35% de los votos frente al 55,65% de Javier Milei.",
               "Evasión de respuesta directa ante el cuestionamiento de Milei por el juicio político oficialista contra la Corte Suprema en el debate 2023.",
               "Prórroga inédita por parte del gobierno de Milei del último Presupuesto Nacional enviado por Massa (aprobado en noviembre de 2022) hasta 2026."
+            ],
+            "keyMeasures": [
+              {
+                "signal": "favorable",
+                "text": "Garantizó sesiones virtuales en Diputados durante pandemia y transfirió ATN para aguinaldos provinciales."
+              },
+              {
+                "signal": "mixto",
+                "text": "Propuso Gobierno de Unidad Nacional en 2023 y articuló cumbres peronistas en 2026."
+              },
+              {
+                "signal": "alerta",
+                "text": "Evitó responder en el debate 2023 sobre el juicio político oficialista a la Corte Suprema."
+              },
+              {
+                "signal": "alerta",
+                "text": "Pasó de llamar 'porquería' al kirchnerismo en 2017 a ser su candidato en 2023."
+              }
             ]
           }
         ],
@@ -5170,6 +6150,24 @@
               "Reducción del 5,5% en el ABL para 1,5 millones de viviendas (75% del padrón) y baja de patentes para 6 de cada 10 vehículos.",
               "Caída real del 22,9% en partidas de vivienda en el Presupuesto 2026 según ACIJ (0,94% del gasto total, mínimo en 14 años).",
               "Aumentos mensuales en subte, colectivos y peajes del 2% más IPC, con propuesta de llevar el boleto de subte a $2.104 en 2027."
+            ],
+            "keyMeasures": [
+              {
+                "signal": "favorable",
+                "text": "Presupuesto 2027 con superávit de $1.000 millones y 5,5% de descuento en ABL."
+              },
+              {
+                "signal": "favorable",
+                "text": "Inversión récord de $917 mil millones en subtes para iniciar la Línea F."
+              },
+              {
+                "signal": "alerta",
+                "text": "Partidas de vivienda 2026 cayeron 22,9% real, mínimo histórico en 14 años."
+              },
+              {
+                "signal": "alerta",
+                "text": "Subte, colectivos y peajes suben mensualmente 2% sobre IPC; subte proyectado a $2.104."
+              }
             ]
           },
           {
@@ -5184,6 +6182,20 @@
               "Precariedad laboral del 69,3% en barrios populares frente al 19,2% en la ciudad formal, con pobreza del 75% contra 19,3%.",
               "Digitalización obligatoria del presentismo docente mediante huella dactilar en todas las escuelas porteñas.",
               "Eliminación de más de 20 áreas ministeriales y direcciones generales acordada con LLA, más despidos denunciados en terciarios como el ISTRYL."
+            ],
+            "keyMeasures": [
+              {
+                "signal": "mixto",
+                "text": "Ocupación en villas alcanza 64,1% contra 66,6% formal, pero 69,3% es empleo precario."
+              },
+              {
+                "signal": "mixto",
+                "text": "Acuerdo con LLA eliminó más de 20 áreas ministeriales para reducir estructura estatal."
+              },
+              {
+                "signal": "alerta",
+                "text": "Presentismo biométrico, 10 despidos en el ISTRYL y cesantías sin sumario por decreto."
+              }
             ]
           },
           {
@@ -5198,6 +6210,20 @@
               "Recaudación oficial de $110.000 millones en 2025 y más de $42.000 millones en el primer cuatrimestre de 2026 por recupero a no residentes, obras sociales y prepagas.",
               "Incorporación oficial de 900 camas, 5.000 equipos médicos y más de 30 obras hospitalarias financiadas con el fondo de recupero.",
               "Implementación del Decreto 142/26 (Prioridad Porteña) y exigencia de comprobante de domicilio y DNI para turnos programados en CESACs y línea 147."
+            ],
+            "keyMeasures": [
+              {
+                "signal": "favorable",
+                "text": "Recupero de $110.000 millones en 2025 financió 900 camas y 5.000 equipos médicos."
+              },
+              {
+                "signal": "mixto",
+                "text": "Arancelamiento a extranjeros sin DNI mantiene gratuitas urgencias y atención a residentes."
+              },
+              {
+                "signal": "alerta",
+                "text": "GCBA no desglosa cuánto aportaron extranjeros sin DNI dentro del recupero mixto."
+              }
             ]
           },
           {
@@ -5212,6 +6238,24 @@
               "Implementación de Google Gemini desde 5° grado en todas las escuelas primarias públicas de CABA en 2026.",
               "Fusión de primarias por Resolución 1452/2025, cierre de unos 50 cursos de educación de adultos y recorte de equipos en escuelas especiales por Resolución 860/2025.",
               "Otorgamiento de 126 becas para universidades privadas y exención de ABL e Inmobiliario a escuelas privadas con 100% de subsidio estatal."
+            ],
+            "keyMeasures": [
+              {
+                "signal": "favorable",
+                "text": "Educación lidera el gasto porteño con 19,7% del Presupuesto 2027 y 20% en 2026."
+              },
+              {
+                "signal": "mixto",
+                "text": "Uso de Gemini desde 5° grado avanza en primarias pese a evidencia científica limitada."
+              },
+              {
+                "signal": "alerta",
+                "text": "Fusión de primarias, cierre de 50 cursos de adultos y recorte en especiales."
+              },
+              {
+                "signal": "alerta",
+                "text": "Recorte superior a $3.300 millones en asistencia alimentaria y viandas escolares en 2026."
+              }
             ]
           },
           {
@@ -5226,6 +6270,24 @@
               "Despliegue de más de 2.500 nuevos policías, 500 vehículos, 17.000 cámaras y 36.512 detenciones durante 2025 (+3% vs. 2024).",
               "El 40% de los 22.578 detenidos entre enero y agosto de 2024 tenía antecedentes penales y el 50% estaba en libertad.",
               "Superpoblación en alcaidías y comisarías porteñas con más de 2.000 detenidos para una capacidad de 1.000 plazas."
+            ],
+            "keyMeasures": [
+              {
+                "signal": "favorable",
+                "text": "Delito total cayó casi 30% en 2025, con mínimo de robos en 25 años."
+              },
+              {
+                "signal": "favorable",
+                "text": "Cero piquetes con cortes totales y 18.000 manteros desalojados en 68 kilómetros."
+              },
+              {
+                "signal": "mixto",
+                "text": "Despliegue de 2.500 nuevos policías, 500 patrulleros, 17.000 cámaras y 36.512 detenciones."
+              },
+              {
+                "signal": "alerta",
+                "text": "Alcaidías duplican capacidad con más de 2.000 presos; 40% de detenidos tenía antecedentes."
+              }
             ]
           },
           {
@@ -5240,6 +6302,24 @@
               "Reclamo aún abierto ante la Corte Suprema por una deuda estimada en US$6.000 millones acumulada entre 2020 y 2023.",
               "Aprobación de los presupuestos 2026 (38 a 21) y 2027 (38 a 22) mediante acuerdos legislativos con LLA, UCR y Confianza y Desarrollo.",
               "CABA es el distrito con mayor gasto en publicidad oficial según Chequeado (marzo de 2026), con más del 10% destinado al Grupo Clarín."
+            ],
+            "keyMeasures": [
+              {
+                "signal": "favorable",
+                "text": "Aprobación de presupuestos 2026 y 2027 mediante acuerdos con LLA, UCR y larretismo."
+              },
+              {
+                "signal": "mixto",
+                "text": "Acuerdo de mayo por $800.000 millones en bonos excluye deuda histórica de US$6.000 millones."
+              },
+              {
+                "signal": "alerta",
+                "text": "Reforma laboral docente y cierre escolar aplicados por decreto sin debate legislativo."
+              },
+              {
+                "signal": "alerta",
+                "text": "Nación demoró giros de coparticipación desde julio 2025 pese a cautelar de Corte Suprema."
+              }
             ]
           }
         ],
@@ -5582,6 +6662,24 @@
               "La ley jubilatoria que apoyó establecía un haber mínimo de al menos 1,09 canastas básicas ($321.600 en junio de 2024) y ajuste semestral del 50% si el RIPTE superaba al IPC.",
               "Chequeado registró que la jubilación mínima con bono ($304.540,61 en septiembre de 2024) cayó 5,8% real contra diciembre de 2023 y 20,7% interanual.",
               "Javier Milei vetó la reforma previsional de 2024 argumentando un costo fiscal de $6 billones anuales bajo el artículo 38 de la Ley de Administración Financiera."
+            ],
+            "keyMeasures": [
+              {
+                "signal": "mixto",
+                "text": "Presentó dictamen de 150 páginas disolviendo el RIGI y subiendo Ganancias y Bienes Personales."
+              },
+              {
+                "signal": "alerta",
+                "text": "La jubilación mínima con bono cayó 5,8% real en septiembre de 2024 pese a su rechazo."
+              },
+              {
+                "signal": "mixto",
+                "text": "Admitió en 2025 errores en la Resolución 125 de 2008, pero defendió las retenciones."
+              },
+              {
+                "signal": "alerta",
+                "text": "Su dictamen alternativo quedó aislado y fracasó ante la Ley Bases aprobada en el Senado."
+              }
             ]
           },
           {
@@ -5596,6 +6694,20 @@
               "Según Chequeado, entre noviembre de 2023 y agosto de 2025 los salarios docentes universitarios perdieron 29,1% en términos reales.",
               "El Decreto 647/2025 reconoció que los salarios universitarios crecieron 128,49% entre diciembre de 2023 y julio de 2025 contra un IPC de 220,45%, implicando un atraso de 40,25%.",
               "En junio de 2025 un docente universitario con dedicación simple y 10 años de antigüedad cobraba $278.642 brutos mensuales, un 28% real menos que en noviembre de 2023."
+            ],
+            "keyMeasures": [
+              {
+                "signal": "mixto",
+                "text": "Propuso estandarizar multas laborales y limitar ultraactividad de convenios a los firmados este siglo."
+              },
+              {
+                "signal": "alerta",
+                "text": "Salarios docentes universitarios perdieron 29,1% real entre noviembre de 2023 y agosto de 2025."
+              },
+              {
+                "signal": "mixto",
+                "text": "Rechazó diferencial de Ganancias patagónico y propuso actualizar el mínimo imponible cada tres meses."
+              }
             ]
           },
           {
@@ -5610,6 +6722,20 @@
               "En octubre de 2026 Lousteau defendió en Radio Con Vos el tratamiento legislativo de la emergencia en discapacidad y cuestionó la mora en los pagos.",
               "Chequeado documentó que el presidente Javier Milei vetó leyes aprobadas por el Congreso sobre discapacidad y emergencia pediátrica (Garrahan).",
               "El archivo no registra proyectos propios de Lousteau ni estadísticas oficiales de ejecución presupuestaria específicas del área de salud."
+            ],
+            "keyMeasures": [
+              {
+                "signal": "favorable",
+                "text": "Equipos de Lousteau y Jorge Macri trabajaron semanalmente en la Ley de Salud Mental porteña."
+              },
+              {
+                "signal": "mixto",
+                "text": "Impulsó tratar la emergencia en discapacidad en Diputados ante la mora oficial en pagos."
+              },
+              {
+                "signal": "alerta",
+                "text": "Sin proyectos propios ni auditorías presupuestarias de salud registradas en el archivo 2023–2026."
+              }
             ]
           },
           {
@@ -5624,6 +6750,24 @@
               "Según ASAP y OPC citados por Chequeado, en los primeros 8 meses de 2024 las transferencias universitarias cayeron 30,1% real y en igual período de 2025 cayeron 30,4% real frente a 2023.",
               "En el primer cuatrimestre de 2024 los gastos de funcionamiento cayeron 52,4% real; tras el aumento del 270% ofrecido al CIN, la caída anual proyectada seguía siendo de 2,9% real.",
               "Chequeado calculó que el Presupuesto 2026 de $4,8 billones representa una baja real del 1,5% frente a 2025 y del 33% frente a 2023."
+            ],
+            "keyMeasures": [
+              {
+                "signal": "favorable",
+                "text": "Propuso actualizar bimestralmente partidas universitarias por inflación y declarar la educación servicio esencial."
+              },
+              {
+                "signal": "alerta",
+                "text": "Su proyecto de emergencia universitaria 1092/24 nunca tuvo dictamen y caducó en febrero de 2026."
+              },
+              {
+                "signal": "alerta",
+                "text": "El presupuesto universitario cayó 30,4% real hasta agosto de 2025 tras los vetos presidenciales."
+              },
+              {
+                "signal": "alerta",
+                "text": "El Presupuesto 2026 de $4,8 billones implica una baja real del 33% frente a 2023."
+              }
             ]
           },
           {
@@ -5638,6 +6782,20 @@
               "En su dictamen de la Ley Bases exigió que el Estado mantenga el control de la voluntad social de Nucleoeléctrica para garantizar la seguridad de las centrales nucleares.",
               "Chequeado registró incidentes entre la policía y manifestantes en inmediaciones del Congreso durante la protesta contra el veto jubilatorio en septiembre de 2024.",
               "Las fuentes del cuaderno no registran proyectos legislativos ni cifras oficiales sobre delitos o políticas de seguridad ciudadana vinculadas a Lousteau."
+            ],
+            "keyMeasures": [
+              {
+                "signal": "favorable",
+                "text": "Asumió en agosto de 2024 la presidencia de la Comisión Bicameral de Inteligencia."
+              },
+              {
+                "signal": "mixto",
+                "text": "Exigió mantener control estatal sobre Nucleoeléctrica para resguardar la seguridad de centrales nucleares."
+              },
+              {
+                "signal": "alerta",
+                "text": "El archivo no registra proyectos ni propuestas suyas sobre delito o seguridad ciudadana."
+              }
             ]
           },
           {
@@ -5652,6 +6810,24 @@
               "En la Ley Bases, Lousteau fue el único senador de la UCR que votó en contra junto a 33 de Unión por la Patria y 2 de Por Santa Cruz (empate 36-36).",
               "En abril de 2024 votó y defendió el aumento de dietas de los senadores de $1,9 millones a $6 millones en mano, 24 horas después de criticar la suba salarial a Manuel Adorni.",
               "Tras la derrota de la UCR en las elecciones legislativas de octubre de 2025, el partido quedó con su menor cantidad de bancas en el Senado desde el regreso de la democracia."
+            ],
+            "keyMeasures": [
+              {
+                "signal": "favorable",
+                "text": "Rechazó el DNU 70/2023 en el Senado (42 votos negativos) y eliminó facultades delegadas."
+              },
+              {
+                "signal": "alerta",
+                "text": "Votó a mano alzada dietas de $6 millones un día después de criticar a Adorni."
+              },
+              {
+                "signal": "alerta",
+                "text": "Justificó el alza senatorial comparando su dieta con el sueldo inicial de cajero bancario."
+              },
+              {
+                "signal": "alerta",
+                "text": "Bajo su presidencia, la UCR cayó en 2025 a su menor bancada senatorial desde 1983."
+              }
             ]
           }
         ],
@@ -5955,6 +7131,24 @@
               "Convenio con ANSES firmado en abril de 2026 por $120.000 millones ($10.000 millones mensuales por un año) con tregua judicial de 180 días por una deuda estimada de $1,5 a $2 billones.",
               "Inversión provincial de $70.000 millones en la autopista Rosario-Santa Fe y quita nacional de $1.500 millones mensuales en subsidios al transporte, compensada parcialmente con $2.000 millones provinciales.",
               "Según datos oficiales del INDEC difundidos por Chequeado en octubre de 2025, la desocupación provincial se ubicó en 5,5% y la pobreza en Rosario alcanzó el 28%."
+            ],
+            "keyMeasures": [
+              {
+                "signal": "favorable",
+                "text": "Desequilibrio mensual de la Caja previsional bajó del 28,75% en 2024 al 11,91% en 2026."
+              },
+              {
+                "signal": "mixto",
+                "text": "Convenio con ANSES aporta $120.000 millones anuales pero suspende 180 días demandas en la Corte."
+              },
+              {
+                "signal": "favorable",
+                "text": "Obra pública activa en autopista Rosario-Santa Fe, puente Santo Tomé y aeropuertos pese al freno nacional."
+              },
+              {
+                "signal": "alerta",
+                "text": "Caja proyecta déficit de $420.000 millones en 2026 y convenio REOR dejó saldo deudor."
+              }
             ]
           },
           {
@@ -5969,6 +7163,24 @@
               "Juzgados laborales de Rosario y Vera/Reconquista declararon inconstitucionales los artículos 1, 2 y 10 de la Ley 14.283 en amparos de docentes jubiladas, ordenando cesar descuentos.",
               "En febrero de 2026, tras protestas policiales, el Ejecutivo decretó un piso salarial de $1.350.000 (sin plus) y duplicó la Tarjeta Alimentaria Policial de $80.000 a $160.000.",
               "AMSAFE denunció en noviembre de 2026 que a un salario docente de $1.115.000 le faltan más de $600.000 para cubrir la canasta básica de pobreza."
+            ],
+            "keyMeasures": [
+              {
+                "signal": "alerta",
+                "text": "Ley 14.283 subió aportes activos al 21%, retuvo hasta 6% a pasivos y difirió aumentos."
+              },
+              {
+                "signal": "alerta",
+                "text": "Juzgados laborales y Corte provincial declararon inconstitucionales artículos de la reforma previsional en amparos."
+              },
+              {
+                "signal": "mixto",
+                "text": "Tras protesta policial en 2026 decretó piso salarial de $1.350.000 sin plus y duplicó tarjeta."
+              },
+              {
+                "signal": "mixto",
+                "text": "Cesa el aporte solidario en 2026 pero AMSAFE denuncia salarios docentes bajo línea de pobreza."
+              }
             ]
           },
           {
@@ -5983,6 +7195,20 @@
               "ATE Rosario denunció el traslado de IAPOS a la órbita de Economía y un decreto de Pullaro para transferir $57.000.000.000 de su presupuesto a recursos de libre disponibilidad.",
               "Implementación de bonos y órdenes digitales en Mi IAPOS con 25% de descuento sobre el coseguro y compensación a jubilados cuando el gasto en medicamentos supere el 5% del haber.",
               "Según el Ministerio de Seguridad en febrero de 2026, 560 policías están bajo seguimiento psicológico sin copago y alrededor de 460 abandonaron voluntariamente el tratamiento."
+            ],
+            "keyMeasures": [
+              {
+                "signal": "favorable",
+                "text": "IAPOS cubrió 889.930 consultas y 27.000 cirugías en el primer trimestre de 2026."
+              },
+              {
+                "signal": "mixto",
+                "text": "Programa gratuito de salud mental asiste a 560 policías, aunque 460 abandonaron el tratamiento."
+              },
+              {
+                "signal": "alerta",
+                "text": "ATE denunció traspaso de IAPOS a Economía y desvío por decreto de $57.000 millones."
+              }
             ]
           },
           {
@@ -5997,6 +7223,24 @@
               "El Plan de Alfabetización Raíz se duplicó en 2025 a 104.827 alumnos de 1º y 2º grado con 300.000 libros, además de tutorías remediales para 4.500 chicos de 3er grado.",
               "Los docentes sin ausencias pasaron de 4.404 en 2023 a 21.015 en 2026 (+377%), con pagos especiales por $8.711.641.372 que alcanzaron a 31.860 educadores.",
               "Inauguración de 25 edificios escolares e institutos docentes, 32 obras en ejecución e inicio del ciclo lectivo 2025 en término tras 14 años de conflictos."
+            ],
+            "keyMeasures": [
+              {
+                "signal": "favorable",
+                "text": "Plan Raíz alcanzó 104.827 alumnos de 1º y 2º grado con 300.000 libros entregados."
+              },
+              {
+                "signal": "favorable",
+                "text": "Clases iniciaron en término tras 14 años y se inauguraron 25 edificios escolares."
+              },
+              {
+                "signal": "mixto",
+                "text": "Asistencia Perfecta sumó 377% más docentes sin faltas, pero Goity admitió injusticias y sumó excepciones."
+              },
+              {
+                "signal": "alerta",
+                "text": "Pruebas censales mostraron 40% de 2do grado sin lectura fluida y mayor repitencia secundaria."
+              }
             ]
           },
           {
@@ -6011,6 +7255,24 @@
               "Según estadísticas del SNIC analizadas por Chequeado, en 2024 Santa Fe tuvo la tasa de homicidios más alta del país (4,64 cada 100.000 hab.) y 42.022 robos (tasa bajó de 1.326 a 1.153).",
               "Inversión de $119.000 millones en infraestructura penitenciaria, incorporación de 2.000 agentes, 2.500 móviles, 7.000 cámaras y demolición de 106 búnkeres narco.",
               "El 60% de los homicidios en Rosario (6 de cada 10) y el 40% en la provincia continúan vinculados a economías ilegales u organizaciones criminales, según datos oficiales."
+            ],
+            "keyMeasures": [
+              {
+                "signal": "favorable",
+                "text": "Homicidios provinciales cayeron de 399 en 2023 a 210 en 2025, con 106 búnkeres demolidos."
+              },
+              {
+                "signal": "favorable",
+                "text": "Rosario redujo homicidios 56% entre 2023 y 2025 (de 262 a 115 víctimas anuales)."
+              },
+              {
+                "signal": "mixto",
+                "text": "Plan Bandera y requisas frenaron crímenes, aunque la baja en Rosario comenzó previo a 2024."
+              },
+              {
+                "signal": "alerta",
+                "text": "Santa Fe lideró homicidios en 2024 (4,64) y 60% en Rosario sigue ligado a narcotráfico."
+              }
             ]
           },
           {
@@ -6025,6 +7287,24 @@
               "En junio de 2025 Unidos ganó en 247 de 304 localidades, pero cayó al tercer lugar en Rosario (25,63%) con una participación electoral del 46% en la capital y 48% en Rosario.",
               "La reforma constitucional de 2025 adelantó la apertura de sesiones ordinarias al 15 de febrero y habilitó el debate sobre la reelección del gobernador y la renovación de la Corte.",
               "En las legislativas nacionales de octubre de 2025, el frente federal Provincias Unidas impulsado por Pullaro y otros cuatro gobernadores alcanzó el 7,4% en 16 provincias."
+            ],
+            "keyMeasures": [
+              {
+                "signal": "favorable",
+                "text": "Impulsó reforma constitucional tras 63 años obteniendo cerca del 35% en elecciones de abril 2025."
+              },
+              {
+                "signal": "mixto",
+                "text": "Unidos ganó 247 de 304 localidades en 2025 pero quedó tercero en Rosario (25,63%)."
+              },
+              {
+                "signal": "mixto",
+                "text": "Adelantó sesiones ordinarias a febrero 2026 y proyecta renovar Corte Suprema y sistema electoral."
+              },
+              {
+                "signal": "alerta",
+                "text": "Oposición criticó sanción exprés previsional y decretos REOR; Provincias Unidas quedó tercera nacionalmente."
+              }
             ]
           }
         ],
@@ -6341,6 +7621,24 @@
               "Acuerdo ante la Corte Suprema con ANSES por $60 mil millones en cuotas de $5 mil millones mensuales, equivalente al 25% de los $20 mil millones mensuales reclamados.",
               "Compensación de deudas con Nación en noviembre de 2026 por $142.959 millones y saldo deudor provincial de $295.746 millones a cancelar hasta diciembre de 2027 (TNA 15%).",
               "Caída interanual en términos reales de la recaudación propia provincial durante siete meses consecutivos hacia el cierre de 2026."
+            ],
+            "keyMeasures": [
+              {
+                "signal": "favorable",
+                "text": "Eliminó 50 tasas, Mera Compra y eximió Ingresos Brutos a facturaciones menores a $2.512 millones."
+              },
+              {
+                "signal": "favorable",
+                "text": "Impulsó y logró sancionar la nueva Ley de Biocombustibles junto a Pullaro y Frigerio."
+              },
+              {
+                "signal": "mixto",
+                "text": "Acordó con ANSES $60.000 millones en 12 cuotas, pero equivale al 25% de lo reclamado."
+              },
+              {
+                "signal": "alerta",
+                "text": "La recaudación propia acumula siete meses seguidos de caída real interanual hacia fines de 2026."
+              }
             ]
           },
           {
@@ -6355,6 +7653,20 @@
               "Salto al 10,5% de desempleo en el 2T 2026 (87.000 desocupados, +14.000 interanuales y -11.000 ocupados), segundo registro más alto tras Gran Rosario (11,5%).",
               "Informalidad laboral del 47,7% en el Gran Córdoba en el 2T 2026 (350.647 personas), superior al promedio nacional de 45% y pampeano de 42,9% (EDIL/INDEC).",
               "Río Cuarto redujo levemente su tasa de informalidad del 41,3% al 41,0% en el mismo período interanual (-2.195 trabajadores informales)."
+            ],
+            "keyMeasures": [
+              {
+                "signal": "alerta",
+                "text": "La desocupación en Gran Córdoba saltó al 10,9% en el 3T 2026, afectando a 90.000 personas."
+              },
+              {
+                "signal": "alerta",
+                "text": "La informalidad laboral en Gran Córdoba alcanzó 47,7%, superando la media nacional del 45%."
+              },
+              {
+                "signal": "mixto",
+                "text": "Prometió paritarias según inflación, pero el SEP alertó por posibles bajas de contratos estatales."
+              }
             ]
           },
           {
@@ -6369,6 +7681,20 @@
               "Asignación conjunta de $296.148 millones (32% del plan de inversión pública de $935.398 millones) para hospitales y escuelas en 2025.",
               "Incremento real proyectado del 9,4% en el conjunto de la inversión social provincial para el ejercicio 2025.",
               "Justificación de recortes y ofertas salariales estatales acotadas alegando el déficit de $445 mil millones de la Caja de Jubilaciones."
+            ],
+            "keyMeasures": [
+              {
+                "signal": "favorable",
+                "text": "Salud recibió 16% de los $5,8 billones de inversión social del Presupuesto 2025."
+              },
+              {
+                "signal": "favorable",
+                "text": "Asignó $296.148 millones (32% de obra pública 2025) de forma conjunta para hospitales y escuelas."
+              },
+              {
+                "signal": "mixto",
+                "text": "El déficit previsional de $445.000 millones tensionó las paritarias y partidas operativas del sector público."
+              }
             ]
           },
           {
@@ -6383,6 +7709,24 @@
               "Infraestructura compartida con Salud por $296.148 millones para escuelas y hospitales dentro del plan de obra pública 2025.",
               "Lanzamiento en diciembre de 2026 de la Red de Educación Superior Córdoba, articulando 185 institutos superiores con la Universidad Provincial de Córdoba.",
               "Reclamo formal al Ejecutivo nacional por los fondos de las universidades cordobesas tras el recorte nacional del FONID docente."
+            ],
+            "keyMeasures": [
+              {
+                "signal": "favorable",
+                "text": "Educación concentró el 47% de los $5,8 billones de inversión social en el Presupuesto 2025."
+              },
+              {
+                "signal": "favorable",
+                "text": "Lanzó la Red de Educación Superior Córdoba articulando 185 institutos con la Universidad Provincial."
+              },
+              {
+                "signal": "favorable",
+                "text": "Compartió con Salud $296.148 millones en infraestructura escolar y hospitalaria dentro del plan 2025."
+              },
+              {
+                "signal": "mixto",
+                "text": "Reclamó fondos universitarios y restitución del FONID ante los recortes del Gobierno nacional."
+              }
             ]
           },
           {
@@ -6397,6 +7741,20 @@
               "Destinación del 98% del impuesto inmobiliario rural ($251 mil millones en 2025) a infraestructura, conectividad y seguridad rural.",
               "Detención de una persona acusada de amenazar al ministro de Seguridad provincial, Juan Pablo Quinteros.",
               "Registro de 28 personas trans privadas de libertad en Córdoba según un pedido de acceso a la información de Chequeado (febrero de 2026)."
+            ],
+            "keyMeasures": [
+              {
+                "signal": "favorable",
+                "text": "Seguridad absorbió 21% de la inversión social de $5,8 billones en el Presupuesto 2025."
+              },
+              {
+                "signal": "favorable",
+                "text": "Reinvirtió 98% del inmobiliario rural ($251.000 millones) en infraestructura, conectividad y seguridad rural."
+              },
+              {
+                "signal": "mixto",
+                "text": "Detuvieron a un acusado de amenazar al ministro Quinteros; faltan cifras oficiales de delito."
+              }
             ]
           },
           {
@@ -6411,6 +7769,24 @@
               "Pagos a Madero Media Group (Fernando Cerimedo / La Derecha Diario) por $51,6 millones en 2025 y al menos $64,7 millones en 2026 según Portal de Transparencia y Ruido.",
               "Freno del Tribunal de Cuentas en 2024 a pagos de publicidad oficial tras detectarse contrataciones a firmas creadas hasta 19 días antes de recibir fondos.",
               "Reforma electoral aprobada en soledad por el PJ reduciendo de 90 a 60 días el plazo de convocatoria a elecciones provinciales."
+            ],
+            "keyMeasures": [
+              {
+                "signal": "alerta",
+                "text": "Gastó al menos $30.332 millones en publicidad oficial durante 2025 en 19.154 pagos."
+              },
+              {
+                "signal": "alerta",
+                "text": "Pagó $51,6 millones en 2025 y $64,7 millones en 2026 a empresa de Cerimedo."
+              },
+              {
+                "signal": "alerta",
+                "text": "Aprobó en soledad la reforma electoral reduciendo de 90 a 60 días el plazo electoral."
+              },
+              {
+                "signal": "mixto",
+                "text": "Respaldó la Ley Bases y el Pacto de Mayo, pero luego endureció críticas a Nación."
+              }
             ]
           }
         ],
@@ -6740,6 +8116,24 @@
               "Chequeado refutó su dicho de que Mauricio Macri destinaba el 70% del presupuesto a Seguridad Social: las erogaciones oficiales de 2019 fueron del 45,6% del total ($2.068.215 millones) o 57,3% sin contar deuda pública.",
               "Encuentro Federal impulsó un dictamen alternativo de Presupuesto 2026 con un superávit fiscal proyectado del 0,9% del PBI frente al 1,5% estimado por el Poder Ejecutivo.",
               "En 2023 señaló que las empresas públicas generaron en 2022 un déficit de 5.000 millones de dólares que debía reorientarse a créditos para pymes."
+            ],
+            "keyMeasures": [
+              {
+                "signal": "favorable",
+                "text": "Propuso dictamen alternativo de Presupuesto 2026 con superávit del 0,9% del PBI."
+              },
+              {
+                "signal": "mixto",
+                "text": "Articuló los 142 votos para la Ley Bases y pidió créditos pymes por US$5.000 millones."
+              },
+              {
+                "signal": "alerta",
+                "text": "Chequeado refutó su dicho del 65% en planes: asistencia social fue 1,82% del presupuesto."
+              },
+              {
+                "signal": "alerta",
+                "text": "Chequeado desmintió su 70% en Seguridad Social macrista: cifra oficial fue 45,6% en 2019."
+              }
             ]
           },
           {
@@ -6754,6 +8148,24 @@
               "La Oficina de Presupuesto del Congreso (OPC) estimó el costo de la ley de movilidad jubilatoria de 2024 en 0,45% del PBI anual, frente al 1,2% del PBI (y 25% dinámico) alegado por el Poder Ejecutivo.",
               "En septiembre de 2024, Diputados ratificó el veto a la movilidad jubilatoria (153 votos por insistir, 87 en contra y 8 abstenciones); en agosto de 2025 ocurrió lo mismo con la Ley 27.791 (+7,2% y bono de $70.000 a $110.000) con 160 votos afirmativos, 83 negativos y 6 abstenciones.",
               "La reforma laboral votada por Hacemos Coalición Federal en la Ley Bases retomó los tres puntos iniciales del DNU 70/2023 tras los fallos judiciales que habían suspendido dicho capítulo."
+            ],
+            "keyMeasures": [
+              {
+                "signal": "favorable",
+                "text": "Acotó la reforma laboral de Ley Bases de 60 a 14 artículos sin tocar sindicatos."
+              },
+              {
+                "signal": "mixto",
+                "text": "Incorporó los tres puntos iniciales del DNU 70/2023 laboral pese a fallos judiciales previos."
+              },
+              {
+                "signal": "favorable",
+                "text": "Respaldó recomposiciones jubilatorias frente al veto; la mínima cayó 5,8% real hasta septiembre de 2024."
+              },
+              {
+                "signal": "alerta",
+                "text": "Ley 27.791 (+7,2% y bono $110.000) fracasó tras ratificarse el veto con 160 votos."
+              }
             ]
           },
           {
@@ -6768,6 +8180,24 @@
               "Encuentro Federal incorporó las leyes de Emergencia en Discapacidad y Emergencia Pediátrica en su dictamen alternativo de Presupuesto 2026.",
               "El Presupuesto 2026 presentado por el Ejecutivo proyectó un incremento real del 17% en salud y del 5% en jubilaciones y pensiones por discapacidad.",
               "Chequeado refutó los dichos de Pichetto sobre extranjeros en el Hospital Rivadavia: datos del Ministerio de Salud de CABA (2012) mostraron que residentes en el exterior fueron menos del 0,1% de las internaciones (72 casos) y la Enapross/OIT registró solo un 4% de migrantes sudamericanos en hospitales públicos del GBA."
+            ],
+            "keyMeasures": [
+              {
+                "signal": "favorable",
+                "text": "Incluyó Emergencia Pediátrica y en Discapacidad en el dictamen alternativo de Presupuesto 2026."
+              },
+              {
+                "signal": "mixto",
+                "text": "Defendió presupuesto del Garrahan y discapacidad; OPC calculó costo conjunto inferior al 1,7% del PBI."
+              },
+              {
+                "signal": "alerta",
+                "text": "Votó facultades delegadas en Ley Bases criticadas por habilitar recortes en organismos sanitarios."
+              },
+              {
+                "signal": "alerta",
+                "text": "Chequeado refutó sus dichos sobre extranjeros en hospitales: residentes externos fueron menos del 0,1%."
+              }
             ]
           },
           {
@@ -6782,6 +8212,20 @@
               "Datos de Chequeado sobre el Presupuesto 2026 indicaron que el gasto en educación superior en 2025 fue un 30% menor en términos reales respecto de 2023.",
               "El proyecto oficial de Presupuesto 2026 previó $4,8 billones para universidades nacionales (+13% nominal frente a 2025) y un alza real del 8% en educación.",
               "La comisión bicameral presidida por Pichetto acordó con la AGN y el rector de la UBA, Ricardo Gelpi, auditar desde febrero cuatro facultades en un plazo de seis a siete meses."
+            ],
+            "keyMeasures": [
+              {
+                "signal": "favorable",
+                "text": "Defendió la Ley de Financiamiento Universitario destacando su bajo costo OPC del 0,14% del PBI."
+              },
+              {
+                "signal": "favorable",
+                "text": "Acordó desde la bicameral con AGN y UBA auditar cuatro facultades en seis meses."
+              },
+              {
+                "signal": "mixto",
+                "text": "Incorporó financiamiento universitario al Presupuesto 2026 tras caída real del 30% en 2025."
+              }
             ]
           },
           {
@@ -6796,6 +8240,20 @@
               "Chequeado desmintió en 2016 su caracterización de la Argentina como ajuste delictivo de Perú y ajuste social de Bolivia al contrastarla con registros oficiales de bajo impacto migratorio (4% en atención pública de salud según la OIT).",
               "En mayo de 2023 propuso formalmente crear una Agencia Federal contra el narcotráfico y delegar el combate al narcomenudeo a las provincias.",
               "En febrero de 2024, durante los incidentes frente al Congreso por la Ley Ómnibus, increpó al bloque oficialista por aplaudir en medio de la tensión y defendió la continuidad de la sesión."
+            ],
+            "keyMeasures": [
+              {
+                "signal": "mixto",
+                "text": "Propuso crear una Agencia Federal antinarco, delegar narcomenudeo y desplegar militares en fronteras."
+              },
+              {
+                "signal": "alerta",
+                "text": "Chequeado calificó falsa su cifra de 4.000 villas en el conurbano bonaerense (2019)."
+              },
+              {
+                "signal": "alerta",
+                "text": "Chequeado desmintió en 2021 su afirmación sobre 400 mil venezolanos ingresados y todos trabajando."
+              }
             ]
           },
           {
@@ -6810,6 +8268,24 @@
               "En octubre de 2026, el juez Enrique Alonso Regueira rechazó la medida interina solicitada por Pichetto y Massot contra el artículo 154 del DNU 70/2023 (Ley de Tierras 26.737), luego de que la Corte Suprema revocara la legitimación del CECIM.",
               "En 2018 bloqueó el pedido de desafuero del juez Claudio Bonadio contra Cristina Fernández de Kirchner exigiendo condena firme, en una interpretación que críticos como Carlos Baeza señalaron como contraria al precedente real de la Cámara Nacional Electoral en el caso Menem.",
               "Lideró el bloque de senadores del PJ/FpV durante 17 años (2002-2019), fue Auditor General de la Nación (2019-2023) y pasó de presidir un bloque de 23 diputados en diciembre de 2023 a encabezar una bancada de 2 miembros en diciembre de 2025."
+            ],
+            "keyMeasures": [
+              {
+                "signal": "favorable",
+                "text": "Presentó cautelar contra artículo 154 del DNU 70/2023 para proteger la Ley de Tierras."
+              },
+              {
+                "signal": "alerta",
+                "text": "Postergó tratar el DNU 70/2023 en 2024 pese al rechazo del Senado (42-25)."
+              },
+              {
+                "signal": "alerta",
+                "text": "Bloqueó desafuero de Cristina Kirchner sin condena firme citando erróneamente a la Corte Suprema."
+              },
+              {
+                "signal": "alerta",
+                "text": "Su bloque cayó de 23 diputados en 2023 a 2 integrantes en diciembre de 2025."
+              }
             ]
           }
         ],
@@ -7110,6 +8586,24 @@
               "En marzo de 2025 presentó 14 propuestas para CABA incluyendo autonomía energética con microredes y medidas contra la especulación inmobiliaria.",
               "Chequeado (noviembre de 2026) lo identificó como difusor de la narrativa engañosa sobre venta de carne de paloma por la crisis, desmentida con datos de CICCRA (pollo a $4.734,2/kg vs. $4.999 por 2 pichones).",
               "El Colegio de Escribanos de CABA registró 5.610 escrituras en mayo de 2025 por $782.636 millones (+22% interanual en cantidad)."
+            ],
+            "keyMeasures": [
+              {
+                "signal": "mixto",
+                "text": "Propone microredes de autonomía energética y frenar la especulación inmobiliaria en sus 14 propuestas porteñas."
+              },
+              {
+                "signal": "mixto",
+                "text": "Defiende soberanía estatal y empresarial nacional en Vaca Muerta frente al conflicto Milei-Techint."
+              },
+              {
+                "signal": "alerta",
+                "text": "Amplificó narrativa engañosa de carne de paloma; CICCRA mostró pollo más barato ($4.734,2 vs. $4.999)."
+              },
+              {
+                "signal": "alerta",
+                "text": "Alegó parálisis habitacional omitiendo récord de 6.370 escrituras porteñas en agosto de 2025 (+20,2%)."
+              }
             ]
           },
           {
@@ -7124,6 +8618,20 @@
               "Prometió generar unos 150.000 puestos de trabajo en cuatro años dentro de su paquete de 14 propuestas.",
               "El Frente Patriota Federal mantiene 0 bancas en la Legislatura porteña y el Congreso Nacional, tras obtener 0,2% en CABA en mayo de 2025.",
               "El gobierno porteño proyectó con su nuevo organismo laboral resolver más del 50% de los conflictos sin llegar a juicio."
+            ],
+            "keyMeasures": [
+              {
+                "signal": "mixto",
+                "text": "Prometió generar 150.000 empleos en cuatro años en CABA dentro de sus 14 propuestas."
+              },
+              {
+                "signal": "alerta",
+                "text": "La meta de 150.000 empleos carece de respaldo presupuestario o desglose sectorial en las fuentes."
+              },
+              {
+                "signal": "alerta",
+                "text": "Obtuvo 0 bancas legislativas porteñas en mayo de 2025, impidiendo impulsar proyectos laborales propios."
+              }
             ]
           },
           {
@@ -7138,6 +8646,20 @@
               "En 2019, Chinda Brandolino (Médicos por la Verdad) llamó a votar al Frente Patriótico de Alejandro Biondini.",
               "Chequeado refutó las desinformaciones sanitarias de Brandolino, citando a la OMS (2,5 millones de vidas salvadas al año por vacunas) y muertes por dióxido de cloro en Neuquén.",
               "Las fuentes oficiales porteñas reportan 46 CESACs, 2 CEMAR y un SAME con 1.300 profesionales que asiste a 250.000 personas por año."
+            ],
+            "keyMeasures": [
+              {
+                "signal": "mixto",
+                "text": "Postula agenda provida contra Ley 27.610 junto a Ángel Romero, patrocinante de amparos judiciales."
+              },
+              {
+                "signal": "alerta",
+                "text": "Sin propuestas sanitarias sobre hospitales, presupuesto o atención primaria en campañas 2023 y 2025."
+              },
+              {
+                "signal": "alerta",
+                "text": "Aliada electoral de 2019 (Chinda Brandolino) promovió dióxido de cloro, causando muertes en Neuquén."
+              }
             ]
           },
           {
@@ -7152,6 +8674,20 @@
               "En CABA, el oficialismo reportó $146.600 millones en 627 obras escolares y la creación de 16 escuelas públicas bilingües.",
               "Sectores opositores (Adaro y Levy) denunciaron en las fuentes una caída del presupuesto educativo porteño del 27% al 17% y la ausencia de una ley de educación local.",
               "En encuestas de CABA citadas en Parlamentario, la inversión en educación figuraba segunda entre las prioridades vecinales (38,5%)."
+            ],
+            "keyMeasures": [
+              {
+                "signal": "alerta",
+                "text": "Ausencia total de propuestas educativas sobre presupuesto, vacantes o infraestructura en 2023 y 2025."
+              },
+              {
+                "signal": "alerta",
+                "text": "No fijó postura ante caída del presupuesto educativo porteño del 27% al 17% denunciada."
+              },
+              {
+                "signal": "mixto",
+                "text": "El oficialismo porteño ejecutó $146.600 millones en 627 obras escolares frente a reclamos por vacantes."
+              }
             ]
           },
           {
@@ -7166,6 +8702,20 @@
               "El FPF promueve programáticamente la tolerancia cero, el militarismo y la reinstauración del servicio militar obligatorio.",
               "Datos oficiales de CABA indican 26.000 policías, 75% de videovigilancia y 118 puntos seguros, pero en 2023 la Ciudad no envió estadísticas al Sistema Nacional de Información Criminal.",
               "La ministra Patricia Bullrich denunció la fuga de 17 presos en una alcaidía de Liniers y 3 años de demora en terminar una cárcel porteña."
+            ],
+            "keyMeasures": [
+              {
+                "signal": "mixto",
+                "text": "Propone reformar la Policía de la Ciudad y crear una policía judicial especializada en CABA."
+              },
+              {
+                "signal": "mixto",
+                "text": "CABA registra 26.000 policías y tasa delictiva mínima en 27 años, pese a fugas."
+              },
+              {
+                "signal": "alerta",
+                "text": "En 2023 CABA omitió enviar estadísticas al Sistema Nacional de Información Criminal, con 17 fugados."
+              }
             ]
           },
           {
@@ -7180,6 +8730,24 @@
               "En las PASO presidenciales 2023, la fórmula César Biondini - Mariel Avendaño obtuvo 51.850 votos (0,21%, puesto 15/27) sin superar el 1,5%.",
               "En las elecciones de CABA 2025 obtuvo 2.585 votos (0,2%) en mayo y el FPF sacó 0,27% en octubre, manteniéndose con 0 bancas legislativas.",
               "En La Ciudad Debate (29/04/2025), interpelado por Leandro Santoro sobre si es nazi, se definió como orgullosamente nacionalista, como mi padre."
+            ],
+            "keyMeasures": [
+              {
+                "signal": "favorable",
+                "text": "Corte Suprema revocó en 2020 quita de fondos de boletas de 2017 al frente nacionalista."
+              },
+              {
+                "signal": "favorable",
+                "text": "FPF obtuvo personería nacional en cinco distritos con 14.440 afiliados registrados en 2022."
+              },
+              {
+                "signal": "alerta",
+                "text": "Fracasó en PASO 2023 (0,21%, 51.850 votos) y sacó 0,2% en CABA en mayo 2025."
+              },
+              {
+                "signal": "alerta",
+                "text": "Corte Suprema disolvió al antecesor PNT en 2009 por apología del odio y simbología nazi."
+              }
             ]
           }
         ],
