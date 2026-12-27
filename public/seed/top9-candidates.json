@@ -4943,7 +4943,406 @@
       "photoUrl": "https://votoclaro-app.web.app/avatars/jorge-macri.jpg",
       "attributeIds": [],
       "preserveExistingAnalysis": false,
-      "analysis": {}
+      "analysis": {
+        "executiveSummary": "Jorge Macri, exintendente de Vicente López y actual jefe de Gobierno de la Ciudad de Buenos Aires, consolidó una gestión centrada en el orden público, el equilibrio fiscal y la reducción tributaria. Entre sus resultados verificables reivindica una caída interanual del delito cercana al 30% en 2025 —con mínimos históricos en homicidios en 30 años y robos en 25 años—, el recupero de $110.000 millones en salud durante 2025 mediante el cobro a extranjeros no residentes y obras sociales, y la aprobación de presupuestos equilibrados para 2026 y 2027 con rebajas de patentes y ABL e inicio de la Línea F del subte. Sin embargo, sus opositores y auditorías independientes cuestionan el sesgo regresivo de su administración: un informe de ACIJ citado por Chequeado muestra que el presupuesto 2026 para vivienda cayó un 22,9% real hasta el 0,94% del gasto total —el nivel más bajo en 14 años—, mientras datos del Instituto de Estadística y Censos porteño desmienten su narrativa sobre las villas al confirmar una tasa de ocupación del 64,1% frente al 66,6% de la ciudad formal. Asimismo, gremios docentes y bloques opositores denuncian un ajuste educativo con cierre de cursos y despidos bajo el plan Buenos Aires Aprende, aumentos mensuales de subte por encima del IPC y una fuerte dependencia de acuerdos con La Libertad Avanza para sostener gobernabilidad.",
+        "axes": [
+          {
+            "id": "economia",
+            "label": "Economía",
+            "clarity": "Definida",
+            "specificity": "Alta",
+            "stance": "La gestión de Jorge Macri sostiene el equilibrio fiscal y la baja de impuestos a sectores medios y productivos, proyectando para 2027 gastos por $24,094 billones y un superávit de $1.000 millones con rebajas en patentes y un 5,5% de descuento en el ABL. Al mismo tiempo, aplica aumentos mensuales de tarifas de transporte público y peajes indexados al IPC más un 2%, mientras redujo el presupuesto real de vivienda en un 22,9% en 2026.",
+            "deepAnalysis": "El oficialismo porteño aprobó el Presupuesto 2026 ($17,347 billones) y el Presupuesto 2027 ($24,094 billones, con inflación proyectada del 18% y crecimiento del 4%) bajo la premisa de equilibrio fiscal y mayor inversión en capital, que alcanza el 20% en 2026 y el 18% en 2027. Destaca el impulso al subte, con $917 mil millones proyectados para 2027 y más de $360.000 millones para iniciar la Línea F. En materia impositiva, en 2027 seis de cada diez vehículos pagarán menos patente, 1,5 millones de viviendas recibirán un descuento del 5,5% en ABL y se elevó a $3.110 millones anuales el tope de exención de Ingresos Brutos para PyMEs industriales.\n\nNo obstante, el bloque opositor Fuerza por Buenos Aires cuestionó que se eximiera de Ingresos Brutos a los intereses de préstamos interbancarios de corto plazo a pedido de LLA mientras el boleto de subte sube mensualmente un 2% por encima del IPC —llegando a $1.684 en 2026 y con audiencia para llevarlo a $2.104 en 2027—. Además, un informe de ACIJ verificado por Chequeado reveló que las partidas para organismos de vivienda cayeron al 0,94% del presupuesto 2026, el mínimo en 14 años, incluyendo un recorte real del 7,4% en apoyo al alquiler.",
+            "evidence": [
+              "Presupuesto 2027 aprobado con gastos por $24,094 billones, recursos por $24,095 billones y superávit de $1.000 millones.",
+              "Reducción del 5,5% en el ABL para 1,5 millones de viviendas (75% del padrón) y baja de patentes para 6 de cada 10 vehículos.",
+              "Caída real del 22,9% en partidas de vivienda en el Presupuesto 2026 según ACIJ (0,94% del gasto total, mínimo en 14 años).",
+              "Aumentos mensuales en subte, colectivos y peajes del 2% más IPC, con propuesta de llevar el boleto de subte a $2.104 en 2027."
+            ]
+          },
+          {
+            "id": "trabajo",
+            "label": "Trabajo",
+            "clarity": "Parcial",
+            "specificity": "Media",
+            "stance": "Aunque Macri contrapone discursivamente a una clase media trabajadora con los habitantes de barrios populares, datos oficiales de la Ciudad muestran una brecha mínima de ocupación (66,6% frente a 64,1%), aunque con un 69,3% de empleo precario en las villas. En el sector público, su gobierno digitalizó el presentismo docente por huella dactilar y eliminó más de 20 áreas ministeriales en acuerdo con LLA, generando fuertes conflictos gremiales.",
+            "deepAnalysis": "El eje laboral de la gestión estuvo marcado por dos planos: la narrativa sobre el trabajo en la economía informal y la conflictividad en el empleo público, especialmente en el ámbito educativo y administrativo. Frente a las declaraciones de Macri sobre que la clase media trabaja mientras en los barrios populares se reciben subsidios, cifras de 2024 del Instituto de Estadística y Censos de CABA citadas por Chequeado demuestran que más de la mitad de los adultos trabaja en ambos sectores, pero la precariedad laboral alcanza al 69,3% en villas frente al 19,2% en la ciudad formal, explicando una pobreza del 75% contra el 19,3%.\n\nEn el sector estatal, el Ejecutivo avanzó en la reducción de la estructura administrativa eliminando más de 20 áreas entre ministerios, subsecretarías y direcciones generales para aprobar el Presupuesto 2027. En las escuelas, la resolución que impuso el registro biométrico por huella digital desde 2026 y los cierres de comisiones bajo el plan Buenos Aires Aprende motivaron el rechazo de gremios como Ademys y UTE-Ctera, que denunciaron salarios congelados, falta de pago de horas extra por tareas fuera del aula y despidos docentes en institutos terciarios y escuelas técnicas.",
+            "evidence": [
+              "Tasa de ocupación de 64,1% en barrios populares frente a 66,6% en el resto de CABA según el Instituto de Estadística porteño.",
+              "Precariedad laboral del 69,3% en barrios populares frente al 19,2% en la ciudad formal, con pobreza del 75% contra 19,3%.",
+              "Digitalización obligatoria del presentismo docente mediante huella dactilar en todas las escuelas porteñas.",
+              "Eliminación de más de 20 áreas ministeriales y direcciones generales acordada con LLA, más despidos denunciados en terciarios como el ISTRYL."
+            ]
+          },
+          {
+            "id": "salud",
+            "label": "Salud",
+            "clarity": "Definida",
+            "specificity": "Alta",
+            "stance": "La administración de Macri implementó el programa Prioridad Porteña y el cobro de atención médica a extranjeros sin DNI argentino en hospitales públicos desde marzo de 2025, manteniendo gratuitas las urgencias. El Gobierno porteño reportó un recupero de $110.000 millones en 2025 por cobros a no residentes, obras sociales y prepagas, mientras la oposición bonaerense y la izquierda denuncian exclusión sanitaria y privatización encubierta.",
+            "deepAnalysis": "Salud representa el 16,5% del Presupuesto 2026 porteño y tiene como política insignia la segmentación de acceso según domicilio mediante el programa Prioridad Porteña, iniciado en febrero de 2024 para turnos del 147 y ampliado por el Decreto 142/26 en abril de 2026. Desde marzo de 2025 se cobra la atención programada a extranjeros no residentes sin DNI argentino, medida defendida por Macri y el ministro Fernán Quirós para frenar supuestos tours sanitarios y financiar infraestructura. Oficialmente, el recupero de costos —que incluye obras sociales y prepagas— alcanzó $110.000 millones en 2025 y superó los $42.000 millones en el primer cuatrimestre de 2026, permitiendo sumar 900 camas, 5.000 equipos médicos y más de 30 obras.\n\nDesde la oposición, el ministro de Salud bonaerense Nicolás Kreplak calificó la medida de mezquina, recordando que CABA heredó hospitales construidos por Nación y recibe diariamente a más de tres millones de bonaerenses que trabajan y generan ingresos en la Ciudad. Organizaciones de izquierda y trabajadores del primer nivel de atención también criticaron la exigencia de boletas de servicio para empadronar usuarios en los CESACs, advirtiendo que excluye a trabajadores del conurbano.",
+            "evidence": [
+              "Participación de Salud del 16,5% en el Presupuesto 2026 porteño.",
+              "Recaudación oficial de $110.000 millones en 2025 y más de $42.000 millones en el primer cuatrimestre de 2026 por recupero a no residentes, obras sociales y prepagas.",
+              "Incorporación oficial de 900 camas, 5.000 equipos médicos y más de 30 obras hospitalarias financiadas con el fondo de recupero.",
+              "Implementación del Decreto 142/26 (Prioridad Porteña) y exigencia de comprobante de domicilio y DNI para turnos programados en CESACs y línea 147."
+            ]
+          },
+          {
+            "id": "educacion",
+            "label": "Educación",
+            "clarity": "Definida",
+            "specificity": "Alta",
+            "stance": "Con una participación del 20% del Presupuesto 2026, la gestión impulsó la reforma Buenos Aires Aprende 2024–2027, el presentismo biométrico y la incorporación de Google Gemini desde quinto grado en todas las primarias públicas. Gremios docentes, cooperadoras e investigaciones periodísticas denuncian un ajuste encubierto con fusión de escuelas, cierre de unos 50 cursos de adultos y recorte en educación especial sin debate legislativo.",
+            "deepAnalysis": "El Ministerio de Educación porteño, encabezado por Mercedes Miguel, concentró el 20% del presupuesto 2026 en torno al Plan Estratégico Buenos Aires Aprende y la transformación digital, convirtiendo a CABA en la primera ciudad latinoamericana en integrar Gemini en escuelas primarias públicas desde quinto grado en 2026. Además, otorgó 126 becas para universidades privadas y eximió de ABL e Inmobiliario en el Presupuesto 2027 a escuelas privadas gratuitas con subsidio estatal del 100%.\n\nSin embargo, sindicatos como UTE-Ctera y Ademys, junto a la Asamblea Interterciaria y análisis de elDiarioAR y Tiempo Argentino, denuncian que la reforma se aplicó por resoluciones ministeriales sin pasar por la Legislatura, vulnerando el artículo 24 de la Constitución porteña. Documentan la fusión de las primarias 15 y 16 del Distrito Escolar 14 (Resolución 1452/2025), cierre de cursos nocturnos en escuelas técnicas, clausura de unos 50 cursos en educación de adultos, despidos en terciarios y quita de equipos interdisciplinarios en escuelas especiales (Resolución 860/2025). Respecto a la IA en primaria, Chequeado advierte que la evidencia en menores de 13 años es aún limitada y especialistas alertan sobre el riesgo de debilitar la comprensión lectora sin fuerte mediación docente.",
+            "evidence": [
+              "Educación concentra el 20% del Presupuesto 2026, siendo el área de mayor peso en el gasto porteño.",
+              "Implementación de Google Gemini desde 5° grado en todas las escuelas primarias públicas de CABA en 2026.",
+              "Fusión de primarias por Resolución 1452/2025, cierre de unos 50 cursos de educación de adultos y recorte de equipos en escuelas especiales por Resolución 860/2025.",
+              "Otorgamiento de 126 becas para universidades privadas y exención de ABL e Inmobiliario a escuelas privadas con 100% de subsidio estatal."
+            ]
+          },
+          {
+            "id": "seguridad",
+            "label": "Seguridad",
+            "clarity": "Definida",
+            "specificity": "Alta",
+            "stance": "Seguridad absorbe el 15% del Presupuesto 2026 y exhibe cifras oficiales de fuerte descenso en 2025: el delito total cayó casi 30%, los homicidios tocaron su piso en 30 años y los robos alcanzaron el nivel más bajo en 25 años. No obstante, informes oficiales previos revelaron que el 40% de los detenidos tenía antecedentes y que las alcaidías y comisarías porteñas duplican su capacidad de alojamiento.",
+            "deepAnalysis": "Según el Mapa del Delito 2025 presentado en febrero de 2026 por Macri y el ministro Horacio Giménez, el delito total en CABA disminuyó cerca de un 30% interanual, con bajas del 50% en robo automotor respecto de 2024 (y 92% frente al pico de 2002) y de un tercio en delitos con armas. El Gobierno atribuye estos resultados a la incorporación de más de 2.500 efectivos, 500 patrulleros, 17.000 cámaras, 400 Puntos Seguros, 36.512 detenciones en 2025, la recuperación de casi 600 inmuebles usurpados, el desalojo de 18.000 manteros en 68 kilómetros y el cumplimiento del protocolo antipiquetes con 939 manifestaciones sin cortes totales.\n\nEn contraste, un diagnóstico oficial de septiembre de 2024 expuesto por Waldo Wolff y Diego Kravetz evidenció cuellos de botella críticos: sobre 22.578 detenidos en ocho meses, el 40% poseía antecedentes (la mitad con más de dos causas previas) y el 50% recuperó la libertad. Además, había más de 2.000 presos alojados en alcaidías y comisarías con espacio para 1.000 —un problema heredado de la gestión anterior y agravado—, y el 92,6% dependía de la Justicia Nacional, con apenas 3,15% de condenas firmes, lo que motivó la sanción local de la Ley de Reiterancia.",
+            "evidence": [
+              "Caída interanual cercana al 30% del delito total en 2025, con mínimos de homicidios en 30 años y de robos en 25 años.",
+              "Despliegue de más de 2.500 nuevos policías, 500 vehículos, 17.000 cámaras y 36.512 detenciones durante 2025 (+3% vs. 2024).",
+              "El 40% de los 22.578 detenidos entre enero y agosto de 2024 tenía antecedentes penales y el 50% estaba en libertad.",
+              "Superpoblación en alcaidías y comisarías porteñas con más de 2.000 detenidos para una capacidad de 1.000 plazas."
+            ]
+          },
+          {
+            "id": "institucionalidad",
+            "label": "Institucionalidad",
+            "clarity": "Parcial",
+            "specificity": "Alta",
+            "stance": "En el plano institucional, Macri priorizó la negociación pragmática con el Gobierno nacional para destrabar la coparticipación —logrando en mayo de 2026 un acuerdo en bonos por $800.000 millones— y con LLA en la Legislatura para sancionar sus presupuestos sin mayoría propia. Sin embargo, enfrenta cuestionamientos por gobernar mediante decretos en áreas clave y por liderar el distrito con mayor gasto en publicidad oficial del país.",
+            "deepAnalysis": "La relación institucional con Nación estuvo dominada por el cumplimiento de la cautelar de la Corte Suprema de 2022 que fijó la coparticipación porteña en 2,95% (1,4% automático más 1,55% adicional). Tras un primer acuerdo en septiembre de 2024 para pagos semanales y luego de que el Presupuesto nacional 2025 fijara montos discrecionales sin ajuste por inflación y se acumularan demoras desde julio de 2025, Macri y el ministro Luis Caputo pactaron en mayo de 2026 cancelar la deuda anual de $800.000 millones mediante bonos a siete meses, quedando pendiente el reclamo de US$6.000 millones de 2020–2023.\n\nEn la Legislatura, tras unas elecciones de 2025 con participación histórica a la baja del 53,3%, el PRO dependió de LLA, la UCR y el larretismo para alcanzar los 38 votos en los presupuestos 2026 y 2027, cediendo ante los libertarios el recorte de más de 20 áreas estatales. Paralelamente, Chequeado reveló en marzo de 2026 que CABA es el distrito que más gasta en pauta oficial (con más del 10% concentrado en el Grupo Clarín), mientras sectores educativos y opositores objetaron el uso reiterado de decretos y resoluciones que eludieron el control legislativo.",
+            "evidence": [
+              "Acuerdo con Nación en mayo de 2026 para saldar $800.000 millones de deuda de coparticipación mediante bonos a siete meses (Boncap y Lecap).",
+              "Reclamo aún abierto ante la Corte Suprema por una deuda estimada en US$6.000 millones acumulada entre 2020 y 2023.",
+              "Aprobación de los presupuestos 2026 (38 a 21) y 2027 (38 a 22) mediante acuerdos legislativos con LLA, UCR y Confianza y Desarrollo.",
+              "CABA es el distrito con mayor gasto en publicidad oficial según Chequeado (marzo de 2026), con más del 10% destinado al Grupo Clarín."
+            ]
+          }
+        ],
+        "fallacies": [
+          {
+            "title": "La narrativa de que en la ciudad formal se trabaja y en las villas no",
+            "fallacyType": "Afirmación falsa",
+            "claim": "Jorge Macri sostuvo que es hora de ayudar a la clase media que 'labura y cumplió la ley', contraponiéndola con las villas, a las que describió bajo la lógica de 'tirar plata permanentemente' en favor de 'minorías quejosas'.",
+            "shortDebunk": "Datos oficiales de 2024 del Instituto de Estadística y Censos de la Ciudad de Buenos Aires desmienten esa brecha: la tasa de ocupación es de 64,1% en barrios populares frente a 66,6% en el resto de la Ciudad. En ambos sectores trabaja más de la mitad de los adultos, pero la precariedad laboral alcanza al 69,3% en las villas contra el 19,2% en la ciudad formal.",
+            "deepAnalysis": "La afirmación construye una falsa dicotomía entre trabajadores formales y habitantes de barrios populares al presentar la asistencia estatal como un reemplazo del empleo. Al revisar las series oficiales de actividad, empleo y desocupación del Instituto de Estadística y Censos porteño citadas por Chequeado, se comprueba que la diferencia no radica en la tasa de ocupación —donde la brecha es de apenas 2,5 puntos porcentuales— sino en la calidad e informalidad de los puestos disponibles. Mientras en la ciudad formal menos de una quinta parte de los ocupados tiene empleos precarios, en las villas casi siete de cada diez trabajadores se desempeñan en condiciones precarias. Esa inserción laboral desventajosa explica por qué la pobreza trepa al 75% en los barrios populares frente al 19,3% en el resto de la Capital Federal, refutando la idea de que la población de las villas no trabaja.",
+            "dataPoints": [
+              "Tasa de ocupación en barrios populares: 64,1% frente a 66,6% en el resto de CABA (Instituto de Estadística y Censos porteño, 2024)",
+              "Empleo precario: 69,3% en barrios populares contra 19,2% en la ciudad formal (2024)",
+              "Tasa de pobreza: 75% en barrios populares frente a 19,3% en el resto de la Ciudad (2024)"
+            ],
+            "source": "Chequeado; Instituto de Estadística y Censos de la Ciudad de Buenos Aires"
+          },
+          {
+            "title": "El mito de las 'viviendas nuevas y regaladas' en las villas porteñas",
+            "fallacyType": "Afirmación falsa",
+            "claim": "El jefe de Gobierno aseguró en enero de 2026 que en su gestión no se construirán más 'viviendas nuevas y regaladas' en las villas de la Ciudad.",
+            "shortDebunk": "Tanto el propio Instituto de Vivienda de la Ciudad (IVC) como las organizaciones Techo y ACIJ confirmaron que las viviendas de integración sociourbana no fueron entregas gratuitas. Se adjudicaron con títulos de propiedad mediante créditos hipotecarios y planes de pago de entre 240 y 480 cuotas.",
+            "deepAnalysis": "La expresión 'viviendas regaladas' distorsiona el mecanismo legal y financiero con el que se ejecutaron las relocalizaciones entre 2016 y 2023. Según el informe oficial 'Hacia la integración' del IVC y el relevamiento conjunto de Techo y la Asociación Civil por la Igualdad y la Justicia (ACIJ) citado por Chequeado, los adjudicatarios accedieron a las unidades a través de préstamos con tasas de interés de entre 0% y 4% ajustadas a la capacidad de pago de cada familia y plazos de 30 o 40 años. Además, en los procesos de relocalización, las familias entregaron sus viviendas anteriores destinadas a demolición como parte de pago de las unidades nuevas. Presentar esas operatorias crediticias como obsequios estatales omite las obligaciones financieras asumidas por los vecinos.",
+            "dataPoints": [
+              "Planes de pago de 240 a 360 cuotas, y hasta 480 en casos excepcionales, según el informe 'Hacia la integración' del IVC (2016-2023)",
+              "Tasas de interés de 0% a 4% ajustadas a la capacidad de pago familiar (IVC / Techo / ACIJ)",
+              "Créditos hipotecarios a 30 o 40 años y reconocimiento de la vivienda demolida como parte de pago"
+            ],
+            "source": "Chequeado; Instituto de Vivienda de la Ciudad (IVC); Techo; ACIJ"
+          },
+          {
+            "title": "Promesa de ayudar a la clase media en vivienda mientras se recorta el presupuesto del área",
+            "fallacyType": "Contradicción",
+            "claim": "Jorge Macri justificó el freno a las obras en barrios populares afirmando que 'es hora de que la clase media reciba un poco de ayuda' en materia de acceso a la vivienda.",
+            "shortDebunk": "En contradicción con ese anuncio, el Presupuesto 2026 de su propia administración redujo las partidas para organismos de vivienda un 22,9% en términos reales, llevándolas al nivel más bajo en 14 años. El recorte también golpeó un 7,4% real a los programas de apoyo al alquiler destinados en gran medida a sectores medios.",
+            "deepAnalysis": "El discurso oficial plantea una competencia presupuestaria entre las villas y la clase media, sugiriendo que desfinanciar la urbanización permitiría redirigir recursos hacia inquilinos y sectores medios. Sin embargo, el análisis técnico de ACIJ sobre el Presupuesto 2026 porteño —verificado por Chequeado— demuestra una contracción generalizada de toda la función habitacional. Los recursos asignados al IVC y a los programas de integración cayeron por debajo del 1% del gasto total de la Ciudad (0,9%), perforando el piso histórico de los últimos 14 años. Lejos de compensar a los sectores medios, los programas específicos de apoyo al alquiler sufrieron una caída real del 7,4% respecto de 2025.",
+            "dataPoints": [
+              "Caída real del 22,9% en partidas para organismos de vivienda en el Presupuesto 2026 respecto de 2025 (ACIJ)",
+              "Participación de alrededor del 0,9% (menos del 1%) sobre el gasto total porteño en 2026, el mínimo en 14 años",
+              "Reducción real del 7,4% en programas de apoyo al alquiler orientados a la clase media (2026)"
+            ],
+            "source": "Chequeado; Asociación Civil por la Igualdad y la Justicia (ACIJ)"
+          },
+          {
+            "title": "Calificar como 'fracaso' la urbanización previa omitiendo mejoras comprobadas",
+            "fallacyType": "Engañoso",
+            "claim": "Macri calificó la política de urbanización de villas llevada adelante entre 2015 y 2023 como un 'fracaso porque los asentamientos siguieron creciendo'.",
+            "shortDebunk": "Según la ONG Techo, las políticas de integración sociourbana no fracasaron sino que mejoraron el acceso a agua y cloacas en barrios populares. Además, el plan 2015-2023 incorporó infraestructura, servicios básicos y equipamiento social articulados desde el IVC y la Secretaría de Integración Social y Urbana.",
+            "deepAnalysis": "Atribuir el crecimiento demográfico de los asentamientos a un presunto fracaso de la integración sociourbana confunde la dinámica estructural de la crisis habitacional con el desempeño de la infraestructura pública. Organismos especializados como Techo documentaron ante Chequeado que la intervención estatal entre 2015 y 2023 dotó de servicios básicos, equipamiento social y redes de agua y cloacas a barrios populares porteños, además de consolidar complejos habitacionales con crédito como el Barrio Olímpico en Villa Soldati. Al mismo tiempo, ACIJ advirtió que la reducción presupuestaria del 22,9% real en el Presupuesto 2026 amenaza la continuidad de obras e intervenciones en villas y asentamientos.",
+            "dataPoints": [
+              "Período de intervención sociourbana 2015-2023 con provisión de servicios básicos, agua, cloacas y equipamiento social (Techo / IVC)",
+              "Recorte real del 22,9% en las partidas de organismos de vivienda e integración en el Presupuesto 2026 (ACIJ)",
+              "Transformación del Barrio Olímpico con créditos del IVC y Banco Ciudad y desarrollo Estación Sáenz con más de 700 viviendas"
+            ],
+            "source": "Chequeado; Techo; ACIJ; Instituto de Vivienda de la Ciudad (IVC)"
+          },
+          {
+            "title": "Atribuir al cobro a extranjeros los $110.000 millones recuperados en salud",
+            "fallacyType": "Dato incompleto",
+            "claim": "Jorge Macri afirmó que la Ciudad pasó 'de pagar tours sanitarios a financiar más de 151 obras con el cobro a extranjeros, obras sociales y prepagas', exhibiendo una recaudación de $110.000 millones en 2025.",
+            "shortDebunk": "La cifra de $110.000 millones en 2025 (y más de $42.000 millones en el primer cuatrimestre de 2026) agrupa en un mismo monto el recupero habitual a obras sociales y prepagas junto con el cobro a extranjeros no residentes. Consultadas por Clarín, las autoridades porteñas no informaron qué porcentaje de las prestaciones corresponde específicamente a personas sin DNI argentino.",
+            "deepAnalysis": "La comunicación oficial presenta la recaudación del sistema FACOEP como el resultado directo de haber terminado con los supuestos 'tours sanitarios' de extranjeros. Sin embargo, el propio texto de los anuncios oficiales confirma que los $110.000 millones de 2025 provienen de tres fuentes mezcladas: obras sociales, empresas de medicina prepaga y pacientes extranjeros no residentes. Al no publicar el desglose de cuánto aportó cada segmento ni la frecuencia real de atenciones a personas sin DNI argentino —un dato que Clarín solicitó al implementar la medida en marzo de 2025 sin obtener respuesta—, la gestión impide verificar qué peso real tiene el arancelamiento a extranjeros frente a la facturación ordinaria a la seguridad social y las prepagas.",
+            "dataPoints": [
+              "Recaudación total de $110.000 millones en 2025 a través del sistema FACOEP (incluye obras sociales, prepagas y no residentes)",
+              "Ingresos superiores a $42.000 millones en el primer cuatrimestre de 2026 bajo el mismo esquema mixto",
+              "Ausencia de respuesta oficial ante la consulta de Clarín sobre el porcentaje específico de prestaciones a personas sin DNI argentino (marzo de 2025)"
+            ],
+            "source": "C5N; Clarín; Villa Ortúzar Periódico"
+          },
+          {
+            "title": "Consigna 'extranjero que se atiende en la Ciudad, extranjero que paga'",
+            "fallacyType": "Contexto omitido",
+            "claim": "El jefe de Gobierno difundió en redes sociales y actos públicos la frase 'Extranjero que se atiende en la Ciudad, extranjero que paga' y sostuvo que 'la época en la que se atendían gratis se terminó'.",
+            "shortDebunk": "La consigna omite que los extranjeros con residencia permanente o temporaria (con DNI argentino) mantienen exactamente el mismo acceso gratuito que los ciudadanos argentinos. Asimismo, la atención por guardia ante urgencias o emergencias sigue garantizada sin costo para todas las personas, independientemente de su nacionalidad o residencia.",
+            "deepAnalysis": "Presentada como una regla absoluta, la frase induce a creer que toda persona extranjera debe abonar su atención en los hospitales porteños. En los hechos, la resolución publicada en marzo de 2025 y ampliada por el Decreto 142/26 ('Prioridad Porteña') solo aplica aranceles a las prestaciones programadas —como tomografías, resonancias, internaciones o cirugías no urgentes— de extranjeros transitorios sin DNI argentino vigente. Paralelamente, el procedimiento de empadronamiento para CESACs publicado en julio de 2026 exige DNI y boleta de un servicio para constatar domicilio porteño al solicitar turnos por la línea 147, lo que según organizaciones críticas también restringe el acceso a trabajadores argentinos del conurbano bonaerense que ingresan a diario a la Ciudad.",
+            "dataPoints": [
+              "Cobro vigente desde marzo de 2025 exclusivamente para prestaciones programadas de extranjeros no residentes sin DNI argentino",
+              "Artículo 2° de la resolución mantiene gratuidad para residentes permanentes y temporarios y para todas las urgencias por guardia",
+              "Requisito de DNI y boleta de servicio para empadronamiento en CESACs y turnos del 147 (julio de 2026 / Decreto 142/26)"
+            ],
+            "source": "Villa Ortúzar Periódico; Clarín; Política Obrera; La Noticia Web"
+          },
+          {
+            "title": "Discurso de 'alivio fiscal' mientras el transporte sube todos los meses por encima de la inflación",
+            "fallacyType": "Contradicción",
+            "claim": "Al aprobarse el Presupuesto 2027, Macri celebró que 'en esta Ciudad se bajan impuestos' gracias a la reducción de Patentes y ABL.",
+            "shortDebunk": "Mientras concede rebajas en Patentes y un descuento del 5,5% en el ABL para el 75% del padrón, su gobierno aplica aumentos mensuales en subte, colectivos y peajes equivalentes al IPC más un 2% adicional. Con esa fórmula por encima de la inflación, el subte llegó a $1.363 en marzo de 2026 y se convocó a audiencia pública para llevarlo a $2.104 en 2027.",
+            "deepAnalysis": "El oficialismo porteño exhibe las bajas tributarias como una reducción neta de la carga económica sobre los vecinos, pero omite el peso de las tarifas reguladas por la propia Ciudad. Desde 2025, durante todo 2026 y con proyección para los doce meses de 2027, el Ejecutivo aplicó un mecanismo de actualización mensual automática para el subte, las 28 líneas de colectivos transferidas en 2024 y las autopistas porteñas que suma dos puntos porcentuales por encima de la variación del Índice de Precios del Consumidor (IPC). Así, mientras el Presupuesto 2027 redujo alícuotas de patentes y ABL —al tiempo que eximió de Ingresos Brutos a préstamos interbancarios a pedido de LLA—, los usuarios del transporte público enfrentan encarecimientos mensuales sistemáticamente superiores a la inflación.",
+            "dataPoints": [
+              "Fórmula de ajuste mensual de tarifas de subte, colectivos y peajes: IPC + 2% adicional (2025, 2026 y proyecto 2027)",
+              "Tarifa del subte en $1.363 en marzo de 2026 y convocatoria a audiencia pública (22 de diciembre de 2026) para fijarla en $2.104 en 2027",
+              "Descuento del 5,5% en ABL para 1,5 millones de viviendas (75% del padrón) en el Presupuesto 2027"
+            ],
+            "source": "Clarín; Dinamicarg; Pura Ciudad; Letra P; Expreso News"
+          },
+          {
+            "title": "El relato de que 'la ley se cumple' frente a la puerta giratoria y alcaidías colapsadas",
+            "fallacyType": "Contexto omitido",
+            "claim": "Al presentar el Mapa del Delito 2025 con un descenso cercano al 30%, Jorge Macri afirmó que 'la ley se cumple, el orden es la regla' y que lo que cambió fue la decisión política.",
+            "shortDebunk": "Si bien el Mapa del Delito 2025 registró una baja cercana al 30% interanual y el nivel más bajo de robos en 25 años, un informe previo del propio Ministerio de Seguridad porteño reveló que el 40% de los detenidos tenía antecedentes y el 50% recuperó la libertad. Además, las alcaidías y comisarías porteñas duplican su capacidad con más de 2.000 presos para 1.000 plazas.",
+            "deepAnalysis": "El mensaje oficial vincula directamente el accionar policial y la baja estadística de delitos denunciados con un cumplimiento efectivo de la ley penal. Sin embargo, el 'diagnóstico del delito' elaborado en septiembre de 2024 por la misma cartera de Seguridad porteña expone severas limitaciones estructurales: sobre 22.578 detenidos entre enero y agosto, el 40% registraba dos o más procesos en curso (y la mitad de ellos más de dos causas previas), pero la mitad continuaba en libertad mientras se resolvía su situación procesal. A su vez, 94 de cada 100 detenidos correspondían a la Justicia Nacional o Federal y la Policía de la Ciudad debía destinar 1.500 agentes a custodiar más de 2.000 presos hacinados en dependencias preparadas para 1.000.",
+            "dataPoints": [
+              "Caída cercana al 30% interanual del delito total en 2025 y cifra de robos más baja en 25 años (Mapa del Delito CABA)",
+              "40% de 22.578 detenidos con antecedentes penales y 50% en libertad entre enero y agosto de 2024 (Ministerio de Seguridad porteño)",
+              "Más de 2.000 detenidos alojados en alcaidías y comisarías con espacio para 1.000 plazas y 1.500 policías destinados a su custodia"
+            ],
+            "source": "Buenos Aires Ciudad; El Economista; Infobae"
+          },
+          {
+            "title": "Reforma 'Buenos Aires Aprende' presentada como modernización frente a recortes y decretos",
+            "fallacyType": "Contradicción",
+            "claim": "El Ejecutivo porteño presentó el Plan Estratégico Buenos Aires Aprende 2024-2027 como una reforma para modernizar la escuela y simplificar tareas administrativas para que los docentes dediquen más tiempo a enseñar.",
+            "shortDebunk": "A 15 meses de su puesta en marcha, investigaciones periodísticas y gremios documentaron fusión de escuelas primarias, cierre de unos 50 cursos de adultos, recorte de más de $3.300 millones en asistencia alimentaria escolar y quita de equipos en escuelas especiales. Las reformas laborales y curriculares se impusieron por decretos y resoluciones ministeriales sin debate legislativo.",
+            "deepAnalysis": "La brecha entre el diseño discursivo del plan y su ejecución administrativa fue expuesta por análisis especializados y publicaciones periodísticas. Mediante la Resolución 1452/2025 se fusionaron las Escuelas Primarias 15 y 16 del Distrito Escolar 14, se cerraron grados en Palermo y Caballito, se clausuraron cursos nocturnos en escuelas técnicas y alrededor de 50 cursos con salida laboral en educación de adultos, además de despedir 10 docentes en el ISTRYL y cerrar 25 comisiones en Tiempo Libre y Recreación. En abril de 2026 se sumó un recorte superior a $3.300 millones en Asistencia Alimentaria y viandas escolares, mientras la Resolución 860/2025 retiró equipos interdisciplinarios de escuelas especiales y el Decreto 256-2026 modificó el régimen laboral docente habilitando cesantías sin sumario previo sin pasar por la Legislatura.",
+            "dataPoints": [
+              "Fusión de Escuelas Primarias 15 y 16 del DE 14 por Resolución 1452/2025 y cierre de unos 50 cursos de adultos en 2026",
+              "Recorte superior a $3.300 millones en asistencia alimentaria y viandas escolares ($2.450 millones + más de $860 millones, abril de 2026)",
+              "Retiro de equipos interdisciplinarios en escuelas especiales por Resolución 860/2025 y reforma laboral docente por Decreto 256-2026 sin ley"
+            ],
+            "source": "elDiarioAR; Tiempo Argentino; Prensa Obrera"
+          },
+          {
+            "title": "Anuncio del acuerdo de coparticipación omitiendo la deuda histórica de US$ 6.000 millones",
+            "fallacyType": "Dato incompleto",
+            "claim": "Jorge Macri celebró en mayo de 2026 el acuerdo con el ministro Luis Caputo para cancelar la deuda de coparticipación como una 'solución concreta' fruto del diálogo conjunto.",
+            "shortDebunk": "El acuerdo por $800.000 millones ($813.000 millones en bonos y letras del Tesoro a siete meses) solo cubrió la deuda acumulada durante el último año tras los atrasos iniciados en julio de 2025. El convenio dejó afuera el reclamo histórico estimado en US$ 6.000 millones acumulado entre 2020 y 2023, que sigue sin resolverse.",
+            "deepAnalysis": "Aunque la comunicación oficial enfatizó la normalización de las transferencias y el pago de la deuda reciente, la solución alcanzada fue parcial y financiera. Tras el acuerdo inicial de septiembre de 2024 para pagar semanalmente el 1,55% adicional fijado por la cautelar de la Corte Suprema de 2022 (que sumado al 1,4% automático totaliza 2,95%), los giros nacionales comenzaron a ralentizarse desde julio de 2025. En mayo de 2026, la Ciudad aceptó cancelar ese atraso anual mediante una cartera de cuatro títulos públicos nacionales a siete meses en lugar de efectivo inmediato, mientras la deuda principal generada entre 2020 y 2023 tras el Decreto 735/2020 y la Ley 27.606 —estimada en US$ 6.000 millones— quedó expresamente excluida del pacto.",
+            "dataPoints": [
+              "Acuerdo de mayo de 2026 por $800.000 millones ($813.000 millones en bonos y letras a 7 meses) correspondiente solo a la deuda del último año",
+              "Coeficiente cautelar fijado por la Corte Suprema de Justicia de la Nación en 2,95% (1,4% automático + 1,55% adicional) en 2022",
+              "Deuda histórica 2020-2023 estimada en US$ 6.000 millones excluida del convenio y aún reclamada judicialmente"
+            ],
+            "source": "Clarín; TN; Buenos Aires Ciudad; Border Periodismo"
+          },
+          {
+            "title": "Incorporación universal de IA en primarias presentada como mejora educativa sin evidencia sólida",
+            "fallacyType": "Contexto omitido",
+            "claim": "Al incorporar Google Gemini desde quinto grado en todas las primarias públicas en 2026, Jorge Macri afirmó que 'toda una generación va a crecer entendiendo, usando y dominando esta tecnología'.",
+            "shortDebunk": "Un análisis de Chequeado advirtió que la evidencia científica sobre el impacto de la IA en estudiantes menores de 13 años todavía es limitada y la Unesco recomienda los 13 años como edad mínima orientativa para su uso independiente. Además, en una revisión de 58 estudios, el 65,5% reportó problemas de aprendizaje superficial por sobredependencia tecnológica.",
+            "deepAnalysis": "Al presentar a la Ciudad de Buenos Aires como pionera en América Latina por universalizar la IA generativa en escuelas primarias desde los 10 u 11 años, el discurso oficial da por descontados beneficios pedagógicos que la investigación empírica aún no respalda de forma concluyente. Chequeado relevó que la Unesco fija los 13 años como umbral orientativo por desarrollo cognitivo y protección de datos, y que especialistas en educación alertan sobre el riesgo de pérdida de pensamiento crítico, descarga cognitiva y deterioro en las prácticas de lectoescritura si la herramienta no cuenta con fuerte mediación de docentes capacitados. Esta apuesta tecnológica contrasta además con las denuncias de la comunidad educativa sobre inversión en dispositivos frente a falta de infraestructura escolar y salarios congelados.",
+            "dataPoints": [
+              "Implementación de Google Gemini desde 5° grado (10-11 años) en todas las primarias públicas de CABA en 2026",
+              "Edad mínima orientativa recomendada por la Unesco para uso independiente de IA generativa: 13 años",
+              "En una revisión de 58 estudios citada por Chequeado, el 65,5% reportó aprendizaje superficial asociado al uso excesivo de IA"
+            ],
+            "source": "Chequeado; Tiempo Argentino"
+          },
+          {
+            "title": "Discurso de austeridad frente al récord de gasto en publicidad oficial",
+            "fallacyType": "Contradicción",
+            "claim": "La administración porteña promueve un discurso de austeridad, recorte de estructuras estatales y racionalización del gasto en educación, vivienda y áreas ministeriales.",
+            "shortDebunk": "Mientras aplica recortes en partidas sociales y de infraestructura educativa y habitacional, una investigación de Chequeado de marzo de 2026 reveló que la Ciudad de Buenos Aires es el distrito que más gasta en publicidad oficial. El conglomerado que más pauta recibió fue el Grupo Clarín, con más del 10% del total.",
+            "deepAnalysis": "La comparación entre el relato de eficiencia fiscal y la ejecución del gasto comunicacional expone una asimetría en las prioridades presupuestarias. Según datos oficiales analizados por Chequeado en marzo de 2026 sobre la distribución de la publicidad oficial del gobierno de Jorge Macri, la Capital Federal encabeza el ranking nacional de gasto en pauta oficial entre los distritos del país, concentrando más del 10% en el Grupo Clarín seguido por Disney y Viacom. Ese volumen de recursos destinados a comunicación oficial convive con una caída real del 22,9% en vivienda, recortes en viandas escolares y la eliminación de más de 20 áreas administrativas pactada con La Libertad Avanza.",
+            "dataPoints": [
+              "CABA es el distrito del país que más gasta en publicidad oficial según datos oficiales relevados por Chequeado (31 de marzo de 2026)",
+              "Más del 10% del total de la pauta oficial porteña fue destinado al Grupo Clarín, seguido por Disney y Viacom",
+              "Contraste con la caída real del 22,9% en vivienda y recorte superior a $3.300 millones en asistencia alimentaria escolar en 2026"
+            ],
+            "source": "Chequeado"
+          }
+        ],
+        "archiveComparisons": [
+          {
+            "topic": "Cobro y prioridad en salud pública ('Prioridad Porteña' y extranjeros)",
+            "pastDate": "Febrero 2024",
+            "pastQuote": "Estableció por primera vez la prioridad para residentes porteños en la asignación de turnos programados y consultas no urgentes a través de la línea 147 frente a la sobredemanda de otras jurisdicciones.",
+            "presentDate": "Agosto 2026",
+            "presentQuote": "Ratificó el cobro a extranjeros sin DNI argentino vigente desde marzo de 2025 ('Extranjero que se atiende en la Ciudad, extranjero que paga') y amplió el esquema a toda la administración porteña mediante el Decreto 142/26, manteniendo gratuitas las urgencias.",
+            "verdict": "Consistente",
+            "source": "La Noticia Web; Villa Ortúzar Periódico; C5N"
+          },
+          {
+            "topic": "Política de vivienda para la clase media frente a barrios populares",
+            "pastDate": "Enero 2026",
+            "pastQuote": "Afirmó que no se construirán más 'viviendas nuevas y regaladas' en las villas, calificó la urbanización previa como un fracaso y aseguró que 'es hora de que la clase media reciba un poco de ayuda'.",
+            "presentDate": "Febrero 2026",
+            "presentQuote": "El Presupuesto 2026 de su gestión redujo las partidas para organismos de vivienda un 22,9% en términos reales (0,94% del gasto total, mínimo en 14 años) y recortó un 7,4% real los programas de apoyo al alquiler destinados a sectores medios.",
+            "verdict": "Contradicción",
+            "source": "Chequeado (análisis de ACIJ y Techo)"
+          },
+          {
+            "topic": "Disputa por la Coparticipación Federal con el Gobierno nacional",
+            "pastDate": "Septiembre 2024",
+            "pastQuote": "Advirtió que el proyecto de Presupuesto 2025 nacional incumplía el fallo cautelar de la Corte Suprema del 2,95%, aunque días después selló ante el tribunal un acuerdo de pagos semanales por el 1,55% adicional.",
+            "presentDate": "Mayo 2026",
+            "presentQuote": "Tras ralentizarse las transferencias desde julio de 2025, destacó el diálogo permanente con Luis Caputo y aceptó cancelar la deuda anual de $813.000 millones mediante bonos a siete meses, dejando pendiente el reclamo de US$ 6.000 millones de 2020-2023.",
+            "verdict": "Matizó",
+            "source": "iProfesional; Infobae; Clarín; TN; Buenos Aires Ciudad"
+          },
+          {
+            "topic": "Reforma educativa y condiciones laborales docentes ('Buenos Aires Aprende')",
+            "pastDate": "2024",
+            "pastQuote": "Presentó el Plan Estratégico Buenos Aires Aprende 2024-2027 con el argumento de modernizar la escuela y simplificar tareas administrativas para que los docentes dediquen más tiempo a la enseñanza.",
+            "presentDate": "2026",
+            "presentQuote": "Impuso el presentismo obligatorio por huella digital y dictó el Decreto 256-2026 con cambios en licencias, puntajes y evaluaciones que habilitan cesantías sin sumario previo, sin debate legislativo ni acuerdo gremial.",
+            "verdict": "Matizó",
+            "source": "Tiempo Argentino; elDiarioAR; Prensa Obrera"
+          },
+          {
+            "topic": "Actualización mensual de tarifas de subte, colectivos y peajes",
+            "pastDate": "2025",
+            "pastQuote": "Aplicó un mecanismo de aumentos mensuales equivalente al Índice de Precios del Consumidor (IPC) más un 2% adicional tras asumir la Ciudad la gestión de 28 líneas de colectivos en 2024.",
+            "presentDate": "Noviembre 2026",
+            "presentQuote": "Sostuvo la misma fórmula durante 2026 (llevando el subte a $1.684) y convocó a audiencia pública para diciembre de 2026 con el fin de fijar el boleto de subte en $2.104 en 2027 y continuar con ajustes mensuales de IPC más 2%.",
+            "verdict": "Consistente",
+            "source": "Clarín; enelSubte; Pura Ciudad"
+          }
+        ],
+        "promises": [
+          {
+            "title": "Baja de impuestos en Patentes, ABL e Ingresos Brutos para PyMEs",
+            "status": "Cumplida",
+            "detail": "Con la aprobación del Presupuesto 2027 en diciembre de 2026, 6 de cada 10 vehículos pagarán menos patente (y ninguno más que en 2026), se aplicó un descuento del 5,5% en el ABL para 1,5 millones de viviendas (75% del padrón) y se subió un 25% el tope de exención de Ingresos Brutos para PyMEs industriales hasta $3.110 millones.",
+            "source": "Legislatura CABA; Expreso News; Letra P; Clarín"
+          },
+          {
+            "title": "Inicio de la Línea F del subte y renovación de flotas",
+            "status": "En curso",
+            "detail": "Los presupuestos 2026 ($285.164 millones iniciales) y 2027 (más de $360.000 millones dentro de una inversión récord de $917 mil millones en subtes) asignaron fondos para las 12 estaciones entre Barracas y Plaza Italia; la licitación cuenta con dos competidores para adjudicarse e iniciar obras a comienzos de 2027, junto a la llegada de 40 coches para las líneas A y C y 174 para la B.",
+            "source": "Buenos Aires Ciudad; Legislatura CABA; Clarín"
+          },
+          {
+            "title": "Reducción del delito y ordenamiento del espacio público",
+            "status": "Cumplida",
+            "detail": "El Mapa del Delito 2025 presentado en febrero de 2026 registró una caída interanual cercana al 30% en el delito total, con mínimos históricos en homicidios en 30 años y robos en 25 años, sumando 36.512 detenciones, casi 600 inmuebles recuperados y 18.000 manteros desalojados, aunque persiste la superpoblación en alcaidías y comisarías con más de 2.000 presos para 1.000 plazas.",
+            "source": "Buenos Aires Ciudad; El Economista; Todo Noticias; Infobae"
+          },
+          {
+            "title": "Reinversión en salud pública del recupero por cobro a no residentes y obras sociales",
+            "status": "Cumplida",
+            "detail": "La administración porteña informó un recupero de $110.000 millones en 2025 y $17.000 millones mensuales en 2026 (más de $42.000 millones en el primer cuatrimestre), con los que sumó 900 camas, 5.000 equipos médicos, más de 30 obras hospitalarias y la apertura del tercer Centro de Diagnóstico Porteño en Villa Urquiza.",
+            "source": "C5N; El Argentino Diario; Villa Ortúzar Periódico"
+          },
+          {
+            "title": "Recuperación y normalización de la deuda de coparticipación federal",
+            "status": "Parcial",
+            "detail": "En mayo de 2026 acordó con el Gobierno nacional cancelar la deuda de $813.000 millones acumulada desde julio de 2025 mediante bonos a siete meses y normalizar el goteo semanal del 1,55%, pero el convenio excluyó la deuda histórica estimada en US$ 6.000 millones generada entre 2020 y 2023, que continúa en litigio ante la Corte Suprema.",
+            "source": "Buenos Aires Ciudad; TN; Clarín"
+          },
+          {
+            "title": "Incorporación de inteligencia artificial y modernización en escuelas públicas",
+            "status": "En curso",
+            "detail": "Implementó en 2026 el uso educativo supervisado de Google Gemini desde quinto grado en todas las primarias públicas y digitalizó el presentismo docente por huella dactilar, mientras gremios denuncian cierres de cursos, congelamiento salarial y falta de inversión edilicia, y Chequeado advierte que la evidencia científica sobre IA en menores de 13 años es aún limitada.",
+            "source": "Chequeado; Tiempo Argentino; elDiarioAR"
+          }
+        ],
+        "notebook": {
+          "id": "bd03d927-5354-432c-9902-b6bf5979d2a8",
+          "title": "VotoClaro · Jorge Macri (Archivo Completo 2023–2026)",
+          "sourceCount": 40
+        },
+        "crossAccusations": [
+          {
+            "topic": "Uso del fondo anticíclico, endeudamiento y falta de obras",
+            "fromId": "horacio-rodriguez-larreta",
+            "fromName": "Horacio Rodríguez Larreta",
+            "accusation": "Denunció que la administración de Jorge Macri se 'fumó' el fondo anticíclico de emergencia y el superávit que dejó al finalizar su mandato en 2023, cuestionando el endeudamiento para gastos corrientes y la falta de obras y mantenimiento; además, el titular de su bloque, Emmanuel Ferrario, calificó al oficialismo porteño de 'gobierno entreguista' y 'migajero' ante La Libertad Avanza.",
+            "accusationSource": "Letra P",
+            "response": "Jorge Macri se diferenció de la gestión anterior del PRO al calificar como un 'fracaso' su modelo de urbanización de villas y defendió sus presupuestos 2026 y 2027 como equilibrados, destacando un superávit financiero proyectado de $1.000 millones para 2027, inversión en capital del 18% al 20% y rebajas históricas en patentes y ABL.",
+            "responseSource": "Chequeado; Buenos Aires Ciudad; Clarín",
+            "factCheck": "Se confirma que el bloque larretista votó el Presupuesto 2027 solo para evitar la ejecución discrecional de $3,5 billones y que en 2026 las partidas para organismos de vivienda cayeron un 22,9% real (0,94% del gasto total, mínimo en 14 años) según ACIJ; en cambio, los presupuestos oficiales sí proyectan superávit en 2027 y obras como la Línea F y la autopista Dellepiane, mientras que la urbanización 2016-2023 logró mejoras verificables en acceso a agua y cloacas en Villa 20 y Playón de Chacarita.",
+            "factSource": "Chequeado (ACIJ y Techo); Legislatura CABA"
+          },
+          {
+            "topic": "Recorte del gasto público y disputa por la coparticipación",
+            "fromId": "javier-milei",
+            "fromName": "Javier Milei (y referentes de La Libertad Avanza)",
+            "accusation": "Desde el espacio de Javier Milei, el vocero y candidato Manuel Adorni sostuvo que 'la Ciudad necesita aplicar motosierra' y que 'no comparten agenda con el PRO', mientras la jefa de bloque Pilar Ramírez exigió recortar áreas estatales y eliminar las PASO porteñas; en paralelo, el proyecto de Presupuesto 2025 nacional omitió el coeficiente del 2,95% fijado por la Corte Suprema.",
+            "accusationSource": "Chequeado; Letra P; iProfesional",
+            "response": "Jorge Macri defendió su gestión con equilibrio fiscal y obra pública, replicó a Martín Menem que 'todo el mundo tiene derecho a competir' y terminó acordando con LLA el recorte de más de 20 áreas ministeriales y bajas impositivas para aprobar el Presupuesto 2027, además de pactar con Luis Caputo la cancelación de la deuda anual de coparticipación.",
+            "responseSource": "Clarín; Letra P; Buenos Aires Ciudad",
+            "factCheck": "Se confirma que el Presupuesto 2025 nacional no contempló la cautelar de la Corte Suprema de 2022 y que las transferencias del 1,55% adicional se ralentizaron desde julio de 2025, generando una deuda de $800.000 millones cancelada en mayo de 2026 mediante bonos a siete meses; el reclamo histórico de US$ 6.000 millones (2020-2023) permanece sin resolverse.",
+            "factSource": "Corte Suprema de Justicia de la Nación; TN; Buenos Aires Ciudad"
+          },
+          {
+            "topic": "Arancelamiento sanitario y 'Prioridad Porteña' en hospitales",
+            "fromId": "axel-kicillof",
+            "fromName": "Axel Kicillof (a través del ministro Nicolás Kreplak)",
+            "accusation": "En el marco de la gestión de Axel Kicillof, su ministro de Salud bonaerense Nicolás Kreplak calificó a Jorge Macri de 'mezquino' por cobrar la atención a extranjeros no residentes y priorizar a porteños, señalando que CABA heredó hospitales construidos por Nación y recibe a más de tres millones de bonaerenses que trabajan y generan ingresos en la Ciudad.",
+            "accusationSource": "La Noticia Web",
+            "response": "Jorge Macri ratificó que 'la época en la que se atendían gratis se terminó' y defendió el cobro a extranjeros sin DNI argentino para frenar los 'tours sanitarios' y reinvertir fondos en hospitales, mientras la diputada oficialista Silvia Lospennato acusó al gobierno de Kicillof de 'desgobernar' la provincia en salud, seguridad y educación.",
+            "responseSource": "La Noticia Web; C5N; Villa Ortúzar Periódico",
+            "factCheck": "Se confirma que las urgencias y la atención a extranjeros residentes con DNI siguen siendo gratuitas y que el recupero total del sistema (que incluye obras sociales y prepagas, además de no residentes) sumó $110.000 millones en 2025 según el GCBA; sin embargo, Clarín consignó que el Gobierno porteño no informó qué porcentaje de prestaciones corresponde específicamente a extranjeros sin DNI, y fuentes críticas citan datos oficiales que ubican su atención por debajo del 1%.",
+            "factSource": "GCBA (FACOEP); Clarín; La Izquierda Diario"
+          },
+          {
+            "topic": "Seguridad, mantenimiento urbano y 'zonas liberadas'",
+            "fromId": "leandro-santoro",
+            "fromName": "Leandro Santoro",
+            "accusation": "El diputado nacional y candidato por Es Ahora Buenos Aires criticó las políticas de seguridad y espacio público de Jorge Macri al afirmar que 'la Ciudad está abandonada y hay una sensación de desgobierno', denunció que está 'muy sucia', equiparó su proyecto con el de Nación y propuso mesas de seguridad comunales para 'terminar con las zonas liberadas'.",
+            "accusationSource": "Chequeado",
+            "response": "Jorge Macri rechazó las críticas al presentar el Mapa del Delito 2025, afirmando que 'la ley se cumple y el orden es la regla', y atribuyó la baja delictiva a la decisión política, la suma de más de 2.500 efectivos, 17.000 cámaras, 36.512 detenciones, el desalojo de 18.000 manteros y el protocolo antipiquetes.",
+            "responseSource": "Buenos Aires Ciudad; El Economista; Infobae",
+            "factCheck": "Los datos oficiales del Mapa del Delito 2025 confirman una caída interanual cercana al 30% en el delito total, con mínimos de homicidios en 30 años y robos en 25 años, y cero piquetes con cortes totales frente a 1.353 en 2023; no obstante, un informe previo del propio Ministerio de Seguridad porteño (2024) reveló que el 40% de los detenidos tenía antecedentes y que las alcaidías duplicaban su capacidad con más de 2.000 presos para 1.000 plazas.",
+            "factSource": "Mapa del Delito CABA 2025 (GCBA); Infobae; El Economista"
+          },
+          {
+            "topic": "Prioridades fiscales, exenciones a bancos y tarifazos en el subte",
+            "fromId": "claudia-neira",
+            "fromName": "Claudia Neira (y bloque Fuerza por Buenos Aires)",
+            "accusation": "La presidenta del bloque peronista porteño acusó al oficialismo de presentar un presupuesto para 'administrar la escasez' y volver a pagar a proveedores con deuda pública, mientras su bancada denunció que en plena recesión Jorge Macri elimina Ingresos Brutos a pases interbancarios en lugar de aliviar a monotributistas o frenar los aumentos del subte por encima de la inflación.",
+            "accusationSource": "Letra P; Clarín",
+            "response": "Jorge Macri defendió el paquete fiscal 2027 asegurando que 'en esta Ciudad se bajan impuestos' para quienes trabajan, invierten y producen, destacando la baja de patentes para 6 de cada 10 vehículos, el descuento del 5,5% en el ABL para 1,5 millones de viviendas y la suba del 25% en el tope de exención de Ingresos Brutos para PyMEs industriales.",
+            "responseSource": "La Legislatura porteña / iProfesional; Clarín",
+            "factCheck": "Se confirma que el Presupuesto 2027 incluyó la exención de Ingresos Brutos a préstamos interbancarios solicitada por LLA junto a rebajas en patentes, ABL y alícuotas para PyMEs hasta $3.110 millones anuales; al mismo tiempo, se verifican aumentos mensuales del subte equivalentes al IPC más un 2% durante 2026 (alcanzando $1.684) y la convocatoria a audiencia pública para llevar el boleto a $2.104 en 2027 bajo la misma fórmula.",
+            "factSource": "Legislatura CABA; enelSubte; Pura Ciudad"
+          }
+        ],
+        "crossPerspective": {
+          "oppositionPositive": "En la Legislatura porteña, bloques opositores dialoguistas como Confianza y Desarrollo y la Unión Cívica Radical acompañaron los presupuestos 2026 y 2027 tras lograr que el Ejecutivo incorporara parte de sus demandas en materia tributaria y limitara la discrecionalidad en el gasto. Asimismo, análisis independientes como Chequeado reconocen que la implementación supervisada de inteligencia artificial en primaria desde quinto grado puede aportar efectos moderados positivos si se utiliza como complemento pedagógico, mientras que en el área de salud se mantuvo la gratuidad en emergencias y la igualdad de acceso para residentes extranjeros.",
+          "alliesNegative": "Dentro de su propio espacio y aliados, La Libertad Avanza —encabezada por Pilar Ramírez— condicionó su respaldo al Presupuesto 2027 exigiendo rebajas impositivas adicionales y el recorte de más de 20 áreas ministeriales, advirtiendo que aún falta profundizar el ajuste y reclamando la eliminación de las PASO porteñas. Por su parte, el bloque larretista Confianza y Desarrollo, presidido por Emmanuel Ferrario, criticó que el presupuesto aprobado no ofrece soluciones a los problemas reales de los porteños y explicó su voto solo para evitar el manejo discrecional de $3,5 billones, en paralelo a cruces públicos del propio Macri con el libertario Martín Menem y críticas a la política de urbanización de villas de Horacio Rodríguez Larreta."
+        },
+        "summaryAudioUrl": "",
+        "summaryAudioDurationSec": 0
+      }
     },
     {
       "id": "martin-lousteau",
