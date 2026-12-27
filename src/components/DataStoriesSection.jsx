@@ -284,6 +284,149 @@ function ChartDeudaFMI() {
   );
 }
 
+function ChartJubilacionMinima() {
+  return (
+    <svg viewBox="0 0 520 230" className="h-auto w-full" role="img" aria-label="Jubilación mínima con bono vs canasta del jubilado">
+      <text x="260" y="20" textAnchor="middle" fill="rgba(255,255,255,0.75)" fontSize="11" fontWeight="700">
+        Haber mínimo (con bono fijo en $70.000) vs. Canasta básica del adulto mayor
+      </text>
+
+      {/* Barra Canasta */}
+      <text x="38" y="64" fill="#fff" fontSize="11" fontWeight="800">Canasta del jubilado (vivienda, alimentos y remedios)</text>
+      <rect x="38" y="74" width="444" height="32" rx="8" fill="rgba(244,63,94,0.22)" stroke="rgba(244,63,94,0.5)" />
+      <text x="260" y="95" textAnchor="middle" fill="#fda4af" fontSize="11.5" fontWeight="800">100% del costo mensual estimado</text>
+
+      {/* Barra Haber mínimo + Bono congelado */}
+      <text x="38" y="140" fill="#fff" fontSize="11" fontWeight="800">Jubilación mínima + bono congelado ($70.000 desde mar. 2024)</text>
+      <rect x="38" y="150" width="444" height="32" rx="8" fill="rgba(255,255,255,0.06)" />
+      <rect x="38" y="150" width="142" height="32" rx="8" fill="rgba(56,189,248,0.85)" />
+      <text x="109" y="170" textAnchor="middle" fill="#05070d" fontSize="10.5" fontWeight="800">Haber (~32%)</text>
+      <rect x="184" y="150" width="44" height="32" rx="6" fill="rgba(251,191,36,0.88)" />
+      <text x="206" y="170" textAnchor="middle" fill="#05070d" fontSize="9.5" fontWeight="800">Bono</text>
+      <text x="358" y="170" textAnchor="middle" fill="rgba(255,255,255,0.5)" fontSize="10.5" fontWeight="700">Brecha sin cubrir (~58%)</text>
+
+      <text x="260" y="212" textAnchor="middle" fill="rgba(255,255,255,0.5)" fontSize="10">
+        El bono fijo en $70.000 pierde poder adquisitivo cada mes que hay inflación.
+      </text>
+    </svg>
+  );
+}
+
+function ChartBrechaCambiaria() {
+  const pts = [
+    { x: 64, y: 158, yr: '2019', v: '~25%' },
+    { x: 162, y: 92, yr: '2021', v: '~95%' },
+    { x: 260, y: 42, yr: 'Nov 2023', v: '>150%' },
+    { x: 358, y: 148, yr: '2024', v: '~20%' },
+    { x: 456, y: 168, yr: '2025–26', v: '<10%' },
+  ];
+  return (
+    <svg viewBox="0 0 520 230" className="h-auto w-full" role="img" aria-label="Evolución de la brecha cambiaria 2019-2026">
+      <line x1="44" y1="184" x2="486" y2="184" stroke="rgba(255,255,255,0.18)" />
+      {[60, 100, 140].map((y) => (
+        <line key={y} x1="44" y1={y} x2="486" y2={y} stroke="rgba(255,255,255,0.06)" strokeDasharray="3 4" />
+      ))}
+      <text x="260" y="18" textAnchor="middle" fill="rgba(255,255,255,0.75)" fontSize="10.5" fontWeight="700">
+        Diferencia entre el dólar oficial y los dólares paralelos (brecha cambiaria)
+      </text>
+
+      <polyline
+        fill="none"
+        stroke="#34d399"
+        strokeWidth="3.5"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+        points={pts.map((p) => `${p.x},${p.y}`).join(' ')}
+      />
+      {pts.map((p) => (
+        <g key={p.yr}>
+          <circle cx={p.x} cy={p.y} r="5.5" fill={p.yr === 'Nov 2023' ? '#fb7185' : '#34d399'} stroke="#05070d" strokeWidth="2" />
+          <text x={p.x} y={p.y - 10} textAnchor="middle" fill={p.yr === 'Nov 2023' ? '#fda4af' : '#6ee7b7'} fontSize="10.5" fontWeight="800">{p.v}</text>
+          <text x={p.x} y="204" textAnchor="middle" fill="rgba(255,255,255,0.65)" fontSize="10.5" fontWeight="700">{p.yr}</text>
+        </g>
+      ))}
+    </svg>
+  );
+}
+
+function ChartBalanzaEnergetica() {
+  const bars = [
+    { x: 64, val: -62, lbl: '2013', txt: '-US$ 6.000M' },
+    { x: 162, val: -18, lbl: '2018', txt: '-US$ 1.500M' },
+    { x: 260, val: -45, lbl: '2022', txt: '-US$ 4.400M' },
+    { x: 358, val: 54, lbl: '2024', txt: '+US$ 5.600M' },
+    { x: 446, val: 68, lbl: '2025–26', txt: '+US$ 7.000M+' },
+  ];
+  return (
+    <svg viewBox="0 0 520 230" className="h-auto w-full" role="img" aria-label="Balanza comercial energética 2013-2026">
+      <text x="260" y="18" textAnchor="middle" fill="rgba(255,255,255,0.75)" fontSize="10.5" fontWeight="700">
+        Saldo comercial de energía (exportaciones menos importaciones)
+      </text>
+      <line x1="38" y1="118" x2="492" y2="118" stroke="rgba(255,255,255,0.28)" strokeWidth="1.5" />
+      <text x="32" y="122" textAnchor="end" fill="rgba(255,255,255,0.5)" fontSize="9.5">0</text>
+
+      {bars.map((b) => {
+        const isPos = b.val >= 0;
+        const h = Math.abs(b.val);
+        const y = isPos ? 118 - h : 118;
+        return (
+          <g key={b.lbl}>
+            <rect x={b.x} y={y} width="54" height={h} rx="6" fill={isPos ? 'rgba(52,211,153,0.85)' : 'rgba(244,63,94,0.8)'} />
+            <text
+              x={b.x + 27}
+              y={isPos ? y - 8 : y + h + 13}
+              textAnchor="middle"
+              fill={isPos ? '#6ee7b7' : '#fda4af'}
+              fontSize="9.5"
+              fontWeight="800"
+            >
+              {b.txt}
+            </text>
+            <text x={b.x + 27} y="212" textAnchor="middle" fill="rgba(255,255,255,0.68)" fontSize="10.5" fontWeight="700">
+              {b.lbl}
+            </text>
+          </g>
+        );
+      })}
+    </svg>
+  );
+}
+
+function ChartInformalidadLaboral() {
+  return (
+    <svg viewBox="0 0 520 230" className="h-auto w-full" role="img" aria-label="Empleo registrado vs informalidad en Argentina">
+      <text x="260" y="22" textAnchor="middle" fill="rgba(255,255,255,0.75)" fontSize="11" fontWeight="700">
+        Cómo está compuesto el trabajo en Argentina (aprox. 21 millones de ocupados)
+      </text>
+
+      {/* Barra principal */}
+      <rect x="36" y="58" width="448" height="44" rx="10" fill="rgba(255,255,255,0.07)" />
+      <rect x="36" y="58" width="134" height="44" rx="10" fill="rgba(56,189,248,0.88)" />
+      <text x="103" y="84" textAnchor="middle" fill="#05070d" fontSize="11" fontWeight="800">Privado ~30%</text>
+
+      <rect x="174" y="58" width="76" height="44" rx="6" fill="rgba(167,139,250,0.85)" />
+      <text x="212" y="84" textAnchor="middle" fill="#05070d" fontSize="10.5" fontWeight="800">Público ~17%</text>
+
+      <rect x="254" y="58" width="58" height="44" rx="6" fill="rgba(251,191,36,0.85)" />
+      <text x="283" y="84" textAnchor="middle" fill="#05070d" fontSize="10" fontWeight="800">Mono ~13%</text>
+
+      <rect x="316" y="58" width="168" height="44" rx="10" fill="rgba(244,63,94,0.82)" />
+      <text x="400" y="84" textAnchor="middle" fill="#fff" fontSize="11" fontWeight="800">Informal / sin aportes ~40%</text>
+
+      {/* Cajas resumen */}
+      <rect x="36" y="126" width="212" height="72" rx="12" fill="rgba(56,189,248,0.08)" stroke="rgba(56,189,248,0.3)" />
+      <text x="142" y="150" textAnchor="middle" fill="#7dd3fc" fontSize="11" fontWeight="800">Empleo en blanco (~6M privados)</text>
+      <text x="142" y="170" textAnchor="middle" fill="rgba(255,255,255,0.7)" fontSize="10">Sostiene la mayor parte de los aportes</text>
+      <text x="142" y="185" textAnchor="middle" fill="rgba(255,255,255,0.7)" fontSize="10">jubilatorios y obras sociales.</text>
+
+      <rect x="272" y="126" width="212" height="72" rx="12" fill="rgba(244,63,94,0.08)" stroke="rgba(244,63,94,0.3)" />
+      <text x="378" y="150" textAnchor="middle" fill="#fda4af" fontSize="11" fontWeight="800">Informalidad estructural (~40%)</text>
+      <text x="378" y="170" textAnchor="middle" fill="rgba(255,255,255,0.7)" fontSize="10">Sin vacaciones pagas, sin aportes</text>
+      <text x="378" y="185" textAnchor="middle" fill="rgba(255,255,255,0.7)" fontSize="10">ni cobertura sindical ni aguinaldo.</text>
+    </svg>
+  );
+}
+
 const SLIDES = [
   {
     id: 'inflacion-pesos-dolares',
@@ -380,6 +523,54 @@ const SLIDES = [
       'Se fueron pagando intereses y sobrecargos todos los años, pero como nunca sobran dólares para cancelar el capital de fondo, el monto principal de la deuda sigue casi intacto desde 2018.',
     source: 'FMI · Secretaría de Finanzas · OPC (2018–2026)',
     link: '/gestion/2015-2019',
+  },
+  {
+    id: 'jubilacion-minima-bono',
+    tag: 'Jubilaciones',
+    title: 'Jubilación mínima y bono congelado frente a la canasta del adulto mayor',
+    Chart: ChartJubilacionMinima,
+    explanation:
+      'Aunque el haber base se actualiza mensualmente por inflación desde abril de 2024, el bono extraordinario de $70.000 que cobran quienes perciben la mínima quedó congelado sin actualización, erosionando el ingreso total frente a alimentos y medicamentos.',
+    analogy:
+      'Si una parte de tu jubilación sube con los precios pero el bono extra queda clavado en el mismo monto fijo durante meses, cada aumento de remedios y servicios te deja un poco más lejos de cubrir la canasta.',
+    source: 'ANSES · INDEC · Defensoría de la Tercera Edad (2024–2026)',
+    link: '/gestion/2023-2027',
+  },
+  {
+    id: 'brecha-cambiaria-historica',
+    tag: 'Dólar y brecha',
+    title: 'Brecha cambiaria: de superar el 150% en 2023 a reducirse debajo del 10%',
+    Chart: ChartBrechaCambiaria,
+    explanation:
+      'A fines de 2023 convivían más de una docena de tipos de cambio con brechas superiores al 150%, lo que distorsionaba importaciones y precios. Entre 2024 y 2026 la brecha se desplomó, dando previsibilidad en pesos aunque con debate abierto sobre el atraso cambiario.',
+    analogy:
+      'Cuando el dólar oficial vale menos de la mitad que el paralelo, nadie sabe el precio real de nada y los exportadores frenan ventas. Bajar la brecha ordena los precios, aunque el desafío sigue siendo acumular reservas genuinas.',
+    source: 'BCRA · INDEC · Ámbito (2019–2026)',
+    link: '/gestion/2023-2027',
+  },
+  {
+    id: 'balanza-energetica-vaca-muerta',
+    tag: 'Energía y dólares',
+    title: 'Balanza energética: de perder US$ 6.000M a generar superávit récord',
+    Chart: ChartBalanzaEnergetica,
+    explanation:
+      'Durante más de una década Argentina gastó miles de millones de dólares importando gas y combustibles. Gracias a inversiones acumuladas en Vaca Muerta, el Gasoducto NK y nueva infraestructura privada, el sector pasó a aportar miles de millones de dólares netos por año.',
+    analogy:
+      'Es uno de los pocos ejemplos donde una política de largo plazo funcionó: pasamos de sacar dólares de la caja todos los inviernos para comprar gas afuera a empezar a vender energía al mundo.',
+    source: 'INDEC (ICA) · Secretaría de Energía (2013–2026)',
+    link: '/gestion/2023-2027',
+  },
+  {
+    id: 'informalidad-laboral-estructura',
+    tag: 'Mercado laboral',
+    title: 'Por qué el empleo privado en blanco no crece hace más de una década',
+    Chart: ChartInformalidadLaboral,
+    explanation:
+      'Cerca del 40% de los trabajadores argentinos están en la informalidad sin aportes ni derechos básicos, mientras el empleo asalariado privado registrado ronda los 6 millones desde hace más de 10 años. Eso achica la base que financia jubilaciones y salud.',
+    analogy:
+      'Imaginate un consorcio donde solo 6 de cada 10 departamentos pagan expensas: los que pagan sienten que la boleta es impagable y al edificio igual no le alcanza para mantenerse.',
+    source: 'INDEC (EPH) · SIPA · OIT (2024–2026)',
+    link: '/gestion/2023-2027',
   },
 ];
 

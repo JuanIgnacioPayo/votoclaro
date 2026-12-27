@@ -333,7 +333,12 @@ export default function IdeologyMapPage() {
                 <p className="text-[10px] font-bold uppercase tracking-wider text-brand-300">
                   Eje {curIdx + 1} de {TOPICS.length}
                 </p>
-                <h2 className="text-base font-extrabold text-white sm:text-lg">{topic.label}</h2>
+                <h2 className="mt-0.5 text-xl font-extrabold tracking-tight text-white sm:text-2xl">
+                  {topic.label}
+                </h2>
+                <p className="mt-1 text-xs font-medium text-white/60">
+                  Cliqueá sobre el dirigente para saber por qué está ahí
+                </p>
               </div>
 
               <button
