@@ -412,7 +412,7 @@ export default function HomePage() {
   };
 
   return (
-    <div className="mx-auto w-full max-w-4xl px-3 pb-16 pt-6 sm:px-6 sm:pt-10">
+    <div className="mx-auto w-full max-w-6xl px-3 pb-16 pt-5 sm:px-5 sm:pt-8 lg:px-6">
       {/* 0. Bloque destacado: Gestión Actual (2023–2027) + archivo de gestiones */}
       <section aria-label="Gestión Actual" className="mb-7 sm:mb-9">
         <Link

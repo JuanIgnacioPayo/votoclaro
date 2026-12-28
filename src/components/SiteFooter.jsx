@@ -38,7 +38,7 @@ export default function SiteFooter() {
 
   return (
     <footer className="mt-auto border-t border-white/[0.07] bg-ink-950/90 pb-10 pt-8">
-      <div className="mx-auto w-full max-w-4xl space-y-6 px-4 sm:px-6">
+      <div className="mx-auto w-full max-w-7xl space-y-6 px-3 sm:px-5 lg:px-6">
         {/* Bloque destacado de independencia */}
         <div className="card relative overflow-hidden border-brand-400/20 bg-gradient-to-br from-brand-400/[0.07] via-white/[0.03] to-violet-500/[0.07] p-5 sm:p-6">
           <div className="pointer-events-none absolute -right-16 -top-16 h-48 w-48 rounded-full bg-brand-400/10 blur-3xl" />

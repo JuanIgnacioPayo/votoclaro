@@ -74,7 +74,7 @@ export default function GestionPage() {
   }, [statements, gestion.id]);
 
   return (
-    <div className="mx-auto w-full max-w-4xl px-4 pb-16 pt-6 sm:px-6 sm:pt-9">
+    <div className="mx-auto w-full max-w-6xl px-3 pb-16 pt-5 sm:px-5 sm:pt-8 lg:px-6">
       {/* Navegación superior */}
       <div className="mb-5 flex flex-wrap items-center justify-between gap-2">
         <button

@@ -159,9 +159,9 @@ export default function ProfileDetailPage() {
   };
 
   return (
-    <div className="mx-auto w-full max-w-5xl px-4 pb-24 pt-[calc(env(safe-area-inset-top)+14px)] sm:px-6 md:pb-16 md:pt-8 lg:px-8">
+    <div className="mx-auto w-full max-w-7xl px-3 pb-24 pt-[calc(env(safe-area-inset-top)+12px)] sm:px-5 md:pb-16 md:pt-6 lg:px-6">
       {/* Navegación superior minimalista */}
-      <div className="mb-5 flex items-center justify-between">
+      <div className="mb-3.5 flex items-center justify-between">
         <button
           type="button"
           onClick={() => (window.history.length > 1 ? navigate(-1) : navigate('/'))}
@@ -174,62 +174,75 @@ export default function ProfileDetailPage() {
       {/* Explicación personalizada si vino desde la Brújula o está en el Top 3 del usuario */}
       <CompassMatchBanner politician={politician} />
 
-      {/* Hero PC-first responsive */}
-      <section className="card relative overflow-hidden p-4 sm:p-6 md:p-8">
-        <div className="pointer-events-none absolute -top-24 left-1/2 h-64 w-[120%] -translate-x-1/2 rounded-full bg-gradient-to-br from-brand-500/20 via-violet-500/15 to-transparent blur-3xl" />
+      {/* Hero compacto full-width (sin espacio desperdiciado) */}
+      <section className="card relative overflow-hidden p-4 sm:p-5">
+        <div className="pointer-events-none absolute -top-24 left-1/2 h-56 w-[120%] -translate-x-1/2 rounded-full bg-gradient-to-br from-brand-500/20 via-violet-500/15 to-transparent blur-3xl" />
 
-        <div className="relative flex flex-col items-center gap-5 text-center md:flex-row md:items-start md:gap-6 md:text-left">
-          <Avatar name={politician.name} src={politician.photoUrl} size={96} ring />
-          <div className="w-full min-w-0 flex-1">
-            <h1 className="text-2xl font-extrabold tracking-tight text-white md:text-3xl">{politician.name}</h1>
-            {(politician.role || politician.party) && (
-              <p className="mt-1 text-sm text-white/65 md:text-base">
-                {[politician.role, politician.party].filter(Boolean).join(' · ')}
-              </p>
-            )}
-            {politician.district && (
-              <p className="mt-1 inline-flex items-center gap-1 text-xs text-white/45">
-                <MapPin size={12} /> {politician.district}
-              </p>
-            )}
-            {politician.bio && <p className="mx-auto mt-3 max-w-2xl text-sm leading-relaxed text-white/75 md:mx-0">{politician.bio}</p>}
-            {analysis?.executiveSummary && (
-              <p className="mx-auto mt-3 max-w-2xl rounded-xl border border-white/[0.07] bg-black/25 px-3.5 py-2.5 text-left text-xs leading-relaxed text-white/80 md:mx-0">
-                {analysis.executiveSummary}
-              </p>
-            )}
-            {(analysis?.summaryAudioUrl || audioEntry?.global?.url) && (
-              <div className="mx-auto w-full max-w-2xl md:mx-0">
-                <AudioSummaryPlayer
-                  src={analysis?.summaryAudioUrl || audioEntry?.global?.url}
-                  durationHint={analysis?.summaryAudioDurationSec || audioEntry?.global?.durationSec || 0}
-                  title={`Escuchar resumen completo de ${politician.name}`}
-                  subtitle="Resumen global a dos voces · Calidad broadcast A Quién Voto"
-                  variant="hero"
-                />
+        {/* Fila 1: Avatar + Identidad + 3 contadores en horizontal */}
+        <div className="relative flex flex-col items-center gap-4 text-center md:flex-row md:items-center md:justify-between md:text-left">
+          <div className="flex flex-col items-center gap-3.5 md:flex-row md:items-center">
+            <Avatar name={politician.name} src={politician.photoUrl} size={84} ring />
+            <div className="min-w-0">
+              <div className="flex flex-wrap items-center justify-center gap-x-2.5 gap-y-1 md:justify-start">
+                <h1 className="text-xl font-extrabold tracking-tight text-white sm:text-2xl md:text-3xl">{politician.name}</h1>
+                {politician.district && (
+                  <span className="inline-flex items-center gap-1 rounded-full border border-white/10 bg-white/[0.04] px-2 py-0.5 text-[11px] text-white/55">
+                    <MapPin size={11} /> {politician.district}
+                  </span>
+                )}
               </div>
-            )}
-            <div className="flex justify-center md:justify-start">
-              <SourcesSummaryBadge notebook={analysis?.notebook} />
+              {(politician.role || politician.party) && (
+                <p className="mt-0.5 text-xs font-medium text-white/65 sm:text-sm">
+                  {[politician.role, politician.party].filter(Boolean).join(' · ')}
+                </p>
+              )}
+              {politician.bio && <p className="mt-1.5 text-xs leading-relaxed text-white/75 sm:text-sm">{politician.bio}</p>}
             </div>
           </div>
 
-          <div className="grid w-full shrink-0 grid-cols-3 gap-2 md:w-56 md:grid-cols-1">
+          <div className="grid w-full shrink-0 grid-cols-3 gap-2 md:w-auto">
             {[
               { k: `${definedAxes}/${totalAxes}`, l: 'Ejes' },
               { k: own.length, l: 'Videos' },
-              { k: findingsCount, l: 'Chequeos y archivo' },
+              { k: findingsCount, l: 'Chequeos' },
             ].map((s) => (
-              <div key={s.l} className="rounded-xl border border-white/[0.08] bg-black/25 px-3 py-2.5 text-center md:flex md:items-center md:justify-between md:text-left">
-                <p className="text-base font-extrabold text-white md:order-2">{s.k}</p>
-                <p className="text-[10px] font-semibold uppercase tracking-wide text-white/45 md:order-1">{s.l}</p>
+              <div key={s.l} className="rounded-xl border border-white/[0.08] bg-black/25 px-3 py-2 text-center md:min-w-[96px]">
+                <p className="text-base font-extrabold leading-tight text-white">{s.k}</p>
+                <p className="mt-0.5 text-[10px] font-semibold uppercase tracking-wide text-white/45">{s.l}</p>
               </div>
             ))}
           </div>
         </div>
 
+        {/* Fila 2: Resumen ejecutivo a ancho completo + Audio + Fuentes */}
+        {(analysis?.executiveSummary || analysis?.summaryAudioUrl || audioEntry?.global?.url || analysis?.notebook) && (
+          <div className="relative mt-4 space-y-3 border-t border-white/[0.07] pt-3.5">
+            {analysis?.executiveSummary && (
+              <p className="rounded-xl border border-white/[0.07] bg-black/25 px-3.5 py-2.5 text-left text-xs leading-relaxed text-white/80 sm:text-[13px]">
+                {analysis.executiveSummary}
+              </p>
+            )}
+            <div className="flex flex-col gap-2.5 lg:flex-row lg:items-center lg:justify-between">
+              {(analysis?.summaryAudioUrl || audioEntry?.global?.url) && (
+                <div className="w-full flex-1">
+                  <AudioSummaryPlayer
+                    src={analysis?.summaryAudioUrl || audioEntry?.global?.url}
+                    durationHint={analysis?.summaryAudioDurationSec || audioEntry?.global?.durationSec || 0}
+                    title={`Escuchar resumen completo de ${politician.name}`}
+                    subtitle="Resumen global a dos voces · Calidad broadcast A Quién Voto"
+                    variant="hero"
+                  />
+                </div>
+              )}
+              <div className="flex shrink-0 justify-center lg:justify-end">
+                <SourcesSummaryBadge notebook={analysis?.notebook} />
+              </div>
+            </div>
+          </div>
+        )}
+
         {/* Pestañas */}
-        <div className="no-scrollbar relative mt-6 flex gap-1 overflow-x-auto rounded-xl bg-white/5 p-1">
+        <div className="no-scrollbar relative mt-4 flex gap-1 overflow-x-auto rounded-xl bg-white/5 p-1">
           {PROFILE_TABS.map((t) => (
             <button
               key={t.id}

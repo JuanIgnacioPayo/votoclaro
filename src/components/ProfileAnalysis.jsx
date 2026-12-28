@@ -224,7 +224,7 @@ export function AxesPanel({
   const toggleMeasure = (mKey) => setOpenMeasure((prev) => ({ ...prev, [mKey]: !prev[mKey] }));
 
   return (
-    <section className="animate-fade-up grid grid-cols-1 gap-4 md:grid-cols-2">
+    <section className="animate-fade-up grid grid-cols-1 gap-3.5 md:grid-cols-2 xl:grid-cols-3">
       {list.map((ax) => {
         const axisKey = ax.axisId || ax.id;
         const meta = AXIS_META[axisKey] ?? { label: ax.label || axisKey, color: '#38bdf8' };
@@ -690,7 +690,7 @@ export function DiscoursePanel({ discourseProfile, trajectory = [] }) {
   }
 
   return (
-    <section className="animate-fade-up grid grid-cols-1 gap-4 md:grid-cols-2">
+    <section className="animate-fade-up grid grid-cols-1 gap-3.5 md:grid-cols-2 xl:grid-cols-3">
       {totalPct > 0 && (
         <div className="card p-5">
           <div className="flex items-center gap-2">
