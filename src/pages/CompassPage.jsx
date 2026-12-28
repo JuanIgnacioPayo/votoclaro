@@ -557,9 +557,9 @@ export default function CompassPage() {
 
               {/* Podio Top 3 con evidencia expandible tesis por tesis */}
               <section className="card border-white/10 bg-ink-900/80 p-4 sm:p-5">
-                <div className="mb-3 flex items-center justify-between">
+                <div className="mb-3 flex flex-col gap-1 sm:flex-row sm:items-center sm:justify-between">
                   <h3 className="inline-flex items-center gap-1.5 text-sm font-extrabold text-white">
-                    <Trophy size={15} className="text-amber-300" /> Tu podio de coincidencias verificadas
+                    <Trophy size={15} className="shrink-0 text-amber-300" /> Tu podio de coincidencias verificadas
                   </h3>
                   <span className="text-[11px] text-white/45">Tocá un dirigente para ver sus tesis</span>
                 </div>
@@ -571,49 +571,49 @@ export default function CompassPage() {
                     return (
                       <div
                         key={m.id}
-                        className={`rounded-2xl border p-3.5 transition ${
+                        className={`overflow-hidden rounded-2xl border p-3.5 transition ${
                           idx === 0
                             ? 'border-brand-400/40 bg-brand-400/[0.06]'
                             : 'border-white/10 bg-white/[0.02]'
                         }`}
                       >
-                        <div className="flex flex-wrap items-center justify-between gap-3">
+                        <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
                           <button
                             type="button"
                             onClick={() => setExpandedCardId(isOpen ? null : m.id)}
-                            className="flex flex-1 items-center gap-3 text-left"
+                            className="flex w-full min-w-0 flex-1 items-start gap-2.5 text-left sm:items-center sm:gap-3"
                           >
-                            <span className="text-lg">{medal}</span>
+                            <span className="mt-1 shrink-0 text-lg sm:mt-0">{medal}</span>
                             {m.pol.photoUrl && (
                               <img
                                 src={m.pol.photoUrl}
                                 alt={m.pol.name}
-                                className="h-11 w-11 rounded-xl object-cover object-top"
+                                className="h-11 w-11 shrink-0 rounded-xl object-cover object-top"
                               />
                             )}
                             <div className="min-w-0 flex-1">
                               <p className="text-sm font-extrabold text-white">{m.pol.name}</p>
-                              <p className="text-[11px] text-white/55">
+                              <p className="mt-0.5 text-[11px] leading-snug text-white/55">
                                 {m.pol.role} · Coinciden en {m.matchedCount}/{m.documentedCount} tesis documentadas
                               </p>
                               {m.matchedTheses.length > 0 && (
-                                <p className="mt-1 truncate text-[11px] text-emerald-300/90">
+                                <p className="mt-1 text-[11px] leading-snug text-emerald-300/90">
                                   Coinciden en: {m.matchedTheses.slice(0, 2).map((t) => t.short).join(' · ')}
                                 </p>
                               )}
                             </div>
                           </button>
 
-                          <div className="flex items-center gap-2.5">
-                            <div className="text-right">
+                          <div className="flex w-full items-center justify-between gap-3 border-t border-white/[0.06] pt-2.5 sm:w-auto sm:shrink-0 sm:justify-end sm:border-t-0 sm:pt-0">
+                            <div className="flex items-center gap-2 sm:block sm:text-right">
                               <span className="text-sm font-black text-brand-300">{m.pct}%</span>
-                              <div className="mt-0.5 h-1.5 w-16 overflow-hidden rounded-full bg-white/10">
+                              <div className="h-1.5 w-20 overflow-hidden rounded-full bg-white/10 sm:mt-0.5 sm:w-16">
                                 <div className="h-full rounded-full bg-brand-400" style={{ width: `${m.pct}%` }} />
                               </div>
                             </div>
                             <Link
                               to={`/perfiles/${m.id}?desde=brujula`}
-                              className="rounded-xl border border-white/15 bg-white/[0.05] px-2.5 py-1.5 text-[11px] font-bold text-white/85 hover:border-brand-400/50 hover:text-white"
+                              className="shrink-0 rounded-xl border border-white/15 bg-white/[0.05] px-3 py-1.5 text-[11px] font-bold text-white/85 hover:border-brand-400/50 hover:text-white"
                             >
                               Ver ficha
                             </Link>
