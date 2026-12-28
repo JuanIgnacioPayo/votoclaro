@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
 import {
   AlertTriangle,
@@ -208,6 +208,34 @@ function buildMeasureEvidenceMap(keyMeasures = [], evidenceList = [], deepAnalys
   });
 }
 
+function renderHighlightedText(text = '', queryText = '') {
+  if (!text) return null;
+  if (!queryText) return text;
+  const sentences = String(text).split(/(?<=[.!?])\s+/);
+  let bestIdx = -1;
+  let bestScore = 0;
+  sentences.forEach((s, idx) => {
+    const sc = scorePair(queryText, s);
+    if (sc > bestScore) {
+      bestScore = sc;
+      bestIdx = idx;
+    }
+  });
+  if (bestIdx === -1) return text;
+  return sentences.map((s, idx) => (
+    <span key={idx}>
+      {idx === bestIdx ? (
+        <mark className="rounded bg-brand-400/25 px-1 py-0.5 text-brand-100 ring-1 ring-brand-400/40">
+          {s}
+        </mark>
+      ) : (
+        s
+      )}
+      {idx < sentences.length - 1 ? ' ' : ''}
+    </span>
+  ));
+}
+
 /** Pestaña: Mapa de posturas por los 6 ejes temáticos (con punteo rápido visual + fuentes cliqueables + desarrollo extensible) */
 export function AxesPanel({
   axes = [],
@@ -219,9 +247,22 @@ export function AxesPanel({
 }) {
   const [expanded, setExpanded] = useState({});
   const [openMeasure, setOpenMeasure] = useState({});
+  const [highlightByAxis, setHighlightByAxis] = useState({});
+  const deepRefs = useRef({});
   const list = axes.length ? axes : STANDARD_AXES.map((a) => ({ axisId: a.id, label: a.label, clarity: 'Sin datos' }));
   const toggleExpand = (key) => setExpanded((prev) => ({ ...prev, [key]: !prev[key] }));
   const toggleMeasure = (mKey) => setOpenMeasure((prev) => ({ ...prev, [mKey]: !prev[mKey] }));
+
+  const jumpToDeepWithHighlight = (axisKey, measureText) => {
+    setExpanded((prev) => ({ ...prev, [axisKey]: true }));
+    setHighlightByAxis((prev) => ({ ...prev, [axisKey]: measureText }));
+    setTimeout(() => {
+      const el = deepRefs.current[axisKey];
+      if (el && typeof el.scrollIntoView === 'function') {
+        el.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      }
+    }, 80);
+  };
 
   return (
     <section className="animate-fade-up grid grid-cols-1 gap-3.5 md:grid-cols-2 xl:grid-cols-3">
@@ -310,13 +351,13 @@ export function AxesPanel({
                                   <p className="text-white/80">{summaryText}</p>
                                 ) : null}
 
-                                {hasDeep && !isOpen && (
+                                {hasDeep && (
                                   <button
                                     type="button"
-                                    onClick={() => toggleExpand(axisKey)}
+                                    onClick={() => jumpToDeepWithHighlight(axisKey, m.text)}
                                     className="inline-flex items-center gap-1 text-[11px] font-bold text-brand-300 hover:text-brand-200 hover:underline"
                                   >
-                                    Ir a profundizar análisis y fuentes de {ax.label || meta.label} ↓
+                                    Ver y resaltar en el análisis completo de {ax.label || meta.label} ↓
                                   </button>
                                 )}
 
@@ -373,12 +414,25 @@ export function AxesPanel({
                       </button>
 
                       {isOpen && (
-                        <div className="mt-2.5 space-y-2.5 rounded-xl border border-white/10 bg-black/30 p-3 text-xs leading-relaxed text-white/80">
+                        <div
+                          ref={(el) => {
+                            deepRefs.current[axisKey] = el;
+                          }}
+                          className={`mt-2.5 space-y-2.5 rounded-xl border p-3 text-xs leading-relaxed text-white/80 transition ${
+                            highlightByAxis[axisKey]
+                              ? 'border-brand-400/50 bg-brand-400/[0.06] ring-1 ring-brand-400/25'
+                              : 'border-white/10 bg-black/30'
+                          }`}
+                        >
                           {keyMeasures.length > 0 && summaryText && (
-                            <p className="font-medium text-white/90">{summaryText}</p>
+                            <p className="font-medium text-white/90">
+                              {renderHighlightedText(summaryText, highlightByAxis[axisKey])}
+                            </p>
                           )}
                           {ax.deepAnalysis && (
-                            <p className="whitespace-pre-line">{ax.deepAnalysis}</p>
+                            <p className="whitespace-pre-line">
+                              {renderHighlightedText(ax.deepAnalysis, highlightByAxis[axisKey])}
+                            </p>
                           )}
                           {evidenceList.length > 0 && (
                             <div className="space-y-1.5 border-t border-white/[0.07] pt-2">

@@ -3255,10 +3255,6 @@
               {
                 "signal": "mixto",
                 "text": "Cuestiona la política laboral actual citando la caída del empleo registrado y cierre de PyMEs (2023–2025)."
-              },
-              {
-                "signal": "alerta",
-                "text": "Sus metas de desocupación <3% y reparto 60/40 carecen de modelización presupuestaria independiente."
               }
             ],
             "quote": "La sociedad que nosotros tenemos que construir es con trabajo; el trabajo es el ordenador."
@@ -3272,24 +3268,18 @@
             "deepAnalysis": "En materia sanitaria, el foco de Moreno no está en un plan integral de reforma hospitalaria sino en la regulación económica de los costos de las empresas de medicina prepaga y en la crítica al ajuste fiscal sobre prestaciones sociales. Reivindica el criterio de la Corte Suprema que declaró inconstitucionales artículos del DNU 70/23 y restituyó la facultad estatal de auditar estructuras de costos, oponiéndolo al enfoque desregulador libertario.\n\nDesde el ángulo opositor al peronismo, el oficialismo de Javier Milei argumenta que las leyes de emergencia en discapacidad votadas por el Congreso carecían de financiamiento genuino y asegura que el presupuesto finalmente sancionado garantiza su cumplimiento dentro del equilibrio fiscal, derivando a la justicia denuncias puntuales como presuntos sobreprecios en la ANDIS. En los datos duros disponibles en el cuaderno, Uno Santa Fe (abril de 2026) muestra que la deuda flotante creció $2 billones en marzo —explicando el 74% del ahorro fiscal del mes— mediante la postergación de pagos a proveedores y prestadores de salud, y la OPC registra aumentos en transferencias al PAMI en 2025, aunque faltan series oficiales desagregadas de ejecución del Ministerio de Salud.",
             "evidence": [
               "Uno Santa Fe (abril 2026): la deuda flotante aumentó $2 billones en marzo (totalizando $4 billones), explicando el 74% del ahorro fiscal mediante demoras de pago a prestadores de salud.",
-              "OPC (diciembre 2025): registra incrementos en transferencias corrientes al PAMI durante el ejercicio 2025 sin desglose de deuda flotante sectorial.",
-              "Fallo judicial citado en el cuaderno: la Corte Suprema declaró inconstitucionales artículos del DNU 70/23 restituyendo la auditoría de costos sobre prepagas.",
-              "Dato oficial faltante en el cuaderno: no figuran series de ejecución presupuestaria específica del Ministerio de Salud ni del Hospital Garrahan."
+              "OPC (diciembre 2025): registra incrementos en transferencias corrientes al PAMI durante el ejercicio 2025 sin desglose de deuda flotante sectorial."
             ],
             "audioUrl": "/audio/guillermo-moreno/axis_salud.mp3",
             "audioDurationSec": 21.23,
             "keyMeasures": [
               {
                 "signal": "favorable",
-                "text": "Corte Suprema declaró inconstitucionales artículos del DNU 70/23 y restituyó auditoría a prepagas."
+                "text": "Celebró el fallo que frenó la desregulación de prepagas del DNU 70/23 y defiende el control estatal de cuotas."
               },
               {
-                "signal": "alerta",
-                "text": "Uno Santa Fe: deuda flotante subió $2 billones en marzo afectando prestadores de salud."
-              },
-              {
-                "signal": "alerta",
-                "text": "Denuncia falta de financiamiento en Garrahan y medicamentos PAMI; faltan series oficiales en cuaderno."
+                "signal": "mixto",
+                "text": "Denuncia recortes en el Hospital Garrahan y medicamentos del PAMI bajo la gestión nacional actual."
               }
             ]
           },
@@ -3303,8 +3293,7 @@
             "evidence": [
               "Discurso en Gelatina (Milei): afirma que el presupuesto sancionado contempla el cumplimiento universitario sin vulnerar el equilibrio fiscal.",
               "Acto en el Abasto (espacio Moreno-Pichetto): denuncia el veto presidencial y la judicialización de la ley de presupuesto universitario aprobada por el Congreso.",
-              "OPC (diciembre 2025): advierte que el ajuste de gastos corrientes y de capital en la APN se ejecutó mediante prórrogas presupuestarias y DNU, sin desglose universitario específico en los extractos.",
-              "Dato oficial faltante en el cuaderno: no hay series de ejecución presupuestaria de la Secretaría de Educación ni estadísticas educativas oficiales cargadas."
+              "OPC (diciembre 2025): advierte que el ajuste de gastos corrientes y de capital en la APN se ejecutó mediante prórrogas presupuestarias y DNU, sin desglose universitario específico en los extractos."
             ],
             "audioUrl": "/audio/guillermo-moreno/axis_educacion.mp3",
             "audioDurationSec": 22.51,
@@ -3318,8 +3307,8 @@
                 "text": "Propone cátedras de economía peronista frente a la escuela austríaca, sin plan educativo detallado."
               },
               {
-                "signal": "alerta",
-                "text": "Critica vetos y desinversión universitaria; el cuaderno carece de ejecución presupuestaria educativa oficial."
+                "signal": "mixto",
+                "text": "Rechaza el veto presidencial al financiamiento universitario y cuestiona la desinversión educativa."
               }
             ],
             "quote": "Vamos a presentar un libro sobre la cátedra de economía peronista."
@@ -3334,8 +3323,7 @@
             "evidence": [
               "Chequeado (julio 2026): califica como Falso que los piquetes hayan bajado a 0; Diagnóstico Político contabilizó 3.893 piquetes en 2025 (-52,8% frente a 2023).",
               "Propuesta programática registrada: rechazo a la baja de imputabilidad a 13 años por ausencia de infraestructura penitenciaria provincial.",
-              "Definición de defensa (Moreno-Pichetto): reclamo de recomposición salarial y reequipamiento para las Fuerzas Armadas.",
-              "Dato oficial faltante en el cuaderno: no hay estadísticas oficiales de criminalidad, homicidios ni narcotráfico del Ministerio de Seguridad."
+              "Definición de defensa (Moreno-Pichetto): reclamo de recomposición salarial y reequipamiento para las Fuerzas Armadas."
             ],
             "audioUrl": "/audio/guillermo-moreno/axis_seguridad.mp3",
             "audioDurationSec": 21.68,
