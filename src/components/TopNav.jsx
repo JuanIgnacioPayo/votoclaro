@@ -1,5 +1,6 @@
-import { NavLink } from 'react-router-dom';
+import { NavLink, useLocation } from 'react-router-dom';
 import Logo from './Logo';
+import { useData } from '../lib/DataContext';
 
 const SOCIAL_LINKS = [
   {
@@ -48,12 +49,17 @@ const SOCIAL_LINKS = [
   },
 ];
 
-/** Cabecera ultra minimalista: Logo (lleva a /estudio) + subtítulo + accesos directos a redes. */
+/** Cabecera ultra minimalista: Logo (lleva a /estudio) + candidato activo en /perfiles/:id + accesos directos a redes. */
 export default function TopNav() {
+  const { pathname } = useLocation();
+  const { politiciansById } = useData();
+  const profileMatch = pathname.match(/^\/perfiles\/([^/]+)/);
+  const activePolitician = profileMatch ? politiciansById?.[profileMatch[1]] : null;
+
   return (
     <header className="sticky top-0 z-30 border-b border-white/[0.06] bg-ink-950/85 backdrop-blur-xl">
       <div className="mx-auto flex h-14 max-w-4xl items-center justify-between gap-2 px-4 sm:h-16 sm:px-6">
-        <div className="flex min-w-0 items-center gap-3">
+        <div className="flex min-w-0 items-center gap-2.5 sm:gap-3">
           <NavLink
             to="/estudio"
             className="shrink-0 transition hover:opacity-85"
@@ -62,9 +68,29 @@ export default function TopNav() {
           >
             <Logo />
           </NavLink>
-          <span className="hidden truncate text-[11px] font-medium tracking-wide text-white/40 md:inline">
-            Análisis político independiente
-          </span>
+          {activePolitician ? (
+            <button
+              type="button"
+              onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}
+              className="flex min-w-0 items-center gap-1.5 rounded-full border border-brand-400/30 bg-brand-400/10 py-0.5 pl-1 pr-2.5 text-left transition hover:border-brand-400/55 hover:bg-brand-400/15"
+              title="Volver arriba de la ficha"
+            >
+              {activePolitician.photoUrl && (
+                <img
+                  src={activePolitician.photoUrl}
+                  alt={activePolitician.name}
+                  className="h-5 w-5 shrink-0 rounded-full object-cover object-top"
+                />
+              )}
+              <span className="truncate text-[11px] font-extrabold text-brand-100 sm:text-xs">
+                {activePolitician.name}
+              </span>
+            </button>
+          ) : (
+            <span className="hidden truncate text-[11px] font-medium tracking-wide text-white/40 md:inline">
+              Análisis político independiente
+            </span>
+          )}
         </div>
 
         <nav className="flex shrink-0 items-center gap-1.5 sm:gap-2" aria-label="Redes sociales">

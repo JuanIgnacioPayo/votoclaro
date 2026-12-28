@@ -135,18 +135,27 @@ function scorePair(measureText, candidateText) {
 
   const nm = normMatchText(measureText);
   const nc = normMatchText(candidateText);
-  const tokens = [...new Set(nm.split(/[^a-z0-9%]+/).filter((w) => (w.length >= 4 && !GENERIC_WORDS.has(w)) || /\d/.test(w)))];
+  const cWordSet = new Set(nc.split(/[^a-z0-9%,.]+/).filter(Boolean));
+  const tokens = [
+    ...new Set(
+      nm
+        .split(/[^a-z0-9%,.]+/)
+        .filter((w) => (w.length >= 4 && !GENERIC_WORDS.has(w)) || (/\d/.test(w) && w.length >= 2)),
+    ),
+  ];
 
   let score = 0;
-  let strongHits = 0;
+  let matchedCount = 0;
   for (const tk of tokens) {
-    if (!nc.includes(tk)) continue;
+    // Coincidencia exacta de token (evita que "3%" matchee dentro de "98,3%")
+    const exactHit = cWordSet.has(tk) || (!/\d/.test(tk) && tk.length >= 6 && nc.includes(tk));
+    if (!exactHit) continue;
     const isStrong = /\d/.test(tk) || tk.length >= 7;
     score += isStrong ? 3 : 1.5;
-    if (isStrong) strongHits += 1;
+    matchedCount += 1;
   }
-  // Exigir al menos 1 coincidencia fuerte (cifra/año/término específico) o 2 palabras clave
-  if (strongHits === 0 && score < 3) return 0;
+  // Exigir al menos 2 coincidencias independientes para garantizar que realmente habla de lo mismo
+  if (matchedCount < 2) return 0;
   return score;
 }
 
