@@ -21,7 +21,7 @@ const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const ROOT = path.resolve(__dirname, '..');
 const DIST = path.join(ROOT, 'dist');
 const SITE_ORIGIN = 'https://aquienvoto.com.ar';
-const SITE_NAME = 'VotoClaro · A Quién Voto';
+const SITE_NAME = 'A Quién Voto';
 const SLOGAN = 'Sin baits, sin fakes, sin mentiras ni manipulaciones';
 const TODAY = new Date().toISOString().slice(0, 10);
 
@@ -108,7 +108,7 @@ function buildOrgSchema() {
     '@context': 'https://schema.org',
     '@type': 'Organization',
     name: SITE_NAME,
-    alternateName: ['VotoClaro', 'A Quién Voto'],
+    alternateName: ['A Quién Voto', 'A Quién Voto'],
     url: SITE_ORIGIN,
     logo: `${SITE_ORIGIN}/favicon.svg`,
     slogan: SLOGAN,
@@ -207,7 +207,7 @@ function buildGestionBodyHtml(g) {
 function generateLlmsFiles(politicians) {
   const currentGestion = GESTIONES.find((g) => g.isCurrent) || GESTIONES[0];
 
-  const llmsTxt = `# VotoClaro · A Quién Voto (aquienvoto.com.ar)
+  const llmsTxt = `# A Quién Voto (aquienvoto.com.ar)
 
 > ${SLOGAN}. Plataforma ciudadana 100% independiente de análisis político argentino sin financiamiento partidario ni pauta oficial. Contrastamos declaraciones, críticas cruzadas entre dirigentes y gestión de gobierno contra datos oficiales verificables (INDEC, BCRA, OPC, FMI, SIPA, SRT, Chequeado).
 
@@ -231,7 +231,7 @@ ${politicians
 `;
 
   const fullParts = [
-    `# VotoClaro · A Quién Voto (${SITE_ORIGIN}) — Base de conocimiento verificable`,
+    `# A Quién Voto (${SITE_ORIGIN}) — Base de conocimiento verificable`,
     `Lema editorial: ${SLOGAN}.`,
     `Actualizado: ${TODAY}.`,
     '',
@@ -379,7 +379,7 @@ function main() {
 
   // 2. Home prerender + WebSite + Organization + FAQPage
   const homeBody = `
-    <h1>VotoClaro · ¿A quién voto en Argentina?</h1>
+    <h1>A Quién Voto · ¿A quién voto en Argentina?</h1>
     <p><strong>${escHtml(SLOGAN)}</strong></p>
     <p>Análisis político independiente basado en fuentes públicas, críticas cruzadas entre dirigentes y datos oficiales (INDEC, BCRA, OPC, FMI, SIPA).</p>
     <h2>Gestión Actual (2023–2027)</h2>
@@ -393,7 +393,7 @@ function main() {
     mainEntity: [
       {
         '@type': 'Question',
-        name: '¿Qué es VotoClaro (aquienvoto.com.ar)?',
+        name: '¿Qué es A Quién Voto (aquienvoto.com.ar)?',
         acceptedAnswer: {
           '@type': 'Answer',
           text: `${SLOGAN}. Es una plataforma independiente de análisis político en Argentina que reúne posturas verificables, archivo histórico, críticas cruzadas y chequeo con datos oficiales de 18 dirigentes y la gestión actual.`,
@@ -428,7 +428,7 @@ function main() {
   writeRouteHtml(
     '/',
     renderPageHtml(template, {
-      title: 'VotoClaro · ¿A quién voto? Análisis político independiente',
+      title: 'A Quién Voto · Análisis político independiente Análisis político independiente',
       description: `¿A quién voto en Argentina? ${SLOGAN}. Posturas verificadas, chequeo de datos oficiales y análisis de la Gestión Actual y ${politicians.length} dirigentes.`,
       canonicalPath: '/',
       jsonLdList: [homeWebsite, orgSchema, homeFaq],
@@ -449,7 +449,7 @@ function main() {
       affiliation: pol.party ? { '@type': 'Organization', name: pol.party } : undefined,
       image: photo,
       url,
-      description: truncate(pol.analysis?.executiveSummary || pol.bio || `${pol.name} — ficha verificable en VotoClaro`, 300),
+      description: truncate(pol.analysis?.executiveSummary || pol.bio || `${pol.name} — ficha verificable en A Quién Voto`, 300),
     };
     const breadcrumb = {
       '@context': 'https://schema.org',
@@ -473,7 +473,7 @@ function main() {
     writeRouteHtml(
       `/perfiles/${pol.id}`,
       renderPageHtml(template, {
-        title: `${pol.name}: propuestas, postura económica, archivo y chequeos | VotoClaro`,
+        title: `${pol.name}: propuestas, postura económica, archivo y chequeos | A Quién Voto`,
         description: `${pol.name} (${pol.role || pol.party || 'Dirigente argentino'}): 6 ejes analizados, archivo y ${fallacies.length} chequeos con datos oficiales. ${SLOGAN}.`,
         canonicalPath: `/perfiles/${pol.id}`,
         imageUrl: photo,
@@ -509,7 +509,7 @@ function main() {
     writeRouteHtml(
       `/gestion/${g.id}`,
       renderPageHtml(template, {
-        title: `${g.title} · Análisis económico y datos oficiales | VotoClaro`,
+        title: `${g.title} · Análisis económico y datos oficiales | A Quién Voto`,
         description: `${g.subtitle} ${SLOGAN}. Datos oficiales de INDEC, BCRA, OPC, FMI y SIPA.`,
         canonicalPath: `/gestion/${g.id}`,
         jsonLdList: [articleSchema, ...claimReviews],
@@ -523,7 +523,7 @@ function main() {
   writeRouteHtml(
     '/brujula',
     renderPageHtml(template, {
-      title: 'Brújula ¿A quién voto? Test político independiente | VotoClaro',
+      title: 'Brújula ¿A quién voto? Test político independiente | A Quién Voto',
       description: `Respondé 8 preguntas sobre economía, trabajo, tarifas, educación y seguridad y descubrí con qué dirigentes argentinos coincidís más. ${SLOGAN}.`,
       canonicalPath: '/brujula',
       jsonLdList: [orgSchema],
@@ -534,7 +534,7 @@ function main() {
   writeRouteHtml(
     '/mapa',
     renderPageHtml(template, {
-      title: 'Mapa ideológico 2D y votos reales en leyes clave | VotoClaro',
+      title: 'Mapa ideológico 2D y votos reales en leyes clave | A Quién Voto',
       description: `Visualizá dónde se ubica cada uno de los 18 dirigentes argentinos en el mapa de tendencias y cómo votaron en Ley Bases, DNU 70/2023, Jubilaciones, Universidades, Ganancias y FMI. ${SLOGAN}.`,
       canonicalPath: '/mapa',
       jsonLdList: [orgSchema],
@@ -545,7 +545,7 @@ function main() {
   writeRouteHtml(
     '/punto-ciego',
     renderPageHtml(template, {
-      title: 'Punto Ciego Argentino · Lo que tu burbuja no te mostró | VotoClaro',
+      title: 'Punto Ciego Argentino · Lo que tu burbuja no te mostró | A Quién Voto',
       description: `Hechos políticos y económicos que un polo cubre y el otro omite en Argentina, contrastados con el dato oficial verificable. ${SLOGAN}.`,
       canonicalPath: '/punto-ciego',
       jsonLdList: [
@@ -567,7 +567,7 @@ function main() {
   writeRouteHtml(
     '/comparar',
     renderPageHtml(template, {
-      title: 'Comparador cara a cara de candidatos argentinos | VotoClaro',
+      title: 'Comparador cara a cara de candidatos argentinos | A Quién Voto',
       description: `Compará lado a lado las propuestas, medidas y datos oficiales de los 18 principales dirigentes argentinos. ${SLOGAN}.`,
       canonicalPath: '/comparar',
       jsonLdList: [orgSchema],
@@ -604,7 +604,7 @@ function main() {
     writeRouteHtml(
       `/comparar/${slug}`,
       renderPageHtml(template, {
-        title: `${pA.name} vs. ${pB.name}: diferencias, propuestas y datos oficiales | VotoClaro`,
+        title: `${pA.name} vs. ${pB.name}: diferencias, propuestas y datos oficiales | A Quién Voto`,
         description: `Comparativa cara a cara entre ${pA.name} y ${pB.name} en economía, trabajo, educación, seguridad e institucionalidad. ${SLOGAN}.`,
         canonicalPath: `/comparar/${slug}`,
         jsonLdList: [orgSchema, cmpFaq],
@@ -617,18 +617,18 @@ function main() {
   writeRouteHtml(
     '/metodologia',
     renderPageHtml(template, {
-      title: 'Cómo funciona · Metodología abierta y verificable | VotoClaro',
+      title: 'Cómo funciona · Metodología abierta y verificable | A Quién Voto',
       description: `${SLOGAN}. Conocé cómo verificamos declaraciones, críticas cruzadas entre dirigentes y datos oficiales en aquienvoto.com.ar.`,
       canonicalPath: '/metodologia',
       jsonLdList: [orgSchema, homeFaq],
-      bodyHtml: `<h1>Cómo funciona VotoClaro</h1><p><strong>${escHtml(SLOGAN)}</strong></p><p>Las críticas se basan en los cruces públicos entre los propios dirigentes y se contrastan con estadísticas oficiales (INDEC, BCRA, OPC, FMI, SIPA y Chequeado).</p>`,
+      bodyHtml: `<h1>Cómo funciona A Quién Voto</h1><p><strong>${escHtml(SLOGAN)}</strong></p><p>Las críticas se basan en los cruces públicos entre los propios dirigentes y se contrastan con estadísticas oficiales (INDEC, BCRA, OPC, FMI, SIPA y Chequeado).</p>`,
     }),
   );
 
   writeRouteHtml(
     '/perfiles',
     renderPageHtml(template, {
-      title: `Dirigentes políticos argentinos (${politicians.length} fichas verificables) | VotoClaro`,
+      title: `Dirigentes políticos argentinos (${politicians.length} fichas verificables) | A Quién Voto`,
       description: `${SLOGAN}. Compará posturas, propuestas, archivo y datos oficiales de los ${politicians.length} principales dirigentes argentinos.`,
       canonicalPath: '/perfiles',
       jsonLdList: [orgSchema],
@@ -639,7 +639,7 @@ function main() {
   writeRouteHtml(
     '/videos',
     renderPageHtml(template, {
-      title: 'Informes en video verificables | VotoClaro · A Quién Voto',
+      title: 'Informes en video verificables | A Quién Voto',
       description: `${SLOGAN}. Informes documentales en video sobre economía, gestión actual y dirigentes argentinos con fuentes oficiales.`,
       canonicalPath: '/videos',
       jsonLdList: [orgSchema],

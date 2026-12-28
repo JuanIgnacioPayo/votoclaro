@@ -100,7 +100,7 @@ export const COMPASS_QUESTIONS = [
 ];
 
 /**
- * Vectores verificados de postura pública para los 18 dirigentes analizados en VotoClaro.
+ * Vectores verificados de postura pública para los 18 dirigentes analizados en A Quién Voto.
  * Cada valor (-2..+2) corresponde a las 8 preguntas de COMPASS_QUESTIONS.
  */
 export const CANDIDATE_STANCES = {

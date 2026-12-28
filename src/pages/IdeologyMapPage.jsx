@@ -183,7 +183,7 @@ const ZONE_BG = [
 
 export default function IdeologyMapPage() {
   usePageMeta({
-    title: 'Espectro por tema y votos reales en leyes clave | VotoClaro',
+    title: 'Espectro por tema y votos reales en leyes clave | A Quién Voto',
     description:
       'Mirá de forma simple dónde se ubica cada uno de los 18 dirigentes argentinos tema por tema (sin mezclar ejes) y cómo votaron en las leyes clave del Congreso. Sin baits, sin fakes, sin mentiras ni manipulaciones.',
     path: '/mapa',

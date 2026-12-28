@@ -1,6 +1,6 @@
 import { useMemo, useState } from 'react';
 import { Link, useSearchParams } from 'react-router-dom';
-import { CheckCircle2, ChevronDown, ChevronUp, Compass, AlertCircle } from 'lucide-react';
+import { AlertCircle, CheckCircle2, ChevronDown, ChevronUp, Compass } from 'lucide-react';
 import { COMPASS_QUESTIONS, computeCompassMatches } from '../data/compassData';
 import { IDEOLOGY_MODEL } from '../data/ideologyModel.generated';
 import { useIdeologyOverrides } from '../lib/useIdeologyOverrides';
@@ -40,6 +40,25 @@ function readUserCompass() {
   return null;
 }
 
+/** Traduce un puntaje (-2..+2) a la descripción exacta de la opción correspondiente de ESE mismo eje. */
+function describeStanceOnAxis(qId, val) {
+  const q = QUESTION_BY_ID[qId];
+  if (!q) return '';
+  if (Math.abs(val) < 0.35) {
+    return 'Postura intermedia / pragmática según el contexto de cada medida.';
+  }
+  let best = q.options[0];
+  let bestDiff = Infinity;
+  for (const o of q.options) {
+    const d = Math.abs(o.value - val);
+    if (d < bestDiff) {
+      bestDiff = d;
+      best = o;
+    }
+  }
+  return best?.label || '';
+}
+
 function describeUserChoice(qId, multiSelections, avgVal) {
   const q = QUESTION_BY_ID[qId];
   if (!q) return '';
@@ -50,22 +69,12 @@ function describeUserChoice(qId, multiSelections, avgVal) {
       .filter(Boolean);
     if (labels.length > 0) return labels.join(' + ');
   }
-  // Fallback por cercanía al promedio
-  let best = q.options[0];
-  let bestDiff = Infinity;
-  for (const o of q.options) {
-    const d = Math.abs(o.value - avgVal);
-    if (d < bestDiff) {
-      bestDiff = d;
-      best = o;
-    }
-  }
-  return best?.label || '';
+  return describeStanceOnAxis(qId, avgVal);
 }
 
 /**
- * Explica arriba de la ficha de un dirigente POR QUÉ le salió al usuario en su Brújula
- * (comparando sus respuestas exactas contra los hechos, votos y posturas del dirigente).
+ * Explica arriba de la ficha de un dirigente POR QUÉ le salió al usuario en su Brújula,
+ * comparando sus respuestas exactas contra la postura documentada y los votos reales del dirigente en CADA eje.
  */
 export default function CompassMatchBanner({ politician }) {
   const [searchParams] = useSearchParams();
@@ -81,14 +90,12 @@ export default function CompassMatchBanner({ politician }) {
     const rankIdx = ranked.findIndex((r) => r.id === politician.id);
     if (rankIdx === -1) return null;
 
-    // Mostrar siempre si vino desde /brujula o si está en el Top 3 del usuario
     if (!fromCompass && rankIdx >= 3) return null;
 
     const entry = ranked[rankIdx];
     const modelEntry = IDEOLOGY_MODEL?.[politician.id];
     const breakdown = modelEntry?.breakdown || {};
 
-    // Construir detalle eje por eje
     const axisDetails = Object.entries(userCompass.answers).map(([qId, userVal]) => {
       const ovVal = overrides?.[politician.id]?.[qId];
       const candVal =
@@ -104,15 +111,16 @@ export default function CompassMatchBanner({ politician }) {
         qId,
         axisLabel: q?.axis || qId,
         diff,
+        candVal,
         userChoiceText: describeUserChoice(qId, userCompass.multiSelections, userVal),
-        candExcerpt: bd.excerpt || '',
+        candStanceText: describeStanceOnAxis(qId, candVal),
         voteEvidence: bd.voteEvidence || [],
       };
     });
 
     axisDetails.sort((a, b) => a.diff - b.diff);
     const strongestMatches = axisDetails.slice(0, 3);
-    const biggestGaps = [...axisDetails].reverse().filter((x) => x.diff >= 1.2).slice(0, 2);
+    const biggestGaps = [...axisDetails].reverse().filter((x) => x.diff >= 1.1).slice(0, 2);
 
     return {
       rank: rankIdx + 1,
@@ -129,6 +137,7 @@ export default function CompassMatchBanner({ politician }) {
 
   const medal =
     matchInfo.rank === 1 ? '🥇 #1' : matchInfo.rank === 2 ? '🥈 #2' : matchInfo.rank === 3 ? '🥉 #3' : `#${matchInfo.rank}`;
+  const firstName = politician.name.split(' ')[0];
 
   return (
     <section
@@ -149,14 +158,13 @@ export default function CompassMatchBanner({ politician }) {
             ¿Por qué {politician.name} te salió {matchInfo.isTop3 ? 'entre tus 3 ganadores' : `en el puesto #${matchInfo.rank}`}?
           </h2>
           <p className="text-xs leading-relaxed text-white/75">
-            Tus respuestas en la Brújula se acercaron a las posturas y votos documentados de{' '}
-            <strong>{politician.name}</strong> especialmente en{' '}
+            Al cruzar tus respuestas con los votos y posturas documentadas de <strong>{politician.name}</strong>, sus mayores coincidencias aparecen en{' '}
             <strong className="text-emerald-200">
               {matchInfo.strongestMatches.map((m) => m.axisLabel).join(', ')}
             </strong>
             {matchInfo.biggestGaps.length > 0 ? (
               <>
-                , mientras que la principal diferencia aparece en{' '}
+                , mientras que las principales diferencias surgen en{' '}
                 <strong className="text-amber-200">
                   {matchInfo.biggestGaps.map((g) => g.axisLabel).join(' y ')}
                 </strong>
@@ -195,10 +203,10 @@ export default function CompassMatchBanner({ politician }) {
 
       {expanded && (
         <div className="mt-4 space-y-3 border-t border-white/[0.08] pt-4">
-          {/* Coincidencias concretas */}
+          {/* Coincidencias concretas en el mismo idioma de la Brújula + hechos verificables */}
           <div>
             <p className="mb-2 flex items-center gap-1.5 text-[10px] font-extrabold uppercase tracking-wider text-emerald-300">
-              <CheckCircle2 size={13} /> Puntos donde más coincidiste con {politician.name}
+              <CheckCircle2 size={13} /> En qué coincidiste con {politician.name}
             </p>
             <div className="grid grid-cols-1 gap-2.5 md:grid-cols-3">
               {matchInfo.strongestMatches.map((m) => (
@@ -211,21 +219,16 @@ export default function CompassMatchBanner({ politician }) {
                     <span className="font-bold text-white/55">Vos elegiste: </span>
                     {m.userChoiceText}
                   </p>
-                  {m.candExcerpt && (
-                    <p className="mt-1.5 border-t border-white/[0.06] pt-1.5 text-[11px] leading-snug text-white/65">
-                      <span className="font-bold text-brand-300">{politician.name.split(' ')[0]}: </span>
-                      {m.candExcerpt}
-                    </p>
-                  )}
+                  <p className="mt-1.5 border-t border-white/[0.06] pt-1.5 text-[11px] leading-snug text-white/75">
+                    <span className="font-bold text-brand-300">Postura de {firstName}: </span>
+                    {m.candStanceText}
+                  </p>
                   {m.voteEvidence.length > 0 && (
-                    <div className="mt-1.5 flex flex-wrap gap-1">
+                    <div className="mt-2 space-y-1 border-t border-white/[0.06] pt-1.5">
                       {m.voteEvidence.map((ve) => (
-                        <span
-                          key={ve.lawId}
-                          className="rounded-md border border-white/10 bg-white/[0.04] px-1.5 py-0.5 text-[9px] text-white/70"
-                        >
-                          {ve.lawTitle}: <strong>{ve.badge}</strong>
-                        </span>
+                        <p key={ve.lawId} className="text-[10px] leading-snug text-white/60">
+                          <strong className="text-white/80">{ve.lawTitle} ({ve.badge}):</strong> {ve.note}
+                        </p>
                       ))}
                     </div>
                   )}
@@ -247,14 +250,20 @@ export default function CompassMatchBanner({ politician }) {
                     className="rounded-xl border border-amber-400/20 bg-amber-400/[0.04] p-3 text-xs"
                   >
                     <p className="text-[11px] font-extrabold text-amber-200">{g.axisLabel}</p>
-                    <p className="mt-1 text-[11px] leading-snug text-white/80">
+                    <p className="mt-1 text-[11px] leading-snug text-white/85">
                       <span className="font-bold text-white/55">Vos elegiste: </span>
                       {g.userChoiceText}
                     </p>
-                    {g.candExcerpt && (
-                      <p className="mt-1 border-t border-white/[0.06] pt-1 text-[11px] leading-snug text-white/65">
-                        <span className="font-bold text-amber-300">{politician.name.split(' ')[0]}: </span>
-                        {g.candExcerpt}
+                    <p className="mt-1.5 border-t border-white/[0.06] pt-1.5 text-[11px] leading-snug text-white/75">
+                      <span className="font-bold text-amber-300">Postura de {firstName}: </span>
+                      {g.candStanceText}
+                    </p>
+                    {g.voteEvidence.length > 0 && (
+                      <p className="mt-1.5 text-[10px] leading-snug text-white/60">
+                        <strong className="text-white/80">
+                          {g.voteEvidence[0].lawTitle} ({g.voteEvidence[0].badge}):
+                        </strong>{' '}
+                        {g.voteEvidence[0].note}
                       </p>
                     )}
                   </div>

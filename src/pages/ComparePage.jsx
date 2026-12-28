@@ -58,7 +58,7 @@ export default function ComparePage() {
   const polB = politiciansById?.[idB] || { id: idB, name: idB };
 
   usePageMeta({
-    title: `${polA.name} vs. ${polB.name}: diferencias, propuestas y datos oficiales | VotoClaro`,
+    title: `${polA.name} vs. ${polB.name}: diferencias, propuestas y datos oficiales | A Quién Voto`,
     description: `Comparativa cara a cara entre ${polA.name} y ${polB.name} en economía, trabajo, educación, seguridad, instituciones y política exterior. Sin baits, sin fakes, sin mentiras ni manipulaciones.`,
     path: `/comparar/${idA}-vs-${idB}`,
   });

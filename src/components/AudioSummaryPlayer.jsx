@@ -17,7 +17,7 @@ function formatTime(sec) {
 export default function AudioSummaryPlayer({
   src,
   title = 'Escuchar resumen',
-  subtitle = 'Voz documental · VotoClaro',
+  subtitle = 'Voz documental · A Quién Voto',
   durationHint = 0,
   variant = 'compact', // 'hero' | 'compact'
 }) {

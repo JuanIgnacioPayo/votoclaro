@@ -65,14 +65,14 @@ const PIPELINE_STEPS = [
   {
     id: 'matriz',
     number: '03',
-    shortTitle: 'Matriz VotoClaro',
+    shortTitle: 'Matriz A Quién Voto',
     title: '3. Extracción con la Matriz Neutral (4 capas)',
     tagline: 'Las mismas preguntas y el mismo estándar para todos.',
     icon: Layers,
     accent: 'from-emerald-400 to-teal-400',
     badgeCls: 'border-emerald-400/35 bg-emerald-400/15 text-emerald-200',
     ringCls: 'border-emerald-400/60 bg-emerald-400/10 shadow-[0_0_28px_rgba(52,211,153,0.18)]',
-    inputs: ['Cuaderno cerrado + Prompt Maestro neutral de VotoClaro'],
+    inputs: ['Cuaderno cerrado + Prompt Maestro neutral de A Quién Voto'],
     whatHappens:
       'Aplicamos exactamente la misma plantilla estructurada a todos los candidatos: sus posturas en 6 ejes clave, comparaciones de Archivo vs Presente, compromisos asumidos y perfil del discurso.',
     outputs: ['Ficha estructurada en 4 capas (JSON estricto)', 'Contexto obligatorio por cada cita (anti-recorte engañoso)'],
@@ -89,7 +89,7 @@ const PIPELINE_STEPS = [
     accent: 'from-amber-400 to-orange-400',
     badgeCls: 'border-amber-400/35 bg-amber-400/15 text-amber-200',
     ringCls: 'border-amber-400/60 bg-amber-400/10 shadow-[0_0_28px_rgba(251,191,36,0.18)]',
-    inputs: ['Salida estructurada de la Matriz VotoClaro'],
+    inputs: ['Salida estructurada de la Matriz A Quién Voto'],
     whatHappens:
       'Un validador automático verifica que las fechas, URLs, categorías y citas cumplan el esquema oficial. Todo se guarda en la base pública con vínculo directo a la entrevista o documento de respaldo.',
     outputs: ['Perfil verificable en Firestore', 'Citas trazables con botón "Ver fuente"'],
@@ -158,7 +158,7 @@ const OUTPUT_FORMATS = [
 
 export default function MethodologyPage() {
   usePageMeta({
-    title: 'Cómo funciona · Metodología abierta y verificable | VotoClaro',
+    title: 'Cómo funciona · Metodología abierta y verificable | A Quién Voto',
     description:
       'Sin baits, sin fakes, sin mentiras ni manipulaciones. Conocé cómo verificamos declaraciones, críticas cruzadas entre dirigentes y datos oficiales en aquienvoto.com.ar.',
     path: '/metodologia',
@@ -184,7 +184,7 @@ export default function MethodologyPage() {
 
         <div className="relative max-w-3xl space-y-4">
           <span className="inline-flex items-center gap-1.5 rounded-full border border-brand-400/35 bg-brand-400/10 px-3 py-1 text-xs font-bold text-brand-300">
-            <Compass size={13} /> Metodología abierta · VotoClaro
+            <Compass size={13} /> Metodología abierta · A Quién Voto
           </span>
 
           <h1 className="text-3xl font-extrabold tracking-tight text-white sm:text-4xl">
@@ -193,7 +193,7 @@ export default function MethodologyPage() {
           </h1>
 
           <p className="text-sm leading-relaxed text-white/65 sm:text-base">
-            En VotoClaro no opinamos sobre ningún candidato. Aplicamos un método transparente, repetible y neutral en
+            En A Quién Voto no opinamos sobre ningún candidato. Aplicamos un método transparente, repetible y neutral en
             5 pasos para que cualquier persona pueda entender qué dijo cada dirigente y comprobar la fuente original en un clic.
           </p>
 
@@ -539,7 +539,7 @@ export default function MethodologyPage() {
                 ¿De dónde salen las críticas a cada candidato?
               </h3>
               <p className="text-xs leading-relaxed text-white/75 sm:text-sm">
-                Las críticas y cuestionamientos que analizamos en cada expediente <strong>no son opiniones propias de VotoClaro</strong>: se basan en las <strong>críticas y acusaciones que se hacen entre los propios candidatos y sus espacios opositores</strong>. Una vez explicada cada crítica con atribución clara, la <strong>contrastamos con información y datos duros oficiales</strong> (INDEC, BCRA, OPC, SIPA, FMI, fallos judiciales y verificadores independientes) para que nunca quede en una opinión subjetiva de un rival.
+                Las críticas y cuestionamientos que analizamos en cada expediente <strong>no son opiniones propias de A Quién Voto</strong>: se basan en las <strong>críticas y acusaciones que se hacen entre los propios candidatos y sus espacios opositores</strong>. Una vez explicada cada crítica con atribución clara, la <strong>contrastamos con información y datos duros oficiales</strong> (INDEC, BCRA, OPC, SIPA, FMI, fallos judiciales y verificadores independientes) para que nunca quede en una opinión subjetiva de un rival.
               </p>
             </div>
           </div>

@@ -65,7 +65,7 @@ const PLATFORMS = [
     steps: [
       {
         id: 'yt_channel',
-        title: 'Crear o verificar el canal de VotoClaro en YouTube',
+        title: 'Crear o verificar el canal de A Quién Voto en YouTube',
         detail: 'Usá una cuenta de marca o tu cuenta de Google dedicada para el canal.',
         linkLabel: 'Abrir YouTube Studio',
         linkUrl: 'https://studio.youtube.com',
@@ -78,10 +78,10 @@ const PLATFORMS = [
         linkUrl: 'https://studio.youtube.com/channel/UC/editing/details',
         copyLabel: 'Copiar descripción YouTube',
         copyText:
-          'VotoClaro · Periodismo político verificable en Argentina.\n\nAnalizamos el dato oficial vs. la película completa usando exclusivamente fuentes públicas (INDEC, SIPA, BCRA, OPC, Congreso y archivo verificado).\n\n🔎 Consultá todas las fuentes y perfiles en: https://votoclaro-app.web.app',
+          'A Quién Voto · Periodismo político verificable en Argentina.\n\nAnalizamos el dato oficial vs. la película completa usando exclusivamente fuentes públicas (INDEC, SIPA, BCRA, OPC, Congreso y archivo verificado).\n\n🔎 Consultá todas las fuentes y perfiles en: https://votoclaro-app.web.app',
         assetAction: 'yt_pack',
         geminiPrompt:
-          'Estoy configurando el paso 2 de YouTube (foto de perfil, banner, descripción y palabras clave del canal de VotoClaro). Guíame paso a paso dónde hacer clic en YouTube Studio y dame 3 variantes de descripción + las mejores palabras clave del canal.',
+          'Estoy configurando el paso 2 de YouTube (foto de perfil, banner, descripción y palabras clave del canal de A Quién Voto). Guíame paso a paso dónde hacer clic en YouTube Studio y dame 3 variantes de descripción + las mejores palabras clave del canal.',
       },
       {
         id: 'yt_verify_phone',
@@ -92,7 +92,7 @@ const PLATFORMS = [
       },
       {
         id: 'yt_api',
-        title: 'Conectar API de subida y métricas (ya integrado en VotoClaro)',
+        title: 'Conectar API de subida y métricas (ya integrado en A Quién Voto)',
         detail: 'Una vez autorizado OAuth en tu VPS, las vistas, likes y comentarios de YouTube se sincronizan automáticamente cada hora.',
         linkLabel: 'Google Cloud Console',
         linkUrl: 'https://console.cloud.google.com/apis/dashboard',
@@ -115,21 +115,21 @@ const PLATFORMS = [
       {
         id: 'tt_signup',
         title: 'Crear la cuenta @votoclaro.ar (o @votoclaro_ok)',
-        detail: 'Registrate con el mismo correo institucional de VotoClaro para centralizar accesos.',
+        detail: 'Registrate con el mismo correo institucional de A Quién Voto para centralizar accesos.',
         linkLabel: 'Crear cuenta TikTok',
         linkUrl: 'https://www.tiktok.com/signup',
       },
       {
         id: 'tt_creator',
         title: 'Cambiar a Cuenta de Creador / Empresa y completar perfil',
-        detail: 'Subí el logo de VotoClaro (1080×1080), pegá la bio corta (máx. 80 caracteres) y activá las estadísticas.',
+        detail: 'Subí el logo de A Quién Voto (1080×1080), pegá la bio corta (máx. 80 caracteres) y activá las estadísticas.',
         linkLabel: 'Abrir TikTok Studio',
         linkUrl: 'https://www.tiktok.com/tiktokstudio',
         copyLabel: 'Copiar bio TikTok (74 chars)',
         copyText: 'Datos oficiales vs. discurso político 🇦🇷 Fuentes 👇 votoclaro-app.web.app',
         assetAction: 'avatar',
         geminiPrompt:
-          'Estoy en el paso 2 de TikTok para VotoClaro: cambiar a cuenta profesional/creador, elegir categoría y poner la bio (máximo 80 caracteres). Guíame paso a paso y dame 3 opciones de bio corta con gancho.',
+          'Estoy en el paso 2 de TikTok para A Quién Voto: cambiar a cuenta profesional/creador, elegir categoría y poner la bio (máximo 80 caracteres). Guíame paso a paso y dame 3 opciones de bio corta con gancho.',
       },
       {
         id: 'tt_upload_pc',
@@ -141,7 +141,7 @@ const PLATFORMS = [
       {
         id: 'tt_api_opt',
         title: 'Opcional futuro: solicitar acceso a TikTok Content Posting API',
-        detail: 'Para publicar automático desde VotoClaro en el futuro, podés registrar la app en TikTok Developers.',
+        detail: 'Para publicar automático desde A Quién Voto en el futuro, podés registrar la app en TikTok Developers.',
         linkLabel: 'TikTok Developers',
         linkUrl: 'https://developers.tiktok.com/',
       },
@@ -183,7 +183,7 @@ const PLATFORMS = [
       },
       {
         id: 'ig_bio',
-        title: 'Subir foto de perfil, bio y enlace de VotoClaro',
+        title: 'Subir foto de perfil, bio y enlace de A Quién Voto',
         detail: 'Subí el avatar 1080×1080, elegí categoría "Medios de comunicación / Noticias" y pegá la bio (máx. 150 chars).',
         linkLabel: 'Editar perfil IG',
         linkUrl: 'https://www.instagram.com/accounts/edit/',
@@ -192,7 +192,7 @@ const PLATFORMS = [
           'Periodismo político verificable 🇦🇷\nEl dato oficial vs. la película completa.\n📊 INDEC · SIPA · BCRA · Archivo\n👇 Todas las fuentes:',
         assetAction: 'avatar',
         geminiPrompt:
-          'Estoy en Instagram configurando el perfil profesional de VotoClaro (foto, categoría, bio de hasta 150 caracteres y link). Guíame paso a paso y sugerime 3 bios claras y atractivas.',
+          'Estoy en Instagram configurando el perfil profesional de A Quién Voto (foto, categoría, bio de hasta 150 caracteres y link). Guíame paso a paso y sugerime 3 bios claras y atractivas.',
       },
     ],
   },
@@ -211,14 +211,14 @@ const PLATFORMS = [
     steps: [
       {
         id: 'x_signup',
-        title: 'Crear cuenta de X para VotoClaro',
+        title: 'Crear cuenta de X para A Quién Voto',
         detail: 'Reservá el mismo handle (@votoclaro_ar o similar) y verificá tu email.',
         linkLabel: 'Crear cuenta X',
         linkUrl: 'https://x.com/i/flow/signup',
       },
       {
         id: 'x_profile',
-        title: 'Cargar logo, portada editorial y bio con link a VotoClaro',
+        title: 'Cargar logo, portada editorial y bio con link a A Quién Voto',
         detail: 'Subí el avatar 1080×1080, la portada 1500×500 y pegá la bio optimizada para X (máx. 160 caracteres).',
         linkLabel: 'Abrir perfil en X',
         linkUrl: 'https://x.com/settings/profile',
@@ -227,12 +227,12 @@ const PLATFORMS = [
           'Periodismo político verificable en Argentina 🇦🇷 El dato oficial vs. la película completa (INDEC, SIPA, BCRA, OPC). Fuentes: votoclaro-app.web.app',
         assetAction: 'x_pack',
         geminiPrompt:
-          'Estoy configurando la cuenta de X (Twitter) de VotoClaro (foto, portada, bio de 160 caracteres y primer post fijado). Dame el paso a paso y un texto de bienvenida listo para fijar en el perfil.',
+          'Estoy configurando la cuenta de X (Twitter) de A Quién Voto (foto, portada, bio de 160 caracteres y primer post fijado). Dame el paso a paso y un texto de bienvenida listo para fijar en el perfil.',
       },
       {
         id: 'x_post_format',
         title: 'Definir formato: Video + respuesta con fuentes oficiales',
-        detail: 'En X conviene subir el video en el primer post y responder con el link a la ficha en VotoClaro.',
+        detail: 'En X conviene subir el video en el primer post y responder con el link a la ficha en A Quién Voto.',
         linkLabel: 'Publicar en X',
         linkUrl: 'https://x.com/compose/post',
       },
@@ -524,8 +524,8 @@ export default function SocialHubTab({ user, politicians = [], onAskAssistant })
   const handleDeletePost = async (post, alsoDeleteRemote = false) => {
     if (!db) return;
     const msg = alsoDeleteRemote
-      ? `¿Eliminar "${post.title}" de VotoClaro Y solicitar su borrado definitivo en YouTube? Esta acción no se puede deshacer.`
-      : `¿Quitar "${post.title}" del registro de publicaciones de VotoClaro?`;
+      ? `¿Eliminar "${post.title}" de A Quién Voto Y solicitar su borrado definitivo en YouTube? Esta acción no se puede deshacer.`
+      : `¿Quitar "${post.title}" del registro de publicaciones de A Quién Voto?`;
     if (!window.confirm(msg)) return;
     try {
       if (alsoDeleteRemote && post.platform === 'youtube' && post.externalId) {
@@ -585,7 +585,7 @@ export default function SocialHubTab({ user, politicians = [], onAskAssistant })
         <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
           <div>
             <div className="inline-flex items-center gap-1.5 rounded-full border border-brand-400/30 bg-brand-400/10 px-2.5 py-0.5 text-[11px] font-bold text-brand-300">
-              <Share2 size={12} /> Centro de Redes · VotoClaro
+              <Share2 size={12} /> Centro de Redes · A Quién Voto
             </div>
             <h2 className="mt-2 text-lg font-extrabold text-white">Estado, guías de alta y métricas</h2>
             <p className="mt-0.5 text-xs text-white/55">
@@ -697,7 +697,7 @@ export default function SocialHubTab({ user, politicians = [], onAskAssistant })
                 type="button"
                 onClick={() =>
                   onAskAssistant(
-                    'Ayudame a configurar desde cero las cuentas de YouTube, TikTok, Instagram y X de VotoClaro. Dame una lista rápida de handles disponibles sugeridos, categorías recomendadas para cada red y un primer post fijado de presentación.',
+                    'Ayudame a configurar desde cero las cuentas de YouTube, TikTok, Instagram y X de A Quién Voto. Dame una lista rápida de handles disponibles sugeridos, categorías recomendadas para cada red y un primer post fijado de presentación.',
                   )
                 }
                 className="btn-primary py-2 text-xs"
@@ -910,7 +910,7 @@ export default function SocialHubTab({ user, politicians = [], onAskAssistant })
                                     onClick={() =>
                                       onAskAssistant(
                                         step.geminiPrompt ||
-                                          `Estoy configurando ${plat.name} para VotoClaro y necesito ayuda con el paso "${step.title}". Explicame exactamente dónde hacer clic paso a paso y qué completar.`,
+                                          `Estoy configurando ${plat.name} para A Quién Voto y necesito ayuda con el paso "${step.title}". Explicame exactamente dónde hacer clic paso a paso y qué completar.`,
                                       )
                                     }
                                     className="inline-flex items-center gap-1 rounded-lg border border-violet-400/25 bg-violet-500/10 px-2 py-1 text-[11px] font-semibold text-violet-200 hover:bg-violet-500/20"
@@ -1080,7 +1080,7 @@ export default function SocialHubTab({ user, politicians = [], onAskAssistant })
               <textarea
                 rows={2}
                 className="input py-2 text-xs"
-                placeholder="Fuentes oficiales completas en https://votoclaro-app.web.app #VotoClaro #Argentina"
+                placeholder="Fuentes oficiales completas en https://votoclaro-app.web.app #A Quién Voto #Argentina"
                 value={newPost.caption}
                 onChange={(e) => setNewPost((p) => ({ ...p, caption: e.target.value }))}
               />

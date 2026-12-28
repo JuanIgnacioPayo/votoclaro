@@ -52,8 +52,8 @@ export default function ProfileDetailPage() {
   const politician = politiciansById[id];
   usePageMeta({
     title: politician
-      ? `${politician.name}: propuestas, postura económica, archivo y chequeos | VotoClaro`
-      : 'Perfil de dirigente | VotoClaro · A Quién Voto',
+      ? `${politician.name}: propuestas, postura económica, archivo y chequeos | A Quién Voto`
+      : 'Perfil de dirigente | A Quién Voto',
     description: politician
       ? `${politician.name} (${politician.role || politician.party || 'Dirigente argentino'}): análisis verificable de sus 6 ejes, falacias desmontadas con datos oficiales y archivo. Sin baits, sin fakes, sin mentiras ni manipulaciones.`
       : 'Análisis político independiente con fuentes públicas y datos oficiales.',
@@ -204,7 +204,7 @@ export default function ProfileDetailPage() {
                   src={analysis?.summaryAudioUrl || audioEntry?.global?.url}
                   durationHint={analysis?.summaryAudioDurationSec || audioEntry?.global?.durationSec || 0}
                   title={`Escuchar resumen completo de ${politician.name}`}
-                  subtitle="Resumen global a dos voces · Calidad broadcast VotoClaro"
+                  subtitle="Resumen global a dos voces · Calidad broadcast A Quién Voto"
                   variant="hero"
                 />
               </div>

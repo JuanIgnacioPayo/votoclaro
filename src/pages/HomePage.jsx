@@ -99,7 +99,7 @@ function formatMmSs(sec) {
 /** Home ultra minimalista: grilla 3×3 siempre completa + Play de audio en esquina + fila scrolleable de videos. */
 export default function HomePage() {
   usePageMeta({
-    title: 'VotoClaro · ¿A quién voto? Análisis político independiente',
+    title: 'A Quién Voto · Análisis político independiente Análisis político independiente',
     description:
       '¿A quién voto en Argentina? Sin baits, sin fakes, sin mentiras ni manipulaciones. Posturas verificadas, chequeo de datos oficiales y análisis de la Gestión Actual y 18 dirigentes.',
     path: '/',
@@ -721,7 +721,7 @@ export default function HomePage() {
                   <iframe
                     key={ytId}
                     src={`https://www.youtube-nocookie.com/embed/${ytId}?autoplay=1&rel=0`}
-                    title={active.angle || 'Video VotoClaro'}
+                    title={active.angle || 'Video A Quién Voto'}
                     allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; fullscreen"
                     allowFullScreen
                     className="h-full w-full border-0"
@@ -733,7 +733,7 @@ export default function HomePage() {
 
               <div className="flex items-center justify-between gap-3 border-t border-white/[0.06] px-4 py-3">
                 <p className="line-clamp-2 text-xs text-white/65">
-                  {active.quote || active.sourceName || 'Análisis verificable VotoClaro'}
+                  {active.quote || active.sourceName || 'Análisis verificable A Quién Voto'}
                 </p>
                 {player.items.length > 1 && (
                   <div className="flex shrink-0 items-center gap-1.5">

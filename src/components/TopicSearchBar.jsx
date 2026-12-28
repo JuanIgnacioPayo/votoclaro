@@ -93,7 +93,7 @@ export default function TopicSearchBar({ politicians = [] }) {
           onChange={(e) => setQuery(e.target.value)}
           placeholder="Buscá un tema en los 18 expedientes (ej. jubilaciones, dólar, universidad, PyMEs…)"
           className="input w-full py-2.5 pl-10 pr-9 text-xs sm:text-sm"
-          aria-label="Buscar por tema en VotoClaro"
+          aria-label="Buscar por tema en A Quién Voto"
         />
         {query && (
           <button

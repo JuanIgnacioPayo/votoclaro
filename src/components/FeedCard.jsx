@@ -10,10 +10,10 @@ import { SITE_URL } from '../lib/firebase';
 
 async function shareStatement(statement, politician) {
   const url = `${SITE_URL || window.location.origin}/perfiles/${politician?.id ?? ''}`;
-  const text = `${politician?.name ?? ''}: "${statement?.quote ?? ''}" — vía VotoClaro`;
+  const text = `${politician?.name ?? ''}: "${statement?.quote ?? ''}" — vía A Quién Voto`;
   try {
     if (navigator?.share) {
-      await navigator.share({ title: 'VotoClaro', text, url });
+      await navigator.share({ title: 'A Quién Voto', text, url });
       return 'shared';
     }
   } catch {

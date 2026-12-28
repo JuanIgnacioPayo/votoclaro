@@ -115,7 +115,7 @@ function AdminLoginCard() {
           <span className="inline-flex items-center gap-1.5 rounded-full border border-emerald-400/30 bg-emerald-400/10 px-2.5 py-0.5 text-[11px] font-bold text-emerald-300">
             <ShieldCheck size={12} /> Solo administrador
           </span>
-          <h1 className="mt-2.5 text-xl font-extrabold text-white">Panel VotoClaro</h1>
+          <h1 className="mt-2.5 text-xl font-extrabold text-white">Panel A Quién Voto</h1>
           <p className="mt-1 text-sm text-white/55">
             Iniciá sesión para chatear con Gemini + NotebookLM, agregar candidatos y ver cupos.
           </p>
@@ -460,7 +460,7 @@ export default function StudioPage() {
   };
 
   const removePolitician = async (pol) => {
-    if (!window.confirm(`¿Eliminar a ${pol.name} de VotoClaro?`)) return;
+    if (!window.confirm(`¿Eliminar a ${pol.name} de A Quién Voto?`)) return;
     try {
       await firestoreActions.deletePolitician(pol.id);
     } catch (err) {
@@ -519,7 +519,7 @@ export default function StudioPage() {
                 Esta cuenta no tiene permisos de administrador en <code className="text-brand-300">admins/{user.uid}</code>.
               </p>
               <Link to="/" className="btn-ghost w-full text-xs">
-                Volver a VotoClaro
+                Volver a A Quién Voto
               </Link>
             </div>
           </div>

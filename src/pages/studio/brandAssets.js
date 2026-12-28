@@ -1,5 +1,5 @@
 /**
- * Generador cliente (HTML5 Canvas) de activos gráficos HD oficiales de VotoClaro
+ * Generador cliente (HTML5 Canvas) de activos gráficos HD oficiales de A Quién Voto
  * listos para subir como foto de perfil y portadas en YouTube, TikTok, Instagram y X.
  */
 

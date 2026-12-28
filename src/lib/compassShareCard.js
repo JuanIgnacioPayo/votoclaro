@@ -63,7 +63,7 @@ export async function generateCompassCardBlob({
   ctx.fillStyle = '#bae6fd';
   ctx.font = '700 22px "Plus Jakarta Sans", system-ui, sans-serif';
   ctx.textAlign = 'center';
-  ctx.fillText('VOTOCLARO · AQUIENVOTO.COM.AR', W / 2, 108);
+  ctx.fillText('A QUIÉN VOTO · AQUIENVOTO.COM.AR', W / 2, 108);
 
   // Título principal
   ctx.fillStyle = '#ffffff';

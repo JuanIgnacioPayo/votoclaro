@@ -15,7 +15,7 @@ const FILTERS = [
 
 export default function BlindspotPage() {
   usePageMeta({
-    title: 'Punto Ciego Argentino · Lo que tu burbuja no te mostró | VotoClaro',
+    title: 'Punto Ciego Argentino · Lo que tu burbuja no te mostró | A Quién Voto',
     description:
       'Descubrí qué noticias políticas y económicas cubre un polo y tapa el otro en Argentina, siempre contrastadas con el dato oficial verificable. Sin baits, sin fakes, sin mentiras ni manipulaciones.',
     path: '/punto-ciego',

@@ -28,7 +28,7 @@ import { db } from '../../lib/firebase';
 
 const QUICK_PROMPTS = [
   'Listá mis cuadernos de NotebookLM',
-  'Mostrame qué candidatos están publicados en VotoClaro',
+  'Mostrame qué candidatos están publicados en A Quién Voto',
   'Creá un cuaderno en NotebookLM para un nuevo candidato',
   'Resumime las fuentes del cuaderno de César Biondini',
 ];
@@ -242,7 +242,7 @@ export default function AssistantChatTab({ user }) {
           <div>
             <h2 className="text-sm font-extrabold text-white">Asistente Gemini + NotebookLM</h2>
             <p className="text-[11px] text-white/50">
-              Chateá para gestionar cuadernos de NotebookLM y candidatos de VotoClaro.
+              Chateá para gestionar cuadernos de NotebookLM y candidatos de A Quién Voto.
             </p>
           </div>
         </div>
@@ -296,7 +296,7 @@ export default function AssistantChatTab({ user }) {
             <div className="grid h-12 w-12 place-items-center rounded-2xl bg-brand-400/15 text-brand-300">
               <Sparkles size={22} />
             </div>
-            <p className="mt-3 text-base font-bold text-white">¿Qué querés hacer en NotebookLM o VotoClaro?</p>
+            <p className="mt-3 text-base font-bold text-white">¿Qué querés hacer en NotebookLM o A Quién Voto?</p>
             <p className="mt-1 text-xs text-white/50">
               Podés crear cuadernos, sumar links de YouTube, hacer preguntas a tus fuentes o importar un análisis directo a la web.
             </p>
@@ -395,7 +395,7 @@ export default function AssistantChatTab({ user }) {
           value={input}
           onChange={(e) => setInput(e.target.value)}
           onKeyDown={onKeyDown}
-          placeholder="Pedile a Gemini que haga algo en NotebookLM o VotoClaro…"
+          placeholder="Pedile a Gemini que haga algo en NotebookLM o A Quién Voto…"
           className="input max-h-32 min-h-[42px] flex-1 resize-none py-2.5 text-sm"
           aria-label="Mensaje para el asistente"
         />

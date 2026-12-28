@@ -50,7 +50,7 @@ export default function GestionPage() {
   const gestion = (period && GESTION_BY_ID[period]) || CURRENT_GESTION;
 
   usePageMeta({
-    title: `${gestion.title} · Análisis económico y datos oficiales | VotoClaro`,
+    title: `${gestion.title} · Análisis económico y datos oficiales | A Quién Voto`,
     description: `${gestion.subtitle} Sin baits, sin fakes, sin mentiras ni manipulaciones. Datos oficiales de INDEC, BCRA, OPC, FMI y SIPA.`,
     path: `/gestion/${gestion.id}`,
   });
@@ -403,7 +403,7 @@ export default function GestionPage() {
                   <iframe
                     key={ytId}
                     src={`https://www.youtube-nocookie.com/embed/${ytId}?autoplay=1&rel=0`}
-                    title={active.angle || 'Video VotoClaro'}
+                    title={active.angle || 'Video A Quién Voto'}
                     allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; fullscreen"
                     allowFullScreen
                     className="h-full w-full border-0"

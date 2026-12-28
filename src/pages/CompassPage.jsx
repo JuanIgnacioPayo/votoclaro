@@ -138,7 +138,7 @@ function computeArchetype(answers) {
 
 export default function CompassPage() {
   usePageMeta({
-    title: 'Brújula ¿A quién voto? Juego político interactivo | VotoClaro',
+    title: 'Brújula ¿A quién voto? Juego político interactivo | A Quién Voto',
     description:
       'Jugá la brújula de 8 rondas sobre economía, trabajo, tarifas, educación y seguridad. Mirá el radar en vivo, descubrí tu arquetipo de votante y compartí tu tarjeta PNG. Sin baits, sin fakes, sin mentiras ni manipulaciones.',
     path: '/brujula',

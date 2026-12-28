@@ -674,7 +674,7 @@ export function ArchetypeTimelinePanel({
         title: s.angle || 'Video verificable',
         summary: s.quote || '',
         quote: s.quote || '',
-        sourceName: s.sourceName || 'YouTube · VotoClaro',
+        sourceName: s.sourceName || 'YouTube · A Quién Voto',
         sourceUrl: s.sourceUrl || s.videoUrl || '',
         impact: 'Confirma arquetipo',
       })),
