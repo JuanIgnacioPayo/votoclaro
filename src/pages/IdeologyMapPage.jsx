@@ -372,7 +372,7 @@ export default function IdeologyMapPage() {
             to="/brujula"
             className="inline-flex items-center gap-1.5 rounded-xl border border-brand-400/35 bg-brand-400/10 px-3 py-1.5 text-xs font-bold text-brand-200 hover:bg-brand-400/20"
           >
-            <Compass size={14} /> {savedUserAnswers ? 'Actualizar mi Brújula' : 'Hacer Brújula'}
+            <Compass size={14} /> {savedUserAnswers ? 'Actualizar mi test' : 'Hacer test: ¿A quién voto?'}
           </Link>
           <Link
             to="/comparar"
@@ -605,7 +605,7 @@ export default function IdeologyMapPage() {
               ¿Querés ver en qué zona caés vos en cada tema?
             </span>
             <Link to="/brujula" className="font-bold text-brand-300 hover:underline">
-              Hacer la Brújula (1 min) →
+              Hacer el test para ver a quién voto (1 min) →
             </Link>
           </div>
         )}
@@ -674,7 +674,7 @@ export default function IdeologyMapPage() {
                 </span>
               </div>
               <p className="mt-1.5 text-[10px] text-white/55">
-                Se guarda al instante en Firestore y actualiza tanto este espectro como el diagnóstico de la Brújula.
+                Se guarda al instante en Firestore y actualiza tanto este espectro como el diagnóstico del test.
               </p>
             </div>
           )}

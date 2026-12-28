@@ -79,9 +79,9 @@ export default function CompassPage() {
   const [leaving, setLeaving] = useState(false);
 
   usePageMeta({
-    title: 'Brújula «¿A quién voto?» · Oráculo Político Verificable | A Quién Voto',
+    title: 'Test ¿A quién voto? · Hacé el test para saber a quién votar | A Quién Voto',
     description:
-      'Responde 12 tesis concretas adaptativas estilo Akinator/Wahl-O-Mat y descubrí qué dirigentes argentinos coinciden de verdad con tus ideas, con votos y citas verificables.',
+      'Hacé el test adaptativo de 12 tesis concretas y descubrí qué dirigentes argentinos coinciden de verdad con tus ideas, con votos y citas verificables.',
     path: '/brujula',
   });
 
@@ -228,8 +228,8 @@ export default function CompassPage() {
   );
 
   const shareText = winner
-    ? `Hice la Brújula Adaptativa de A Quién Voto (${answeredCount} tesis verificadas): mi perfil es ${archetype.title} y mi #1 fue ${winner.pol.name} (${winner.pct}%). Probalo gratis en https://aquienvoto.com.ar/brujula`
-    : 'Probá la Brújula «¿A quién voto?» en https://aquienvoto.com.ar/brujula';
+    ? `Hice el Test ¿A quién voto? (${answeredCount} tesis verificadas): mi perfil es ${archetype.title} y mi #1 fue ${winner.pol.name} (${winner.pct}%). Hacelo gratis en https://aquienvoto.com.ar/brujula`
+    : 'Hacé el Test para ver a quién votar en https://aquienvoto.com.ar/brujula';
 
   const handleShare = async () => {
     if (navigator.share) {
@@ -307,17 +307,17 @@ export default function CompassPage() {
       {/* Cabecera */}
       <header className="mb-4 text-center">
         <span className="inline-flex items-center gap-1.5 rounded-full border border-brand-400/35 bg-brand-400/10 px-3 py-1 text-[11px] font-bold text-brand-200">
-          <Compass size={13} /> Oráculo Político Adaptativo · {ACTIVE_THESES.length} tesis verificadas · Beta
+          <Compass size={13} /> Test adaptativo · {ACTIVE_THESES.length} tesis verificadas · Beta
         </span>
         <h1 className="mt-2.5 text-2xl font-extrabold tracking-tight text-white sm:text-3xl">
-          ¿A quién voto?
+          Test: ¿A quién voto?
         </h1>
         <p className="mt-1 text-xs text-white/60 sm:text-sm">
           Sin baits, sin fakes, sin mentiras ni manipulaciones. Cada pregunta se adapta en tiempo real para desempatar entre tus candidatos según sus <strong>votos y dichos verificables</strong>.
         </p>
       </header>
 
-      <BetaTrainingNotice featureName="La Brújula Adaptativa" />
+      <BetaTrainingNotice featureName="El Test ¿A quién voto?" />
 
       {!done && currentThesis ? (
         <div className="space-y-3.5">

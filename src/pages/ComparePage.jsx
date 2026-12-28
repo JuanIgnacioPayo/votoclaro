@@ -109,7 +109,7 @@ export default function ComparePage() {
             to="/brujula"
             className="inline-flex items-center gap-1.5 rounded-xl border border-brand-400/35 bg-brand-400/10 px-3 py-1.5 text-xs font-bold text-brand-200 hover:bg-brand-400/20"
           >
-            <Compass size={14} /> Brújula ¿A quién voto?
+            <Compass size={14} /> Hacer test: ¿A quién voto?
           </Link>
           <button
             type="button"

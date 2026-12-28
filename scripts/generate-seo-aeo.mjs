@@ -214,7 +214,7 @@ function generateLlmsFiles(politicians) {
 ## Secciones principales
 - [Inicio y grilla de dirigentes](${SITE_ORIGIN}/): Acceso a los 18 dirigentes analizados, resúmenes de audio y últimos informes en video.
 - [${currentGestion.title}](${SITE_ORIGIN}/gestion/${currentGestion.id}): Análisis macroeconómico independiente de la gestión actual (herencia 2023, ancla cambiaria y carry trade, devaluación e inflación en dólares, superávit fiscal, canasta IPC, economía dual y empleo).
-- [Brújula ¿A quién voto?](${SITE_ORIGIN}/brujula): Test ciudadano interactivo de 8 preguntas que cruza tus respuestas con las posturas públicas verificadas de los 18 dirigentes.
+- [Test ¿A quién voto?](${SITE_ORIGIN}/brujula): Test ciudadano adaptativo que cruza tus respuestas en tesis concretas con los votos y posturas verificadas de los 18 dirigentes.
 - [Mapa ideológico 2D y votos en leyes clave](${SITE_ORIGIN}/mapa): Espectro interactivo tema por tema con los 18 dirigentes + registro de votos reales en Ley Bases, DNU 70/2023, Jubilaciones, Universidades, Ganancias y Acuerdo FMI.
 - [Punto Ciego Argentino](${SITE_ORIGIN}/punto-ciego): Hechos políticos y económicos que un polo cubre y el otro omite, siempre contrastados con el dato oficial verificable gratis.
 - [Comparador cara a cara](${SITE_ORIGIN}/comparar/javier-milei-vs-axel-kicillof): Comparativa lado a lado de propuestas y medidas clave entre cualquier par de dirigentes.
@@ -523,11 +523,11 @@ function main() {
   writeRouteHtml(
     '/brujula',
     renderPageHtml(template, {
-      title: 'Brújula ¿A quién voto? Test político independiente | A Quién Voto',
+      title: 'Test ¿A quién voto? Hacé el test político verificable | A Quién Voto',
       description: `Respondé 8 preguntas sobre economía, trabajo, tarifas, educación y seguridad y descubrí con qué dirigentes argentinos coincidís más. ${SLOGAN}.`,
       canonicalPath: '/brujula',
       jsonLdList: [orgSchema],
-      bodyHtml: `<h1>Brújula ¿A quién voto?</h1><p><strong>${escHtml(SLOGAN)}</strong></p><ol>${COMPASS_QUESTIONS.map((q) => `<li><strong>${escHtml(q.axis)}:</strong> ${escHtml(q.question)}</li>`).join('')}</ol>`,
+      bodyHtml: `<h1>Test: ¿A quién voto?</h1><p><strong>${escHtml(SLOGAN)}</strong></p><ol>${COMPASS_QUESTIONS.map((q) => `<li><strong>${escHtml(q.axis)}:</strong> ${escHtml(q.question)}</li>`).join('')}</ol>`,
     }),
   );
 

@@ -68,7 +68,7 @@ export async function generateCompassCardBlob({
   // Título principal
   ctx.fillStyle = '#ffffff';
   ctx.font = '800 54px "Plus Jakarta Sans", system-ui, sans-serif';
-  ctx.fillText(archetype ? `${archetype.emoji} ${archetype.title}` : 'Mi Brújula ¿A quién voto?', W / 2, 204);
+  ctx.fillText(archetype ? `${archetype.emoji} ${archetype.title}` : 'Mi Test ¿A quién voto?', W / 2, 204);
 
   ctx.fillStyle = 'rgba(255,255,255,0.68)';
   ctx.font = '600 24px "Plus Jakarta Sans", system-ui, sans-serif';

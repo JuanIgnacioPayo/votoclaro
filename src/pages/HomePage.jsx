@@ -440,15 +440,15 @@ export default function HomePage() {
           </span>
         </Link>
 
-        {/* Accesos rápidos de alto valor: Brújula, Espectro/Votos, Punto Ciego y Comparador */}
+        {/* Accesos rápidos de alto valor: Test ¿A quién voto?, Espectro/Votos, Punto Ciego y Comparador */}
         <div className="mt-2.5 grid grid-cols-2 gap-2 sm:grid-cols-4 sm:gap-2.5">
           <Link
             to="/brujula"
-            className="flex items-center justify-between gap-1.5 rounded-2xl border border-white/10 bg-white/[0.03] px-3 py-2.5 text-xs font-bold text-white/85 transition hover:border-brand-400/45 hover:bg-brand-400/10 hover:text-white"
+            className="flex items-center justify-between gap-1.5 rounded-2xl border border-brand-400/25 bg-brand-400/[0.06] px-3 py-2.5 text-xs font-bold text-white/90 transition hover:border-brand-400/55 hover:bg-brand-400/15 hover:text-white"
           >
             <span className="inline-flex items-center gap-1.5 truncate">
               <Compass size={14} className="shrink-0 text-brand-300" />
-              <span className="truncate">Brújula</span>
+              <span className="truncate">Hacer test: ¿A quién voto?</span>
             </span>
             <ChevronRight size={13} className="shrink-0 text-white/40" />
           </Link>

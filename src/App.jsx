@@ -88,6 +88,7 @@ function AppShell() {
           <Route path="/gestion" element={<GestionPage />} />
           <Route path="/gestion/:period" element={<GestionPage />} />
           <Route path="/brujula" element={<CompassPage />} />
+          <Route path="/test" element={<CompassPage />} />
           <Route path="/mapa" element={<IdeologyMapPage />} />
           <Route path="/punto-ciego" element={<BlindspotPage />} />
           <Route path="/comparar" element={<ComparePage />} />

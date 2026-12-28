@@ -57,14 +57,14 @@ export default function CompassMatchBanner({ politician }) {
 
   return (
     <section
-      aria-label="Explicación de tu resultado en la Brújula"
+      aria-label="Explicación de tu resultado en el Test ¿A quién voto?"
       className="card mb-5 border-brand-400/35 bg-gradient-to-br from-brand-400/[0.10] via-ink-900/90 to-violet-500/[0.06] p-4 sm:p-5"
     >
       <div className="flex flex-wrap items-start justify-between gap-3">
         <div className="space-y-1">
           <div className="flex flex-wrap items-center gap-2">
             <span className="inline-flex items-center gap-1 rounded-full border border-brand-400/40 bg-brand-400/15 px-2.5 py-0.5 text-[10px] font-extrabold uppercase tracking-wider text-brand-200">
-              <Compass size={12} /> {medal} en tu Brújula · {matchInfo.pct}% afinidad
+              <Compass size={12} /> {medal} en tu Test ¿A quién voto? · {matchInfo.pct}% afinidad
             </span>
             <span className="text-[11px] font-semibold text-white/55">
               Coinciden en {matchInfo.matchedCount} de {matchInfo.documentedCount} tesis documentadas
@@ -199,7 +199,7 @@ export default function CompassMatchBanner({ politician }) {
 
       <BetaTrainingNotice
         compact
-        featureName="El cálculo de coincidencia de la Brújula"
+        featureName="El cálculo de coincidencia del Test ¿A quién voto?"
         className="mt-3.5"
       />
     </section>
