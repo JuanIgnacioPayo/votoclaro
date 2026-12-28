@@ -23,7 +23,7 @@ import { useIdeologyOverrides } from '../lib/useIdeologyOverrides';
 import { usePageMeta } from '../lib/usePageMeta';
 
 const AXIS_LABEL = Object.fromEntries(COMPASS_QUESTIONS.map((q) => [q.id, q.axis]));
-const COMPASS_STATE_KEY = 'vc_compass_state_v2';
+const COMPASS_STATE_KEY = 'vc_compass_state_v3';
 
 function loadSavedCompassState() {
   try {

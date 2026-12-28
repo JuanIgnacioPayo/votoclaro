@@ -15,9 +15,9 @@ export const COMPASS_QUESTIONS = [
     question: '¿Qué tamaño y rol debería tener el Estado nacional en la economía?',
     options: [
       { value: 2, label: 'Estado mínimo: achicar drásticamente gasto, ministerios y privatizar empresas públicas.' },
-      { value: 1, label: 'Estado austero y equilibrado, con alianzas público-privadas y menos impuestos.' },
-      { value: -1, label: 'Estado activo que invierta en obra pública, ciencia y sectores estratégicos.' },
-      { value: -2, label: 'Estado fuerte que planifique la economía y nacionalice recursos estratégicos.' },
+      { value: 1, label: 'Estado reducido y austero: recortar gasto público, bajar impuestos y ceder áreas al sector privado.' },
+      { value: -1, label: 'Estado activo y eficiente que invierta en obra pública, ciencia y sectores estratégicos.' },
+      { value: -2, label: 'Estado fuerte que planifique la economía y nacionalice recursos y servicios estratégicos.' },
     ],
   },
   {
@@ -26,9 +26,9 @@ export const COMPASS_QUESTIONS = [
     question: '¿Cómo debería manejar Argentina las importaciones y la industria local?',
     options: [
       { value: 2, label: 'Apertura comercial amplia y baja de aranceles para que bajen los precios al consumidor.' },
-      { value: 1, label: 'Integración gradual al mundo con incentivos exportadores y baja de costos impositivos.' },
-      { value: -1, label: 'Proteger la industria nacional y las PyMEs con administración inteligente del comercio.' },
-      { value: -2, label: 'Fuerte protección arancelaria, sustitución de importaciones y control del comercio exterior.' },
+      { value: 1, label: 'Abrir importaciones gradualmente, bajar retenciones y priorizar la competitividad exportadora.' },
+      { value: -1, label: 'Proteger la industria nacional y las PyMEs con administración inteligente del comercio exterior.' },
+      { value: -2, label: 'Fuerte protección arancelaria, sustitución de importaciones y control estatal del comercio exterior.' },
     ],
   },
   {
@@ -36,10 +36,10 @@ export const COMPASS_QUESTIONS = [
     axis: 'Reforma laboral y sindicatos',
     question: '¿Qué cambios creés que necesita el régimen laboral argentino?',
     options: [
-      { value: 2, label: 'Flexibilización profunda: reemplazar indemnizaciones, reducir cargas y limitar el poder sindical.' },
-      { value: 1, label: 'Modernizar convenios para PyMEs y bajar costos laborales manteniendo derechos básicos.' },
-      { value: -1, label: 'Fortalecer paritarias libres, empleo registrado y protección frente a despidos.' },
-      { value: -2, label: 'Reducir la jornada laboral, prohibir despidos y ampliar derechos sindicales.' },
+      { value: 2, label: 'Flexibilización profunda: eliminar indemnizaciones tradicionales, extender prueba y limitar sindicatos.' },
+      { value: 1, label: 'Reforma laboral pro-empresa: bajar costos de despido, habilitar convenios por empresa y limitar ultraactividad.' },
+      { value: -1, label: 'Paritarias libres y defensa del empleo registrado, con alivio impositivo a las PyMEs para contratar.' },
+      { value: -2, label: 'Reducir la jornada laboral a 6 horas sin baja salarial, prohibir despidos y ampliar derechos sindicales.' },
     ],
   },
   {
@@ -47,10 +47,10 @@ export const COMPASS_QUESTIONS = [
     axis: 'Tarifas, subsidios y precios regulados',
     question: '¿Qué debería hacerse con las tarifas de luz, gas, agua y transporte?',
     options: [
-      { value: 2, label: 'Eliminar subsidios y que las tarifas reflejen el costo real de mercado sin intervención.' },
-      { value: 1, label: 'Quita gradual de subsidios con tarifa social focalizada solo en sectores vulnerables.' },
-      { value: -1, label: 'Tarifas reguladas acordes al salario y subsidios para sostener el poder adquisitivo.' },
-      { value: -2, label: 'Servicios públicos bajo control estatal con tarifas pesificadas y congeladas según ingresos.' },
+      { value: 2, label: 'Quitar todos los subsidios rápido para que las boletas reflejen el precio pleno de mercado.' },
+      { value: 1, label: 'Recortar fuerte los subsidios para bajar el déficit fiscal, dejando ayuda mínima solo para indigencia.' },
+      { value: -1, label: 'Segmentar tarifas según ingresos y costos reales de producción, protegiendo a familias trabajadoras y PyMEs.' },
+      { value: -2, label: 'Congelar tarifas y estatizar servicios públicos atando las boletas al salario mínimo.' },
     ],
   },
   {
@@ -58,10 +58,10 @@ export const COMPASS_QUESTIONS = [
     axis: 'Universidad pública y salud',
     question: '¿Cómo debería financiarse y organizarse la educación universitaria y la salud pública?',
     options: [
-      { value: 2, label: 'Arancelar extranjeros, auditar a fondo y avanzar hacia esquemas de vouchers o competencia.' },
-      { value: 1, label: 'Mantener la gratuidad para residentes pero con auditorías estrictas y límites presupuestarios.' },
-      { value: -1, label: 'Aumentar el presupuesto de universidades y hospitales públicos garantizando acceso gratuito.' },
-      { value: -2, label: 'Educación y salud 100% públicas, gratuitas y universales con presupuesto blindado por ley.' },
+      { value: 2, label: 'Arancelar universidades públicas o avanzar hacia vouchers y competencia del sector privado.' },
+      { value: 1, label: 'Fijar techo fiscal estricto, arancelar extranjeros no residentes y recortar partidas si hay déficit.' },
+      { value: -1, label: 'Mantener universidad y salud 100% gratuitas con presupuesto garantizado y auditorías transparentes.' },
+      { value: -2, label: 'Blindar por ley el 6%–8% del PBI en educación y salud públicas sin ningún arancel ni tope fiscal.' },
     ],
   },
   {
@@ -69,10 +69,10 @@ export const COMPASS_QUESTIONS = [
     axis: 'Seguridad y justicia',
     question: '¿Qué enfoque priorizás para bajar la inseguridad y el narcotráfico?',
     options: [
-      { value: 2, label: 'Mano dura: baja de imputabilidad, mayores penas, protocolos estrictos y respaldo total a fuerzas.' },
-      { value: 1, label: 'Firmeza policial y coordinación federal con tecnología, inteligencia criminal y justicia rápida.' },
-      { value: -1, label: 'Prevención social, reforma policial con control civil y persecución del lavado narco.' },
-      { value: -2, label: 'Desmilitarización, control ciudadano de fuerzas y políticas sociales contra las causas del delito.' },
+      { value: 2, label: 'Mano dura total: baja de imputabilidad, protocolo antipiquetes estricto y fuerzas armadas en seguridad.' },
+      { value: 1, label: 'Firmeza policial, endurecimiento de penas, cárceles de alto perfil y coordinación federal intensiva.' },
+      { value: -1, label: 'Más inversión tecnológica, inteligencia contra el narco y policía profesional con control civil y prevención.' },
+      { value: -2, label: 'Desmilitarización, rechazo a protocolos represivos y foco en derechos humanos y causas sociales.' },
     ],
   },
   {
@@ -80,10 +80,10 @@ export const COMPASS_QUESTIONS = [
     axis: 'Política exterior y comercio',
     question: '¿Con qué bloque internacional debería alinearse prioritariamente Argentina?',
     options: [
-      { value: 2, label: 'Alineamiento estratégico con Estados Unidos, Israel y Occidente; distancia de BRICS.' },
-      { value: 1, label: 'Inserción pragmática pro-mercado con Occidente, UE y acuerdos bilaterales abiertos.' },
-      { value: -1, label: 'Multilateralismo soberano: fortalecer Mercosur, América Latina y comerciar con todos (incluida China).' },
-      { value: -2, label: 'Ruptura con el FMI, independencia frente a EE.UU. y unidad latinoamericana antiimperialista.' },
+      { value: 2, label: 'Alineamiento estratégico total con Estados Unidos e Israel y ruptura con bloques como BRICS.' },
+      { value: 1, label: 'Prioridad comercial y diplomática con EE. UU. y la UE, reduciendo peso del Mercosur y China.' },
+      { value: -1, label: 'Política exterior soberana y pragmática: fortalecer Mercosur y comerciar con todos (Brasil, China, UE y EE. UU.).' },
+      { value: -2, label: 'Ruptura con el FMI y EE. UU., unidad latinoamericana antiimperialista y monopolio estatal del comercio.' },
     ],
   },
   {
@@ -91,10 +91,10 @@ export const COMPASS_QUESTIONS = [
     axis: 'Deuda, dólar y política monetaria',
     question: '¿Qué camino preferís para estabilizar el dólar y la inflación?',
     options: [
-      { value: 2, label: 'Competencia de monedas o dolarización, emisión cero y ajuste fiscal de shock.' },
-      { value: 1, label: 'Banco Central independiente, disciplina fiscal y salida ordenada del cepo.' },
-      { value: -1, label: 'Moneda nacional fuerte con acumulación de reservas vía exportaciones y regulación cambiaria.' },
-      { value: -2, label: 'Desconocer o investigar la deuda con el FMI, nacionalizar la banca y controlar divisas.' },
+      { value: 2, label: 'Dolarización o competencia de monedas, emisión cero y ajuste fiscal de shock.' },
+      { value: 1, label: 'Acuerdo pleno con el FMI, salida rápida del cepo y apertura financiera para atraer capitales.' },
+      { value: -1, label: 'Moneda nacional fuerte, superávit comercial exportador y renegociación soberana de la deuda sin recesión.' },
+      { value: -2, label: 'Desconocer o investigar la deuda con el FMI, nacionalizar la banca y control estatal total de divisas.' },
     ],
   },
 ];
@@ -187,7 +187,10 @@ export function computeCompassMatches(answers, overrides = {}, weights = {}) {
     const perAxis = [];
 
     for (const qId of answeredKeys) {
-      const w = typeof weights[qId] === 'number' && weights[qId] > 0 ? weights[qId] : 1;
+      const userW = typeof weights[qId] === 'number' && weights[qId] > 0 ? weights[qId] : 1;
+      // Estado e Industria son ejes estructurales del modelo económico: pesan 1.35x
+      const structuralMult = qId === 'estado' || qId === 'industria' ? 1.35 : 1;
+      const w = userW * structuralMult;
       const userVal = answers[qId];
       const hasOverride = typeof ov[qId] === 'number';
       const bd = modelEntry?.breakdown?.[qId];
@@ -219,8 +222,8 @@ export function computeCompassMatches(answers, overrides = {}, weights = {}) {
       } else if (Math.abs(userVal) >= 1.0 && Math.abs(candVal) < 0.35) {
         axisScore -= 0.16;
       } else if (userVal * candVal < -0.1) {
-        // Penalización más marcada en choques frontales (ej. Estado activo vs Estado mínimo)
-        axisScore -= 0.18;
+        // Penalización fuerte en choques frontales (aún mayor en ejes estructurales)
+        axisScore -= qId === 'estado' || qId === 'industria' ? 0.24 : 0.18;
       }
 
       axisScore = Math.max(0, Math.min(1, axisScore));
