@@ -6,7 +6,7 @@ import { IDEOLOGY_MODEL } from '../data/ideologyModel.generated';
 import { useIdeologyOverrides } from '../lib/useIdeologyOverrides';
 import BetaTrainingNotice from './BetaTrainingNotice';
 
-const COMPASS_STATE_KEY = 'vc_compass_state_v3';
+const COMPASS_STATE_KEY = 'vc_compass_state_v4';
 const QUESTION_BY_ID = Object.fromEntries(COMPASS_QUESTIONS.map((q) => [q.id, q]));
 
 function readUserCompass() {

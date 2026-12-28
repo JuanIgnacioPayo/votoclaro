@@ -92,6 +92,11 @@ const AXIS_CONFIG = {
     laws: [{ id: 'ley-bases-2024', invert: false, weight: 0.6 }],
     voteWeight: 0.25,
   },
+  soberania: {
+    axisIds: ['institucionalidad', 'economia'],
+    laws: [],
+    voteWeight: 0,
+  },
 };
 
 const AXIS_KEYWORDS = {
@@ -103,6 +108,7 @@ const AXIS_KEYWORDS = {
   seguridad: ['seguridad', 'policia', 'narco', 'delito', 'carcel', 'imputabilidad', 'protocolo', 'justicia', 'fuerzas', 'derechos humanos'],
   exterior: ['exterior', 'estados unidos', 'china', 'brics', 'mercosur', 'israel', 'fmi', 'occidente', 'malvinas', 'soberania', 'internacional'],
   deuda: ['deuda', 'dolar', 'cepo', 'fmi', 'reserva', 'emision', 'banco central', 'inflacion', 'moneda', 'carry'],
+  soberania: ['agenda 2030', 'globalismo', 'soberania', 'china', 'brics', 'onu', 'multilateral', 'bid', 'caf', 'nacionalismo'],
 };
 
 function normText(s) {

@@ -14,7 +14,8 @@ export const IDEOLOGY_MODEL = {
       "educacion": 1.66,
       "seguridad": 2,
       "exterior": 2,
-      "deuda": 1.81
+      "deuda": 1.81,
+      "soberania": -1.1
     },
     "breakdown": {
       "estado": {
@@ -165,6 +166,16 @@ export const IDEOLOGY_MODEL = {
           }
         ],
         "excerpt": "Cumplió vencimientos y redujo deuda con privados y organismos de 85% a 41% del PBI, aunque la deuda bruta total subió 32% hasta USD 489.634 millones."
+      },
+      "soberania": {
+        "score": -1.1,
+        "voteScore": null,
+        "dossierScore": -1.1,
+        "hasEvidence": true,
+        "clarity": "Definida",
+        "quote": "La Agenda 2030 es un programa de gobierno supranacional de corte socialista.",
+        "voteEvidence": [],
+        "excerpt": "Rechazó frontalmente la Agenda 2030 en la ONU y retiró a Argentina de pactos multilaterales globales, aunque promueve plena apertura comercial y financiera con EE. UU."
       }
     }
   },
@@ -180,7 +191,8 @@ export const IDEOLOGY_MODEL = {
       "educacion": -1.33,
       "seguridad": -0.7,
       "exterior": -1,
-      "deuda": -1.23
+      "deuda": -1.23,
+      "soberania": 1.4
     },
     "breakdown": {
       "estado": {
@@ -331,6 +343,16 @@ export const IDEOLOGY_MODEL = {
           }
         ],
         "excerpt": "Bajó la deuda pública del 62,1% al 52,6% del PBI (2007–2015) y exige respetar la Ley 27.612 de Sostenibilidad de la Deuda frente a Milei y el FMI."
+      },
+      "soberania": {
+        "score": 1.4,
+        "voteScore": null,
+        "dossierScore": 1.4,
+        "hasEvidence": true,
+        "clarity": "Definida",
+        "quote": "Recuperando para el país una autonomía en materia de diseño y ejecución de políticas públicas.",
+        "voteEvidence": [],
+        "excerpt": "Impulsa el multilateralismo, la integración con BRICS y acuerdos estratégicos con China, combinando soberanía en Malvinas con adhesión a foros y agendas multilaterales."
       }
     }
   },
@@ -346,7 +368,8 @@ export const IDEOLOGY_MODEL = {
       "educacion": 1,
       "seguridad": 1.5,
       "exterior": 1.5,
-      "deuda": 1.38
+      "deuda": 1.38,
+      "soberania": 1.2
     },
     "breakdown": {
       "estado": {
@@ -497,6 +520,16 @@ export const IDEOLOGY_MODEL = {
           }
         ],
         "excerpt": "La deuda pública bruta subió de 52,6% (2015) a 89,8% del PBI (2019) tras el acuerdo Stand-By con el FMI por USD 57.100 millones (USD 45.000M desembolsados)."
+      },
+      "soberania": {
+        "score": 1.2,
+        "voteScore": null,
+        "dossierScore": 1.2,
+        "hasEvidence": true,
+        "clarity": "Definida",
+        "quote": "",
+        "voteEvidence": [],
+        "excerpt": "Durante su presidencia (2015–2019) ratificó e integró los 17 ODS de la Agenda 2030 ante la ONU y hoy defiende el multilateralismo y la agenda ambiental frente a Milei."
       }
     }
   },
@@ -512,7 +545,8 @@ export const IDEOLOGY_MODEL = {
       "educacion": -1.44,
       "seguridad": -0.8,
       "exterior": -0.8,
-      "deuda": -1.37
+      "deuda": -1.37,
+      "soberania": 1.8
     },
     "breakdown": {
       "estado": {
@@ -644,7 +678,7 @@ export const IDEOLOGY_MODEL = {
         "clarity": "Definida",
         "quote": "No podemos tener una política que responda a intereses que no son los nuestros.",
         "voteEvidence": [],
-        "excerpt": "Rechaza el alineamiento automático con EE. UU. e Israel y defiende una tercera posición multipolar con vínculos comerciales y financieros con China y Brasil."
+        "excerpt": "Cultiva una agenda provincial directa con China (acuerdos con Sichuan, proyectos energéticos con Huawei y BRICS), respalda el multilateralismo y rechaza el alineamiento con EE. UU."
       },
       "deuda": {
         "score": -1.37,
@@ -663,6 +697,16 @@ export const IDEOLOGY_MODEL = {
           }
         ],
         "excerpt": "Reestructuró el 98% de los bonos externos bonaerenses en 2021 y cerró litigios en 2025, dejando el stock provincial en USD 12.112 millones (5,0% del PBG)."
+      },
+      "soberania": {
+        "score": 1.8,
+        "voteScore": null,
+        "dossierScore": 1.8,
+        "hasEvidence": true,
+        "clarity": "Definida",
+        "quote": "",
+        "voteEvidence": [],
+        "excerpt": "Defiende el multilateralismo, alinea metas verdes y de desarrollo bonaerenses con créditos del BID y la CAF, y promueve vínculos estrechos con China y los BRICS."
       }
     }
   },
@@ -678,7 +722,8 @@ export const IDEOLOGY_MODEL = {
       "educacion": 0.89,
       "seguridad": 2,
       "exterior": 1.2,
-      "deuda": 1.21
+      "deuda": 1.21,
+      "soberania": -1.4
     },
     "breakdown": {
       "estado": {
@@ -829,6 +874,16 @@ export const IDEOLOGY_MODEL = {
           }
         ],
         "excerpt": "No registra definiciones, propuestas ni votos específicos propios sobre deuda pública o financiamiento externo."
+      },
+      "soberania": {
+        "score": -1.4,
+        "voteScore": null,
+        "dossierScore": -1.4,
+        "hasEvidence": true,
+        "clarity": "Definida",
+        "quote": "Ningún país colonialista nos va a amedrentar por una canción de cancha.",
+        "voteEvidence": [],
+        "excerpt": "Enfatiza la soberanía territorial (Malvinas), la defensa nacional y la cautela frente a imposiciones supranacionales o acuerdos externos sin estudio parlamentario."
       }
     }
   },
@@ -844,7 +899,8 @@ export const IDEOLOGY_MODEL = {
       "educacion": 1.39,
       "seguridad": 2,
       "exterior": 2,
-      "deuda": 1.44
+      "deuda": 1.44,
+      "soberania": -1
     },
     "breakdown": {
       "estado": {
@@ -995,6 +1051,16 @@ export const IDEOLOGY_MODEL = {
           }
         ],
         "excerpt": "No registra propuestas ni gestiones propias documentadas sobre renegociación de deuda pública o acuerdos con el FMI."
+      },
+      "soberania": {
+        "score": -1,
+        "voteScore": null,
+        "dossierScore": -1,
+        "hasEvidence": true,
+        "clarity": "Definida",
+        "quote": "",
+        "voteEvidence": [],
+        "excerpt": "Acompaña el rechazo oficialista a la Agenda 2030 y a los BRICS, priorizando el alineamiento estratégico occidental con EE. UU. e Israel y acuerdos bilaterales."
       }
     }
   },
@@ -1010,7 +1076,8 @@ export const IDEOLOGY_MODEL = {
       "educacion": -1,
       "seguridad": 1.1,
       "exterior": -1.7,
-      "deuda": -1.08
+      "deuda": -1.08,
+      "soberania": -2
     },
     "breakdown": {
       "estado": {
@@ -1161,6 +1228,16 @@ export const IDEOLOGY_MODEL = {
           }
         ],
         "excerpt": "Rechaza el superávit oficial por capitalizar intereses de LECAPs y propone pagar deuda con Ley de Arrendamientos (tope 2%), retenciones núcleo y bono a 25 años."
+      },
+      "soberania": {
+        "score": -2,
+        "voteScore": null,
+        "dossierScore": -2,
+        "hasEvidence": true,
+        "clarity": "Definida",
+        "quote": "Si sos chinófilo, te olvidás de la industria.",
+        "voteEvidence": [],
+        "excerpt": "Declara agotado el globalismo liberal, rechaza la Agenda 2030 y critica frontalmente el vínculo comercial con China por destruir el empleo industrial argentino."
       }
     }
   },
@@ -1176,7 +1253,8 @@ export const IDEOLOGY_MODEL = {
       "educacion": -1.49,
       "seguridad": -1.3,
       "exterior": -1.7,
-      "deuda": -1.6
+      "deuda": -1.6,
+      "soberania": 1.3
     },
     "breakdown": {
       "estado": {
@@ -1327,6 +1405,16 @@ export const IDEOLOGY_MODEL = {
           }
         ],
         "excerpt": "Rechazó el acuerdo con el FMI de 2022 (sus tres diputados no lo votaron) y exigió investigar la fuga de capitales y el préstamo de 2018 en el Congreso."
+      },
+      "soberania": {
+        "score": 1.3,
+        "voteScore": null,
+        "dossierScore": 1.3,
+        "hasEvidence": true,
+        "clarity": "Definida",
+        "quote": "En un contexto de integración latinoamericana y justicia social.",
+        "voteEvidence": [],
+        "excerpt": "Adhiere a la agenda ambiental y de derechos globales, promueve la integración latinoamericana y su espacio impulsa acuerdos comerciales y financieros con China."
       }
     }
   },
@@ -1342,7 +1430,8 @@ export const IDEOLOGY_MODEL = {
       "educacion": -1.55,
       "seguridad": -2,
       "exterior": -2,
-      "deuda": -1.81
+      "deuda": -1.81,
+      "soberania": 1.1
     },
     "breakdown": {
       "estado": {
@@ -1493,6 +1582,16 @@ export const IDEOLOGY_MODEL = {
           }
         ],
         "excerpt": "Califica de fraudulenta e ilegítima la deuda con el FMI, rechaza los acuerdos de ajuste y exige desconocer su pago para priorizar salarios y salud."
+      },
+      "soberania": {
+        "score": 1.1,
+        "voteScore": null,
+        "dossierScore": 1.1,
+        "hasEvidence": true,
+        "clarity": "Definida",
+        "quote": "",
+        "voteEvidence": [],
+        "excerpt": "Desde el internacionalismo socialista rechaza la injerencia del FMI y EE. UU., pero adhiere a agendas internacionales de derechos humanos, género y ambiente."
       }
     }
   },
@@ -1508,7 +1607,8 @@ export const IDEOLOGY_MODEL = {
       "educacion": 1.66,
       "seguridad": 2,
       "exterior": 2,
-      "deuda": 1.81
+      "deuda": 1.81,
+      "soberania": -1
     },
     "breakdown": {
       "estado": {
@@ -1659,6 +1759,16 @@ export const IDEOLOGY_MODEL = {
           }
         ],
         "excerpt": "No registra posturas, declaraciones ni gestiones propias respecto de la deuda pública o acuerdos con el FMI."
+      },
+      "soberania": {
+        "score": -1,
+        "voteScore": null,
+        "dossierScore": -1,
+        "hasEvidence": false,
+        "clarity": "Sin definiciones",
+        "quote": "",
+        "voteEvidence": [],
+        "excerpt": "No registra declaraciones programáticas propias sobre Agenda 2030, globalismo o organismos multilaterales en las fuentes consultadas."
       }
     }
   },
@@ -1674,7 +1784,8 @@ export const IDEOLOGY_MODEL = {
       "educacion": -1.66,
       "seguridad": -2,
       "exterior": -2,
-      "deuda": -1.81
+      "deuda": -1.81,
+      "soberania": 1.1
     },
     "breakdown": {
       "estado": {
@@ -1825,6 +1936,16 @@ export const IDEOLOGY_MODEL = {
           }
         ],
         "excerpt": "Propone romper con el FMI y desconocer la deuda externa para financiar salarios y jubilaciones; votó en contra del acuerdo de USD 45.000 millones en 2022."
+      },
+      "soberania": {
+        "score": 1.1,
+        "voteScore": null,
+        "dossierScore": 1.1,
+        "hasEvidence": true,
+        "clarity": "Definida",
+        "quote": "",
+        "voteEvidence": [],
+        "excerpt": "Sostiene una perspectiva internacionalista antiimperialista que rechaza el FMI y el alineamiento con EE. UU., defendiendo agendas globales de derechos y ambiente."
       }
     }
   },
@@ -1840,7 +1961,8 @@ export const IDEOLOGY_MODEL = {
       "educacion": -1,
       "seguridad": 0.8,
       "exterior": -0.2,
-      "deuda": -0.4
+      "deuda": -0.4,
+      "soberania": 1.2
     },
     "breakdown": {
       "estado": {
@@ -1991,6 +2113,16 @@ export const IDEOLOGY_MODEL = {
           }
         ],
         "excerpt": "Renegoció con el FMI usando yuanes del swap chino y DEGs de Qatar, cuestionó los sobrecargos del Fondo en el G20 e incumplió la meta fiscal 2023 (2,9% vs 1,9%)."
+      },
+      "soberania": {
+        "score": 1.2,
+        "voteScore": null,
+        "dossierScore": 1.2,
+        "hasEvidence": true,
+        "clarity": "Parcial",
+        "quote": "No se debe regir por ideologías y caprichos.",
+        "voteEvidence": [],
+        "excerpt": "Promueve un multilateralismo pragmático: renovó el swap con China, integró el G20 y gestionó financiamiento con organismos internacionales (BID, CAF y FMI)."
       }
     }
   },
@@ -2006,7 +2138,8 @@ export const IDEOLOGY_MODEL = {
       "educacion": -0.01,
       "seguridad": 1.6,
       "exterior": 1.3,
-      "deuda": 1.15
+      "deuda": 1.15,
+      "soberania": 0.8
     },
     "breakdown": {
       "estado": {
@@ -2157,6 +2290,16 @@ export const IDEOLOGY_MODEL = {
           }
         ],
         "excerpt": "Acordó con Nación saldar $813.000 millones de deuda de coparticipación 2025 en bonos a 7 meses, manteniendo el reclamo judicial por USD 6.000 millones (2020–2023)."
+      },
+      "soberania": {
+        "score": 0.8,
+        "voteScore": null,
+        "dossierScore": 0.8,
+        "hasEvidence": false,
+        "clarity": "Sin definiciones",
+        "quote": "",
+        "voteEvidence": [],
+        "excerpt": "No registra definiciones programáticas propias sobre Agenda 2030 o arquitectura multilateral global en las fuentes consultadas."
       }
     }
   },
@@ -2172,7 +2315,8 @@ export const IDEOLOGY_MODEL = {
       "educacion": -1.39,
       "seguridad": -0.2,
       "exterior": 0.9,
-      "deuda": 0.14
+      "deuda": 0.14,
+      "soberania": 1.4
     },
     "breakdown": {
       "estado": {
@@ -2323,6 +2467,16 @@ export const IDEOLOGY_MODEL = {
           }
         ],
         "excerpt": "Votó a favor del acuerdo con el FMI en el Senado (2022) para evitar el default, reclamando reducir déficit fiscal, emisión monetaria y acumular reservas."
+      },
+      "soberania": {
+        "score": 1.4,
+        "voteScore": null,
+        "dossierScore": 1.4,
+        "hasEvidence": true,
+        "clarity": "Definida",
+        "quote": "",
+        "voteEvidence": [],
+        "excerpt": "Defiende la cooperación multilateral, los estándares de la OCDE y organismos internacionales, marcando distancia del aislacionismo libertario."
       }
     }
   },
@@ -2338,7 +2492,8 @@ export const IDEOLOGY_MODEL = {
       "educacion": -0.61,
       "seguridad": 1.8,
       "exterior": 0.8,
-      "deuda": 0.77
+      "deuda": 0.77,
+      "soberania": 0.8
     },
     "breakdown": {
       "estado": {
@@ -2489,6 +2644,16 @@ export const IDEOLOGY_MODEL = {
           }
         ],
         "excerpt": "Judicializó ante la Corte una deuda previsional nacional de $1,5–$2 billones y en 2026 firmó acuerdos de cobro con ANSES ($120.000M) y el REOR."
+      },
+      "soberania": {
+        "score": 0.8,
+        "voteScore": null,
+        "dossierScore": 0.8,
+        "hasEvidence": false,
+        "clarity": "Sin definiciones",
+        "quote": "",
+        "voteEvidence": [],
+        "excerpt": "No registra definiciones propias sobre Agenda 2030 o globalismo, enfocándose en misiones exportadoras provinciales."
       }
     }
   },
@@ -2504,7 +2669,8 @@ export const IDEOLOGY_MODEL = {
       "educacion": -0.61,
       "seguridad": 1,
       "exterior": 0.8,
-      "deuda": 0.7
+      "deuda": 0.7,
+      "soberania": 1.8
     },
     "breakdown": {
       "estado": {
@@ -2655,6 +2821,16 @@ export const IDEOLOGY_MODEL = {
           }
         ],
         "excerpt": "Pactó con ANSES $60.000 millones ante la Corte y compensó $142.959 millones con Nación, dejando un saldo de $295.746 millones a pagar hasta diciembre de 2027."
+      },
+      "soberania": {
+        "score": 1.8,
+        "voteScore": null,
+        "dossierScore": 1.8,
+        "hasEvidence": true,
+        "clarity": "Definida",
+        "quote": "Nuestro país niega el cambio climático. En Córdoba no y además seguimos la Agenda 2030.",
+        "voteEvidence": [],
+        "excerpt": "Adhiere explícitamente a la Agenda 2030 y a la agenda climática global en la gestión cordobesa, diferenciándose del rechazo del Gobierno nacional."
       }
     }
   },
@@ -2670,7 +2846,8 @@ export const IDEOLOGY_MODEL = {
       "educacion": -0.4,
       "seguridad": 1.5,
       "exterior": 1,
-      "deuda": 0.91
+      "deuda": 0.91,
+      "soberania": -1.1
     },
     "breakdown": {
       "estado": {
@@ -2821,6 +2998,16 @@ export const IDEOLOGY_MODEL = {
           }
         ],
         "excerpt": "Apoyó acordar con el FMI en 2022 para evitar el default y exigió en 2025 que toda nueva deuda o swap pase por el Congreso nacional."
+      },
+      "soberania": {
+        "score": -1.1,
+        "voteScore": null,
+        "dossierScore": -1.1,
+        "hasEvidence": true,
+        "clarity": "Ambigua",
+        "quote": "Mientras la Justicia demora, se pueden concretar esas ventas, con grave riesgo para el patrimonio nacional.",
+        "voteEvidence": [],
+        "excerpt": "Combina defensa del interés nacional (aranceles al acero chino, límites a venta de tierras a extranjeros) con rechazo a agendas progresistas globales."
       }
     }
   },
@@ -2836,7 +3023,8 @@ export const IDEOLOGY_MODEL = {
       "educacion": -0.73,
       "seguridad": 2,
       "exterior": -1.8,
-      "deuda": -1.23
+      "deuda": -1.23,
+      "soberania": -2
     },
     "breakdown": {
       "estado": {
@@ -2987,6 +3175,16 @@ export const IDEOLOGY_MODEL = {
           }
         ],
         "excerpt": "Como precandidato presidencial en agosto de 2023 (Crónica TV), manifestó su rechazo frontal a los acuerdos con el Fondo Monetario Internacional."
+      },
+      "soberania": {
+        "score": -2,
+        "voteScore": null,
+        "dossierScore": -2,
+        "hasEvidence": true,
+        "clarity": "Definida",
+        "quote": "Milei quiere convertir a la Argentina en un protectorado de Estados Unidos.",
+        "voteEvidence": [],
+        "excerpt": "Sostiene un nacionalismo soberanista frontal contrario al globalismo, la Agenda 2030 y el alineamiento subordinado con potencias extranjeras."
       }
     }
   }

@@ -23,7 +23,7 @@ import { useIdeologyOverrides } from '../lib/useIdeologyOverrides';
 import { usePageMeta } from '../lib/usePageMeta';
 
 const AXIS_LABEL = Object.fromEntries(COMPASS_QUESTIONS.map((q) => [q.id, q.axis]));
-const COMPASS_STATE_KEY = 'vc_compass_state_v3';
+const COMPASS_STATE_KEY = 'vc_compass_state_v4';
 
 function loadSavedCompassState() {
   try {
@@ -49,6 +49,7 @@ const AXIS_EMOJI = {
   seguridad: '🛡️',
   exterior: '🌎',
   deuda: '💵',
+  soberania: '🇦🇷',
 };
 
 /** Calcula un arquetipo ciudadano divertido y respetuoso según las respuestas del jugador. */
@@ -346,7 +347,7 @@ export default function CompassPage() {
       {/* Cabecera */}
       <header className="mb-4 text-center">
         <span className="inline-flex items-center gap-1.5 rounded-full border border-brand-400/35 bg-brand-400/10 px-3 py-1 text-[11px] font-bold text-brand-200">
-          <Compass size={13} /> Desafío ciudadano · 8 rondas · Beta
+          <Compass size={13} /> Desafío ciudadano · {COMPASS_QUESTIONS.length} rondas · Beta
         </span>
         <h1 className="mt-2.5 text-2xl font-extrabold tracking-tight text-white sm:text-3xl">
           ¿A quién voto?

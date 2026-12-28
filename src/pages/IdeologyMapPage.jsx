@@ -141,6 +141,20 @@ const TOPICS = [
       'Propone emisión cero, competencia de monedas o dolarización y ajuste fiscal de shock.',
     ],
   },
+  {
+    id: 'soberania',
+    label: 'Soberanía vs. Agenda global',
+    leftLabel: 'Nacionalismo / Anti-Agenda 2030',
+    rightLabel: 'Agenda 2030 / Multilateralismo',
+    zones: ['Nacionalismo fuerte', 'Cautela soberana', 'Equilibrio', 'Multilateralismo', 'Agenda 2030 plena'],
+    zoneDescriptions: [
+      'Rechaza el globalismo, la Agenda 2030 y la dependencia comercial tanto de EE. UU. como de China.',
+      'Rechaza la Agenda 2030 e imposiciones supranacionales, priorizando soberanía territorial o interés nacional.',
+      'Mantiene relaciones pragmáticas con organismos internacionales sin adhesión rígida a agendas globales.',
+      'Promueve cooperación activa con ONU, OCDE, BID/CAF y consensos ambientales internacionales.',
+      'Adhiere de lleno a la Agenda 2030, el multilateralismo, créditos de bancos globales y alianzas con China/BRICS.',
+    ],
+  },
 ];
 
 function readSavedCompass() {

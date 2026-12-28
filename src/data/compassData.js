@@ -97,6 +97,17 @@ export const COMPASS_QUESTIONS = [
       { value: -2, label: 'Desconocer o investigar la deuda con el FMI, nacionalizar la banca y control estatal total de divisas.' },
     ],
   },
+  {
+    id: 'soberania',
+    axis: 'Soberanía nacional vs. Agenda global (Agenda 2030 / China)',
+    question: '¿Qué postura debería tener Argentina frente a la Agenda 2030, organismos globales y acuerdos con China?',
+    options: [
+      { value: 2, label: 'Adhesión plena a la Agenda 2030, bancos multilaterales (BID/CAF) y cooperación estratégica con China y BRICS.' },
+      { value: 1, label: 'Multilateralismo pragmático: cooperar con ONU, OCDE, BID y acuerdos ambientales globales sin aislarse.' },
+      { value: -1, label: 'Cautela soberana: rechazar imposiciones de la Agenda 2030 y limitar injerencias externas priorizando interés nacional.' },
+      { value: -2, label: 'Nacionalismo soberanista: rechazar el globalismo, la Agenda 2030 y la dependencia comercial tanto de EE. UU. como de China.' },
+    ],
+  },
 ];
 
 /**
@@ -105,58 +116,58 @@ export const COMPASS_QUESTIONS = [
  */
 export const CANDIDATE_STANCES = {
   'javier-milei': {
-    estado: 2, industria: 2, trabajo: 2, tarifas: 2, educacion: 2, seguridad: 2, exterior: 2, deuda: 2,
+    estado: 2, industria: 2, trabajo: 2, tarifas: 2, educacion: 2, seguridad: 2, exterior: 2, deuda: 2, soberania: -1.1,
   },
   'karina-milei': {
-    estado: 2, industria: 2, trabajo: 2, tarifas: 2, educacion: 2, seguridad: 2, exterior: 2, deuda: 2,
+    estado: 2, industria: 2, trabajo: 2, tarifas: 2, educacion: 2, seguridad: 2, exterior: 2, deuda: 2, soberania: -1.0,
   },
   'patricia-bullrich': {
-    estado: 2, industria: 1.5, trabajo: 2, tarifas: 2, educacion: 1.5, seguridad: 2, exterior: 2, deuda: 1.5,
+    estado: 2, industria: 1.5, trabajo: 2, tarifas: 2, educacion: 1.5, seguridad: 2, exterior: 2, deuda: 1.5, soberania: -1.0,
   },
   'mauricio-macri': {
-    estado: 1.5, industria: 1.5, trabajo: 1.5, tarifas: 1.5, educacion: 1, seguridad: 1.5, exterior: 1.5, deuda: 1.5,
+    estado: 1.5, industria: 1.5, trabajo: 1.5, tarifas: 1.5, educacion: 1, seguridad: 1.5, exterior: 1.5, deuda: 1.5, soberania: 1.2,
   },
   'jorge-macri': {
-    estado: 1.2, industria: 1.2, trabajo: 1.3, tarifas: 1.3, educacion: 0.8, seguridad: 1.6, exterior: 1.3, deuda: 1.2,
+    estado: 1.2, industria: 1.2, trabajo: 1.3, tarifas: 1.3, educacion: 0.8, seguridad: 1.6, exterior: 1.3, deuda: 1.2, soberania: 0.8,
   },
   'victoria-villarruel': {
-    estado: 1.2, industria: 0.5, trabajo: 1.2, tarifas: 1.2, educacion: 0.8, seguridad: 2, exterior: 1.2, deuda: 1.2,
+    estado: 1.2, industria: 0.5, trabajo: 1.2, tarifas: 1.2, educacion: 0.8, seguridad: 2, exterior: 1.2, deuda: 1.2, soberania: -1.4,
   },
   'miguel-angel-pichetto': {
-    estado: 0.7, industria: -0.7, trabajo: 1, tarifas: 0.8, educacion: 0.3, seguridad: 1.5, exterior: 1, deuda: 0.8,
+    estado: 0.7, industria: -0.7, trabajo: 1, tarifas: 0.8, educacion: 0.3, seguridad: 1.5, exterior: 1, deuda: 0.8, soberania: -1.1,
   },
   'martin-llaryora': {
-    estado: 0.5, industria: -0.2, trabajo: 0.7, tarifas: 0.5, educacion: -0.3, seguridad: 1, exterior: 0.8, deuda: 0.6,
+    estado: 0.5, industria: -0.2, trabajo: 0.7, tarifas: 0.5, educacion: -0.3, seguridad: 1, exterior: 0.8, deuda: 0.6, soberania: 1.8,
   },
   'maximiliano-pullaro': {
-    estado: 0.5, industria: 0.3, trabajo: 0.7, tarifas: 0.6, educacion: -0.3, seguridad: 1.8, exterior: 0.8, deuda: 0.7,
+    estado: 0.5, industria: 0.3, trabajo: 0.7, tarifas: 0.6, educacion: -0.3, seguridad: 1.8, exterior: 0.8, deuda: 0.7, soberania: 0.8,
   },
   'martin-lousteau': {
-    estado: -0.6, industria: -0.5, trabajo: 0.4, tarifas: -0.7, educacion: -1.5, seguridad: -0.2, exterior: 0.9, deuda: 0.6,
+    estado: -0.6, industria: -0.5, trabajo: 0.4, tarifas: -0.7, educacion: -1.5, seguridad: -0.2, exterior: 0.9, deuda: 0.6, soberania: 1.4,
   },
   'sergio-massa': {
-    estado: -0.4, industria: -0.6, trabajo: -0.5, tarifas: -0.3, educacion: -1, seguridad: 0.8, exterior: -0.2, deuda: -0.2,
+    estado: -0.4, industria: -0.6, trabajo: -0.5, tarifas: -0.3, educacion: -1, seguridad: 0.8, exterior: -0.2, deuda: -0.2, soberania: 1.2,
   },
   'guillermo-moreno': {
-    estado: -0.7, industria: -2, trabajo: -1.1, tarifas: -1.2, educacion: -1, seguridad: 1.1, exterior: -1.7, deuda: -1.1,
+    estado: -0.7, industria: -2, trabajo: -1.1, tarifas: -1.2, educacion: -1, seguridad: 1.1, exterior: -1.7, deuda: -1.1, soberania: -2.0,
   },
   'cesar-biondini': {
-    estado: -0.8, industria: -1.8, trabajo: -0.8, tarifas: -1, educacion: -0.5, seguridad: 2, exterior: -1.8, deuda: -1.3,
+    estado: -0.8, industria: -1.8, trabajo: -0.8, tarifas: -1, educacion: -0.5, seguridad: 2, exterior: -1.8, deuda: -1.3, soberania: -2.0,
   },
   'cristina-fernandez-de-kirchner': {
-    estado: -1.5, industria: -1.1, trabajo: -1.5, tarifas: -1.5, educacion: -1.6, seguridad: -0.7, exterior: -1.0, deuda: -1.3,
+    estado: -1.5, industria: -1.1, trabajo: -1.5, tarifas: -1.5, educacion: -1.6, seguridad: -0.7, exterior: -1.0, deuda: -1.3, soberania: 1.4,
   },
   'axel-kicillof': {
-    estado: -1.6, industria: -1.0, trabajo: -1.6, tarifas: -1.6, educacion: -1.8, seguridad: -0.8, exterior: -0.8, deuda: -1.5,
+    estado: -1.6, industria: -1.0, trabajo: -1.6, tarifas: -1.6, educacion: -1.8, seguridad: -0.8, exterior: -0.8, deuda: -1.5, soberania: 1.8,
   },
   'juan-grabois': {
-    estado: -1.8, industria: -1.6, trabajo: -1.8, tarifas: -1.8, educacion: -1.9, seguridad: -1.3, exterior: -1.7, deuda: -1.8,
+    estado: -1.8, industria: -1.6, trabajo: -1.8, tarifas: -1.8, educacion: -1.9, seguridad: -1.3, exterior: -1.7, deuda: -1.8, soberania: 1.3,
   },
   'myriam-bregman': {
-    estado: -2, industria: -1.5, trabajo: -2, tarifas: -2, educacion: -2, seguridad: -2, exterior: -2, deuda: -2,
+    estado: -2, industria: -1.5, trabajo: -2, tarifas: -2, educacion: -2, seguridad: -2, exterior: -2, deuda: -2, soberania: 1.1,
   },
   'nicolas-del-cano': {
-    estado: -2, industria: -1.5, trabajo: -2, tarifas: -2, educacion: -2, seguridad: -2, exterior: -2, deuda: -2,
+    estado: -2, industria: -1.5, trabajo: -2, tarifas: -2, educacion: -2, seguridad: -2, exterior: -2, deuda: -2, soberania: 1.1,
   },
 };
 
@@ -188,8 +199,9 @@ export function computeCompassMatches(answers, overrides = {}, weights = {}) {
 
     for (const qId of answeredKeys) {
       const userW = typeof weights[qId] === 'number' && weights[qId] > 0 ? weights[qId] : 1;
-      // Estado e Industria son ejes estructurales del modelo económico: pesan 1.35x
-      const structuralMult = qId === 'estado' || qId === 'industria' ? 1.35 : 1;
+      // Estado e Industria (1.35x) y Soberanía vs. Agenda Global (1.2x) son ejes estructurales clave
+      const structuralMult =
+        qId === 'estado' || qId === 'industria' ? 1.35 : qId === 'soberania' ? 1.2 : 1;
       const w = userW * structuralMult;
       const userVal = answers[qId];
       const hasOverride = typeof ov[qId] === 'number';
