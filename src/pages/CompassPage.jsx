@@ -635,7 +635,7 @@ export default function CompassPage() {
                         />
                         <div className="min-w-0">
                           <Link
-                            to={`/perfiles/${m.id}`}
+                            to={`/perfiles/${m.id}?desde=brujula`}
                             className="text-sm font-extrabold text-white hover:text-brand-300"
                           >
                             {m.pol.name}
@@ -677,7 +677,7 @@ export default function CompassPage() {
                           </div>
                         </div>
                         <Link
-                          to={`/perfiles/${m.id}`}
+                          to={`/perfiles/${m.id}?desde=brujula`}
                           className="shrink-0 rounded-lg border border-white/15 bg-white/[0.05] px-2.5 py-1.5 text-[11px] font-bold text-white/85 hover:border-brand-400/50 hover:text-white"
                         >
                           Ver ficha

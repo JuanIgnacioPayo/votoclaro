@@ -19,6 +19,7 @@ import { isSafeHttpUrl, youTubeThumb, detectVideo } from '../lib/video';
 import { useModalBackClose } from '../lib/useModalBackClose';
 import { usePageMeta } from '../lib/usePageMeta';
 import { CANDIDATE_VOTES, KEY_LAWS, VOTE_BADGE } from '../data/legislativeVotes';
+import CompassMatchBanner from '../components/CompassMatchBanner';
 
 function Thumb({ statement }) {
   const yt = statement?.youtubeId ?? detectVideo(statement?.videoUrl).youtubeId;
@@ -169,6 +170,9 @@ export default function ProfileDetailPage() {
           <ArrowLeft size={15} /> Volver
         </button>
       </div>
+
+      {/* Explicación personalizada si vino desde la Brújula o está en el Top 3 del usuario */}
+      <CompassMatchBanner politician={politician} />
 
       {/* Hero PC-first responsive */}
       <section className="card relative overflow-hidden p-4 sm:p-6 md:p-8">
