@@ -179,6 +179,37 @@ export default function ClaimFeedbackBar({
     }
   };
 
+  const handleInstantRevision = async () => {
+    if (submitting || requestId) return;
+    setErrorMsg('');
+    if (!db) {
+      setErrorMsg('No se pudo conectar con la base de datos.');
+      return;
+    }
+    setSubmitting(true);
+    setRequestState({ status: 'pending_ai' });
+    try {
+      const ref = await addDoc(collection(db, 'revision_requests'), {
+        politicianId: String(politicianId || 'general').slice(0, 120),
+        politicianName: String(politicianName || politicianId || '').slice(0, 120),
+        itemId,
+        kind: String(kind || 'falacia').slice(0, 40),
+        claimTitle: String(claimTitle || 'Análisis').slice(0, 240),
+        claimText: String(claimText || '').slice(0, 1500),
+        argument: 'Solicitud automática de verificación de fuente y exactitud enviada con un clic por un lector.',
+        sourceUrl: '',
+        status: 'pending_ai',
+        createdAt: serverTimestamp(),
+      });
+      setRequestId(ref.id);
+    } catch (err) {
+      setRequestState(null);
+      setErrorMsg(err?.message || 'No se pudo enviar la solicitud. Intentá nuevamente.');
+    } finally {
+      setSubmitting(false);
+    }
+  };
+
   const resetModal = () => {
     setOpen(false);
     setErrorMsg('');
@@ -206,14 +237,62 @@ export default function ClaimFeedbackBar({
 
         <button
           type="button"
-          onClick={() => setOpen(true)}
-          className="inline-flex items-center gap-1.5 rounded-lg border border-white/10 bg-white/[0.03] px-2.5 py-1 text-[11px] font-semibold text-white/55 transition hover:border-amber-400/35 hover:bg-amber-400/10 hover:text-amber-200"
-          title="Objetar o pedir revisión de este punto con tu argumento"
+          onClick={handleInstantRevision}
+          disabled={submitting || Boolean(requestId)}
+          className={`inline-flex items-center gap-1.5 rounded-lg border px-2.5 py-1 text-[11px] font-semibold transition ${
+            requestId || submitting
+              ? 'border-amber-400/40 bg-amber-400/15 text-amber-200'
+              : 'border-white/10 bg-white/[0.03] text-white/55 hover:border-amber-400/35 hover:bg-amber-400/10 hover:text-amber-200'
+          }`}
+          title="Enviar esta afirmación a revisión automática con un clic"
         >
-          <Flag size={11} />
-          <span>Solicitar revisión</span>
+          {submitting ? <Loader2 size={11} className="animate-spin" /> : <Flag size={11} />}
+          <span>{requestId || submitting ? 'Revisión solicitada' : 'Solicitar revisión'}</span>
         </button>
       </div>
+
+      {/* Cartel automático inline al solicitar revisión */}
+      {requestState && (
+        <div
+          role="status"
+          className={`mt-2 flex items-start gap-2 rounded-xl border px-3 py-2 text-[11px] leading-relaxed ${
+            requestState.status === 'needs_human_review'
+              ? 'border-emerald-400/35 bg-emerald-500/10 text-emerald-100'
+              : requestState.status === 'rejected_by_ai'
+                ? 'border-white/15 bg-white/[0.05] text-white/80'
+                : 'border-amber-400/35 bg-amber-400/10 text-amber-100'
+          }`}
+        >
+          {requestState.status === 'pending_ai' ? (
+            <Loader2 size={13} className="mt-0.5 shrink-0 animate-spin text-amber-300" />
+          ) : (
+            <CheckCircle2 size={13} className="mt-0.5 shrink-0 text-emerald-300" />
+          )}
+          <div className="min-w-0 flex-1">
+            {requestState.status === 'pending_ai' && (
+              <p>
+                <strong className="font-bold text-amber-200">Se está analizando esta afirmación.</strong> Nuestro sistema automático ya está contrastando el dato con las fuentes del cuaderno; si detecta un error, pasa a revisión editorial humana.
+              </p>
+            )}
+            {requestState.status === 'needs_human_review' && (
+              <p>
+                <strong className="font-bold text-emerald-200">En revisión humana:</strong> el filtro automático detectó un punto a verificar y notificó al equipo editorial.
+                {requestState.aiReason ? ` ${requestState.aiReason}` : ''}
+              </p>
+            )}
+            {requestState.status === 'rejected_by_ai' && (
+              <p>
+                <strong className="font-bold text-white">Verificado:</strong>{' '}
+                {requestState.aiReason || 'El dato coincide con las fuentes oficiales registradas en el archivo.'}
+              </p>
+            )}
+          </div>
+        </div>
+      )}
+
+      {errorMsg && !open && (
+        <p className="mt-1.5 text-[11px] text-rose-300">{errorMsg}</p>
+      )}
 
       {open &&
         typeof document !== 'undefined' &&

@@ -306,22 +306,28 @@ export function AxesPanel({
                                   </ul>
                                 ) : evMatch.contextSentence ? (
                                   <p className="text-white/80">{evMatch.contextSentence}</p>
-                                ) : (
-                                  <p className="text-white/60">
-                                    Síntesis documental extraída del cuaderno verificado de {politicianName || 'este dirigente'} en el eje {ax.label || meta.label}. Usá «Profundizar análisis y datos» para ver el desarrollo completo.
-                                  </p>
+                                ) : summaryText ? (
+                                  <p className="text-white/80">{summaryText}</p>
+                                ) : null}
+
+                                {hasDeep && !isOpen && (
+                                  <button
+                                    type="button"
+                                    onClick={() => toggleExpand(axisKey)}
+                                    className="inline-flex items-center gap-1 text-[11px] font-bold text-brand-300 hover:text-brand-200 hover:underline"
+                                  >
+                                    Ir a profundizar análisis y fuentes de {ax.label || meta.label} ↓
+                                  </button>
                                 )}
 
                                 {politicianId && (
                                   <div className="pt-1">
                                     <ClaimFeedbackBar
-                                      claimId={`${politicianId}__axis_${axisKey}_m${idx}`}
-                                      claimTitle={`${politicianName || politicianId} · ${ax.label || meta.label}`}
+                                      politicianId={politicianId}
+                                      politicianName={politicianName}
+                                      kind={`eje_${axisKey}`}
+                                      claimTitle={`${ax.label || meta.label} · ${m.text.slice(0, 80)}`}
                                       claimText={m.text}
-                                      contextType="perfil"
-                                      entityId={politicianId}
-                                      entityName={politicianName}
-                                      compact
                                     />
                                   </div>
                                 )}
