@@ -93,12 +93,68 @@ const AXIS_CONFIG = {
   },
 };
 
-function getExcerpt(pol, axisIds) {
+const AXIS_KEYWORDS = {
+  estado: ['estado', 'gasto', 'presupuesto', 'obra publica', 'privatiz', 'superavit', 'fiscal', 'deficit', 'ministerio'],
+  industria: ['industria', 'pyme', 'produccion', 'retencion', 'exporta', 'importa', 'arancel', 'manufactura', 'comercio', 'campo', 'agro'],
+  trabajo: ['trabajo', 'laboral', 'salario', 'paritaria', 'sindicat', 'indemniz', 'empleo', 'despido', 'cgt', 'docente'],
+  tarifas: ['tarifa', 'subsidio', 'jubilac', 'transporte', 'energia', 'luz', 'gas', 'salud', 'hospital', 'medicamento', 'poder adquisitivo'],
+  educacion: ['universidad', 'educacion', 'escuela', 'docente', 'ciencia', 'conicet', 'arancel', 'voucher', 'presupuesto educativo'],
+  seguridad: ['seguridad', 'policia', 'narco', 'delito', 'carcel', 'imputabilidad', 'protocolo', 'justicia', 'fuerzas', 'derechos humanos'],
+  exterior: ['exterior', 'estados unidos', 'china', 'brics', 'mercosur', 'israel', 'fmi', 'occidente', 'malvinas', 'soberania', 'internacional'],
+  deuda: ['deuda', 'dolar', 'cepo', 'fmi', 'reserva', 'emision', 'banco central', 'inflacion', 'moneda', 'carry'],
+};
+
+function normText(s) {
+  return String(s || '')
+    .toLowerCase()
+    .normalize('NFD')
+    .replace(/[\u0300-\u036f]/g, '');
+}
+
+function getExcerpt(pol, axisKey, axisIds) {
   const axes = pol?.analysis?.axes || [];
-  const ax = axes.find((a) => axisIds.includes(a.id));
-  const raw = ax?.summary || ax?.stance || pol?.analysis?.executiveSummary || '';
-  const clean = String(raw).replace(/\s+/g, ' ').trim();
-  return clean.length > 200 ? `${clean.slice(0, 199).trimEnd()}…` : clean;
+  // 1) Respetar el orden de prioridad de axisIds (NO el orden del array del candidato)
+  const orderedAxes = [];
+  for (const id of axisIds) {
+    const found = axes.find((a) => a.id === id);
+    if (found) orderedAxes.push(found);
+  }
+  const kws = AXIS_KEYWORDS[axisKey] || [];
+
+  // 2) Reunir oraciones candidatas (medidas clave + oraciones del eje prioritario + otros ejes)
+  const candidates = [];
+  for (let i = 0; i < orderedAxes.length; i += 1) {
+    const ax = orderedAxes[i];
+    const priorityBonus = i === 0 ? 3 : 1;
+    for (const m of ax.keyMeasures || []) {
+      if (m?.text) candidates.push({ text: String(m.text).trim(), bonus: priorityBonus + 1 });
+    }
+    const raw = String(ax.summary || ax.stance || '').replace(/\s+/g, ' ').trim();
+    if (raw) {
+      // Dividir por oraciones para elegir la más específica del sub-tema
+      const sentences = raw.split(/(?<=[.!?])\s+/).filter((s) => s.length >= 35);
+      for (const s of sentences) {
+        candidates.push({ text: s.trim(), bonus: priorityBonus });
+      }
+      candidates.push({ text: raw, bonus: priorityBonus - 0.5 });
+    }
+  }
+
+  let bestText = '';
+  let bestScore = -1;
+  for (const c of candidates) {
+    const n = normText(c.text);
+    const hits = kws.reduce((acc, w) => acc + (n.includes(w) ? 1 : 0), 0);
+    const score = hits * 4 + c.bonus;
+    if (score > bestScore) {
+      bestScore = score;
+      bestText = c.text;
+    }
+  }
+
+  const fallback = orderedAxes[0]?.summary || orderedAxes[0]?.stance || pol?.analysis?.executiveSummary || '';
+  const clean = String(bestText || fallback).replace(/\s+/g, ' ').trim();
+  return clean.length > 220 ? `${clean.slice(0, 219).trimEnd()}…` : clean;
 }
 
 function main() {
@@ -165,7 +221,7 @@ function main() {
         voteScore,
         dossierScore,
         voteEvidence,
-        excerpt: getExcerpt(pol, cfg.axisIds),
+        excerpt: getExcerpt(pol, axisKey, cfg.axisIds),
       };
     }
 
