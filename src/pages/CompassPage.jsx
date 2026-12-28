@@ -27,10 +27,30 @@ const COMPASS_STATE_KEY = 'vc_compass_state_v2';
 function loadSavedCompassState() {
   try {
     const raw = localStorage.getItem(COMPASS_STATE_KEY);
-    if (!raw) return null;
-    const parsed = JSON.parse(raw);
-    if (!parsed || typeof parsed !== 'object') return null;
-    return parsed;
+    if (raw) {
+      const parsed = JSON.parse(raw);
+      if (parsed && typeof parsed === 'object' && Object.keys(parsed.multiSelections || {}).length > 0) {
+        return parsed;
+      }
+    }
+    // Migración automática desde la versión anterior (`vc_compass_answers_v1`)
+    const legacyRaw = localStorage.getItem('vc_compass_answers_v1');
+    if (legacyRaw) {
+      const legacy = JSON.parse(legacyRaw);
+      if (legacy && typeof legacy === 'object' && Object.keys(legacy).length > 0) {
+        const multiSelections = {};
+        for (const [k, v] of Object.entries(legacy)) {
+          if (typeof v === 'number') multiSelections[k] = [v];
+        }
+        return {
+          step: COMPASS_QUESTIONS.length - 1,
+          multiSelections,
+          done: Object.keys(multiSelections).length > 0,
+          weights: {},
+        };
+      }
+    }
+    return null;
   } catch {
     return null;
   }
