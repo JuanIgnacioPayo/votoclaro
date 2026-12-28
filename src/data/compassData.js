@@ -183,49 +183,63 @@ export function computeCompassMatches(answers, overrides = {}, weights = {}) {
     let scoreSum = 0;
     let totalWeight = 0;
     let agreedCount = 0;
+    let documentedCount = 0;
     const perAxis = [];
 
     for (const qId of answeredKeys) {
       const w = typeof weights[qId] === 'number' && weights[qId] > 0 ? weights[qId] : 1;
       const userVal = answers[qId];
-      const candVal = typeof ov[qId] === 'number' ? ov[qId] : typeof baseVec[qId] === 'number' ? baseVec[qId] : 0;
+      const hasOverride = typeof ov[qId] === 'number';
+      const bd = modelEntry?.breakdown?.[qId];
+      const hasEvidence = hasOverride || (bd ? bd.hasEvidence !== false : true);
+      const candVal = hasOverride ? ov[qId] : typeof baseVec[qId] === 'number' ? baseVec[qId] : 0;
       const diff = Math.abs(userVal - candVal);
+
+      // Si el dirigente NO tiene postura ni votos propios documentados en este tema,
+      // NUNCA suma coincidencia (evita que gane alguien sin definiciones reales en el tema).
+      if (!hasEvidence) {
+        scoreSum += 0.35 * w;
+        totalWeight += w;
+        perAxis.push({ qId, diff: 3.5, userVal, candVal, sameSide: false, hasEvidence: false });
+        continue;
+      }
+
+      documentedCount += 1;
 
       // 1) Proximidad base (0..1)
       let axisScore = 1 - diff / maxDiffPerQ;
 
-      // 2) Corrección anti-imán del centro (premia coincidencias reales de signo y convicción)
+      // 2) Corrección anti-imán del centro y penalización de choques frontales
       const sameSide = userVal * candVal > 0.05 || (Math.abs(userVal) < 0.35 && Math.abs(candVal) < 0.35);
       if (sameSide) {
         agreedCount += 1;
-        // Bonus si ambos tienen convicción clara del mismo lado
         if (Math.abs(userVal) >= 0.8 && Math.abs(candVal) >= 0.8) {
           axisScore += 0.14;
         }
       } else if (Math.abs(userVal) >= 1.0 && Math.abs(candVal) < 0.35) {
-        // Penaliza al candidato tibio (≈0) cuando el usuario tomó una postura firme
         axisScore -= 0.16;
       } else if (userVal * candVal < -0.1) {
-        // Penaliza contradicción directa de signo
-        axisScore -= 0.1;
+        // Penalización más marcada en choques frontales (ej. Estado activo vs Estado mínimo)
+        axisScore -= 0.18;
       }
 
       axisScore = Math.max(0, Math.min(1, axisScore));
       scoreSum += axisScore * w;
       totalWeight += w;
-      perAxis.push({ qId, diff, userVal, candVal, sameSide });
+      perAxis.push({ qId, diff, userVal, candVal, sameSide, hasEvidence: true });
     }
 
     const pct = Math.round(Math.max(0, Math.min(100, (scoreSum / totalWeight) * 100)));
-    perAxis.sort((a, b) => a.diff - b.diff);
+    perAxis.sort((a, b) => (a.hasEvidence === b.hasEvidence ? a.diff - b.diff : a.hasEvidence ? -1 : 1));
     return {
       id,
       pct,
       agreedCount,
+      documentedCount,
       answeredTotal: answeredKeys.length,
       sourcesCount: modelEntry?.sourcesCount || 0,
       confidence: modelEntry?.confidence || 'Media',
-      closestAxes: perAxis.slice(0, 3).map((x) => x.qId),
+      closestAxes: perAxis.filter((x) => x.hasEvidence && x.sameSide).slice(0, 3).map((x) => x.qId),
       furthestAxis: perAxis.length > 1 ? perAxis[perAxis.length - 1].qId : null,
       furthestDiff: perAxis.length > 1 ? perAxis[perAxis.length - 1].diff : 0,
     };

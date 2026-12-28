@@ -21,6 +21,9 @@ export const IDEOLOGY_MODEL = {
         "score": 1.66,
         "voteScore": 1.25,
         "dossierScore": 2,
+        "hasEvidence": true,
+        "clarity": "Parcial",
+        "quote": "",
         "voteEvidence": [
           {
             "lawId": "ley-bases-2024",
@@ -43,6 +46,9 @@ export const IDEOLOGY_MODEL = {
         "score": 1.78,
         "voteScore": 1.25,
         "dossierScore": 2,
+        "hasEvidence": true,
+        "clarity": "Parcial",
+        "quote": "",
         "voteEvidence": [
           {
             "lawId": "ley-bases-2024",
@@ -58,6 +64,9 @@ export const IDEOLOGY_MODEL = {
         "score": 1.7,
         "voteScore": 1.25,
         "dossierScore": 2,
+        "hasEvidence": true,
+        "clarity": "Definida",
+        "quote": "",
         "voteEvidence": [
           {
             "lawId": "ley-bases-2024",
@@ -80,6 +89,9 @@ export const IDEOLOGY_MODEL = {
         "score": 1.66,
         "voteScore": 1.25,
         "dossierScore": 2,
+        "hasEvidence": true,
+        "clarity": "Parcial",
+        "quote": "",
         "voteEvidence": [
           {
             "lawId": "movilidad-jubilatoria-2024",
@@ -102,6 +114,9 @@ export const IDEOLOGY_MODEL = {
         "score": 1.66,
         "voteScore": 1.25,
         "dossierScore": 2,
+        "hasEvidence": true,
+        "clarity": "Ambigua",
+        "quote": "",
         "voteEvidence": [
           {
             "lawId": "financiamiento-universitario-2024",
@@ -117,6 +132,9 @@ export const IDEOLOGY_MODEL = {
         "score": 2,
         "voteScore": null,
         "dossierScore": 2,
+        "hasEvidence": true,
+        "clarity": "Definida",
+        "quote": "",
         "voteEvidence": [],
         "excerpt": "Justicia anuló protocolo antipiquetes por inconstitucional tras registrarse entre 1.399 y 5.600 heridos."
       },
@@ -124,6 +142,9 @@ export const IDEOLOGY_MODEL = {
         "score": 2,
         "voteScore": null,
         "dossierScore": 2,
+        "hasEvidence": true,
+        "clarity": "Definida",
+        "quote": "",
         "voteEvidence": [],
         "excerpt": "Aprobó Presupuesto 2026 en el Senado por 46 votos tras ampliar su bloque legislativo."
       },
@@ -131,6 +152,9 @@ export const IDEOLOGY_MODEL = {
         "score": 1.81,
         "voteScore": 1.25,
         "dossierScore": 2,
+        "hasEvidence": true,
+        "clarity": "Parcial",
+        "quote": "",
         "voteEvidence": [
           {
             "lawId": "ley-bases-2024",
@@ -163,6 +187,9 @@ export const IDEOLOGY_MODEL = {
         "score": -1.28,
         "voteScore": -1,
         "dossierScore": -1.5,
+        "hasEvidence": true,
+        "clarity": "Definida",
+        "quote": "",
         "voteEvidence": [
           {
             "lawId": "ley-bases-2024",
@@ -185,6 +212,9 @@ export const IDEOLOGY_MODEL = {
         "score": -1.35,
         "voteScore": -1,
         "dossierScore": -1.5,
+        "hasEvidence": true,
+        "clarity": "Definida",
+        "quote": "",
         "voteEvidence": [
           {
             "lawId": "ley-bases-2024",
@@ -200,6 +230,9 @@ export const IDEOLOGY_MODEL = {
         "score": -1.3,
         "voteScore": -1,
         "dossierScore": -1.5,
+        "hasEvidence": true,
+        "clarity": "Definida",
+        "quote": "",
         "voteEvidence": [
           {
             "lawId": "ley-bases-2024",
@@ -222,6 +255,9 @@ export const IDEOLOGY_MODEL = {
         "score": -1.28,
         "voteScore": -1,
         "dossierScore": -1.5,
+        "hasEvidence": true,
+        "clarity": "Definida",
+        "quote": "",
         "voteEvidence": [
           {
             "lawId": "movilidad-jubilatoria-2024",
@@ -244,6 +280,9 @@ export const IDEOLOGY_MODEL = {
         "score": -1.33,
         "voteScore": -1,
         "dossierScore": -1.6,
+        "hasEvidence": true,
+        "clarity": "Definida",
+        "quote": "",
         "voteEvidence": [
           {
             "lawId": "financiamiento-universitario-2024",
@@ -259,6 +298,9 @@ export const IDEOLOGY_MODEL = {
         "score": -0.7,
         "voteScore": null,
         "dossierScore": -0.7,
+        "hasEvidence": true,
+        "clarity": "Parcial",
+        "quote": "",
         "voteEvidence": [],
         "excerpt": "En 2010 creó el Ministerio de Seguridad de la Nación e implementó operativos federales (Plan Centinela, Cinturón Sur y Escudo Norte) junto al Cuerpo de Prevención Barrial; en 2024 propuso inteligencia criminal, policía…"
       },
@@ -266,6 +308,9 @@ export const IDEOLOGY_MODEL = {
         "score": -1.3,
         "voteScore": null,
         "dossierScore": -1.3,
+        "hasEvidence": true,
+        "clarity": "Definida",
+        "quote": "",
         "voteEvidence": [],
         "excerpt": "Casación revocó en diciembre de 2026 la tobillera electrónica y restricciones de visitas."
       },
@@ -273,6 +318,9 @@ export const IDEOLOGY_MODEL = {
         "score": -1.23,
         "voteScore": -1,
         "dossierScore": -1.3,
+        "hasEvidence": true,
+        "clarity": "Definida",
+        "quote": "",
         "voteEvidence": [
           {
             "lawId": "ley-bases-2024",
@@ -305,6 +353,9 @@ export const IDEOLOGY_MODEL = {
         "score": 1.28,
         "voteScore": 1,
         "dossierScore": 1.5,
+        "hasEvidence": true,
+        "clarity": "Definida",
+        "quote": "",
         "voteEvidence": [
           {
             "lawId": "ley-bases-2024",
@@ -327,6 +378,9 @@ export const IDEOLOGY_MODEL = {
         "score": 1.35,
         "voteScore": 1,
         "dossierScore": 1.5,
+        "hasEvidence": true,
+        "clarity": "Definida",
+        "quote": "",
         "voteEvidence": [
           {
             "lawId": "ley-bases-2024",
@@ -342,6 +396,9 @@ export const IDEOLOGY_MODEL = {
         "score": 1.3,
         "voteScore": 1,
         "dossierScore": 1.5,
+        "hasEvidence": true,
+        "clarity": "Definida",
+        "quote": "",
         "voteEvidence": [
           {
             "lawId": "ley-bases-2024",
@@ -364,6 +421,9 @@ export const IDEOLOGY_MODEL = {
         "score": 1.28,
         "voteScore": 1,
         "dossierScore": 1.5,
+        "hasEvidence": true,
+        "clarity": "Definida",
+        "quote": "",
         "voteEvidence": [
           {
             "lawId": "movilidad-jubilatoria-2024",
@@ -386,6 +446,9 @@ export const IDEOLOGY_MODEL = {
         "score": 1,
         "voteScore": 1,
         "dossierScore": 1,
+        "hasEvidence": true,
+        "clarity": "Parcial",
+        "quote": "",
         "voteEvidence": [
           {
             "lawId": "financiamiento-universitario-2024",
@@ -401,6 +464,9 @@ export const IDEOLOGY_MODEL = {
         "score": 1.5,
         "voteScore": null,
         "dossierScore": 1.5,
+        "hasEvidence": true,
+        "clarity": "Definida",
+        "quote": "",
         "voteEvidence": [],
         "excerpt": "Con Patricia Bullrich en Seguridad, Macri declaró la emergencia nacional, reorientó a la Policía Federal hacia el narcotráfico y reivindicó la caída de los homicidios, línea que el PRO profundizó en 2024 proponiendo baj…"
       },
@@ -408,6 +474,9 @@ export const IDEOLOGY_MODEL = {
         "score": 1.5,
         "voteScore": null,
         "dossierScore": 1.5,
+        "hasEvidence": true,
+        "clarity": "Definida",
+        "quote": "",
         "voteEvidence": [],
         "excerpt": "Deuda bruta saltó de 52,6% a 89,8% del PBI tras acuerdo récord con el FMI."
       },
@@ -415,6 +484,9 @@ export const IDEOLOGY_MODEL = {
         "score": 1.38,
         "voteScore": 1,
         "dossierScore": 1.5,
+        "hasEvidence": true,
+        "clarity": "Definida",
+        "quote": "",
         "voteEvidence": [
           {
             "lawId": "ley-bases-2024",
@@ -447,6 +519,9 @@ export const IDEOLOGY_MODEL = {
         "score": -1.33,
         "voteScore": -1,
         "dossierScore": -1.6,
+        "hasEvidence": true,
+        "clarity": "Parcial",
+        "quote": "",
         "voteEvidence": [
           {
             "lawId": "ley-bases-2024",
@@ -469,6 +544,9 @@ export const IDEOLOGY_MODEL = {
         "score": -1.42,
         "voteScore": -1,
         "dossierScore": -1.6,
+        "hasEvidence": true,
+        "clarity": "Parcial",
+        "quote": "",
         "voteEvidence": [
           {
             "lawId": "ley-bases-2024",
@@ -484,6 +562,9 @@ export const IDEOLOGY_MODEL = {
         "score": -1.36,
         "voteScore": -1,
         "dossierScore": -1.6,
+        "hasEvidence": true,
+        "clarity": "Definida",
+        "quote": "",
         "voteEvidence": [
           {
             "lawId": "ley-bases-2024",
@@ -506,6 +587,9 @@ export const IDEOLOGY_MODEL = {
         "score": -1.33,
         "voteScore": -1,
         "dossierScore": -1.6,
+        "hasEvidence": true,
+        "clarity": "Parcial",
+        "quote": "",
         "voteEvidence": [
           {
             "lawId": "movilidad-jubilatoria-2024",
@@ -528,6 +612,9 @@ export const IDEOLOGY_MODEL = {
         "score": -1.44,
         "voteScore": -1,
         "dossierScore": -1.8,
+        "hasEvidence": true,
+        "clarity": "Definida",
+        "quote": "",
         "voteEvidence": [
           {
             "lawId": "financiamiento-universitario-2024",
@@ -543,6 +630,9 @@ export const IDEOLOGY_MODEL = {
         "score": -0.8,
         "voteScore": null,
         "dossierScore": -0.8,
+        "hasEvidence": true,
+        "clarity": "Definida",
+        "quote": "",
         "voteEvidence": [],
         "excerpt": "Reivindica la entrega de 7.300 patrulleros, la creación del Plan Integral de Seguridad tras la crisis policial de 2020 y una caída sostenida de los homicidios dolosos."
       },
@@ -550,6 +640,9 @@ export const IDEOLOGY_MODEL = {
         "score": -1.4,
         "voteScore": null,
         "dossierScore": -1.4,
+        "hasEvidence": true,
+        "clarity": "Definida",
+        "quote": "",
         "voteEvidence": [],
         "excerpt": "Ganó elecciones desdobladas de 2025 con 47,2% y asumió la presidencia del PJ bonaerense."
       },
@@ -557,6 +650,9 @@ export const IDEOLOGY_MODEL = {
         "score": -1.37,
         "voteScore": -1,
         "dossierScore": -1.5,
+        "hasEvidence": true,
+        "clarity": "Parcial",
+        "quote": "",
         "voteEvidence": [
           {
             "lawId": "ley-bases-2024",
@@ -589,6 +685,9 @@ export const IDEOLOGY_MODEL = {
         "score": 1.17,
         "voteScore": 1.13,
         "dossierScore": 1.2,
+        "hasEvidence": true,
+        "clarity": "Parcial",
+        "quote": "",
         "voteEvidence": [
           {
             "lawId": "ley-bases-2024",
@@ -611,6 +710,9 @@ export const IDEOLOGY_MODEL = {
         "score": 0.73,
         "voteScore": 1.25,
         "dossierScore": 0.5,
+        "hasEvidence": true,
+        "clarity": "Parcial",
+        "quote": "",
         "voteEvidence": [
           {
             "lawId": "ley-bases-2024",
@@ -626,6 +728,9 @@ export const IDEOLOGY_MODEL = {
         "score": 1.19,
         "voteScore": 1.17,
         "dossierScore": 1.2,
+        "hasEvidence": true,
+        "clarity": "Parcial",
+        "quote": "",
         "voteEvidence": [
           {
             "lawId": "ley-bases-2024",
@@ -648,6 +753,9 @@ export const IDEOLOGY_MODEL = {
         "score": 1.11,
         "voteScore": 1,
         "dossierScore": 1.2,
+        "hasEvidence": true,
+        "clarity": "Parcial",
+        "quote": "",
         "voteEvidence": [
           {
             "lawId": "movilidad-jubilatoria-2024",
@@ -670,6 +778,9 @@ export const IDEOLOGY_MODEL = {
         "score": 0.89,
         "voteScore": 1,
         "dossierScore": 0.8,
+        "hasEvidence": false,
+        "clarity": "Ambigua",
+        "quote": "",
         "voteEvidence": [
           {
             "lawId": "financiamiento-universitario-2024",
@@ -685,6 +796,9 @@ export const IDEOLOGY_MODEL = {
         "score": 2,
         "voteScore": null,
         "dossierScore": 2,
+        "hasEvidence": true,
+        "clarity": "Definida",
+        "quote": "",
         "voteEvidence": [],
         "excerpt": "Villarruel rechaza de forma categórica desde 2023 la intervención de las Fuerzas Armadas en seguridad interior para combatir el narcotráfico en Rosario porque 'su función no es combatir a civiles', reclamando en cambio…"
       },
@@ -692,6 +806,9 @@ export const IDEOLOGY_MODEL = {
         "score": 1.2,
         "voteScore": null,
         "dossierScore": 1.2,
+        "hasEvidence": true,
+        "clarity": "Definida",
+        "quote": "",
         "voteEvidence": [],
         "excerpt": "En diciembre de 2026, sin embargo, cuestionó la falta de análisis suficiente del acuerdo comercial ARTI con Estados Unidos (1.675 productos argentinos y 221 estadounidenses) antes de que la sesión cayera por falta de qu…"
       },
@@ -699,6 +816,9 @@ export const IDEOLOGY_MODEL = {
         "score": 1.21,
         "voteScore": 1.25,
         "dossierScore": 1.2,
+        "hasEvidence": true,
+        "clarity": "Parcial",
+        "quote": "",
         "voteEvidence": [
           {
             "lawId": "ley-bases-2024",
@@ -731,6 +851,9 @@ export const IDEOLOGY_MODEL = {
         "score": 1.66,
         "voteScore": 1.25,
         "dossierScore": 2,
+        "hasEvidence": true,
+        "clarity": "Parcial",
+        "quote": "",
         "voteEvidence": [
           {
             "lawId": "ley-bases-2024",
@@ -753,6 +876,9 @@ export const IDEOLOGY_MODEL = {
         "score": 1.42,
         "voteScore": 1.25,
         "dossierScore": 1.5,
+        "hasEvidence": true,
+        "clarity": "Parcial",
+        "quote": "",
         "voteEvidence": [
           {
             "lawId": "ley-bases-2024",
@@ -768,6 +894,9 @@ export const IDEOLOGY_MODEL = {
         "score": 1.7,
         "voteScore": 1.25,
         "dossierScore": 2,
+        "hasEvidence": true,
+        "clarity": "Parcial",
+        "quote": "",
         "voteEvidence": [
           {
             "lawId": "ley-bases-2024",
@@ -790,6 +919,9 @@ export const IDEOLOGY_MODEL = {
         "score": 1.66,
         "voteScore": 1.25,
         "dossierScore": 2,
+        "hasEvidence": true,
+        "clarity": "Parcial",
+        "quote": "",
         "voteEvidence": [
           {
             "lawId": "movilidad-jubilatoria-2024",
@@ -812,6 +944,9 @@ export const IDEOLOGY_MODEL = {
         "score": 1.39,
         "voteScore": 1.25,
         "dossierScore": 1.5,
+        "hasEvidence": false,
+        "clarity": "Ambigua",
+        "quote": "",
         "voteEvidence": [
           {
             "lawId": "financiamiento-universitario-2024",
@@ -827,6 +962,9 @@ export const IDEOLOGY_MODEL = {
         "score": 2,
         "voteScore": null,
         "dossierScore": 2,
+        "hasEvidence": true,
+        "clarity": "Definida",
+        "quote": "",
         "voteEvidence": [],
         "excerpt": "Su trayectoria reciente estuvo marcada por la ruptura con Mauricio Macri en la Asamblea del PRO de julio de 2024, su pase conflictivo del Ministerio de Seguridad al Senado en 2025 y reiterados cuestionamientos judiciale…"
       },
@@ -834,6 +972,9 @@ export const IDEOLOGY_MODEL = {
         "score": 2,
         "voteScore": null,
         "dossierScore": 2,
+        "hasEvidence": true,
+        "clarity": "Definida",
+        "quote": "",
         "voteEvidence": [],
         "excerpt": "Juez Cormick declaró nulo el protocolo antipiquetes por usurpar facultades del Congreso; sigue por apelación."
       },
@@ -841,6 +982,9 @@ export const IDEOLOGY_MODEL = {
         "score": 1.44,
         "voteScore": 1.25,
         "dossierScore": 1.5,
+        "hasEvidence": true,
+        "clarity": "Parcial",
+        "quote": "",
         "voteEvidence": [
           {
             "lawId": "ley-bases-2024",
@@ -873,6 +1017,9 @@ export const IDEOLOGY_MODEL = {
         "score": -0.83,
         "voteScore": -1,
         "dossierScore": -0.7,
+        "hasEvidence": true,
+        "clarity": "Definida",
+        "quote": "",
         "voteEvidence": [
           {
             "lawId": "ley-bases-2024",
@@ -895,6 +1042,9 @@ export const IDEOLOGY_MODEL = {
         "score": -1.7,
         "voteScore": -1,
         "dossierScore": -2,
+        "hasEvidence": true,
+        "clarity": "Definida",
+        "quote": "",
         "voteEvidence": [
           {
             "lawId": "ley-bases-2024",
@@ -910,6 +1060,9 @@ export const IDEOLOGY_MODEL = {
         "score": -1.06,
         "voteScore": -1,
         "dossierScore": -1.1,
+        "hasEvidence": true,
+        "clarity": "Definida",
+        "quote": "",
         "voteEvidence": [
           {
             "lawId": "ley-bases-2024",
@@ -932,6 +1085,9 @@ export const IDEOLOGY_MODEL = {
         "score": -1.11,
         "voteScore": -1,
         "dossierScore": -1.2,
+        "hasEvidence": true,
+        "clarity": "Definida",
+        "quote": "",
         "voteEvidence": [
           {
             "lawId": "movilidad-jubilatoria-2024",
@@ -954,6 +1110,9 @@ export const IDEOLOGY_MODEL = {
         "score": -1,
         "voteScore": -1,
         "dossierScore": -1,
+        "hasEvidence": true,
+        "clarity": "Parcial",
+        "quote": "",
         "voteEvidence": [
           {
             "lawId": "financiamiento-universitario-2024",
@@ -969,6 +1128,9 @@ export const IDEOLOGY_MODEL = {
         "score": 0.8,
         "voteScore": null,
         "dossierScore": 0.8,
+        "hasEvidence": true,
+        "clarity": "Definida",
+        "quote": "",
         "voteEvidence": [],
         "excerpt": "Propone declarar la emergencia en seguridad con mando presidencial unificado sobre las policías provinciales, combatir el narcotráfico en barrios cerrados y reequipar a las Fuerzas Armadas, mientras rechaza bajar la imp…"
       },
@@ -976,6 +1138,9 @@ export const IDEOLOGY_MODEL = {
         "score": -1.2,
         "voteScore": null,
         "dossierScore": -1.2,
+        "hasEvidence": true,
+        "clarity": "Definida",
+        "quote": "",
         "voteEvidence": [],
         "excerpt": "Moreno sostiene que la estabilidad exige superávits gemelos (fiscal financiero y comercial), administración del comercio exterior y ordenamiento de alimentos y energía mediante costos primos, Ley de Arrendamientos (tope…"
       },
@@ -983,6 +1148,9 @@ export const IDEOLOGY_MODEL = {
         "score": -1.08,
         "voteScore": -1,
         "dossierScore": -1.1,
+        "hasEvidence": true,
+        "clarity": "Definida",
+        "quote": "",
         "voteEvidence": [
           {
             "lawId": "ley-bases-2024",
@@ -1015,6 +1183,9 @@ export const IDEOLOGY_MODEL = {
         "score": -1.44,
         "voteScore": -1,
         "dossierScore": -1.8,
+        "hasEvidence": true,
+        "clarity": "Definida",
+        "quote": "",
         "voteEvidence": [
           {
             "lawId": "ley-bases-2024",
@@ -1037,6 +1208,9 @@ export const IDEOLOGY_MODEL = {
         "score": -1.42,
         "voteScore": -1,
         "dossierScore": -1.6,
+        "hasEvidence": true,
+        "clarity": "Definida",
+        "quote": "",
         "voteEvidence": [
           {
             "lawId": "ley-bases-2024",
@@ -1052,6 +1226,9 @@ export const IDEOLOGY_MODEL = {
         "score": -1.48,
         "voteScore": -1,
         "dossierScore": -1.8,
+        "hasEvidence": true,
+        "clarity": "Definida",
+        "quote": "",
         "voteEvidence": [
           {
             "lawId": "ley-bases-2024",
@@ -1074,6 +1251,9 @@ export const IDEOLOGY_MODEL = {
         "score": -1.44,
         "voteScore": -1,
         "dossierScore": -1.8,
+        "hasEvidence": true,
+        "clarity": "Definida",
+        "quote": "",
         "voteEvidence": [
           {
             "lawId": "movilidad-jubilatoria-2024",
@@ -1096,6 +1276,9 @@ export const IDEOLOGY_MODEL = {
         "score": -1.49,
         "voteScore": -1,
         "dossierScore": -1.9,
+        "hasEvidence": true,
+        "clarity": "Parcial",
+        "quote": "",
         "voteEvidence": [
           {
             "lawId": "financiamiento-universitario-2024",
@@ -1111,6 +1294,9 @@ export const IDEOLOGY_MODEL = {
         "score": -1.3,
         "voteScore": null,
         "dossierScore": -1.3,
+        "hasEvidence": true,
+        "clarity": "Definida",
+        "quote": "",
         "voteEvidence": [],
         "excerpt": "En diciembre de 2026 dio un giro discursivo al lanzar su campaña a gobernador con un mensaje de 'mano dura', prometiendo ser 'implacables contra el narcotráfico, el crimen organizado y el dinero sucio' y situando a los…"
       },
@@ -1118,6 +1304,9 @@ export const IDEOLOGY_MODEL = {
         "score": -1.7,
         "voteScore": null,
         "dossierScore": -1.7,
+        "hasEvidence": true,
+        "clarity": "Definida",
+        "quote": "",
         "voteEvidence": [],
         "excerpt": "Sus tres diputados rechazaron votar a favor del acuerdo con el FMI en 2022."
       },
@@ -1125,6 +1314,9 @@ export const IDEOLOGY_MODEL = {
         "score": -1.6,
         "voteScore": -1,
         "dossierScore": -1.8,
+        "hasEvidence": true,
+        "clarity": "Definida",
+        "quote": "",
         "voteEvidence": [
           {
             "lawId": "ley-bases-2024",
@@ -1157,6 +1349,9 @@ export const IDEOLOGY_MODEL = {
         "score": -1.6,
         "voteScore": -1.12,
         "dossierScore": -2,
+        "hasEvidence": true,
+        "clarity": "Definida",
+        "quote": "",
         "voteEvidence": [
           {
             "lawId": "ley-bases-2024",
@@ -1179,6 +1374,9 @@ export const IDEOLOGY_MODEL = {
         "score": -1.42,
         "voteScore": -1.25,
         "dossierScore": -1.5,
+        "hasEvidence": true,
+        "clarity": "Definida",
+        "quote": "",
         "voteEvidence": [
           {
             "lawId": "ley-bases-2024",
@@ -1194,6 +1392,9 @@ export const IDEOLOGY_MODEL = {
         "score": -1.7,
         "voteScore": -1.25,
         "dossierScore": -2,
+        "hasEvidence": true,
+        "clarity": "Definida",
+        "quote": "",
         "voteEvidence": [
           {
             "lawId": "ley-bases-2024",
@@ -1216,6 +1417,9 @@ export const IDEOLOGY_MODEL = {
         "score": -1.62,
         "voteScore": -1.16,
         "dossierScore": -2,
+        "hasEvidence": true,
+        "clarity": "Definida",
+        "quote": "",
         "voteEvidence": [
           {
             "lawId": "movilidad-jubilatoria-2024",
@@ -1238,6 +1442,9 @@ export const IDEOLOGY_MODEL = {
         "score": -1.55,
         "voteScore": -1,
         "dossierScore": -2,
+        "hasEvidence": true,
+        "clarity": "Parcial",
+        "quote": "",
         "voteEvidence": [
           {
             "lawId": "financiamiento-universitario-2024",
@@ -1253,6 +1460,9 @@ export const IDEOLOGY_MODEL = {
         "score": -2,
         "voteScore": null,
         "dossierScore": -2,
+        "hasEvidence": true,
+        "clarity": "Definida",
+        "quote": "",
         "voteEvidence": [],
         "excerpt": "Rechaza la doctrina de 'mano dura', la baja de imputabilidad a 14 años y los protocolos de Patricia Bullrich, a quien acusa de criminalizar la protesta y habilitar el 'gatillo fácil'. Desde el oficialismo la acusan de '…"
       },
@@ -1260,6 +1470,9 @@ export const IDEOLOGY_MODEL = {
         "score": -2,
         "voteScore": null,
         "dossierScore": -2,
+        "hasEvidence": true,
+        "clarity": "Definida",
+        "quote": "",
         "voteEvidence": [],
         "excerpt": "Rechaza los acuerdos con el FMI, el pago de la deuda externa y el ajuste fiscal de Javier Milei (Ley Bases, DNU 70/23 y fin de la moratoria previsional), exigiendo recomponer jubilaciones mínimas y salarios a la canasta…"
       },
@@ -1267,6 +1480,9 @@ export const IDEOLOGY_MODEL = {
         "score": -1.81,
         "voteScore": -1.25,
         "dossierScore": -2,
+        "hasEvidence": true,
+        "clarity": "Definida",
+        "quote": "",
         "voteEvidence": [
           {
             "lawId": "ley-bases-2024",
@@ -1299,6 +1515,9 @@ export const IDEOLOGY_MODEL = {
         "score": 1.66,
         "voteScore": 1.25,
         "dossierScore": 2,
+        "hasEvidence": true,
+        "clarity": "Parcial",
+        "quote": "",
         "voteEvidence": [
           {
             "lawId": "ley-bases-2024",
@@ -1321,6 +1540,9 @@ export const IDEOLOGY_MODEL = {
         "score": 1.78,
         "voteScore": 1.25,
         "dossierScore": 2,
+        "hasEvidence": true,
+        "clarity": "Parcial",
+        "quote": "",
         "voteEvidence": [
           {
             "lawId": "ley-bases-2024",
@@ -1336,6 +1558,9 @@ export const IDEOLOGY_MODEL = {
         "score": 1.7,
         "voteScore": 1.25,
         "dossierScore": 2,
+        "hasEvidence": true,
+        "clarity": "Ambigua",
+        "quote": "",
         "voteEvidence": [
           {
             "lawId": "ley-bases-2024",
@@ -1358,6 +1583,9 @@ export const IDEOLOGY_MODEL = {
         "score": 1.66,
         "voteScore": 1.25,
         "dossierScore": 2,
+        "hasEvidence": true,
+        "clarity": "Parcial",
+        "quote": "",
         "voteEvidence": [
           {
             "lawId": "movilidad-jubilatoria-2024",
@@ -1380,6 +1608,9 @@ export const IDEOLOGY_MODEL = {
         "score": 1.66,
         "voteScore": 1.25,
         "dossierScore": 2,
+        "hasEvidence": false,
+        "clarity": "Ambigua",
+        "quote": "",
         "voteEvidence": [
           {
             "lawId": "financiamiento-universitario-2024",
@@ -1395,6 +1626,9 @@ export const IDEOLOGY_MODEL = {
         "score": 2,
         "voteScore": null,
         "dossierScore": 2,
+        "hasEvidence": false,
+        "clarity": "Ambigua",
+        "quote": "",
         "voteEvidence": [],
         "excerpt": "Karina Milei no registra declaraciones ni planes propios sobre seguridad ciudadana, fuerzas federales o política criminal en las fuentes consultadas."
       },
@@ -1402,6 +1636,9 @@ export const IDEOLOGY_MODEL = {
         "score": 2,
         "voteScore": null,
         "dossierScore": 2,
+        "hasEvidence": true,
+        "clarity": "Definida",
+        "quote": "",
         "voteEvidence": [],
         "excerpt": "Logró personería nacional de La Libertad Avanza ante Servini en noviembre de 2024."
       },
@@ -1409,6 +1646,9 @@ export const IDEOLOGY_MODEL = {
         "score": 1.81,
         "voteScore": 1.25,
         "dossierScore": 2,
+        "hasEvidence": true,
+        "clarity": "Parcial",
+        "quote": "",
         "voteEvidence": [
           {
             "lawId": "ley-bases-2024",
@@ -1441,6 +1681,9 @@ export const IDEOLOGY_MODEL = {
         "score": -1.6,
         "voteScore": -1.12,
         "dossierScore": -2,
+        "hasEvidence": true,
+        "clarity": "Definida",
+        "quote": "",
         "voteEvidence": [
           {
             "lawId": "ley-bases-2024",
@@ -1463,6 +1706,9 @@ export const IDEOLOGY_MODEL = {
         "score": -1.42,
         "voteScore": -1.25,
         "dossierScore": -1.5,
+        "hasEvidence": true,
+        "clarity": "Definida",
+        "quote": "",
         "voteEvidence": [
           {
             "lawId": "ley-bases-2024",
@@ -1478,6 +1724,9 @@ export const IDEOLOGY_MODEL = {
         "score": -1.7,
         "voteScore": -1.25,
         "dossierScore": -2,
+        "hasEvidence": true,
+        "clarity": "Definida",
+        "quote": "",
         "voteEvidence": [
           {
             "lawId": "ley-bases-2024",
@@ -1500,6 +1749,9 @@ export const IDEOLOGY_MODEL = {
         "score": -1.62,
         "voteScore": -1.16,
         "dossierScore": -2,
+        "hasEvidence": true,
+        "clarity": "Definida",
+        "quote": "",
         "voteEvidence": [
           {
             "lawId": "movilidad-jubilatoria-2024",
@@ -1522,6 +1774,9 @@ export const IDEOLOGY_MODEL = {
         "score": -1.66,
         "voteScore": -1.25,
         "dossierScore": -2,
+        "hasEvidence": true,
+        "clarity": "Definida",
+        "quote": "",
         "voteEvidence": [
           {
             "lawId": "financiamiento-universitario-2024",
@@ -1537,6 +1792,9 @@ export const IDEOLOGY_MODEL = {
         "score": -2,
         "voteScore": null,
         "dossierScore": -2,
+        "hasEvidence": true,
+        "clarity": "Definida",
+        "quote": "",
         "voteEvidence": [],
         "excerpt": "Rechaza de manera categórica el protocolo antipiquetes de Patricia Bullrich por considerarlo inconstitucional y un instrumento para amedrentar la protesta contra el ajuste. Denuncia la criminalización de manifestantes y…"
       },
@@ -1544,6 +1802,9 @@ export const IDEOLOGY_MODEL = {
         "score": -2,
         "voteScore": null,
         "dossierScore": -2,
+        "hasEvidence": true,
+        "clarity": "Definida",
+        "quote": "",
         "voteEvidence": [],
         "excerpt": "Política Obrera criticó en 2026 su unidad opositora con peronistas y consignas nacionalistas sobre Malvinas."
       },
@@ -1551,6 +1812,9 @@ export const IDEOLOGY_MODEL = {
         "score": -1.81,
         "voteScore": -1.25,
         "dossierScore": -2,
+        "hasEvidence": true,
+        "clarity": "Definida",
+        "quote": "",
         "voteEvidence": [
           {
             "lawId": "ley-bases-2024",
@@ -1583,6 +1847,9 @@ export const IDEOLOGY_MODEL = {
         "score": -0.67,
         "voteScore": -1,
         "dossierScore": -0.4,
+        "hasEvidence": true,
+        "clarity": "Definida",
+        "quote": "",
         "voteEvidence": [
           {
             "lawId": "ley-bases-2024",
@@ -1605,6 +1872,9 @@ export const IDEOLOGY_MODEL = {
         "score": -0.72,
         "voteScore": -1,
         "dossierScore": -0.6,
+        "hasEvidence": true,
+        "clarity": "Definida",
+        "quote": "",
         "voteEvidence": [
           {
             "lawId": "ley-bases-2024",
@@ -1620,6 +1890,9 @@ export const IDEOLOGY_MODEL = {
         "score": -0.7,
         "voteScore": -1,
         "dossierScore": -0.5,
+        "hasEvidence": true,
+        "clarity": "Definida",
+        "quote": "",
         "voteEvidence": [
           {
             "lawId": "ley-bases-2024",
@@ -1642,6 +1915,9 @@ export const IDEOLOGY_MODEL = {
         "score": -0.61,
         "voteScore": -1,
         "dossierScore": -0.3,
+        "hasEvidence": true,
+        "clarity": "Definida",
+        "quote": "",
         "voteEvidence": [
           {
             "lawId": "movilidad-jubilatoria-2024",
@@ -1664,6 +1940,9 @@ export const IDEOLOGY_MODEL = {
         "score": -1,
         "voteScore": -1,
         "dossierScore": -1,
+        "hasEvidence": true,
+        "clarity": "Definida",
+        "quote": "",
         "voteEvidence": [
           {
             "lawId": "financiamiento-universitario-2024",
@@ -1679,6 +1958,9 @@ export const IDEOLOGY_MODEL = {
         "score": 0.8,
         "voteScore": null,
         "dossierScore": 0.8,
+        "hasEvidence": true,
+        "clarity": "Definida",
+        "quote": "",
         "voteEvidence": [],
         "excerpt": "Massa construyó su principal credencial en seguridad durante su intendencia en Tigre (2007-2013), donde implementó el Centro de Operaciones Tigre (COT) con 800 cámaras, 300 operadores y 42 móviles, reivindicando una baj…"
       },
@@ -1686,6 +1968,9 @@ export const IDEOLOGY_MODEL = {
         "score": -0.2,
         "voteScore": null,
         "dossierScore": -0.2,
+        "hasEvidence": true,
+        "clarity": "Parcial",
+        "quote": "",
         "voteEvidence": [],
         "excerpt": "Cerró 2023 con 211,4% de inflación anual y 2,9% de déficit primario, incumpliendo al FMI."
       },
@@ -1693,6 +1978,9 @@ export const IDEOLOGY_MODEL = {
         "score": -0.4,
         "voteScore": -1,
         "dossierScore": -0.2,
+        "hasEvidence": true,
+        "clarity": "Definida",
+        "quote": "",
         "voteEvidence": [
           {
             "lawId": "ley-bases-2024",
@@ -1725,6 +2013,9 @@ export const IDEOLOGY_MODEL = {
         "score": 1.11,
         "voteScore": 1,
         "dossierScore": 1.2,
+        "hasEvidence": true,
+        "clarity": "Definida",
+        "quote": "",
         "voteEvidence": [
           {
             "lawId": "ley-bases-2024",
@@ -1747,6 +2038,9 @@ export const IDEOLOGY_MODEL = {
         "score": 1.14,
         "voteScore": 1,
         "dossierScore": 1.2,
+        "hasEvidence": true,
+        "clarity": "Definida",
+        "quote": "",
         "voteEvidence": [
           {
             "lawId": "ley-bases-2024",
@@ -1762,6 +2056,9 @@ export const IDEOLOGY_MODEL = {
         "score": 1.18,
         "voteScore": 1,
         "dossierScore": 1.3,
+        "hasEvidence": true,
+        "clarity": "Parcial",
+        "quote": "",
         "voteEvidence": [
           {
             "lawId": "ley-bases-2024",
@@ -1784,6 +2081,9 @@ export const IDEOLOGY_MODEL = {
         "score": 1.17,
         "voteScore": 1,
         "dossierScore": 1.3,
+        "hasEvidence": true,
+        "clarity": "Definida",
+        "quote": "",
         "voteEvidence": [
           {
             "lawId": "movilidad-jubilatoria-2024",
@@ -1806,6 +2106,9 @@ export const IDEOLOGY_MODEL = {
         "score": -0.01,
         "voteScore": -1,
         "dossierScore": 0.8,
+        "hasEvidence": true,
+        "clarity": "Definida",
+        "quote": "",
         "voteEvidence": [
           {
             "lawId": "financiamiento-universitario-2024",
@@ -1821,6 +2124,9 @@ export const IDEOLOGY_MODEL = {
         "score": 1.6,
         "voteScore": null,
         "dossierScore": 1.6,
+        "hasEvidence": true,
+        "clarity": "Definida",
+        "quote": "",
         "voteEvidence": [],
         "excerpt": "Seguridad absorbe el 15% del Presupuesto 2026 y exhibe cifras oficiales de fuerte descenso en 2025: el delito total cayó casi 30%, los homicidios tocaron su piso en 30 años y los robos alcanzaron el nivel más bajo en 25…"
       },
@@ -1828,6 +2134,9 @@ export const IDEOLOGY_MODEL = {
         "score": 1.3,
         "voteScore": null,
         "dossierScore": 1.3,
+        "hasEvidence": true,
+        "clarity": "Parcial",
+        "quote": "",
         "voteEvidence": [],
         "excerpt": "Aprobación de presupuestos 2026 y 2027 mediante acuerdos con LLA, UCR y larretismo."
       },
@@ -1835,6 +2144,9 @@ export const IDEOLOGY_MODEL = {
         "score": 1.15,
         "voteScore": 1,
         "dossierScore": 1.2,
+        "hasEvidence": true,
+        "clarity": "Definida",
+        "quote": "",
         "voteEvidence": [
           {
             "lawId": "ley-bases-2024",
@@ -1867,6 +2179,9 @@ export const IDEOLOGY_MODEL = {
         "score": -0.89,
         "voteScore": -1.25,
         "dossierScore": -0.6,
+        "hasEvidence": true,
+        "clarity": "Definida",
+        "quote": "",
         "voteEvidence": [
           {
             "lawId": "ley-bases-2024",
@@ -1889,6 +2204,9 @@ export const IDEOLOGY_MODEL = {
         "score": -0.72,
         "voteScore": -1.25,
         "dossierScore": -0.5,
+        "hasEvidence": true,
+        "clarity": "Definida",
+        "quote": "",
         "voteEvidence": [
           {
             "lawId": "ley-bases-2024",
@@ -1904,6 +2222,9 @@ export const IDEOLOGY_MODEL = {
         "score": -0.26,
         "voteScore": -1.25,
         "dossierScore": 0.4,
+        "hasEvidence": true,
+        "clarity": "Definida",
+        "quote": "",
         "voteEvidence": [
           {
             "lawId": "ley-bases-2024",
@@ -1926,6 +2247,9 @@ export const IDEOLOGY_MODEL = {
         "score": -0.95,
         "voteScore": -1.25,
         "dossierScore": -0.7,
+        "hasEvidence": true,
+        "clarity": "Definida",
+        "quote": "",
         "voteEvidence": [
           {
             "lawId": "movilidad-jubilatoria-2024",
@@ -1948,6 +2272,9 @@ export const IDEOLOGY_MODEL = {
         "score": -1.39,
         "voteScore": -1.25,
         "dossierScore": -1.5,
+        "hasEvidence": true,
+        "clarity": "Definida",
+        "quote": "",
         "voteEvidence": [
           {
             "lawId": "financiamiento-universitario-2024",
@@ -1963,6 +2290,9 @@ export const IDEOLOGY_MODEL = {
         "score": -0.2,
         "voteScore": null,
         "dossierScore": -0.2,
+        "hasEvidence": true,
+        "clarity": "Ambigua",
+        "quote": "",
         "voteEvidence": [],
         "excerpt": "No constan en el archivo propuestas suyas sobre seguridad ciudadana, delito o fuerzas policiales."
       },
@@ -1970,6 +2300,9 @@ export const IDEOLOGY_MODEL = {
         "score": 0.9,
         "voteScore": null,
         "dossierScore": 0.9,
+        "hasEvidence": true,
+        "clarity": "Definida",
+        "quote": "",
         "voteEvidence": [],
         "excerpt": "Rechazó el DNU 70/2023 en el Senado (42 votos negativos) y eliminó facultades delegadas."
       },
@@ -1977,6 +2310,9 @@ export const IDEOLOGY_MODEL = {
         "score": 0.14,
         "voteScore": -1.25,
         "dossierScore": 0.6,
+        "hasEvidence": true,
+        "clarity": "Definida",
+        "quote": "",
         "voteEvidence": [
           {
             "lawId": "ley-bases-2024",
@@ -2009,6 +2345,9 @@ export const IDEOLOGY_MODEL = {
         "score": 0.73,
         "voteScore": 1,
         "dossierScore": 0.5,
+        "hasEvidence": true,
+        "clarity": "Definida",
+        "quote": "",
         "voteEvidence": [
           {
             "lawId": "ley-bases-2024",
@@ -2031,6 +2370,9 @@ export const IDEOLOGY_MODEL = {
         "score": 0.51,
         "voteScore": 1,
         "dossierScore": 0.3,
+        "hasEvidence": true,
+        "clarity": "Definida",
+        "quote": "",
         "voteEvidence": [
           {
             "lawId": "ley-bases-2024",
@@ -2046,6 +2388,9 @@ export const IDEOLOGY_MODEL = {
         "score": 0.82,
         "voteScore": 1,
         "dossierScore": 0.7,
+        "hasEvidence": true,
+        "clarity": "Definida",
+        "quote": "",
         "voteEvidence": [
           {
             "lawId": "ley-bases-2024",
@@ -2068,6 +2413,9 @@ export const IDEOLOGY_MODEL = {
         "score": 0.22,
         "voteScore": -0.25,
         "dossierScore": 0.6,
+        "hasEvidence": true,
+        "clarity": "Definida",
+        "quote": "",
         "voteEvidence": [
           {
             "lawId": "movilidad-jubilatoria-2024",
@@ -2090,6 +2438,9 @@ export const IDEOLOGY_MODEL = {
         "score": -0.61,
         "voteScore": -1,
         "dossierScore": -0.3,
+        "hasEvidence": true,
+        "clarity": "Definida",
+        "quote": "",
         "voteEvidence": [
           {
             "lawId": "financiamiento-universitario-2024",
@@ -2105,6 +2456,9 @@ export const IDEOLOGY_MODEL = {
         "score": 1.8,
         "voteScore": null,
         "dossierScore": 1.8,
+        "hasEvidence": true,
+        "clarity": "Definida",
+        "quote": "",
         "voteEvidence": [],
         "excerpt": "La seguridad constituye el principal activo reivindicado por Pullaro, quien exhibe una caída provincial de homicidios de 399 casos en 2023 a 210 en 2025 y el control estricto de las cárceles. No obstante, verificaciones…"
       },
@@ -2112,6 +2466,9 @@ export const IDEOLOGY_MODEL = {
         "score": 0.8,
         "voteScore": null,
         "dossierScore": 0.8,
+        "hasEvidence": true,
+        "clarity": "Definida",
+        "quote": "",
         "voteEvidence": [],
         "excerpt": "Impulsó reforma constitucional tras 63 años obteniendo cerca del 35% en elecciones de abril 2025."
       },
@@ -2119,6 +2476,9 @@ export const IDEOLOGY_MODEL = {
         "score": 0.77,
         "voteScore": 1,
         "dossierScore": 0.7,
+        "hasEvidence": true,
+        "clarity": "Definida",
+        "quote": "",
         "voteEvidence": [
           {
             "lawId": "ley-bases-2024",
@@ -2151,6 +2511,9 @@ export const IDEOLOGY_MODEL = {
         "score": 0.73,
         "voteScore": 1,
         "dossierScore": 0.5,
+        "hasEvidence": true,
+        "clarity": "Definida",
+        "quote": "",
         "voteEvidence": [
           {
             "lawId": "ley-bases-2024",
@@ -2173,6 +2536,9 @@ export const IDEOLOGY_MODEL = {
         "score": 0.44,
         "voteScore": 1,
         "dossierScore": 0.2,
+        "hasEvidence": true,
+        "clarity": "Definida",
+        "quote": "",
         "voteEvidence": [
           {
             "lawId": "ley-bases-2024",
@@ -2188,6 +2554,9 @@ export const IDEOLOGY_MODEL = {
         "score": 0.82,
         "voteScore": 1,
         "dossierScore": 0.7,
+        "hasEvidence": true,
+        "clarity": "Parcial",
+        "quote": "",
         "voteEvidence": [
           {
             "lawId": "ley-bases-2024",
@@ -2210,6 +2579,9 @@ export const IDEOLOGY_MODEL = {
         "score": 0.16,
         "voteScore": -0.25,
         "dossierScore": 0.5,
+        "hasEvidence": true,
+        "clarity": "Definida",
+        "quote": "",
         "voteEvidence": [
           {
             "lawId": "movilidad-jubilatoria-2024",
@@ -2232,6 +2604,9 @@ export const IDEOLOGY_MODEL = {
         "score": -0.61,
         "voteScore": -1,
         "dossierScore": -0.3,
+        "hasEvidence": true,
+        "clarity": "Parcial",
+        "quote": "",
         "voteEvidence": [
           {
             "lawId": "financiamiento-universitario-2024",
@@ -2247,6 +2622,9 @@ export const IDEOLOGY_MODEL = {
         "score": 1,
         "voteScore": null,
         "dossierScore": 1,
+        "hasEvidence": false,
+        "clarity": "Parcial",
+        "quote": "",
         "voteEvidence": [],
         "excerpt": "Seguridad absorbe el 21% de la inversión social en el Presupuesto 2025 ($5,8 billones) y recibe recursos específicos en zonas productivas mediante el Fondo de Desarrollo Agropecuario ($251 mil millones en 2025 para infr…"
       },
@@ -2254,6 +2632,9 @@ export const IDEOLOGY_MODEL = {
         "score": 0.8,
         "voteScore": null,
         "dossierScore": 0.8,
+        "hasEvidence": true,
+        "clarity": "Definida",
+        "quote": "",
         "voteEvidence": [],
         "excerpt": "Gastó al menos $30.332 millones en publicidad oficial durante 2025 en 19.154 pagos."
       },
@@ -2261,6 +2642,9 @@ export const IDEOLOGY_MODEL = {
         "score": 0.7,
         "voteScore": 1,
         "dossierScore": 0.6,
+        "hasEvidence": true,
+        "clarity": "Definida",
+        "quote": "",
         "voteEvidence": [
           {
             "lawId": "ley-bases-2024",
@@ -2293,6 +2677,9 @@ export const IDEOLOGY_MODEL = {
         "score": 0.67,
         "voteScore": 0.63,
         "dossierScore": 0.7,
+        "hasEvidence": true,
+        "clarity": "Definida",
+        "quote": "",
         "voteEvidence": [
           {
             "lawId": "ley-bases-2024",
@@ -2315,6 +2702,9 @@ export const IDEOLOGY_MODEL = {
         "score": 0.52,
         "voteScore": 1.25,
         "dossierScore": 0.2,
+        "hasEvidence": true,
+        "clarity": "Definida",
+        "quote": "",
         "voteEvidence": [
           {
             "lawId": "ley-bases-2024",
@@ -2330,6 +2720,9 @@ export const IDEOLOGY_MODEL = {
         "score": 1.1,
         "voteScore": 1.25,
         "dossierScore": 1,
+        "hasEvidence": true,
+        "clarity": "Parcial",
+        "quote": "",
         "voteEvidence": [
           {
             "lawId": "ley-bases-2024",
@@ -2352,6 +2745,9 @@ export const IDEOLOGY_MODEL = {
         "score": 0.09,
         "voteScore": -0.78,
         "dossierScore": 0.8,
+        "hasEvidence": true,
+        "clarity": "Definida",
+        "quote": "",
         "voteEvidence": [
           {
             "lawId": "movilidad-jubilatoria-2024",
@@ -2374,6 +2770,9 @@ export const IDEOLOGY_MODEL = {
         "score": -0.4,
         "voteScore": -1.25,
         "dossierScore": 0.3,
+        "hasEvidence": true,
+        "clarity": "Definida",
+        "quote": "",
         "voteEvidence": [
           {
             "lawId": "financiamiento-universitario-2024",
@@ -2389,6 +2788,9 @@ export const IDEOLOGY_MODEL = {
         "score": 1.5,
         "voteScore": null,
         "dossierScore": 1.5,
+        "hasEvidence": true,
+        "clarity": "Definida",
+        "quote": "",
         "voteEvidence": [],
         "excerpt": "Sostiene una agenda de mano dura centrada en la creación de una Agencia Federal contra el narcotráfico, el fortalecimiento de las Fuerzas Armadas para el control fronterizo y la expulsión de inmigrantes que cometan deli…"
       },
@@ -2396,6 +2798,9 @@ export const IDEOLOGY_MODEL = {
         "score": 1,
         "voteScore": null,
         "dossierScore": 1,
+        "hasEvidence": true,
+        "clarity": "Ambigua",
+        "quote": "",
         "voteEvidence": [],
         "excerpt": "Presentó cautelar contra artículo 154 del DNU 70/2023 para proteger la Ley de Tierras."
       },
@@ -2403,6 +2808,9 @@ export const IDEOLOGY_MODEL = {
         "score": 0.91,
         "voteScore": 1.25,
         "dossierScore": 0.8,
+        "hasEvidence": true,
+        "clarity": "Definida",
+        "quote": "",
         "voteEvidence": [
           {
             "lawId": "ley-bases-2024",
@@ -2435,6 +2843,9 @@ export const IDEOLOGY_MODEL = {
         "score": -0.89,
         "voteScore": -1,
         "dossierScore": -0.8,
+        "hasEvidence": false,
+        "clarity": "Parcial",
+        "quote": "",
         "voteEvidence": [
           {
             "lawId": "ley-bases-2024",
@@ -2457,6 +2868,9 @@ export const IDEOLOGY_MODEL = {
         "score": -1.42,
         "voteScore": -1,
         "dossierScore": -1.6,
+        "hasEvidence": false,
+        "clarity": "Parcial",
+        "quote": "",
         "voteEvidence": [
           {
             "lawId": "ley-bases-2024",
@@ -2472,6 +2886,9 @@ export const IDEOLOGY_MODEL = {
         "score": -0.88,
         "voteScore": -1,
         "dossierScore": -0.8,
+        "hasEvidence": false,
+        "clarity": "Parcial",
+        "quote": "",
         "voteEvidence": [
           {
             "lawId": "ley-bases-2024",
@@ -2494,6 +2911,9 @@ export const IDEOLOGY_MODEL = {
         "score": -1,
         "voteScore": -1,
         "dossierScore": -1,
+        "hasEvidence": false,
+        "clarity": "Parcial",
+        "quote": "",
         "voteEvidence": [
           {
             "lawId": "movilidad-jubilatoria-2024",
@@ -2516,6 +2936,9 @@ export const IDEOLOGY_MODEL = {
         "score": -0.73,
         "voteScore": -1,
         "dossierScore": -0.5,
+        "hasEvidence": false,
+        "clarity": "Ambigua",
+        "quote": "",
         "voteEvidence": [
           {
             "lawId": "financiamiento-universitario-2024",
@@ -2531,6 +2954,9 @@ export const IDEOLOGY_MODEL = {
         "score": 2,
         "voteScore": null,
         "dossierScore": 2,
+        "hasEvidence": true,
+        "clarity": "Definida",
+        "quote": "",
         "voteEvidence": [],
         "excerpt": "Propone una reforma integral de la Policía de la Ciudad y la creación de una policía judicial especializada como eje central de su campaña porteña de 2025, en línea con la doctrina de tolerancia cero y servicio militar…"
       },
@@ -2538,6 +2964,9 @@ export const IDEOLOGY_MODEL = {
         "score": -1.5,
         "voteScore": null,
         "dossierScore": -1.5,
+        "hasEvidence": true,
+        "clarity": "Definida",
+        "quote": "",
         "voteEvidence": [],
         "excerpt": "Defiende soberanía estatal y empresarial nacional en Vaca Muerta frente al conflicto Milei-Techint."
       },
@@ -2545,6 +2974,9 @@ export const IDEOLOGY_MODEL = {
         "score": -1.23,
         "voteScore": -1,
         "dossierScore": -1.3,
+        "hasEvidence": false,
+        "clarity": "Parcial",
+        "quote": "",
         "voteEvidence": [
           {
             "lawId": "ley-bases-2024",

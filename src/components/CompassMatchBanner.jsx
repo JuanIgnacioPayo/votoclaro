@@ -107,20 +107,32 @@ export default function CompassMatchBanner({ politician }) {
       const diff = Math.abs(userVal - candVal);
       const q = QUESTION_BY_ID[qId];
       const bd = breakdown[qId] || {};
+      const hasEvidence = typeof ovVal === 'number' || bd.hasEvidence !== false;
+      const sameSide = userVal * candVal > 0.05 || (Math.abs(userVal) < 0.35 && Math.abs(candVal) < 0.35);
       return {
         qId,
         axisLabel: q?.axis || qId,
         diff,
         candVal,
+        hasEvidence,
+        sameSide,
+        quote: bd.quote || '',
         userChoiceText: describeUserChoice(qId, userCompass.multiSelections, userVal),
-        candStanceText: describeStanceOnAxis(qId, candVal),
+        candStanceText: hasEvidence
+          ? describeStanceOnAxis(qId, candVal)
+          : 'Sin definiciones programáticas propias documentadas en las fuentes públicas sobre este tema.',
         voteEvidence: bd.voteEvidence || [],
       };
     });
 
-    axisDetails.sort((a, b) => a.diff - b.diff);
-    const strongestMatches = axisDetails.slice(0, 3);
-    const biggestGaps = [...axisDetails].reverse().filter((x) => x.diff >= 1.1).slice(0, 2);
+    const strongestMatches = axisDetails
+      .filter((x) => x.hasEvidence && x.sameSide)
+      .sort((a, b) => a.diff - b.diff)
+      .slice(0, 3);
+    const biggestGaps = axisDetails
+      .filter((x) => !x.hasEvidence || x.diff >= 1.1)
+      .sort((a, b) => b.diff - a.diff)
+      .slice(0, 2);
 
     return {
       rank: rankIdx + 1,
@@ -223,6 +235,11 @@ export default function CompassMatchBanner({ politician }) {
                     <span className="font-bold text-brand-300">Postura de {firstName}: </span>
                     {m.candStanceText}
                   </p>
+                  {m.quote && (
+                    <p className="mt-1.5 italic text-[10px] leading-snug text-white/55">
+                      «{m.quote}»
+                    </p>
+                  )}
                   {m.voteEvidence.length > 0 && (
                     <div className="mt-2 space-y-1 border-t border-white/[0.06] pt-1.5">
                       {m.voteEvidence.map((ve) => (

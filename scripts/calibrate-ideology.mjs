@@ -157,6 +157,25 @@ function getExcerpt(pol, axisKey, axisIds) {
   return clean.length > 220 ? `${clean.slice(0, 219).trimEnd()}…` : clean;
 }
 
+const NO_EVIDENCE_RE = /no registran|no registra|tampoco existen pronunciamientos|no existen pronunciamientos|no contiene un programa|no presenta definiciones|no presenta propuestas|sin definiciones|sin programa|sin propuestas|no hay registros|sin postura|no se registran|no cuenta con|escasas definiciones|sin un programa/i;
+
+function evaluateAxisEvidence(pol, axisIds, voteEvidence) {
+  const axes = pol?.analysis?.axes || [];
+  const primary = axes.find((a) => a.id === axisIds[0]);
+  const hasRollCallVote = voteEvidence.some(
+    (v) =>
+      (v.code === 'favor' || v.code === 'contra') &&
+      /vot[oó]|desempat|dictamen|proyecto|senado|diputad/i.test(String(v.note || '')),
+  );
+  if (!primary) return { hasEvidence: hasRollCallVote, clarity: 'Sin datos', quote: '' };
+  const firstKm = primary.keyMeasures?.[0]?.text || '';
+  const txt = `${primary.summary || ''} ${primary.stance || ''} ${firstKm}`;
+  const isWeak = !primary.clarity || primary.clarity === 'Sin datos' || NO_EVIDENCE_RE.test(txt);
+  const hasEvidence = !isWeak || hasRollCallVote;
+  const quote = String(primary.quote || '').trim().slice(0, 220);
+  return { hasEvidence, clarity: primary.clarity || 'Sin datos', quote };
+}
+
 function main() {
   const seedPath = path.join(ROOT, 'public', 'seed', 'top9-candidates.json');
   const raw = JSON.parse(fs.readFileSync(seedPath, 'utf8'));
@@ -215,11 +234,16 @@ function main() {
         finalScore = clamp(finalScore, -1.45, 1.45);
       }
 
+      const ev = evaluateAxisEvidence(pol, cfg.axisIds, voteEvidence);
+
       scores[axisKey] = finalScore;
       breakdown[axisKey] = {
         score: finalScore,
         voteScore,
         dossierScore,
+        hasEvidence: ev.hasEvidence,
+        clarity: ev.clarity,
+        quote: ev.quote,
         voteEvidence,
         excerpt: getExcerpt(pol, axisKey, cfg.axisIds),
       };
