@@ -372,7 +372,7 @@ export default function IdeologyMapPage() {
             to="/brujula"
             className="inline-flex items-center gap-1.5 rounded-xl border border-brand-400/35 bg-brand-400/10 px-3 py-1.5 text-xs font-bold text-brand-200 hover:bg-brand-400/20"
           >
-            <Compass size={14} /> {savedUserAnswers ? 'Actualizar mi test' : 'Hacer test: ¿A quién voto?'}
+            <Compass size={14} /> {savedUserAnswers ? 'Actualizar mi test' : 'Test: ¿A quién voto?'}
           </Link>
           <Link
             to="/comparar"

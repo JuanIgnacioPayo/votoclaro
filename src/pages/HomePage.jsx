@@ -448,7 +448,7 @@ export default function HomePage() {
           >
             <span className="inline-flex items-center gap-1.5 truncate">
               <Compass size={14} className="shrink-0 text-brand-300" />
-              <span className="truncate">Hacer test: ¿A quién voto?</span>
+              <span className="truncate">Test: ¿A quién voto?</span>
             </span>
             <ChevronRight size={13} className="shrink-0 text-white/40" />
           </Link>
