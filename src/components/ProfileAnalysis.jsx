@@ -107,7 +107,27 @@ const MEASURE_SIGNAL_STYLE = {
   },
 };
 
-/** Pestaña: Mapa de posturas por los 6 ejes temáticos (con punteo rápido visual + desarrollo extensible) */
+function matchEvidenceForMeasure(measureText = '', evidenceList = []) {
+  if (!evidenceList.length) return [];
+  const norm = (s) =>
+    String(s || '')
+      .toLowerCase()
+      .normalize('NFD')
+      .replace(/[\u0300-\u036f]/g, '');
+  const tokens = norm(measureText)
+    .split(/[^a-z0-9%]+/)
+    .filter((w) => w.length >= 4 || /\d/.test(w));
+  const scored = evidenceList.map((ev) => {
+    const ne = norm(ev);
+    const hits = tokens.reduce((acc, tk) => acc + (ne.includes(tk) ? 1 : 0), 0);
+    return { ev, hits };
+  });
+  scored.sort((a, b) => b.hits - a.hits);
+  const matched = scored.filter((x) => x.hits > 0).slice(0, 2).map((x) => x.ev);
+  return matched.length > 0 ? matched : evidenceList.slice(0, 2);
+}
+
+/** Pestaña: Mapa de posturas por los 6 ejes temáticos (con punteo rápido visual + fuentes cliqueables + desarrollo extensible) */
 export function AxesPanel({
   axes = [],
   statementsById = {},
@@ -117,8 +137,10 @@ export function AxesPanel({
   politicianName = '',
 }) {
   const [expanded, setExpanded] = useState({});
+  const [openMeasure, setOpenMeasure] = useState({});
   const list = axes.length ? axes : STANDARD_AXES.map((a) => ({ axisId: a.id, label: a.label, clarity: 'Sin datos' }));
   const toggleExpand = (key) => setExpanded((prev) => ({ ...prev, [key]: !prev[key] }));
+  const toggleMeasure = (mKey) => setOpenMeasure((prev) => ({ ...prev, [mKey]: !prev[mKey] }));
 
   return (
     <section className="animate-fade-up grid grid-cols-1 gap-4 md:grid-cols-2">
@@ -152,22 +174,76 @@ export function AxesPanel({
 
               {hasData ? (
                 <>
-                  {/* Vista rápida en punteo clasificado (A favor / En debate / Alerta) */}
+                  {/* Vista rápida en punteo clasificado (cliqueable para ver fuentes y reportar) */}
                   {keyMeasures.length > 0 ? (
                     <ul className="mt-3 space-y-2">
                       {keyMeasures.map((m, idx) => {
                         const sig = MEASURE_SIGNAL_STYLE[m.signal] ?? MEASURE_SIGNAL_STYLE.mixto;
+                        const mKey = `${axisKey}-${idx}`;
+                        const isMeasureOpen = Boolean(openMeasure[mKey]);
+                        const matchedEv = isMeasureOpen ? matchEvidenceForMeasure(m.text, evidenceList) : [];
                         return (
                           <li
                             key={idx}
-                            className="flex items-start gap-2 rounded-xl border border-white/[0.06] bg-black/25 px-2.5 py-2 text-xs leading-snug text-white/85"
+                            className={`overflow-hidden rounded-xl border transition ${
+                              isMeasureOpen
+                                ? 'border-brand-400/35 bg-brand-400/[0.06]'
+                                : 'border-white/[0.06] bg-black/25 hover:border-white/15 hover:bg-white/[0.04]'
+                            }`}
                           >
-                            <span
-                              className={`mt-0.5 shrink-0 rounded-full border px-1.5 py-0.5 text-[9px] font-bold uppercase tracking-wide ${sig.badge}`}
+                            <button
+                              type="button"
+                              onClick={() => toggleMeasure(mKey)}
+                              aria-expanded={isMeasureOpen}
+                              className="flex w-full items-start gap-2 px-2.5 py-2 text-left text-xs leading-snug text-white/85"
                             >
-                              {sig.label}
-                            </span>
-                            <span className="min-w-0 flex-1">{m.text}</span>
+                              <span
+                                className={`mt-0.5 shrink-0 rounded-full border px-1.5 py-0.5 text-[9px] font-bold uppercase tracking-wide ${sig.badge}`}
+                              >
+                                {sig.label}
+                              </span>
+                              <span className="min-w-0 flex-1">{m.text}</span>
+                              <span className="mt-0.5 inline-flex shrink-0 items-center gap-0.5 text-[10px] font-semibold text-white/40">
+                                {isMeasureOpen ? <ChevronUp size={13} /> : <ChevronDown size={13} />}
+                              </span>
+                            </button>
+
+                            {isMeasureOpen && (
+                              <div className="space-y-2 border-t border-white/[0.07] bg-black/30 px-3 py-2.5 text-[11px] leading-relaxed text-white/75">
+                                <p className="text-[10px] font-bold uppercase tracking-wider text-brand-300">
+                                  Fuentes y respaldo verificable ({ax.label || meta.label})
+                                </p>
+                                {m.source && (
+                                  <p className="font-semibold text-white/90">{m.source}</p>
+                                )}
+                                {matchedEv.length > 0 ? (
+                                  <ul className="list-disc space-y-1 pl-4 text-white/75">
+                                    {matchedEv.map((ev, i) => (
+                                      <li key={i}>{ev}</li>
+                                    ))}
+                                  </ul>
+                                ) : (
+                                  <p className="text-white/60">
+                                    Respaldado por el expediente verificado de {politicianName || 'este dirigente'} en el eje {ax.label || meta.label}.
+                                    {summaryText ? ` «${summaryText.slice(0, 180)}${summaryText.length > 180 ? '…' : ''}»` : ''}
+                                  </p>
+                                )}
+
+                                {politicianId && (
+                                  <div className="pt-1">
+                                    <ClaimFeedbackBar
+                                      claimId={`${politicianId}__axis_${axisKey}_m${idx}`}
+                                      claimTitle={`${politicianName || politicianId} · ${ax.label || meta.label}`}
+                                      claimText={m.text}
+                                      contextType="perfil"
+                                      entityId={politicianId}
+                                      entityName={politicianName}
+                                      compact
+                                    />
+                                  </div>
+                                )}
+                              </div>
+                            )}
                           </li>
                         );
                       })}

@@ -3253,12 +3253,12 @@
                 "text": "Su espacio reabrió escuelas técnicas y leyes laborales pro-trabajador entre 2003 y 2013."
               },
               {
-                "signal": "alerta",
-                "text": "SIPA confirma pérdida de 294.384 empleos registrados y cierre de 21.938 empleadores (2023–2025)."
+                "signal": "mixto",
+                "text": "Cuestiona la política laboral actual citando la caída del empleo registrado y cierre de PyMEs (2023–2025)."
               },
               {
                 "signal": "alerta",
-                "text": "CEPA registra caída real del 16,5% en salarios privados y 35,2% en públicos nacionales."
+                "text": "Sus metas de desocupación <3% y reparto 60/40 carecen de modelización presupuestaria independiente."
               }
             ],
             "quote": "La sociedad que nosotros tenemos que construir es con trabajo; el trabajo es el ordenador."
@@ -3752,10 +3752,6 @@
               {
                 "signal": "mixto",
                 "text": "Planteó reforma agraria frutihortícola en La Plata y Mar del Plata sin proyecto legislativo."
-              },
-              {
-                "signal": "alerta",
-                "text": "Pobreza INDEC alcanzó 32,3% en el primer semestre de 2026, con 7,5% de indigencia."
               }
             ],
             "quote": "Lograr que toda familia tenga un techo, todo campesino tierra, todo trabajador sus derechos."
@@ -3852,10 +3848,6 @@
               {
                 "signal": "mixto",
                 "text": "Reclamó reforma educativa bonaerense contra programas del siglo XIX, sin detallar currícula ni fondos."
-              },
-              {
-                "signal": "alerta",
-                "text": "Pobreza infantil INDEC llegó al 44,5% en el primer semestre de 2026 (0-14 años)."
               }
             ],
             "quote": "Se puede hacer una transformación sideral."
@@ -5306,8 +5298,8 @@
                 "text": "Denunció el congelamiento del bono previsional en $70.000 desde marzo de 2024 frente a inflación."
               },
               {
-                "signal": "alerta",
-                "text": "El Ejecutivo vetó en agosto de 2025 la suba previsional y pactó reforma con el FMI."
+                "signal": "favorable",
+                "text": "Votó a favor de la recomposición previsional y rechazó el veto presidencial de agosto de 2025."
               }
             ]
           },
@@ -6390,8 +6382,8 @@
                 "text": "Reforma laboral docente y cierre escolar aplicados por decreto sin debate legislativo."
               },
               {
-                "signal": "alerta",
-                "text": "Nación demoró giros de coparticipación desde julio 2025 pese a cautelar de Corte Suprema."
+                "signal": "mixto",
+                "text": "Mantiene reclamo judicial ante la Corte Suprema por demoras de Nación en giros de coparticipación."
               }
             ],
             "quote": "En esta Ciudad se bajan impuestos."
@@ -6743,10 +6735,6 @@
                 "text": "Presentó dictamen de 150 páginas disolviendo el RIGI y subiendo Ganancias y Bienes Personales."
               },
               {
-                "signal": "alerta",
-                "text": "La jubilación mínima con bono cayó 5,8% real en septiembre de 2024 pese a su rechazo."
-              },
-              {
                 "signal": "mixto",
                 "text": "Admitió en 2025 errores en la Resolución 125 de 2008, pero defendió las retenciones."
               },
@@ -6774,10 +6762,6 @@
               {
                 "signal": "mixto",
                 "text": "Propuso estandarizar multas laborales y limitar ultraactividad de convenios a los firmados este siglo."
-              },
-              {
-                "signal": "alerta",
-                "text": "Salarios docentes universitarios perdieron 29,1% real entre noviembre de 2023 y agosto de 2025."
               },
               {
                 "signal": "mixto",
@@ -6834,10 +6818,6 @@
               {
                 "signal": "alerta",
                 "text": "Su proyecto de emergencia universitaria 1092/24 nunca tuvo dictamen y caducó en febrero de 2026."
-              },
-              {
-                "signal": "alerta",
-                "text": "El presupuesto universitario cayó 30,4% real hasta agosto de 2025 tras los vetos presidenciales."
               },
               {
                 "signal": "alerta",
@@ -8802,10 +8782,6 @@
               {
                 "signal": "mixto",
                 "text": "CABA registra 26.000 policías y tasa delictiva mínima en 27 años, pese a fugas."
-              },
-              {
-                "signal": "alerta",
-                "text": "En 2023 CABA omitió enviar estadísticas al Sistema Nacional de Información Criminal, con 17 fugados."
               }
             ],
             "quote": "Planteamos la reforma de la policía de la Ciudad."
