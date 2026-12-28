@@ -1853,20 +1853,20 @@ export const IDEOLOGY_MODEL = {
     "sourcesCount": 46,
     "confidence": "Alta",
     "scores": {
-      "estado": -0.51,
-      "industria": -0.3,
-      "trabajo": -0.38,
-      "tarifas": -0.4,
-      "educacion": -1.11,
-      "seguridad": 0.5,
-      "exterior": 0.7,
-      "deuda": 0.06
+      "estado": -0.89,
+      "industria": -0.72,
+      "trabajo": -0.26,
+      "tarifas": -0.95,
+      "educacion": -1.39,
+      "seguridad": -0.2,
+      "exterior": 0.9,
+      "deuda": 0.14
     },
     "breakdown": {
       "estado": {
-        "score": -0.51,
+        "score": -0.89,
         "voteScore": -1.25,
-        "dossierScore": 0.1,
+        "dossierScore": -0.6,
         "voteEvidence": [
           {
             "lawId": "ley-bases-2024",
@@ -1886,9 +1886,9 @@ export const IDEOLOGY_MODEL = {
         "excerpt": "En su dictamen propio de la Ley Bases propuso disolver el RIGI por considerarlo excesivamente beneficioso, excluir de las privatizaciones a Aerolíneas Argentinas, Correo Argentino y Radio y Televisió…"
       },
       "industria": {
-        "score": -0.3,
+        "score": -0.72,
         "voteScore": -1.25,
-        "dossierScore": 0.1,
+        "dossierScore": -0.5,
         "voteEvidence": [
           {
             "lawId": "ley-bases-2024",
@@ -1901,9 +1901,9 @@ export const IDEOLOGY_MODEL = {
         "excerpt": "En su dictamen propio de la Ley Bases propuso disolver el RIGI por considerarlo excesivamente beneficioso, excluir de las privatizaciones a Aerolíneas Argentinas, Correo Argentino y Radio y Televisió…"
       },
       "trabajo": {
-        "score": -0.38,
+        "score": -0.26,
         "voteScore": -1.25,
-        "dossierScore": 0.2,
+        "dossierScore": 0.4,
         "voteEvidence": [
           {
             "lawId": "ley-bases-2024",
@@ -1923,9 +1923,9 @@ export const IDEOLOGY_MODEL = {
         "excerpt": "En su dictamen propio de la Ley Bases propuso disolver el RIGI por considerarlo excesivamente beneficioso, excluir de las privatizaciones a Aerolíneas Argentinas, Correo Argentino y Radio y Televisió…"
       },
       "tarifas": {
-        "score": -0.4,
+        "score": -0.95,
         "voteScore": -1.25,
-        "dossierScore": 0.3,
+        "dossierScore": -0.7,
         "voteEvidence": [
           {
             "lawId": "movilidad-jubilatoria-2024",
@@ -1945,9 +1945,9 @@ export const IDEOLOGY_MODEL = {
         "excerpt": "En su dictamen propio de la Ley Bases propuso disolver el RIGI por considerarlo excesivamente beneficioso, excluir de las privatizaciones a Aerolíneas Argentinas, Correo Argentino y Radio y Televisió…"
       },
       "educacion": {
-        "score": -1.11,
+        "score": -1.39,
         "voteScore": -1.25,
-        "dossierScore": -1,
+        "dossierScore": -1.5,
         "voteEvidence": [
           {
             "lawId": "financiamiento-universitario-2024",
@@ -1960,23 +1960,23 @@ export const IDEOLOGY_MODEL = {
         "excerpt": "Las fuentes del archivo registran únicamente menciones puntuales sin un programa sanitario integral: Jorge Macri señaló en 2023 el trabajo semanal conjunto con el equipo de Lousteau en la Ley de Salu…"
       },
       "seguridad": {
-        "score": 0.5,
+        "score": -0.2,
         "voteScore": null,
-        "dossierScore": 0.5,
+        "dossierScore": -0.2,
         "voteEvidence": [],
         "excerpt": "En el ámbito de la seguridad estratégica e inteligencia, asumió en agosto de 2024 la presidencia de la Comisión Bicameral de Fiscalización de los Organismos y Actividades de Inteligencia frente a la…"
       },
       "exterior": {
-        "score": 0.7,
+        "score": 0.9,
         "voteScore": null,
-        "dossierScore": 0.7,
+        "dossierScore": 0.9,
         "voteEvidence": [],
         "excerpt": "En su dictamen propio de la Ley Bases propuso disolver el RIGI por considerarlo excesivamente beneficioso, excluir de las privatizaciones a Aerolíneas Argentinas, Correo Argentino y Radio y Televisió…"
       },
       "deuda": {
-        "score": 0.06,
+        "score": 0.14,
         "voteScore": -1.25,
-        "dossierScore": 0.5,
+        "dossierScore": 0.6,
         "voteEvidence": [
           {
             "lawId": "ley-bases-2024",

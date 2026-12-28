@@ -591,7 +591,9 @@ export default function CompassPage() {
                           {m.pol.role && (
                             <p className="truncate text-[11px] text-white/55">
                               {m.pol.role}
-                              {m.sourcesCount > 0 ? ` · ${m.sourcesCount} fuentes` : ''}
+                              {typeof m.agreedCount === 'number'
+                                ? ` · Coinciden en ${m.agreedCount}/${m.answeredTotal} temas`
+                                : ''}
                             </p>
                           )}
                           <p className="mt-1 text-[10px] text-white/55">

@@ -132,7 +132,7 @@ export const CANDIDATE_STANCES = {
     estado: 0.5, industria: 0.3, trabajo: 0.7, tarifas: 0.6, educacion: -0.3, seguridad: 1.8, exterior: 0.8, deuda: 0.7,
   },
   'martin-lousteau': {
-    estado: 0.1, industria: 0.1, trabajo: 0.2, tarifas: 0.3, educacion: -1, seguridad: 0.5, exterior: 0.7, deuda: 0.5,
+    estado: -0.6, industria: -0.5, trabajo: 0.4, tarifas: -0.7, educacion: -1.5, seguridad: -0.2, exterior: 0.9, deuda: 0.6,
   },
   'sergio-massa': {
     estado: -0.4, industria: -0.6, trabajo: -0.5, tarifas: -0.3, educacion: -1, seguridad: 0.8, exterior: -0.2, deuda: -0.2,
@@ -166,6 +166,10 @@ import { IDEOLOGY_MODEL } from './ideologyModel.generated.js';
  * Calcula afinidad (0..100%) entre las respuestas del usuario y todos los candidatos
  * usando el modelo calibrado (votos reales en leyes clave + expedientes de 38–71 fuentes)
  * y aplicando cualquier curación editorial en vivo (`overrides` desde Firestore).
+ *
+ * Incluye corrección anti-"efecto imán del centro": combina proximidad (Manhattan)
+ * con alineación direccional para que un candidato tibio en 0 nunca gane gratis
+ * frente a candidatos que sí comparten las convicciones firmes del votante.
  */
 export function computeCompassMatches(answers, overrides = {}, weights = {}) {
   const answeredKeys = Object.keys(answers).filter((k) => typeof answers[k] === 'number');
@@ -176,24 +180,49 @@ export function computeCompassMatches(answers, overrides = {}, weights = {}) {
     const modelEntry = IDEOLOGY_MODEL?.[id];
     const baseVec = modelEntry?.scores || CANDIDATE_STANCES[id] || {};
     const ov = overrides?.[id] || {};
-    let totalDiff = 0;
+    let scoreSum = 0;
     let totalWeight = 0;
+    let agreedCount = 0;
     const perAxis = [];
+
     for (const qId of answeredKeys) {
       const w = typeof weights[qId] === 'number' && weights[qId] > 0 ? weights[qId] : 1;
       const userVal = answers[qId];
       const candVal = typeof ov[qId] === 'number' ? ov[qId] : typeof baseVec[qId] === 'number' ? baseVec[qId] : 0;
       const diff = Math.abs(userVal - candVal);
-      totalDiff += diff * w;
+
+      // 1) Proximidad base (0..1)
+      let axisScore = 1 - diff / maxDiffPerQ;
+
+      // 2) Corrección anti-imán del centro (premia coincidencias reales de signo y convicción)
+      const sameSide = userVal * candVal > 0.05 || (Math.abs(userVal) < 0.35 && Math.abs(candVal) < 0.35);
+      if (sameSide) {
+        agreedCount += 1;
+        // Bonus si ambos tienen convicción clara del mismo lado
+        if (Math.abs(userVal) >= 0.8 && Math.abs(candVal) >= 0.8) {
+          axisScore += 0.14;
+        }
+      } else if (Math.abs(userVal) >= 1.0 && Math.abs(candVal) < 0.35) {
+        // Penaliza al candidato tibio (≈0) cuando el usuario tomó una postura firme
+        axisScore -= 0.16;
+      } else if (userVal * candVal < -0.1) {
+        // Penaliza contradicción directa de signo
+        axisScore -= 0.1;
+      }
+
+      axisScore = Math.max(0, Math.min(1, axisScore));
+      scoreSum += axisScore * w;
       totalWeight += w;
-      perAxis.push({ qId, diff, userVal, candVal });
+      perAxis.push({ qId, diff, userVal, candVal, sameSide });
     }
-    const maxTotal = totalWeight * maxDiffPerQ;
-    const pct = Math.round(Math.max(0, Math.min(100, (1 - totalDiff / maxTotal) * 100)));
+
+    const pct = Math.round(Math.max(0, Math.min(100, (scoreSum / totalWeight) * 100)));
     perAxis.sort((a, b) => a.diff - b.diff);
     return {
       id,
       pct,
+      agreedCount,
+      answeredTotal: answeredKeys.length,
       sourcesCount: modelEntry?.sourcesCount || 0,
       confidence: modelEntry?.confidence || 'Media',
       closestAxes: perAxis.slice(0, 3).map((x) => x.qId),
@@ -202,7 +231,7 @@ export function computeCompassMatches(answers, overrides = {}, weights = {}) {
     };
   });
 
-  return results.sort((a, b) => b.pct - a.pct);
+  return results.sort((a, b) => b.pct - a.pct || b.agreedCount - a.agreedCount);
 }
 
 /**
