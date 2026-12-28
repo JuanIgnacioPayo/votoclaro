@@ -174,12 +174,12 @@ export const IDEOLOGY_MODEL = {
     "confidence": "Alta",
     "scores": {
       "estado": -1.28,
-      "industria": -1.35,
+      "industria": -1.07,
       "trabajo": -1.3,
       "tarifas": -1.28,
       "educacion": -1.33,
       "seguridad": -0.7,
-      "exterior": -1.3,
+      "exterior": -1,
       "deuda": -1.23
     },
     "breakdown": {
@@ -209,9 +209,9 @@ export const IDEOLOGY_MODEL = {
         "excerpt": "Estatizó AFJP (2008) e YPF (2012), pero en 2024 planteó revisar la eficiencia estatal y abrir empresas públicas a participación de capital privado."
       },
       "industria": {
-        "score": -1.35,
+        "score": -1.07,
         "voteScore": -1,
-        "dossierScore": -1.5,
+        "dossierScore": -1.1,
         "hasEvidence": true,
         "clarity": "Definida",
         "quote": "No podemos seguir atados a una economía primarizada.",
@@ -305,9 +305,9 @@ export const IDEOLOGY_MODEL = {
         "excerpt": "Creó el Ministerio de Seguridad (2010) con operativos federales y en 2024 propuso inteligencia criminal, policía de proximidad y cámaras con IA."
       },
       "exterior": {
-        "score": -1.3,
+        "score": -1,
         "voteScore": null,
-        "dossierScore": -1.3,
+        "dossierScore": -1,
         "hasEvidence": true,
         "clarity": "Definida",
         "quote": "Recuperando para el país una autonomía en materia de diseño y ejecución de políticas públicas.",
@@ -506,12 +506,12 @@ export const IDEOLOGY_MODEL = {
     "confidence": "Media",
     "scores": {
       "estado": -1.33,
-      "industria": -1.42,
+      "industria": -1,
       "trabajo": -1.36,
       "tarifas": -1.33,
       "educacion": -1.44,
       "seguridad": -0.8,
-      "exterior": -1.4,
+      "exterior": -0.8,
       "deuda": -1.37
     },
     "breakdown": {
@@ -541,9 +541,9 @@ export const IDEOLOGY_MODEL = {
         "excerpt": "Defiende un Estado presente como escudo y red ante el ajuste nacional, aunque en el 3T 2026 logró superávit primario (6,8%) recortando gastos de capital (-34% real)."
       },
       "industria": {
-        "score": -1.42,
+        "score": -1,
         "voteScore": -1,
-        "dossierScore": -1.6,
+        "dossierScore": -1,
         "hasEvidence": true,
         "clarity": "Parcial",
         "quote": "Están destruyendo producción y trabajo nacional.",
@@ -637,9 +637,9 @@ export const IDEOLOGY_MODEL = {
         "excerpt": "Creó un fondo municipal de $71.500 millones tras la baja del FOFOFI y redujo los homicidios en PBA a 4,34 en 2024 y 4,2 preliminar en 2025, la menor tasa en 25 años."
       },
       "exterior": {
-        "score": -1.4,
+        "score": -0.8,
         "voteScore": null,
-        "dossierScore": -1.4,
+        "dossierScore": -0.8,
         "hasEvidence": true,
         "clarity": "Definida",
         "quote": "No podemos tener una política que responda a intereses que no son los nuestros.",
@@ -1008,8 +1008,8 @@ export const IDEOLOGY_MODEL = {
       "trabajo": -1.06,
       "tarifas": -1.11,
       "educacion": -1,
-      "seguridad": 0.8,
-      "exterior": -1.2,
+      "seguridad": 1.1,
+      "exterior": -1.7,
       "deuda": -1.08
     },
     "breakdown": {
@@ -1125,9 +1125,9 @@ export const IDEOLOGY_MODEL = {
         "excerpt": "Cuestiona la hegemonía de la escuela austríaca en las facultades, promueve cátedras de economía peronista y su espacio rechaza el veto al financiamiento universitario."
       },
       "seguridad": {
-        "score": 0.8,
+        "score": 1.1,
         "voteScore": null,
-        "dossierScore": 0.8,
+        "dossierScore": 1.1,
         "hasEvidence": true,
         "clarity": "Definida",
         "quote": "Hay que declarar la emergencia en seguridad.",
@@ -1135,9 +1135,9 @@ export const IDEOLOGY_MODEL = {
         "excerpt": "Propone declarar la emergencia en seguridad con policías provinciales bajo mando presidencial, combatir el narcotráfico en barrios cerrados y reequipar a las FF. AA."
       },
       "exterior": {
-        "score": -1.2,
+        "score": -1.7,
         "voteScore": null,
-        "dossierScore": -1.2,
+        "dossierScore": -1.7,
         "hasEvidence": true,
         "clarity": "Definida",
         "quote": "Gobernamos con balanza comercial favorable; por lo tanto hay equilibrio en el sector externo.",
@@ -2830,12 +2830,12 @@ export const IDEOLOGY_MODEL = {
     "confidence": "Media",
     "scores": {
       "estado": -0.89,
-      "industria": -1.42,
+      "industria": -1.56,
       "trabajo": -0.88,
       "tarifas": -1,
       "educacion": -0.73,
       "seguridad": 2,
-      "exterior": -1.5,
+      "exterior": -1.8,
       "deuda": -1.23
     },
     "breakdown": {
@@ -2865,9 +2865,9 @@ export const IDEOLOGY_MODEL = {
         "excerpt": "Propone ampliar capacidades estatales locales con policía judicial, microredes energéticas y control soberano sobre recursos estratégicos."
       },
       "industria": {
-        "score": -1.42,
+        "score": -1.56,
         "voteScore": -1,
-        "dossierScore": -1.6,
+        "dossierScore": -1.8,
         "hasEvidence": true,
         "clarity": "Parcial",
         "quote": "Lo peor de los argentinos es mejor que cualquier extranjero.",
@@ -2961,9 +2961,9 @@ export const IDEOLOGY_MODEL = {
         "excerpt": "Plantea reformar la Policía de la Ciudad y crear una policía judicial especializada en CABA bajo la doctrina de tolerancia cero del Frente Patriota Federal."
       },
       "exterior": {
-        "score": -1.5,
+        "score": -1.8,
         "voteScore": null,
-        "dossierScore": -1.5,
+        "dossierScore": -1.8,
         "hasEvidence": true,
         "clarity": "Definida",
         "quote": "Milei quiere convertir a la Argentina en un protectorado de Estados Unidos.",

@@ -27,8 +27,8 @@ export const COMPASS_QUESTIONS = [
     options: [
       { value: 2, label: 'Apertura comercial amplia y baja de aranceles para que bajen los precios al consumidor.' },
       { value: 1, label: 'Abrir importaciones gradualmente, bajar retenciones y priorizar la competitividad exportadora.' },
-      { value: -1, label: 'Proteger la industria nacional y las PyMEs con administración inteligente del comercio exterior.' },
-      { value: -2, label: 'Fuerte protección arancelaria, sustitución de importaciones y control estatal del comercio exterior.' },
+      { value: -1, label: 'Apoyar a las PyMEs con créditos y regulación moderada, manteniendo comercio abierto con socios como China y Brasil.' },
+      { value: -2, label: 'Proteccionismo industrial fuerte: frenar importaciones (incluidas chinas), sustituir producción local y crear trabajo fabril.' },
     ],
   },
   {
@@ -82,8 +82,8 @@ export const COMPASS_QUESTIONS = [
     options: [
       { value: 2, label: 'Alineamiento estratégico total con Estados Unidos e Israel y ruptura con bloques como BRICS.' },
       { value: 1, label: 'Prioridad comercial y diplomática con EE. UU. y la UE, reduciendo peso del Mercosur y China.' },
-      { value: -1, label: 'Política exterior soberana y pragmática: fortalecer Mercosur y comerciar con todos (Brasil, China, UE y EE. UU.).' },
-      { value: -2, label: 'Ruptura con el FMI y EE. UU., unidad latinoamericana antiimperialista y monopolio estatal del comercio.' },
+      { value: -1, label: 'Multilateralismo y agenda global: fortalecer Mercosur y ampliar lazos comerciales y financieros con China y otros bloques.' },
+      { value: -2, label: 'Soberanía nacional sin alineamientos: rechazar tutelas externas (ni EE. UU./FMI ni dependencia comercial de China).' },
     ],
   },
   {
@@ -138,16 +138,16 @@ export const CANDIDATE_STANCES = {
     estado: -0.4, industria: -0.6, trabajo: -0.5, tarifas: -0.3, educacion: -1, seguridad: 0.8, exterior: -0.2, deuda: -0.2,
   },
   'guillermo-moreno': {
-    estado: -0.7, industria: -2, trabajo: -1.1, tarifas: -1.2, educacion: -1, seguridad: 0.8, exterior: -1.2, deuda: -1.1,
+    estado: -0.7, industria: -2, trabajo: -1.1, tarifas: -1.2, educacion: -1, seguridad: 1.1, exterior: -1.7, deuda: -1.1,
   },
   'cesar-biondini': {
-    estado: -0.8, industria: -1.6, trabajo: -0.8, tarifas: -1, educacion: -0.5, seguridad: 2, exterior: -1.5, deuda: -1.3,
+    estado: -0.8, industria: -1.8, trabajo: -0.8, tarifas: -1, educacion: -0.5, seguridad: 2, exterior: -1.8, deuda: -1.3,
   },
   'cristina-fernandez-de-kirchner': {
-    estado: -1.5, industria: -1.5, trabajo: -1.5, tarifas: -1.5, educacion: -1.6, seguridad: -0.7, exterior: -1.3, deuda: -1.3,
+    estado: -1.5, industria: -1.1, trabajo: -1.5, tarifas: -1.5, educacion: -1.6, seguridad: -0.7, exterior: -1.0, deuda: -1.3,
   },
   'axel-kicillof': {
-    estado: -1.6, industria: -1.6, trabajo: -1.6, tarifas: -1.6, educacion: -1.8, seguridad: -0.8, exterior: -1.4, deuda: -1.5,
+    estado: -1.6, industria: -1.0, trabajo: -1.6, tarifas: -1.6, educacion: -1.8, seguridad: -0.8, exterior: -0.8, deuda: -1.5,
   },
   'juan-grabois': {
     estado: -1.8, industria: -1.6, trabajo: -1.8, tarifas: -1.8, educacion: -1.9, seguridad: -1.3, exterior: -1.7, deuda: -1.8,
