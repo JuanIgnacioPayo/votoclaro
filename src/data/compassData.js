@@ -123,10 +123,10 @@ export const CANDIDATE_STANCES = {
     estado: 1.2, industria: 0.5, trabajo: 1.2, tarifas: 1.2, educacion: 0.8, seguridad: 2, exterior: 1.2, deuda: 1.2,
   },
   'miguel-angel-pichetto': {
-    estado: 0.7, industria: 0.2, trabajo: 1, tarifas: 0.8, educacion: 0.3, seguridad: 1.5, exterior: 1, deuda: 0.8,
+    estado: 0.7, industria: -0.7, trabajo: 1, tarifas: 0.8, educacion: 0.3, seguridad: 1.5, exterior: 1, deuda: 0.8,
   },
   'martin-llaryora': {
-    estado: 0.5, industria: 0.2, trabajo: 0.7, tarifas: 0.5, educacion: -0.3, seguridad: 1, exterior: 0.8, deuda: 0.6,
+    estado: 0.5, industria: -0.2, trabajo: 0.7, tarifas: 0.5, educacion: -0.3, seguridad: 1, exterior: 0.8, deuda: 0.6,
   },
   'maximiliano-pullaro': {
     estado: 0.5, industria: 0.3, trabajo: 0.7, tarifas: 0.6, educacion: -0.3, seguridad: 1.8, exterior: 0.8, deuda: 0.7,

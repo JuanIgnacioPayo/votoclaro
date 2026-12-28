@@ -15,6 +15,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { CANDIDATE_STANCES } from '../src/data/compassData.js';
+import { COMPASS_EVIDENCE } from '../src/data/compassEvidence.js';
 import { CANDIDATE_VOTES, KEY_LAWS, VOTE_BADGE } from '../src/data/legislativeVotes.js';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
@@ -235,17 +236,21 @@ function main() {
       }
 
       const ev = evaluateAxisEvidence(pol, cfg.axisIds, voteEvidence);
+      const curated = COMPASS_EVIDENCE[pol.id]?.[axisKey];
+      const hasEvidence = typeof curated?.hasEvidence === 'boolean' ? curated.hasEvidence : ev.hasEvidence;
+      const excerpt = curated?.stance || getExcerpt(pol, axisKey, cfg.axisIds);
+      const quote = curated?.quote ?? ev.quote;
 
       scores[axisKey] = finalScore;
       breakdown[axisKey] = {
         score: finalScore,
         voteScore,
         dossierScore,
-        hasEvidence: ev.hasEvidence,
-        clarity: ev.clarity,
-        quote: ev.quote,
+        hasEvidence,
+        clarity: hasEvidence ? (ev.clarity === 'Sin datos' ? 'Verificada' : ev.clarity) : 'Sin definiciones',
+        quote,
         voteEvidence,
-        excerpt: getExcerpt(pol, axisKey, cfg.axisIds),
+        excerpt,
       };
     }
 

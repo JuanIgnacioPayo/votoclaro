@@ -23,7 +23,7 @@ export const IDEOLOGY_MODEL = {
         "dossierScore": 2,
         "hasEvidence": true,
         "clarity": "Parcial",
-        "quote": "",
+        "quote": "El ajuste tenía que hacerlo la política.",
         "voteEvidence": [
           {
             "lawId": "ley-bases-2024",
@@ -40,7 +40,7 @@ export const IDEOLOGY_MODEL = {
             "note": "Firmó el DNU 70/2023 en diciembre de 2023."
           }
         ],
-        "excerpt": "Encadenó tres años de superávit fiscal, llegando a 1,3%-1,4% primario y 0,4% financiero del PBI."
+        "excerpt": "Redujo ministerios de 18 a 8, recortó 29,7% real el gasto público y dictó 807 normas desregulatorias, incluyendo el DNU 70/2023 y la Ley Bases."
       },
       "industria": {
         "score": 1.78,
@@ -48,7 +48,7 @@ export const IDEOLOGY_MODEL = {
         "dossierScore": 2,
         "hasEvidence": true,
         "clarity": "Parcial",
-        "quote": "",
+        "quote": "Sorprende la defensa encendida de los populistas en favor de la protección de la industria nacional subsidiada.",
         "voteEvidence": [
           {
             "lawId": "ley-bases-2024",
@@ -58,7 +58,7 @@ export const IDEOLOGY_MODEL = {
             "note": "Impulsó y promulgó la ley como Presidente de la Nación."
           }
         ],
-        "excerpt": "Aprobó la reforma laboral 2026 y el régimen RIMI para incentivar inversiones en pymes."
+        "excerpt": "Eliminó las SIRA y retenciones a 4.400 bienes industriales, bajó aranceles a insumos y creó el RIGI y el RIMI, rechazando el proteccionismo subsidiado."
       },
       "trabajo": {
         "score": 1.7,
@@ -66,7 +66,7 @@ export const IDEOLOGY_MODEL = {
         "dossierScore": 2,
         "hasEvidence": true,
         "clarity": "Definida",
-        "quote": "",
+        "quote": "Aprobamos la ley de modernización laboral.",
         "voteEvidence": [
           {
             "lawId": "ley-bases-2024",
@@ -83,7 +83,7 @@ export const IDEOLOGY_MODEL = {
             "note": "Impulsó la restitución en 2024 (en 2023 había votado eliminarla como diputado)."
           }
         ],
-        "excerpt": "El Gobierno impulsó la desregulación y flexibilización del mercado laboral mediante el DNU 70/2023, la Ley Bases y la reforma laboral aprobada en 2026, junto con el régimen RIMI para inversiones pymes. En paralelo, defi…"
+        "excerpt": "Sancionó la reforma laboral 2026 y el RIMI, mientras se perdieron 274.000 empleos privados registrados y el salario mínimo cayó 40,8% real."
       },
       "tarifas": {
         "score": 1.66,
@@ -91,7 +91,7 @@ export const IDEOLOGY_MODEL = {
         "dossierScore": 2,
         "hasEvidence": true,
         "clarity": "Parcial",
-        "quote": "",
+        "quote": "Eliminar los subsidios económicos recalibrando la ecuación económica financiera del contrato.",
         "voteEvidence": [
           {
             "lawId": "movilidad-jubilatoria-2024",
@@ -108,7 +108,7 @@ export const IDEOLOGY_MODEL = {
             "note": "Firmó el DNU 70/2023 en diciembre de 2023."
           }
         ],
-        "excerpt": "La gestión priorizó el equilibrio fiscal y la restricción monetaria mediante un recorte del 30% real del gasto primario en 2024 y el dictado de 437 normas desregulatorias hasta septiembre de 2025, logrando bajar la infl…"
+        "excerpt": "Redujo 53,5% real los subsidios energéticos desde 2023, derivando en alzas del 661% en servicios públicos frente a 344% de inflación acumulada."
       },
       "educacion": {
         "score": 1.66,
@@ -116,7 +116,7 @@ export const IDEOLOGY_MODEL = {
         "dossierScore": 2,
         "hasEvidence": true,
         "clarity": "Ambigua",
-        "quote": "",
+        "quote": "El gasto en educación también aumenta un 8% por encima de la inflación.",
         "voteEvidence": [
           {
             "lawId": "financiamiento-universitario-2024",
@@ -126,7 +126,7 @@ export const IDEOLOGY_MODEL = {
             "note": "Vetó la ley (Decreto 879/2024) por equilibrio fiscal."
           }
         ],
-        "excerpt": "Decreto 366/2025 habilitó aranceles universitarios a extranjeros temporales, aunque ninguna universidad lo aplicó."
+        "excerpt": "Impulsó el Plan Nacional de Alfabetización y vouchers, pero el Presupuesto 2026 cayó 47,7% real en Educación frente a 2023 y derogó el piso del 6% del PBI."
       },
       "seguridad": {
         "score": 2,
@@ -134,9 +134,9 @@ export const IDEOLOGY_MODEL = {
         "dossierScore": 2,
         "hasEvidence": true,
         "clarity": "Definida",
-        "quote": "",
+        "quote": "Hemos terminado con los piquetes de una vez por todas.",
         "voteEvidence": [],
-        "excerpt": "Justicia anuló protocolo antipiquetes por inconstitucional tras registrarse entre 1.399 y 5.600 heridos."
+        "excerpt": "Implementó el protocolo antipiquetes (luego anulado judicialmente), el Plan Bandera y leyes antimafia y de reincidencia, con baja del 17% en homicidios."
       },
       "exterior": {
         "score": 2,
@@ -144,9 +144,9 @@ export const IDEOLOGY_MODEL = {
         "dossierScore": 2,
         "hasEvidence": true,
         "clarity": "Definida",
-        "quote": "",
+        "quote": "Somos un eslabón natural de la cadena de valor estratégica de Occidente.",
         "voteEvidence": [],
-        "excerpt": "Aprobó Presupuesto 2026 en el Senado por 46 votos tras ampliar su bloque legislativo."
+        "excerpt": "Alineó la política exterior con Estados Unidos y Occidente, ratificó el acuerdo Mercosur-UE, incorporó cazas F-16 y rechazó ingresar a los BRICS."
       },
       "deuda": {
         "score": 1.81,
@@ -154,7 +154,7 @@ export const IDEOLOGY_MODEL = {
         "dossierScore": 2,
         "hasEvidence": true,
         "clarity": "Parcial",
-        "quote": "",
+        "quote": "Nosotros bajamos 30.000 millones de dólares la deuda.",
         "voteEvidence": [
           {
             "lawId": "ley-bases-2024",
@@ -164,7 +164,7 @@ export const IDEOLOGY_MODEL = {
             "note": "Impulsó y promulgó la ley como Presidente de la Nación."
           }
         ],
-        "excerpt": "La gestión priorizó el equilibrio fiscal y la restricción monetaria mediante un recorte del 30% real del gasto primario en 2024 y el dictado de 437 normas desregulatorias hasta septiembre de 2025, logrando bajar la infl…"
+        "excerpt": "Cumplió vencimientos y redujo deuda con privados y organismos de 85% a 41% del PBI, aunque la deuda bruta total subió 32% hasta USD 489.634 millones."
       }
     }
   },
@@ -189,7 +189,7 @@ export const IDEOLOGY_MODEL = {
         "dossierScore": -1.5,
         "hasEvidence": true,
         "clarity": "Definida",
-        "quote": "",
+        "quote": "No basta con la consigna del \"Estado presente\" para resolver los problemas del país.",
         "voteEvidence": [
           {
             "lawId": "ley-bases-2024",
@@ -206,7 +206,7 @@ export const IDEOLOGY_MODEL = {
             "note": "Rechazo público; su bloque votó por el rechazo en el Senado."
           }
         ],
-        "excerpt": "Sostiene que la inflación argentina responde a la escasez estructural de dólares de una economía bimonetaria y no solo al déficit fiscal, por lo que rechaza la dolarización y el endeudamiento externo de Javier Milei mie…"
+        "excerpt": "Estatizó AFJP (2008) e YPF (2012), pero en 2024 planteó revisar la eficiencia estatal y abrir empresas públicas a participación de capital privado."
       },
       "industria": {
         "score": -1.35,
@@ -214,7 +214,7 @@ export const IDEOLOGY_MODEL = {
         "dossierScore": -1.5,
         "hasEvidence": true,
         "clarity": "Definida",
-        "quote": "",
+        "quote": "No podemos seguir atados a una economía primarizada.",
         "voteEvidence": [
           {
             "lawId": "ley-bases-2024",
@@ -224,7 +224,7 @@ export const IDEOLOGY_MODEL = {
             "note": "Rechazo público; su bloque (UxP) votó en contra en ambas cámaras."
           }
         ],
-        "excerpt": "Entre 2007 y 2015 la pobreza bajó de 34,8% a 26,9% y la indigencia a 4,7%."
+        "excerpt": "Impulsa un modelo industrialista con valor agregado, exige transferencia tecnológica al RIGI y recibió un plan industrial de 400 páginas del PJ."
       },
       "trabajo": {
         "score": -1.3,
@@ -232,7 +232,7 @@ export const IDEOLOGY_MODEL = {
         "dossierScore": -1.5,
         "hasEvidence": true,
         "clarity": "Definida",
-        "quote": "",
+        "quote": "Resulta ineludible discutir seriamente un plan de actualización laboral.",
         "voteEvidence": [
           {
             "lawId": "ley-bases-2024",
@@ -249,7 +249,7 @@ export const IDEOLOGY_MODEL = {
             "note": "UxP votó en contra de restituir la 4ta categoría."
           }
         ],
-        "excerpt": "Defiende las paritarias libres y la protección salarial, avalando en diciembre de 2025 la contrarreforma laboral del PJ-CGT-CTA que propone equiparar el salario mínimo a la Canasta Básica Total y reducir la jornada sema…"
+        "excerpt": "Alcanzó 53,2% de participación salarial en el PBI (2015) y avaló en 2025 la contrarreforma laboral del PJ: jornada de 42 horas y salario mínimo vital."
       },
       "tarifas": {
         "score": -1.28,
@@ -257,7 +257,7 @@ export const IDEOLOGY_MODEL = {
         "dossierScore": -1.5,
         "hasEvidence": true,
         "clarity": "Definida",
-        "quote": "",
+        "quote": "Subsidios a los servicios públicos que eran salarios directos.",
         "voteEvidence": [
           {
             "lawId": "movilidad-jubilatoria-2024",
@@ -274,7 +274,7 @@ export const IDEOLOGY_MODEL = {
             "note": "Rechazo público; su bloque votó por el rechazo en el Senado."
           }
         ],
-        "excerpt": "Propone replantear el sistema público por su fragmentación entre hospitales, obras sociales y prepagas."
+        "excerpt": "Sostuvo subsidios a servicios públicos como salario indirecto (generando déficit energético) y cuestionó aumentos tarifarios de hasta 1.000%."
       },
       "educacion": {
         "score": -1.33,
@@ -282,7 +282,7 @@ export const IDEOLOGY_MODEL = {
         "dossierScore": -1.6,
         "hasEvidence": true,
         "clarity": "Definida",
-        "quote": "",
+        "quote": "Tenemos que ir a una escuela de jornada completa en serio.",
         "voteEvidence": [
           {
             "lawId": "financiamiento-universitario-2024",
@@ -292,7 +292,7 @@ export const IDEOLOGY_MODEL = {
             "note": "Respaldó la ley universitaria y la marcha federal."
           }
         ],
-        "excerpt": "Reivindica haber superado la meta del 6% del PBI en inversión educativa consolidada, creado 19 universidades nacionales, entregado más de 5 millones de computadoras de Conectar Igualdad y 57 millones de libros, y propon…"
+        "excerpt": "Elevó el gasto educativo consolidado al 6,4% del PBI (Ley 26.075), creó 19 universidades nacionales y propuso jornada completa en barrios vulnerables."
       },
       "seguridad": {
         "score": -0.7,
@@ -300,9 +300,9 @@ export const IDEOLOGY_MODEL = {
         "dossierScore": -0.7,
         "hasEvidence": true,
         "clarity": "Parcial",
-        "quote": "",
+        "quote": "Se debe desarrollar más inteligencia para desarmar la criminalidad organizada y policía de proximidad.",
         "voteEvidence": [],
-        "excerpt": "En 2010 creó el Ministerio de Seguridad de la Nación e implementó operativos federales (Plan Centinela, Cinturón Sur y Escudo Norte) junto al Cuerpo de Prevención Barrial; en 2024 propuso inteligencia criminal, policía…"
+        "excerpt": "Creó el Ministerio de Seguridad (2010) con operativos federales y en 2024 propuso inteligencia criminal, policía de proximidad y cámaras con IA."
       },
       "exterior": {
         "score": -1.3,
@@ -310,9 +310,9 @@ export const IDEOLOGY_MODEL = {
         "dossierScore": -1.3,
         "hasEvidence": true,
         "clarity": "Definida",
-        "quote": "",
+        "quote": "Recuperando para el país una autonomía en materia de diseño y ejecución de políticas públicas.",
         "voteEvidence": [],
-        "excerpt": "Casación revocó en diciembre de 2026 la tobillera electrónica y restricciones de visitas."
+        "excerpt": "Defiende la soberanía en Malvinas ante la ONU, rechaza la tutela del FMI y propuso alianzas estratégicas multipolares para industrializar litio y energía."
       },
       "deuda": {
         "score": -1.23,
@@ -320,7 +320,7 @@ export const IDEOLOGY_MODEL = {
         "dossierScore": -1.3,
         "hasEvidence": true,
         "clarity": "Definida",
-        "quote": "",
+        "quote": "El endeudamiento desmedido en dólares es veneno para nuestra economía bimonetaria.",
         "voteEvidence": [
           {
             "lawId": "ley-bases-2024",
@@ -330,7 +330,7 @@ export const IDEOLOGY_MODEL = {
             "note": "Rechazo público; su bloque (UxP) votó en contra en ambas cámaras."
           }
         ],
-        "excerpt": "Sostiene que la inflación argentina responde a la escasez estructural de dólares de una economía bimonetaria y no solo al déficit fiscal, por lo que rechaza la dolarización y el endeudamiento externo de Javier Milei mie…"
+        "excerpt": "Bajó la deuda pública del 62,1% al 52,6% del PBI (2007–2015) y exige respetar la Ley 27.612 de Sostenibilidad de la Deuda frente a Milei y el FMI."
       }
     }
   },
@@ -355,7 +355,7 @@ export const IDEOLOGY_MODEL = {
         "dossierScore": 1.5,
         "hasEvidence": true,
         "clarity": "Definida",
-        "quote": "",
+        "quote": "Un Estado plagado de clientelismo, de despilfarro y corrupción.",
         "voteEvidence": [
           {
             "lawId": "ley-bases-2024",
@@ -372,7 +372,7 @@ export const IDEOLOGY_MODEL = {
             "note": "Respaldó el paquete de desregulación."
           }
         ],
-        "excerpt": "Durante su presidencia (2015-2019), Macri buscó reducir el déficit fiscal, eliminar restricciones cambiarias y financiarse en los mercados externos hasta firmar un acuerdo récord con el FMI en 2018, línea de equilibrio…"
+        "excerpt": "Impulsó el Compromiso Federal para la Modernización del Estado con expediente electrónico y bajó el déficit primario de 3,8% a 0,4% del PBI en 2019."
       },
       "industria": {
         "score": 1.35,
@@ -390,7 +390,7 @@ export const IDEOLOGY_MODEL = {
             "note": "Respaldó públicamente la ley; el bloque PRO votó a favor."
           }
         ],
-        "excerpt": "Déficit primario bajó de 3,8% (2015) a 0,4% del PBI en 2019."
+        "excerpt": "Eliminó las DJAI, impulsó la apertura comercial y la competitividad exportadora (2015–2019), en un período marcado por caídas del consumo y cierre de PyMEs industriales."
       },
       "trabajo": {
         "score": 1.3,
@@ -398,7 +398,7 @@ export const IDEOLOGY_MODEL = {
         "dossierScore": 1.5,
         "hasEvidence": true,
         "clarity": "Definida",
-        "quote": "",
+        "quote": "Camuflaron el desempleo con empleo público, nos mintieron.",
         "voteEvidence": [
           {
             "lawId": "ley-bases-2024",
@@ -415,7 +415,7 @@ export const IDEOLOGY_MODEL = {
             "note": "El bloque PRO votó a favor del paquete fiscal."
           }
         ],
-        "excerpt": "En 2016 Macri acusó al kirchnerismo de camuflar el desempleo con empleo público y apostó a la creación de empleo privado, agenda que el PRO retomó en 2024 impulsando una reforma laboral y la democratización sindical. El…"
+        "excerpt": "Entre 2015 y 2019 el desempleo subió de 5,9% a 8,9%, se perdieron 230.000 empleos privados registrados y el salario real cayó entre 20% y 22%."
       },
       "tarifas": {
         "score": 1.28,
@@ -440,7 +440,7 @@ export const IDEOLOGY_MODEL = {
             "note": "Respaldó el paquete de desregulación."
           }
         ],
-        "excerpt": "Durante su presidencia, Macri denunció despilfarro y corrupción en el PAMI, promovió la Cobertura Universal de Salud con historias clínicas digitales y telemedicina, y celebró ahorros en medicamentos ambulatorios tras u…"
+        "excerpt": "Redujo subsidios energéticos del 85% al 35%–40% del costo (2016–2019) con subas acumuladas de 1.300%–1.500% en gas y más de 3.400% en luz en AMBA."
       },
       "educacion": {
         "score": 1,
@@ -448,7 +448,7 @@ export const IDEOLOGY_MODEL = {
         "dossierScore": 1,
         "hasEvidence": true,
         "clarity": "Parcial",
-        "quote": "",
+        "quote": "Pese a que hubo más recursos, no hubo mejoras en escuelas ni en la seguridad.",
         "voteEvidence": [
           {
             "lawId": "financiamiento-universitario-2024",
@@ -458,7 +458,7 @@ export const IDEOLOGY_MODEL = {
             "note": "El PRO acompañó el veto presidencial en Diputados."
           }
         ],
-        "excerpt": "En marzo de 2016, Macri diagnosticó que pese a mayores recursos previos no hubo mejoras en las escuelas y anunció la promoción de la escolaridad desde los 3 años mediante un acuerdo nacional encabezado por el ministro E…"
+        "excerpt": "Promovió la escolaridad desde los 3 años en 2016, cerró 2019 con 1,1% del PBI nacional en Educación y en 2024 el PRO impulsó declararla servicio esencial."
       },
       "seguridad": {
         "score": 1.5,
@@ -466,9 +466,9 @@ export const IDEOLOGY_MODEL = {
         "dossierScore": 1.5,
         "hasEvidence": true,
         "clarity": "Definida",
-        "quote": "",
+        "quote": "Estimamos en 3.400 homicidios por año, lo que representa un aumento de 40 por ciento.",
         "voteEvidence": [],
-        "excerpt": "Con Patricia Bullrich en Seguridad, Macri declaró la emergencia nacional, reorientó a la Policía Federal hacia el narcotráfico y reivindicó la caída de los homicidios, línea que el PRO profundizó en 2024 proponiendo baj…"
+        "excerpt": "Reconstruyó el SNIC y entre 2015 y 2019 los homicidios dolosos bajaron 22,7% en el país (6,6 a 5,1) y 29,4% en Rosario, aunque subieron robos bonaerenses."
       },
       "exterior": {
         "score": 1.5,
@@ -476,9 +476,9 @@ export const IDEOLOGY_MODEL = {
         "dossierScore": 1.5,
         "hasEvidence": true,
         "clarity": "Definida",
-        "quote": "",
+        "quote": "Sin el apoyo de Estados Unidos, primero, que es el principal accionista.",
         "voteEvidence": [],
-        "excerpt": "Deuda bruta saltó de 52,6% a 89,8% del PBI tras acuerdo récord con el FMI."
+        "excerpt": "Articuló el respaldo diplomático de EE. UU., Europa y China ante el FMI en 2018, firmó el principio de acuerdo Mercosur-UE y revirtió la balanza a +USD 16.000M en 2019."
       },
       "deuda": {
         "score": 1.38,
@@ -486,7 +486,7 @@ export const IDEOLOGY_MODEL = {
         "dossierScore": 1.5,
         "hasEvidence": true,
         "clarity": "Definida",
-        "quote": "",
+        "quote": "En nuestro gobierno la deuda creció el 26% del PBI, en el gobierno kirchnerista creció el 38% del PBI.",
         "voteEvidence": [
           {
             "lawId": "ley-bases-2024",
@@ -496,7 +496,7 @@ export const IDEOLOGY_MODEL = {
             "note": "Respaldó públicamente la ley; el bloque PRO votó a favor."
           }
         ],
-        "excerpt": "Durante su presidencia (2015-2019), Macri buscó reducir el déficit fiscal, eliminar restricciones cambiarias y financiarse en los mercados externos hasta firmar un acuerdo récord con el FMI en 2018, línea de equilibrio…"
+        "excerpt": "La deuda pública bruta subió de 52,6% (2015) a 89,8% del PBI (2019) tras el acuerdo Stand-By con el FMI por USD 57.100 millones (USD 45.000M desembolsados)."
       }
     }
   },
@@ -521,7 +521,7 @@ export const IDEOLOGY_MODEL = {
         "dossierScore": -1.6,
         "hasEvidence": true,
         "clarity": "Parcial",
-        "quote": "",
+        "quote": "Debe actuar como escudo y red ante la ausencia del Estado nacional.",
         "voteEvidence": [
           {
             "lawId": "ley-bases-2024",
@@ -538,7 +538,7 @@ export const IDEOLOGY_MODEL = {
             "note": "Se opuso públicamente e impulsó presentaciones judiciales desde PBA."
           }
         ],
-        "excerpt": "Defiende un rol estatal activo, progresividad tributaria y obra pública frente al ajuste nacional, reclamando $20,7 billones adeudados por la Nación. Sin embargo, en el tercer trimestre de 2026 alcanzó superávit primari…"
+        "excerpt": "Defiende un Estado presente como escudo y red ante el ajuste nacional, aunque en el 3T 2026 logró superávit primario (6,8%) recortando gastos de capital (-34% real)."
       },
       "industria": {
         "score": -1.42,
@@ -546,7 +546,7 @@ export const IDEOLOGY_MODEL = {
         "dossierScore": -1.6,
         "hasEvidence": true,
         "clarity": "Parcial",
-        "quote": "",
+        "quote": "Están destruyendo producción y trabajo nacional.",
         "voteEvidence": [
           {
             "lawId": "ley-bases-2024",
@@ -556,7 +556,7 @@ export const IDEOLOGY_MODEL = {
             "note": "Como Gobernador de PBA rechazó la ley y cuestionó el RIGI."
           }
         ],
-        "excerpt": "Sostiene la defensa de las paritarias, la regularización del empleo estatal (más de 20.000 trabajadores) y la protección industrial frente a la caída de 9.452 empleadores en la Provincia entre noviembre de 2023 y septie…"
+        "excerpt": "Rechazó el RIGI nacional y promulgó el RPIE bonaerense (Ley 15.510) con créditos productivos del Banco Provincia para PyMEs industriales."
       },
       "trabajo": {
         "score": -1.36,
@@ -564,7 +564,7 @@ export const IDEOLOGY_MODEL = {
         "dossierScore": -1.6,
         "hasEvidence": true,
         "clarity": "Definida",
-        "quote": "",
+        "quote": "Sellamos el acuerdo paritario y salarial con prácticamente todos los trabajadores de la provincia.",
         "voteEvidence": [
           {
             "lawId": "ley-bases-2024",
@@ -581,7 +581,7 @@ export const IDEOLOGY_MODEL = {
             "note": "Se opuso a la restitución sobre trabajadores en relación de dependencia."
           }
         ],
-        "excerpt": "Sostiene la defensa de las paritarias, la regularización del empleo estatal (más de 20.000 trabajadores) y la protección industrial frente a la caída de 9.452 empleadores en la Provincia entre noviembre de 2023 y septie…"
+        "excerpt": "Sostiene paritarias estatales y una planta provincial baja (37,6 cargos cada 1.000 habitantes), mientras denuncia el cierre de 9.452 empleadores en PBA (2023–2026)."
       },
       "tarifas": {
         "score": -1.33,
@@ -589,7 +589,7 @@ export const IDEOLOGY_MODEL = {
         "dossierScore": -1.6,
         "hasEvidence": true,
         "clarity": "Parcial",
-        "quote": "",
+        "quote": "Dejó de subir sin control la tarifa de luz y gas porque fue una decisión del gobierno provincial.",
         "voteEvidence": [
           {
             "lawId": "movilidad-jubilatoria-2024",
@@ -606,7 +606,7 @@ export const IDEOLOGY_MODEL = {
             "note": "Se opuso públicamente e impulsó presentaciones judiciales desde PBA."
           }
         ],
-        "excerpt": "Reivindica un aumento presupuestario real del 18,8% en el Ministerio de Salud entre 2021 y 2027 para absorber medicamentos y demandas abandonadas por Nación."
+        "excerpt": "Mediante la Ley 15.165 congeló tarifas de luz, gas y peajes por 180 días en 2020 y criticó en 2026 el recorte nacional de subsidios al transporte y zona fría."
       },
       "educacion": {
         "score": -1.44,
@@ -614,7 +614,7 @@ export const IDEOLOGY_MODEL = {
         "dossierScore": -1.8,
         "hasEvidence": true,
         "clarity": "Definida",
-        "quote": "",
+        "quote": "Sin Estado no hay educación.",
         "voteEvidence": [
           {
             "lawId": "financiamiento-universitario-2024",
@@ -624,7 +624,7 @@ export const IDEOLOGY_MODEL = {
             "note": "Respaldó las marchas universitarias y la ley de financiamiento."
           }
         ],
-        "excerpt": "Prioriza la educación pública concentrando $14,47 billones para la DGCyE en el Presupuesto 2027 e inauguró más de 148 edificios escolares con cuatro inicios consecutivos sin paros en su primer mandato. No obstante, el s…"
+        "excerpt": "Destinó $14,47 billones a la DGCyE e inauguró 148 escuelas hasta 2023, pero los salarios docentes cayeron 22,7% real desde 2019 al no compensar el FONID."
       },
       "seguridad": {
         "score": -0.8,
@@ -632,9 +632,9 @@ export const IDEOLOGY_MODEL = {
         "dossierScore": -0.8,
         "hasEvidence": true,
         "clarity": "Definida",
-        "quote": "",
+        "quote": "En los seis años de gestión, la Provincia registró niveles de homicidios inferiores a los 25 años anteriores.",
         "voteEvidence": [],
-        "excerpt": "Reivindica la entrega de 7.300 patrulleros, la creación del Plan Integral de Seguridad tras la crisis policial de 2020 y una caída sostenida de los homicidios dolosos."
+        "excerpt": "Creó un fondo municipal de $71.500 millones tras la baja del FOFOFI y redujo los homicidios en PBA a 4,34 en 2024 y 4,2 preliminar en 2025, la menor tasa en 25 años."
       },
       "exterior": {
         "score": -1.4,
@@ -642,9 +642,9 @@ export const IDEOLOGY_MODEL = {
         "dossierScore": -1.4,
         "hasEvidence": true,
         "clarity": "Definida",
-        "quote": "",
+        "quote": "No podemos tener una política que responda a intereses que no son los nuestros.",
         "voteEvidence": [],
-        "excerpt": "Ganó elecciones desdobladas de 2025 con 47,2% y asumió la presidencia del PJ bonaerense."
+        "excerpt": "Rechaza el alineamiento automático con EE. UU. e Israel y defiende una tercera posición multipolar con vínculos comerciales y financieros con China y Brasil."
       },
       "deuda": {
         "score": -1.37,
@@ -652,7 +652,7 @@ export const IDEOLOGY_MODEL = {
         "dossierScore": -1.5,
         "hasEvidence": true,
         "clarity": "Parcial",
-        "quote": "",
+        "quote": "Hoy tenemos una deuda insostenible en la provincia y en la Nación; como la dejaron es impagable.",
         "voteEvidence": [
           {
             "lawId": "ley-bases-2024",
@@ -662,7 +662,7 @@ export const IDEOLOGY_MODEL = {
             "note": "Como Gobernador de PBA rechazó la ley y cuestionó el RIGI."
           }
         ],
-        "excerpt": "Defiende un rol estatal activo, progresividad tributaria y obra pública frente al ajuste nacional, reclamando $20,7 billones adeudados por la Nación."
+        "excerpt": "Reestructuró el 98% de los bonos externos bonaerenses en 2021 y cerró litigios en 2025, dejando el stock provincial en USD 12.112 millones (5,0% del PBG)."
       }
     }
   },
@@ -704,14 +704,14 @@ export const IDEOLOGY_MODEL = {
             "note": "Habilitó la sesión del Senado (donde fue rechazado) y defendió el decreto del Ejecutivo."
           }
         ],
-        "excerpt": "Desempató la Ley Bases (37 a 36) y facultades delegadas tras recortes en privatizaciones."
+        "excerpt": "Desempató la Ley Bases (37 a 36) y facultades delegadas, pero bajo su presidencia el Senado rechazó el DNU 70/2023 (42 a 25) y el DNU 656/2024 de la SIDE."
       },
       "industria": {
         "score": 0.73,
         "voteScore": 1.25,
         "dossierScore": 0.5,
-        "hasEvidence": true,
-        "clarity": "Parcial",
+        "hasEvidence": false,
+        "clarity": "Sin definiciones",
         "quote": "",
         "voteEvidence": [
           {
@@ -722,7 +722,7 @@ export const IDEOLOGY_MODEL = {
             "note": "Desempató con su voto positivo en el Senado el 12 de junio de 2024."
           }
         ],
-        "excerpt": "Desempató la Ley Bases (37 a 36) y facultades delegadas tras recortes en privatizaciones."
+        "excerpt": "No registra definiciones ni propuestas programáticas propias sobre política industrial en las fuentes consultadas."
       },
       "trabajo": {
         "score": 1.19,
@@ -747,14 +747,14 @@ export const IDEOLOGY_MODEL = {
             "note": "Presidió la sesión donde se trató el paquete fiscal del oficialismo."
           }
         ],
-        "excerpt": "Condujo la media sanción de la reforma laboral (42 a 30) en febrero de 2026."
+        "excerpt": "Presidió la media sanción de la reforma laboral (42 a 30) en 2026 y defendió actualizaciones de dietas en el Senado."
       },
       "tarifas": {
         "score": 1.11,
         "voteScore": 1,
         "dossierScore": 1.2,
-        "hasEvidence": true,
-        "clarity": "Parcial",
+        "hasEvidence": false,
+        "clarity": "Sin definiciones",
         "quote": "",
         "voteEvidence": [
           {
@@ -772,14 +772,14 @@ export const IDEOLOGY_MODEL = {
             "note": "Habilitó la sesión del Senado (donde fue rechazado) y defendió el decreto del Ejecutivo."
           }
         ],
-        "excerpt": "Bajo su conducción, la Cámara Alta sancionó la emergencia en discapacidad en julio de 2025 y el 2 de octubre de 2025 insistió con la Ley 27.796 de emergencia sanitaria en salud pediátrica por 59 votos afirmativos, 7 neg…"
+        "excerpt": "No registra declaraciones, votos diferenciados ni propuestas propias sobre tarifas de servicios públicos o subsidios."
       },
       "educacion": {
         "score": 0.89,
         "voteScore": 1,
         "dossierScore": 0.8,
         "hasEvidence": false,
-        "clarity": "Ambigua",
+        "clarity": "Sin definiciones",
         "quote": "",
         "voteEvidence": [
           {
@@ -790,7 +790,7 @@ export const IDEOLOGY_MODEL = {
             "note": "Defendió la auditoría y el veto del Ejecutivo."
           }
         ],
-        "excerpt": "Sin definiciones programáticas educativas propias en archivo; intervino solo conduciendo debates del Senado."
+        "excerpt": "Sin definiciones programáticas propias en educación o salud; su rol se limitó a presidir las sesiones del Senado."
       },
       "seguridad": {
         "score": 2,
@@ -798,9 +798,9 @@ export const IDEOLOGY_MODEL = {
         "dossierScore": 2,
         "hasEvidence": true,
         "clarity": "Definida",
-        "quote": "",
+        "quote": "La función de las Fuerzas Armadas no es combatir a civiles.",
         "voteEvidence": [],
-        "excerpt": "Villarruel rechaza de forma categórica desde 2023 la intervención de las Fuerzas Armadas en seguridad interior para combatir el narcotráfico en Rosario porque 'su función no es combatir a civiles', reclamando en cambio…"
+        "excerpt": "Rechaza reformar la Ley de Seguridad Interior para enviar militares contra narcos en Rosario y advierte que el gasto de Defensa cayó a 0,4% del PBI (SIPRI)."
       },
       "exterior": {
         "score": 1.2,
@@ -808,16 +808,16 @@ export const IDEOLOGY_MODEL = {
         "dossierScore": 1.2,
         "hasEvidence": true,
         "clarity": "Definida",
-        "quote": "",
+        "quote": "Ningún país colonialista nos va a amedrentar por una canción de cancha.",
         "voteEvidence": [],
-        "excerpt": "En diciembre de 2026, sin embargo, cuestionó la falta de análisis suficiente del acuerdo comercial ARTI con Estados Unidos (1.675 productos argentinos y 221 estadounidenses) antes de que la sesión cayera por falta de qu…"
+        "excerpt": "Tildó de \"colonialista\" a Francia en 2024 y objetó en 2026 votar sin estudio suficiente el acuerdo ARTI con Estados Unidos."
       },
       "deuda": {
         "score": 1.21,
         "voteScore": 1.25,
         "dossierScore": 1.2,
-        "hasEvidence": true,
-        "clarity": "Parcial",
+        "hasEvidence": false,
+        "clarity": "Sin definiciones",
         "quote": "",
         "voteEvidence": [
           {
@@ -828,7 +828,7 @@ export const IDEOLOGY_MODEL = {
             "note": "Desempató con su voto positivo en el Senado el 12 de junio de 2024."
           }
         ],
-        "excerpt": "Desempató la Ley Bases (37 a 36) y facultades delegadas tras recortes en privatizaciones."
+        "excerpt": "No registra definiciones, propuestas ni votos específicos propios sobre deuda pública o financiamiento externo."
       }
     }
   },
@@ -853,7 +853,7 @@ export const IDEOLOGY_MODEL = {
         "dossierScore": 2,
         "hasEvidence": true,
         "clarity": "Parcial",
-        "quote": "",
+        "quote": "El Estado no va a pagar por el uso de la fuerza de seguridad.",
         "voteEvidence": [
           {
             "lawId": "ley-bases-2024",
@@ -870,14 +870,14 @@ export const IDEOLOGY_MODEL = {
             "note": "Refrendó el DNU 70/2023 como integrante del Poder Ejecutivo."
           }
         ],
-        "excerpt": "Bullrich respalda el programa económico de Javier Milei para bajar la inflación y el déficit fiscal, tras haber impulsado en septiembre de 2023 un sistema bimonetario junto a Carlos Melconián y criticado en octubre la d…"
+        "excerpt": "En la Res. 943/2023 dispuso cobrar operativos en piquetes, pidió a CABA bajar el gasto público y respaldó el recorte del Estado nacional."
       },
       "industria": {
         "score": 1.42,
         "voteScore": 1.25,
         "dossierScore": 1.5,
-        "hasEvidence": true,
-        "clarity": "Parcial",
+        "hasEvidence": false,
+        "clarity": "Sin definiciones",
         "quote": "",
         "voteEvidence": [
           {
@@ -888,7 +888,7 @@ export const IDEOLOGY_MODEL = {
             "note": "Impulsó la ley como Ministra de Seguridad del gabinete nacional."
           }
         ],
-        "excerpt": "Respalda el programa económico de Milei tras haber criticado su dolarización como insostenible en 2023."
+        "excerpt": "No registra definiciones programáticas ni proyectos propios sobre política industrial o arancelaria en las fuentes."
       },
       "trabajo": {
         "score": 1.7,
@@ -896,7 +896,7 @@ export const IDEOLOGY_MODEL = {
         "dossierScore": 2,
         "hasEvidence": true,
         "clarity": "Parcial",
-        "quote": "",
+        "quote": "El empleo privado formal no crece desde hace casi 15 años.",
         "voteEvidence": [
           {
             "lawId": "ley-bases-2024",
@@ -913,14 +913,14 @@ export const IDEOLOGY_MODEL = {
             "note": "Acompañó el paquete fiscal del Ejecutivo."
           }
         ],
-        "excerpt": "Respaldó reforma laboral con dato cierto: empleo privado formal cayó 6% entre 2010 y 2025."
+        "excerpt": "Respaldó la reforma laboral citando la caída del empleo privado formal desde 2010 y relanzó el Servicio Cívico voluntario para jóvenes fuera de escuela y trabajo."
       },
       "tarifas": {
         "score": 1.66,
         "voteScore": 1.25,
         "dossierScore": 2,
-        "hasEvidence": true,
-        "clarity": "Parcial",
+        "hasEvidence": false,
+        "clarity": "Sin definiciones",
         "quote": "",
         "voteEvidence": [
           {
@@ -938,15 +938,15 @@ export const IDEOLOGY_MODEL = {
             "note": "Refrendó el DNU 70/2023 como integrante del Poder Ejecutivo."
           }
         ],
-        "excerpt": "Exigió a CABA bajar gastos frente al reclamo de Macri por fondos de coparticipación."
+        "excerpt": "No registra propuestas, declaraciones ni medidas propias sobre tarifas de servicios públicos o subsidios en las fuentes."
       },
       "educacion": {
         "score": 1.39,
         "voteScore": 1.25,
         "dossierScore": 1.5,
-        "hasEvidence": false,
+        "hasEvidence": true,
         "clarity": "Ambigua",
-        "quote": "",
+        "quote": "Se procederá a sancionar a aquellos que lleven niños que deben estar en la escuela.",
         "voteEvidence": [
           {
             "lawId": "financiamiento-universitario-2024",
@@ -956,7 +956,7 @@ export const IDEOLOGY_MODEL = {
             "note": "Respaldó el veto presidencial y exigió auditorías."
           }
         ],
-        "excerpt": "En octubre de 2023 rechazó la privatización de la educación pública por considerarla insostenible."
+        "excerpt": "En octubre de 2023 rechazó privatizar la educación pública por insostenible y en Seguridad ordenó sancionar a quienes lleven niños en edad escolar a piquetes."
       },
       "seguridad": {
         "score": 2,
@@ -964,9 +964,9 @@ export const IDEOLOGY_MODEL = {
         "dossierScore": 2,
         "hasEvidence": true,
         "clarity": "Definida",
-        "quote": "",
+        "quote": "La ley no se cumple a medias. Se cumple o no se cumple y nosotros la vamos a cumplir.",
         "voteEvidence": [],
-        "excerpt": "Su trayectoria reciente estuvo marcada por la ruptura con Mauricio Macri en la Asamblea del PRO de julio de 2024, su pase conflictivo del Ministerio de Seguridad al Senado en 2025 y reiterados cuestionamientos judiciale…"
+        "excerpt": "Implementó el Protocolo Antipiquetes (Res. 943/2023) y el Plan Bandera (1.800 efectivos en Rosario); los homicidios rosarinos cayeron 56% entre 2023 y 2025."
       },
       "exterior": {
         "score": 2,
@@ -976,14 +976,14 @@ export const IDEOLOGY_MODEL = {
         "clarity": "Definida",
         "quote": "",
         "voteEvidence": [],
-        "excerpt": "Juez Cormick declaró nulo el protocolo antipiquetes por usurpar facultades del Congreso; sigue por apelación."
+        "excerpt": "Rechazó en el Council of the Americas (2023) el ingreso argentino a los BRICS por Rusia e Irán, y promueve alineamiento occidental con EE. UU. sin romper el Mercosur."
       },
       "deuda": {
         "score": 1.44,
         "voteScore": 1.25,
         "dossierScore": 1.5,
-        "hasEvidence": true,
-        "clarity": "Parcial",
+        "hasEvidence": false,
+        "clarity": "Sin definiciones",
         "quote": "",
         "voteEvidence": [
           {
@@ -994,7 +994,7 @@ export const IDEOLOGY_MODEL = {
             "note": "Impulsó la ley como Ministra de Seguridad del gabinete nacional."
           }
         ],
-        "excerpt": "Bullrich respalda el programa económico de Javier Milei para bajar la inflación y el déficit fiscal, tras haber impulsado en septiembre de 2023 un sistema bimonetario junto a Carlos Melconián y criticado en octubre la d…"
+        "excerpt": "No registra propuestas ni gestiones propias documentadas sobre renegociación de deuda pública o acuerdos con el FMI."
       }
     }
   },
@@ -1019,7 +1019,7 @@ export const IDEOLOGY_MODEL = {
         "dossierScore": -0.7,
         "hasEvidence": true,
         "clarity": "Definida",
-        "quote": "",
+        "quote": "El peronismo es la comunidad organizada: un gobierno esclavo de un pueblo libre.",
         "voteEvidence": [
           {
             "lawId": "ley-bases-2024",
@@ -1036,7 +1036,7 @@ export const IDEOLOGY_MODEL = {
             "note": "Cuestionó la legalidad y el impacto económico del DNU."
           }
         ],
-        "excerpt": "Admitió déficit fiscal en 2009 y fin de superávits gemelos al cierre kirchnerista."
+        "excerpt": "Propone un Estado planificador y comunidad organizada con superávits gemelos (fiscal y comercial) y primacía del Congreso frente a los DNU."
       },
       "industria": {
         "score": -1.7,
@@ -1044,7 +1044,7 @@ export const IDEOLOGY_MODEL = {
         "dossierScore": -2,
         "hasEvidence": true,
         "clarity": "Definida",
-        "quote": "",
+        "quote": "El objetivo central tiene que ser reindustrializar la Argentina.",
         "voteEvidence": [
           {
             "lawId": "ley-bases-2024",
@@ -1054,7 +1054,7 @@ export const IDEOLOGY_MODEL = {
             "note": "Rechazó públicamente la ley y el RIGI por considerarlos desindustrializantes."
           }
         ],
-        "excerpt": "Moreno sostiene que la estabilidad exige superávits gemelos (fiscal financiero y comercial), administración del comercio exterior y ordenamiento de alimentos y energía mediante costos primos, Ley de Arrendamientos (tope…"
+        "excerpt": "Impulsa la reindustrialización urbana, administración del comercio exterior frente a importaciones chinas y sustitución selectiva con mercados de referencia."
       },
       "trabajo": {
         "score": -1.06,
@@ -1062,7 +1062,7 @@ export const IDEOLOGY_MODEL = {
         "dossierScore": -1.1,
         "hasEvidence": true,
         "clarity": "Definida",
-        "quote": "",
+        "quote": "La sociedad que nosotros tenemos que construir es con trabajo; el trabajo es el ordenador.",
         "voteEvidence": [
           {
             "lawId": "ley-bases-2024",
@@ -1079,7 +1079,7 @@ export const IDEOLOGY_MODEL = {
             "note": "Rechazó el aumento de presión impositiva sobre salarios."
           }
         ],
-        "excerpt": "Propone un modelo trabajo-céntrico basado en la reindustrialización, paritarias libres y una distribución de 60% para el trabajo y 40% para el capital con desocupación inferior al 3%, denunciando un industricidio bajo l…"
+        "excerpt": "Defiende un modelo trabajo-céntrico con paritarias libres, meta distributiva 60/40, desocupación menor al 3% y rechazo a la precarización en aplicaciones."
       },
       "tarifas": {
         "score": -1.11,
@@ -1087,7 +1087,7 @@ export const IDEOLOGY_MODEL = {
         "dossierScore": -1.2,
         "hasEvidence": true,
         "clarity": "Definida",
-        "quote": "",
+        "quote": "Las tarifas son las que terminan definiendo la rentabilidad empresaria.",
         "voteEvidence": [
           {
             "lawId": "movilidad-jubilatoria-2024",
@@ -1104,7 +1104,7 @@ export const IDEOLOGY_MODEL = {
             "note": "Cuestionó la legalidad y el impacto económico del DNU."
           }
         ],
-        "excerpt": "Moreno destaca el fallo de la Corte Suprema que obligó a la Superintendencia de Servicios de Salud a auditar costos de las prepagas frente al DNU 70/23 y denuncia recortes en medicamentos del PAMI, discapacidad y el Hos…"
+        "excerpt": "Plantea tarifas energéticas y alimentos ordenados por costos primos de producción, criticando aumentos tarifarios sin auditoría de costos empresariales."
       },
       "educacion": {
         "score": -1,
@@ -1112,7 +1112,7 @@ export const IDEOLOGY_MODEL = {
         "dossierScore": -1,
         "hasEvidence": true,
         "clarity": "Parcial",
-        "quote": "",
+        "quote": "Vamos a presentar un libro sobre la cátedra de economía peronista.",
         "voteEvidence": [
           {
             "lawId": "financiamiento-universitario-2024",
@@ -1122,7 +1122,7 @@ export const IDEOLOGY_MODEL = {
             "note": "Respaldó el presupuesto universitario público."
           }
         ],
-        "excerpt": "Su espacio impulsó universidades nacionales y educación técnica durante los gobiernos kirchneristas."
+        "excerpt": "Cuestiona la hegemonía de la escuela austríaca en las facultades, promueve cátedras de economía peronista y su espacio rechaza el veto al financiamiento universitario."
       },
       "seguridad": {
         "score": 0.8,
@@ -1130,9 +1130,9 @@ export const IDEOLOGY_MODEL = {
         "dossierScore": 0.8,
         "hasEvidence": true,
         "clarity": "Definida",
-        "quote": "",
+        "quote": "Hay que declarar la emergencia en seguridad.",
         "voteEvidence": [],
-        "excerpt": "Propone declarar la emergencia en seguridad con mando presidencial unificado sobre las policías provinciales, combatir el narcotráfico en barrios cerrados y reequipar a las Fuerzas Armadas, mientras rechaza bajar la imp…"
+        "excerpt": "Propone declarar la emergencia en seguridad con policías provinciales bajo mando presidencial, combatir el narcotráfico en barrios cerrados y reequipar a las FF. AA."
       },
       "exterior": {
         "score": -1.2,
@@ -1140,9 +1140,9 @@ export const IDEOLOGY_MODEL = {
         "dossierScore": -1.2,
         "hasEvidence": true,
         "clarity": "Definida",
-        "quote": "",
+        "quote": "Gobernamos con balanza comercial favorable; por lo tanto hay equilibrio en el sector externo.",
         "voteEvidence": [],
-        "excerpt": "Moreno sostiene que la estabilidad exige superávits gemelos (fiscal financiero y comercial), administración del comercio exterior y ordenamiento de alimentos y energía mediante costos primos, Ley de Arrendamientos (tope…"
+        "excerpt": "Denuncia déficit de cuenta corriente cambiaria (-USD 1.122M en 1T 2026) y plantea una política comercial soberana con balanza comercial superavitaria."
       },
       "deuda": {
         "score": -1.08,
@@ -1150,7 +1150,7 @@ export const IDEOLOGY_MODEL = {
         "dossierScore": -1.1,
         "hasEvidence": true,
         "clarity": "Definida",
-        "quote": "",
+        "quote": "El alquiler anual no puede ser más del 2% del valor de la hectárea.",
         "voteEvidence": [
           {
             "lawId": "ley-bases-2024",
@@ -1160,7 +1160,7 @@ export const IDEOLOGY_MODEL = {
             "note": "Rechazó públicamente la ley y el RIGI por considerarlos desindustrializantes."
           }
         ],
-        "excerpt": "Propone Ley de Arrendamientos (tope 2%) y retenciones en zona núcleo para pagar deuda."
+        "excerpt": "Rechaza el superávit oficial por capitalizar intereses de LECAPs y propone pagar deuda con Ley de Arrendamientos (tope 2%), retenciones núcleo y bono a 25 años."
       }
     }
   },
@@ -1185,7 +1185,7 @@ export const IDEOLOGY_MODEL = {
         "dossierScore": -1.8,
         "hasEvidence": true,
         "clarity": "Definida",
-        "quote": "",
+        "quote": "Lograr que toda familia tenga un techo, todo campesino tierra, todo trabajador sus derechos.",
         "voteEvidence": [
           {
             "lawId": "ley-bases-2024",
@@ -1202,7 +1202,7 @@ export const IDEOLOGY_MODEL = {
             "note": "Impulsó amparos judiciales contra el DNU."
           }
         ],
-        "excerpt": "Propuso un plan habitacional de USD 39.000 millones sin detallar fuentes de financiamiento fiscal."
+        "excerpt": "Defiende un Estado activo y redistributivo: impulsó la Ley 27.453 de Barrios Populares, defendió el FISU (1.278 obras) y propuso un plan habitacional de USD 24.000M."
       },
       "industria": {
         "score": -1.42,
@@ -1210,7 +1210,7 @@ export const IDEOLOGY_MODEL = {
         "dossierScore": -1.6,
         "hasEvidence": true,
         "clarity": "Definida",
-        "quote": "",
+        "quote": "Para que la IA no nos tenga de enclave como un data center.",
         "voteEvidence": [
           {
             "lawId": "ley-bases-2024",
@@ -1220,7 +1220,7 @@ export const IDEOLOGY_MODEL = {
             "note": "Rechazó la ley y el RIGI; sus diputados en UxP votaron en contra."
           }
         ],
-        "excerpt": "Sus tres diputados rechazaron votar a favor del acuerdo con el FMI en 2022."
+        "excerpt": "Propone convertir a Buenos Aires en polo informático frente a enclaves de IA, impulsar la Ley de Envases y revisar beneficios impositivos a grandes plataformas."
       },
       "trabajo": {
         "score": -1.48,
@@ -1228,7 +1228,7 @@ export const IDEOLOGY_MODEL = {
         "dossierScore": -1.8,
         "hasEvidence": true,
         "clarity": "Definida",
-        "quote": "",
+        "quote": "Planteamos la adopción del salario básico universal como una medida para mitigar los daños del acuerdo.",
         "voteEvidence": [
           {
             "lawId": "ley-bases-2024",
@@ -1245,14 +1245,14 @@ export const IDEOLOGY_MODEL = {
             "note": "Se opuso a restituir Ganancias mientras se bajaba Bienes Personales."
           }
         ],
-        "excerpt": "Centra su trayectoria en la sindicalización y formalización de trabajadores informales mediante el MTE y la UTEP bajo la consigna 'Tierra, Techo y Trabajo', habiendo participado en la redacción de la Ley 27.345 de Emerg…"
+        "excerpt": "Coautor de la Ley 27.345 de Emergencia Social, litiga por el monotributo social e impulsó el Salario Básico Universal para 7,5 millones de trabajadores informales."
       },
       "tarifas": {
         "score": -1.44,
         "voteScore": -1,
         "dossierScore": -1.8,
-        "hasEvidence": true,
-        "clarity": "Definida",
+        "hasEvidence": false,
+        "clarity": "Sin definiciones",
         "quote": "",
         "voteEvidence": [
           {
@@ -1270,7 +1270,7 @@ export const IDEOLOGY_MODEL = {
             "note": "Impulsó amparos judiciales contra el DNU."
           }
         ],
-        "excerpt": "Vincula las condiciones sanitarias con la infraestructura básica de los barrios populares —agua potable, cloacas y gas natural— y con el derecho a la alimentación en comedores comunitarios, frente a los cuales obtuvo fa…"
+        "excerpt": "No registra definiciones programáticas propias sobre cuadros tarifarios en las fuentes consultadas, más allá de reclamos generales por acceso a gas natural."
       },
       "educacion": {
         "score": -1.49,
@@ -1278,7 +1278,7 @@ export const IDEOLOGY_MODEL = {
         "dossierScore": -1.9,
         "hasEvidence": true,
         "clarity": "Parcial",
-        "quote": "",
+        "quote": "Se puede hacer una transformación sideral.",
         "voteEvidence": [
           {
             "lawId": "financiamiento-universitario-2024",
@@ -1288,7 +1288,7 @@ export const IDEOLOGY_MODEL = {
             "note": "Participó y apoyó la ley y marchas universitarias."
           }
         ],
-        "excerpt": "Docente UBA que encabezó clases públicas en defensa del presupuesto universitario estatal."
+        "excerpt": "Docente de la UBA, encabezó clases públicas universitarias y reclamó una transformación educativa bonaerense contra programas obsoletos."
       },
       "seguridad": {
         "score": -1.3,
@@ -1296,9 +1296,9 @@ export const IDEOLOGY_MODEL = {
         "dossierScore": -1.3,
         "hasEvidence": true,
         "clarity": "Definida",
-        "quote": "",
+        "quote": "Implacables contra el narcotráfico, contra el crimen organizado y contra el dinero sucio.",
         "voteEvidence": [],
-        "excerpt": "En diciembre de 2026 dio un giro discursivo al lanzar su campaña a gobernador con un mensaje de 'mano dura', prometiendo ser 'implacables contra el narcotráfico, el crimen organizado y el dinero sucio' y situando a los…"
+        "excerpt": "Prometió mano dura contra el narcotráfico y el dinero sucio rumbo a 2027, tras criticar en 2024 el uso de gendarmes en protestas sociales."
       },
       "exterior": {
         "score": -1.7,
@@ -1306,9 +1306,9 @@ export const IDEOLOGY_MODEL = {
         "dossierScore": -1.7,
         "hasEvidence": true,
         "clarity": "Definida",
-        "quote": "",
+        "quote": "En un contexto de integración latinoamericana y justicia social.",
         "voteEvidence": [],
-        "excerpt": "Sus tres diputados rechazaron votar a favor del acuerdo con el FMI en 2022."
+        "excerpt": "Promueve la integración latinoamericana frente a la hegemonía de EE. UU. y defiende lazos comerciales y financieros con China y el sur global."
       },
       "deuda": {
         "score": -1.6,
@@ -1316,7 +1316,7 @@ export const IDEOLOGY_MODEL = {
         "dossierScore": -1.8,
         "hasEvidence": true,
         "clarity": "Definida",
-        "quote": "",
+        "quote": "Al FMI no le van a faltar excusas para enviarnos al default. Es una pistola sobre las sienes de la Argentina.",
         "voteEvidence": [
           {
             "lawId": "ley-bases-2024",
@@ -1326,7 +1326,7 @@ export const IDEOLOGY_MODEL = {
             "note": "Rechazó la ley y el RIGI; sus diputados en UxP votaron en contra."
           }
         ],
-        "excerpt": "Sus tres diputados rechazaron votar a favor del acuerdo con el FMI en 2022."
+        "excerpt": "Rechazó el acuerdo con el FMI de 2022 (sus tres diputados no lo votaron) y exigió investigar la fuga de capitales y el préstamo de 2018 en el Congreso."
       }
     }
   },
@@ -1351,7 +1351,7 @@ export const IDEOLOGY_MODEL = {
         "dossierScore": -2,
         "hasEvidence": true,
         "clarity": "Definida",
-        "quote": "",
+        "quote": "Le están dando a Milei ese poder de monarca.",
         "voteEvidence": [
           {
             "lawId": "ley-bases-2024",
@@ -1368,7 +1368,7 @@ export const IDEOLOGY_MODEL = {
             "note": "Exigió su rechazo inmediato en el Congreso y la Justicia."
           }
         ],
-        "excerpt": "Desde La Libertad Avanza y el PRO sostienen que el superávit fiscal redujo la inflación mensual al 2,85% en diciembre de 2025 y que las moratorias quiebran el sistema previsional."
+        "excerpt": "Rechazó facultades delegadas en la Ley Bases y el DNU 70/23, impulsó equiparar dietas políticas al salario docente (3609-D-2026) y defendió empresas estatales."
       },
       "industria": {
         "score": -1.42,
@@ -1376,7 +1376,7 @@ export const IDEOLOGY_MODEL = {
         "dossierScore": -1.5,
         "hasEvidence": true,
         "clarity": "Definida",
-        "quote": "",
+        "quote": "Esta fábrica tiene que preservar los puestos de trabajo.",
         "voteEvidence": [
           {
             "lawId": "ley-bases-2024",
@@ -1386,7 +1386,7 @@ export const IDEOLOGY_MODEL = {
             "note": "Votó en contra como diputada nacional (FIT-U) en abril de 2024."
           }
         ],
-        "excerpt": "Chequeado validó su denuncia de cuatro años seguidos de caída salarial con 50% de inflación."
+        "excerpt": "Respaldó a 900 obreros de FATE para sostener la producción local, rechazó derogar la Ley 25.542 del libro y propone estatizar la industria energética."
       },
       "trabajo": {
         "score": -1.7,
@@ -1394,7 +1394,7 @@ export const IDEOLOGY_MODEL = {
         "dossierScore": -2,
         "hasEvidence": true,
         "clarity": "Definida",
-        "quote": "",
+        "quote": "A este gobierno hay que derrotarlo empezando por tirar abajo la nefasta reforma laboral.",
         "voteEvidence": [
           {
             "lawId": "ley-bases-2024",
@@ -1411,7 +1411,7 @@ export const IDEOLOGY_MODEL = {
             "note": "Votó en contra de restituir Ganancias sobre salarios."
           }
         ],
-        "excerpt": "Impulsa la reducción de la jornada laboral a 6 horas diarias y 5 días semanales sin rebaja salarial —estimando 1.200.000 nuevos puestos en grandes empresas— y presentó en diciembre de 2026 el proyecto 6561-D-2026 para d…"
+        "excerpt": "Presentó el proyecto 6561-D-2026 para derogar la Ley 27.802 laboral y propone reducir la jornada a 6 horas y 5 días sin rebaja salarial."
       },
       "tarifas": {
         "score": -1.62,
@@ -1419,7 +1419,7 @@ export const IDEOLOGY_MODEL = {
         "dossierScore": -2,
         "hasEvidence": true,
         "clarity": "Definida",
-        "quote": "",
+        "quote": "La ley indica que la tarifa se tiene que establecer en base al salario mínimo, vital y móvil.",
         "voteEvidence": [
           {
             "lawId": "movilidad-jubilatoria-2024",
@@ -1436,7 +1436,7 @@ export const IDEOLOGY_MODEL = {
             "note": "Exigió su rechazo inmediato en el Congreso y la Justicia."
           }
         ],
-        "excerpt": "Respaldó la legalización del aborto en 2018, denunció el recorte del presupuesto COVID y la eliminación del IFE, y cuestionó la pérdida de cobertura del 100% de medicamentos en el PAMI junto con trabajadores del Hospita…"
+        "excerpt": "Presentó un amparo judicial contra la suba de más de 500% del subte porteño y exige atar las tarifas de servicios públicos al salario mínimo."
       },
       "educacion": {
         "score": -1.55,
@@ -1444,7 +1444,7 @@ export const IDEOLOGY_MODEL = {
         "dossierScore": -2,
         "hasEvidence": true,
         "clarity": "Parcial",
-        "quote": "",
+        "quote": "Se propone poner a la educación como servicio esencial, pero no como derecho.",
         "voteEvidence": [
           {
             "lawId": "financiamiento-universitario-2024",
@@ -1454,7 +1454,7 @@ export const IDEOLOGY_MODEL = {
             "note": "Acompañó las marchas; FIT-U votó a favor e insistió contra el veto."
           }
         ],
-        "excerpt": "Se opone a declarar la educación como 'servicio esencial' en la Ley Bases porque restringe el derecho a huelga y exige financiamiento garantizado para universidades nacionales y salarios docentes."
+        "excerpt": "Rechazó declarar esencial la educación en la Ley Bases para resguardar el derecho a huelga y exigió blindar el presupuesto universitario y docente."
       },
       "seguridad": {
         "score": -2,
@@ -1462,9 +1462,9 @@ export const IDEOLOGY_MODEL = {
         "dossierScore": -2,
         "hasEvidence": true,
         "clarity": "Definida",
-        "quote": "",
+        "quote": "El derecho a la protesta es el primero de los derechos.",
         "voteEvidence": [],
-        "excerpt": "Rechaza la doctrina de 'mano dura', la baja de imputabilidad a 14 años y los protocolos de Patricia Bullrich, a quien acusa de criminalizar la protesta y habilitar el 'gatillo fácil'. Desde el oficialismo la acusan de '…"
+        "excerpt": "Impugnó el protocolo antipiquetes (Res. 943/23, anulado en 2025), rechaza bajar la imputabilidad a 14 años y cuestiona la militarización de la seguridad."
       },
       "exterior": {
         "score": -2,
@@ -1472,9 +1472,9 @@ export const IDEOLOGY_MODEL = {
         "dossierScore": -2,
         "hasEvidence": true,
         "clarity": "Definida",
-        "quote": "",
+        "quote": "Somos una fuerza política que cuestiona la injerencia económica y política de su país en el nuestro.",
         "voteEvidence": [],
-        "excerpt": "Rechaza los acuerdos con el FMI, el pago de la deuda externa y el ajuste fiscal de Javier Milei (Ley Bases, DNU 70/23 y fin de la moratoria previsional), exigiendo recomponer jubilaciones mínimas y salarios a la canasta…"
+        "excerpt": "Rechazó reunirse con el embajador de EE. UU. por injerencia, cuestionó el respaldo a Gran Bretaña en Malvinas y pidió romper relaciones con Israel."
       },
       "deuda": {
         "score": -1.81,
@@ -1482,7 +1482,7 @@ export const IDEOLOGY_MODEL = {
         "dossierScore": -2,
         "hasEvidence": true,
         "clarity": "Definida",
-        "quote": "",
+        "quote": "Por pagarle al FMI una deuda fraudulenta que contrajeron los ahora socios de Milei.",
         "voteEvidence": [
           {
             "lawId": "ley-bases-2024",
@@ -1492,7 +1492,7 @@ export const IDEOLOGY_MODEL = {
             "note": "Votó en contra como diputada nacional (FIT-U) en abril de 2024."
           }
         ],
-        "excerpt": "Rechaza los acuerdos con el FMI, el pago de la deuda externa y el ajuste fiscal de Javier Milei (Ley Bases, DNU 70/23 y fin de la moratoria previsional), exigiendo recomponer jubilaciones mínimas y salarios a la canasta…"
+        "excerpt": "Califica de fraudulenta e ilegítima la deuda con el FMI, rechaza los acuerdos de ajuste y exige desconocer su pago para priorizar salarios y salud."
       }
     }
   },
@@ -1534,14 +1534,14 @@ export const IDEOLOGY_MODEL = {
             "note": "Integrante del núcleo ejecutivo impulsor del decreto."
           }
         ],
-        "excerpt": "Presupuesto de la Secretaría General subió 219% en ocho meses pese al ajuste fiscal."
+        "excerpt": "Asumió por Decreto 12/2023 tras limitar la norma antinepotismo y elevó 219% el presupuesto de su Secretaría al absorber Cultura, Marca País e Inversiones."
       },
       "industria": {
         "score": 1.78,
         "voteScore": 1.25,
         "dossierScore": 2,
-        "hasEvidence": true,
-        "clarity": "Parcial",
+        "hasEvidence": false,
+        "clarity": "Sin definiciones",
         "quote": "",
         "voteEvidence": [
           {
@@ -1552,7 +1552,7 @@ export const IDEOLOGY_MODEL = {
             "note": "Articuló políticamente la sanción como Secretaria General de la Presidencia."
           }
         ],
-        "excerpt": "Sobreseída en la causa $LIBRA en octubre de 2026, fallo ratificado por Cámara Federal."
+        "excerpt": "No registra definiciones, proyectos ni medidas propias sobre política industrial o apertura comercial en las fuentes."
       },
       "trabajo": {
         "score": 1.7,
@@ -1577,14 +1577,14 @@ export const IDEOLOGY_MODEL = {
             "note": "Impulsó el paquete fiscal del oficialismo."
           }
         ],
-        "excerpt": "En materia laboral y de empleo público, Karina Milei exhibe una marcada contradicción entre el discurso oficial de recorte estatal y su propia gestión: mientras el Gobierno aplicaba la motosierra sobre la planta pública…"
+        "excerpt": "Pese al recorte estatal general de La Libertad Avanza, su Secretaría incorporó 269 trabajadores en ocho meses y designó allegados partidarios."
       },
       "tarifas": {
         "score": 1.66,
         "voteScore": 1.25,
         "dossierScore": 2,
-        "hasEvidence": true,
-        "clarity": "Parcial",
+        "hasEvidence": false,
+        "clarity": "Sin definiciones",
         "quote": "",
         "voteEvidence": [
           {
@@ -1602,14 +1602,14 @@ export const IDEOLOGY_MODEL = {
             "note": "Integrante del núcleo ejecutivo impulsor del decreto."
           }
         ],
-        "excerpt": "Karina Milei no presenta definiciones públicas sobre política sanitaria ni gestión hospitalaria en las fuentes, pero su nombre quedó en el centro del mayor escándalo del área: las presuntas coimas en la Agencia Nacional…"
+        "excerpt": "No registra declaraciones, iniciativas ni intervenciones propias en materia de tarifas de servicios públicos o subsidios."
       },
       "educacion": {
         "score": 1.66,
         "voteScore": 1.25,
         "dossierScore": 2,
         "hasEvidence": false,
-        "clarity": "Ambigua",
+        "clarity": "Sin definiciones",
         "quote": "",
         "voteEvidence": [
           {
@@ -1620,17 +1620,17 @@ export const IDEOLOGY_MODEL = {
             "note": "Respaldó el veto presidencial."
           }
         ],
-        "excerpt": "Las fuentes no registran posicionamientos de Karina Milei sobre financiamiento universitario, salarios docentes o indicadores educativos, limitándose su intervención documentada al lanzamiento en 2025 de la agrupación e…"
+        "excerpt": "Sin definiciones sobre presupuesto universitario ni paritarias; su única intervención registrada fue lanzar en 2025 la agrupación estudiantil secundaria Bases."
       },
       "seguridad": {
         "score": 2,
         "voteScore": null,
         "dossierScore": 2,
         "hasEvidence": false,
-        "clarity": "Ambigua",
+        "clarity": "Sin definiciones",
         "quote": "",
         "voteEvidence": [],
-        "excerpt": "Karina Milei no registra declaraciones ni planes propios sobre seguridad ciudadana, fuerzas federales o política criminal en las fuentes consultadas."
+        "excerpt": "No registra declaraciones ni planes propios de seguridad ciudadana; su rol documentado fue la disputa interna por el control político de áreas de Defensa e Inteligencia."
       },
       "exterior": {
         "score": 2,
@@ -1638,16 +1638,16 @@ export const IDEOLOGY_MODEL = {
         "dossierScore": 2,
         "hasEvidence": true,
         "clarity": "Definida",
-        "quote": "",
+        "quote": "No representan la posición del Gobierno.",
         "voteEvidence": [],
-        "excerpt": "Logró personería nacional de La Libertad Avanza ante Servini en noviembre de 2024."
+        "excerpt": "Absorbió Marca País y la Agencia de Inversiones desde Cancillería e intervino ante la embajada de Francia en julio de 2024 para desautorizar a Villarruel."
       },
       "deuda": {
         "score": 1.81,
         "voteScore": 1.25,
         "dossierScore": 2,
-        "hasEvidence": true,
-        "clarity": "Parcial",
+        "hasEvidence": false,
+        "clarity": "Sin definiciones",
         "quote": "",
         "voteEvidence": [
           {
@@ -1658,7 +1658,7 @@ export const IDEOLOGY_MODEL = {
             "note": "Articuló políticamente la sanción como Secretaria General de la Presidencia."
           }
         ],
-        "excerpt": "Su perfil económico quedó además bajo escrutinio por la causa de la criptomoneda $LIBRA —en la que fue sobreseída en octubre de 2026— y por un crecimiento patrimonial del 209,73% nominal solo en 2025 ante la Oficina Ant…"
+        "excerpt": "No registra posturas, declaraciones ni gestiones propias respecto de la deuda pública o acuerdos con el FMI."
       }
     }
   },
@@ -1683,7 +1683,7 @@ export const IDEOLOGY_MODEL = {
         "dossierScore": -2,
         "hasEvidence": true,
         "clarity": "Definida",
-        "quote": "",
+        "quote": "Un legislador no tiene que ser un privilegiado.",
         "voteEvidence": [
           {
             "lawId": "ley-bases-2024",
@@ -1700,7 +1700,7 @@ export const IDEOLOGY_MODEL = {
             "note": "Impulsó sesiones especiales para rechazar el DNU en Diputados."
           }
         ],
-        "excerpt": "Votó contra el Presupuesto 2027 (144 a 6), que fijó superávit primario del 1,1% del PBI."
+        "excerpt": "Propone nacionalizar la banca, el comercio exterior y empresas privatizadas bajo control obrero, y que todo funcionario cobre igual que un docente."
       },
       "industria": {
         "score": -1.42,
@@ -1708,7 +1708,7 @@ export const IDEOLOGY_MODEL = {
         "dossierScore": -1.5,
         "hasEvidence": true,
         "clarity": "Definida",
-        "quote": "",
+        "quote": "La falta de dólares para los insumos de la industria nacional; la sangría de recursos es enorme.",
         "voteEvidence": [
           {
             "lawId": "ley-bases-2024",
@@ -1718,7 +1718,7 @@ export const IDEOLOGY_MODEL = {
             "note": "Votó en contra como diputado nacional (FIT-U)."
           }
         ],
-        "excerpt": "Presentó en julio de 2026 el proyecto 3445-D-2026 de emergencia crediticia para hogares endeudados."
+        "excerpt": "Denuncia la falta de dólares para insumos de la industria nacional por fuga de capitales y plantea expropiar grandes mineras y anular el pacto YPF-Chevron."
       },
       "trabajo": {
         "score": -1.7,
@@ -1726,7 +1726,7 @@ export const IDEOLOGY_MODEL = {
         "dossierScore": -2,
         "hasEvidence": true,
         "clarity": "Definida",
-        "quote": "",
+        "quote": "Queremos hacer un gran movimiento de lucha histórica similar al que conquistó las 8 horas.",
         "voteEvidence": [
           {
             "lawId": "ley-bases-2024",
@@ -1743,7 +1743,7 @@ export const IDEOLOGY_MODEL = {
             "note": "Votó en contra como diputado nacional."
           }
         ],
-        "excerpt": "Impulsa jornada de 6 horas en 12.000 grandes empresas; economistas advierten mayores costos fijos laborales."
+        "excerpt": "Impulsa reducir la jornada a 6 horas sin rebaja salarial en las 12.000 grandes empresas para crear un millón de empleos; votó contra la reforma laboral 2026."
       },
       "tarifas": {
         "score": -1.62,
@@ -1751,7 +1751,7 @@ export const IDEOLOGY_MODEL = {
         "dossierScore": -2,
         "hasEvidence": true,
         "clarity": "Definida",
-        "quote": "",
+        "quote": "Este acuerdo no solamente va a traer mayor inflación, sino además los tarifazos.",
         "voteEvidence": [
           {
             "lawId": "movilidad-jubilatoria-2024",
@@ -1768,7 +1768,7 @@ export const IDEOLOGY_MODEL = {
             "note": "Impulsó sesiones especiales para rechazar el DNU en Diputados."
           }
         ],
-        "excerpt": "Denuncia que jubilados y personas con discapacidad son las principales víctimas del ajuste, señalando el recorte en la cobertura del 100% de medicamentos y el congelamiento del bono previsional en $70.000 desde marzo de…"
+        "excerpt": "Propone reestatizar luz, gas y agua bajo control de trabajadores y usuarios para frenar tarifazos, y presentó en 2026 el proyecto 3445-D-2026 de emergencia crediticia."
       },
       "educacion": {
         "score": -1.66,
@@ -1776,7 +1776,7 @@ export const IDEOLOGY_MODEL = {
         "dossierScore": -2,
         "hasEvidence": true,
         "clarity": "Definida",
-        "quote": "",
+        "quote": "Que a los docentes y al resto de los trabajadores se les reponga lo perdido en sus salarios.",
         "voteEvidence": [
           {
             "lawId": "financiamiento-universitario-2024",
@@ -1786,7 +1786,7 @@ export const IDEOLOGY_MODEL = {
             "note": "Votó a favor de la ley y de rechazar el veto en Diputados."
           }
         ],
-        "excerpt": "Defiende el financiamiento de la educación pública, becas estudiantiles como el Progresar y salarios docentes dignos —proponiendo pisos como $700.000 y cláusula gatillo por inflación—, además de denunciar falencias en l…"
+        "excerpt": "Reclama recomposición salarial docente con cláusula gatillo y restitución del FONID; votó a favor del financiamiento universitario y contra el Presupuesto 2027."
       },
       "seguridad": {
         "score": -2,
@@ -1794,9 +1794,9 @@ export const IDEOLOGY_MODEL = {
         "dossierScore": -2,
         "hasEvidence": true,
         "clarity": "Definida",
-        "quote": "",
+        "quote": "Vamos a manifestarnos y a marchar por las calles porque no estamos en estado de sitio. Esto es inconstitucional.",
         "voteEvidence": [],
-        "excerpt": "Rechaza de manera categórica el protocolo antipiquetes de Patricia Bullrich por considerarlo inconstitucional y un instrumento para amedrentar la protesta contra el ajuste. Denuncia la criminalización de manifestantes y…"
+        "excerpt": "Rechaza el protocolo antipiquetes de Bullrich por inconstitucional y denuncia criminalización de la protesta social."
       },
       "exterior": {
         "score": -2,
@@ -1804,9 +1804,9 @@ export const IDEOLOGY_MODEL = {
         "dossierScore": -2,
         "hasEvidence": true,
         "clarity": "Definida",
-        "quote": "",
+        "quote": "Las Malvinas son argentinas. Y nuestras tierras también.",
         "voteEvidence": [],
-        "excerpt": "Política Obrera criticó en 2026 su unidad opositora con peronistas y consignas nacionalistas sobre Malvinas."
+        "excerpt": "Plantea el monopolio estatal del comercio exterior, rechaza la injerencia del FMI y defendió en 2026 la soberanía sobre Malvinas y la ley de tierras."
       },
       "deuda": {
         "score": -1.81,
@@ -1814,7 +1814,7 @@ export const IDEOLOGY_MODEL = {
         "dossierScore": -2,
         "hasEvidence": true,
         "clarity": "Definida",
-        "quote": "",
+        "quote": "Para invertir las prioridades, proponemos romper con el FMI y decirle no al pago de la deuda.",
         "voteEvidence": [
           {
             "lawId": "ley-bases-2024",
@@ -1824,7 +1824,7 @@ export const IDEOLOGY_MODEL = {
             "note": "Votó en contra como diputado nacional (FIT-U)."
           }
         ],
-        "excerpt": "Rechaza de plano los acuerdos con el FMI, el pago de la deuda externa y los presupuestos oficiales, sosteniendo que generan inflación, tarifazos y licuación de ingresos."
+        "excerpt": "Propone romper con el FMI y desconocer la deuda externa para financiar salarios y jubilaciones; votó en contra del acuerdo de USD 45.000 millones en 2022."
       }
     }
   },
@@ -1849,7 +1849,7 @@ export const IDEOLOGY_MODEL = {
         "dossierScore": -0.4,
         "hasEvidence": true,
         "clarity": "Definida",
-        "quote": "",
+        "quote": "¿Sabés qué es el GDE? ¿Cómo vas a presidir si no conocés el Estado?",
         "voteEvidence": [
           {
             "lawId": "ley-bases-2024",
@@ -1866,7 +1866,7 @@ export const IDEOLOGY_MODEL = {
             "note": "Su espacio rechazó el decreto."
           }
         ],
-        "excerpt": "Cumplió meta fiscal 2022 con 2,4% de déficit primario y recortó 9,8% real el gasto."
+        "excerpt": "Defiende un Estado presente y articulador: impulsó orden fiscal gradual (2,4% de déficit primario en 2022), lotes en tierras fiscales y un Gobierno de Unidad Nacional."
       },
       "industria": {
         "score": -0.72,
@@ -1874,7 +1874,7 @@ export const IDEOLOGY_MODEL = {
         "dossierScore": -0.6,
         "hasEvidence": true,
         "clarity": "Definida",
-        "quote": "",
+        "quote": "Milei propone abrir la economía. No quiero volver a la etapa de la Argentina en que cerraron las PyMEs.",
         "voteEvidence": [
           {
             "lawId": "ley-bases-2024",
@@ -1884,7 +1884,7 @@ export const IDEOLOGY_MODEL = {
             "note": "El Frente Renovador (UxP) votó en contra en Diputados y Senado."
           }
         ],
-        "excerpt": "Cumplió meta fiscal 2022 con 2,4% de déficit primario y recortó 9,8% real el gasto."
+        "excerpt": "Rechaza la apertura irrestricta para proteger PyMEs; eliminó retenciones a economías regionales en 2023 y propuso alivio impositivo a la producción local."
       },
       "trabajo": {
         "score": -0.7,
@@ -1892,7 +1892,7 @@ export const IDEOLOGY_MODEL = {
         "dossierScore": -0.5,
         "hasEvidence": true,
         "clarity": "Definida",
-        "quote": "",
+        "quote": "He propuesto transformar los planes sociales en puestos de trabajo.",
         "voteEvidence": [
           {
             "lawId": "ley-bases-2024",
@@ -1909,7 +1909,7 @@ export const IDEOLOGY_MODEL = {
             "note": "Había impulsado la eliminación de la 4ta categoría en 2023; su bloque votó en contra."
           }
         ],
-        "excerpt": "Massa reivindicó la creación de 1,3 millones de empleos desde 2019, tasas récord de actividad (48,3%) y empleo (45%) con 6,9% de desocupación, la eliminación de Ganancias para la cuarta categoría (Ley 27.725) y la conve…"
+        "excerpt": "Sancionó la Ley 27.725 que eliminó Ganancias de cuarta categoría, defendió paritarias libres y propuso convertir planes sociales en empleo registrado."
       },
       "tarifas": {
         "score": -0.61,
@@ -1934,7 +1934,7 @@ export const IDEOLOGY_MODEL = {
             "note": "Su espacio rechazó el decreto."
           }
         ],
-        "excerpt": "En salud, Massa destacó la sanción de leyes durante la pandemia desde la Cámara de Diputados —como la Ley Silvio, recetas electrónicas y adquisición de vacunas— y propuso en 2023 integrar los subsistemas público, privad…"
+        "excerpt": "Aplicó desde agosto de 2022 la segmentación tarifaria de luz, gas y agua con tope de 400 kWh/mes, ahorrando 0,2 puntos del PBI en subsidios energéticos."
       },
       "educacion": {
         "score": -1,
@@ -1942,7 +1942,7 @@ export const IDEOLOGY_MODEL = {
         "dossierScore": -1,
         "hasEvidence": true,
         "clarity": "Definida",
-        "quote": "",
+        "quote": "8 puntos del PBI van a estar asignados a la inversión educativa.",
         "voteEvidence": [
           {
             "lawId": "financiamiento-universitario-2024",
@@ -1952,7 +1952,7 @@ export const IDEOLOGY_MODEL = {
             "note": "Respaldó públicamente la marcha federal universitaria."
           }
         ],
-        "excerpt": "Massa defendió la educación pública gratuita frente al arancelamiento universitario a largo plazo admitido por Javier Milei en el debate de 2023, proponiendo asignar 8 puntos del PBI a la inversión educativa, crear más…"
+        "excerpt": "Defiende la universidad pública gratuita; propuso destinar 8% del PBI a educación, abrir 700 jardines maternales, duplicar escuelas técnicas y sumar robótica."
       },
       "seguridad": {
         "score": 0.8,
@@ -1960,9 +1960,9 @@ export const IDEOLOGY_MODEL = {
         "dossierScore": 0.8,
         "hasEvidence": true,
         "clarity": "Definida",
-        "quote": "",
+        "quote": "La seguridad no es de jurisdicciones, la seguridad es un derecho a que vos seas dueño de la calle.",
         "voteEvidence": [],
-        "excerpt": "Massa construyó su principal credencial en seguridad durante su intendencia en Tigre (2007-2013), donde implementó el Centro de Operaciones Tigre (COT) con 800 cámaras, 300 operadores y 42 móviles, reivindicando una baj…"
+        "excerpt": "Reivindica el COT de Tigre (800 cámaras y baja del 69,8% en robo automotor según CESVI) y propuso replicarlo en 140 ciudades con una agencia federal en Rosario."
       },
       "exterior": {
         "score": -0.2,
@@ -1970,9 +1970,9 @@ export const IDEOLOGY_MODEL = {
         "dossierScore": -0.2,
         "hasEvidence": true,
         "clarity": "Parcial",
-        "quote": "",
+        "quote": "No se debe regir por ideologías y caprichos.",
         "voteEvidence": [],
-        "excerpt": "Cerró 2023 con 211,4% de inflación anual y 2,9% de déficit primario, incumpliendo al FMI."
+        "excerpt": "Promueve relaciones comerciales pragmáticas con Brasil, China y el Mercosur, renovó el swap chino, reivindicó Malvinas y cobró peaje en la hidrovía."
       },
       "deuda": {
         "score": -0.4,
@@ -1980,7 +1980,7 @@ export const IDEOLOGY_MODEL = {
         "dossierScore": -0.2,
         "hasEvidence": true,
         "clarity": "Definida",
-        "quote": "",
+        "quote": "No se utilizará el saldo de adelantos del Tesoro en lo que resta del año.",
         "voteEvidence": [
           {
             "lawId": "ley-bases-2024",
@@ -1990,7 +1990,7 @@ export const IDEOLOGY_MODEL = {
             "note": "El Frente Renovador (UxP) votó en contra en Diputados y Senado."
           }
         ],
-        "excerpt": "Massa asumió Economía en agosto de 2022 prometiendo orden fiscal, acumulación de reservas y combate a la inflación, pero cerró 2023 con un IPC anual del 211,4% (INDEC) y un déficit primario del 2,9% del PIB frente al 1,…"
+        "excerpt": "Renegoció con el FMI usando yuanes del swap chino y DEGs de Qatar, cuestionó los sobrecargos del Fondo en el G20 e incumplió la meta fiscal 2023 (2,9% vs 1,9%)."
       }
     }
   },
@@ -2015,7 +2015,7 @@ export const IDEOLOGY_MODEL = {
         "dossierScore": 1.2,
         "hasEvidence": true,
         "clarity": "Definida",
-        "quote": "",
+        "quote": "En esta Ciudad se bajan impuestos.",
         "voteEvidence": [
           {
             "lawId": "ley-bases-2024",
@@ -2032,7 +2032,7 @@ export const IDEOLOGY_MODEL = {
             "note": "Acompañó el rumbo desregulador con matices locales."
           }
         ],
-        "excerpt": "La gestión de Jorge Macri sostiene el equilibrio fiscal y la baja de impuestos a sectores medios y productivos, proyectando para 2027 gastos por $24,094 billones y un superávit de $1.000 millones con rebajas en patentes…"
+        "excerpt": "Eliminó más de 20 áreas ministeriales en acuerdo con LLA y sancionó el Presupuesto 2027 porteño de $24,09 billones con equilibrio fiscal y rebajas de ABL y patentes."
       },
       "industria": {
         "score": 1.14,
@@ -2040,7 +2040,7 @@ export const IDEOLOGY_MODEL = {
         "dossierScore": 1.2,
         "hasEvidence": true,
         "clarity": "Definida",
-        "quote": "",
+        "quote": "En 2027 subimos el tope para que más PyMEs industriales dejen de pagar Ingresos Brutos.",
         "voteEvidence": [
           {
             "lawId": "ley-bases-2024",
@@ -2050,7 +2050,7 @@ export const IDEOLOGY_MODEL = {
             "note": "Como Jefe de Gobierno de CABA respaldó la sanción de la ley."
           }
         ],
-        "excerpt": "Presupuesto 2027 con superávit de $1.000 millones y 5,5% de descuento en ABL."
+        "excerpt": "Elevó 25% el tope de exención de Ingresos Brutos para PyMEs industriales porteñas hasta $3.110 millones anuales (90% del sector) y fijó alícuota industrial del 1%."
       },
       "trabajo": {
         "score": 1.18,
@@ -2058,7 +2058,7 @@ export const IDEOLOGY_MODEL = {
         "dossierScore": 1.3,
         "hasEvidence": true,
         "clarity": "Parcial",
-        "quote": "",
+        "quote": "Buenos Aires no se hizo grande poniéndole la pata encima a los que trabajan, invierten y producen.",
         "voteEvidence": [
           {
             "lawId": "ley-bases-2024",
@@ -2075,7 +2075,7 @@ export const IDEOLOGY_MODEL = {
             "note": "Beneficiaba la recaudación coparticipable de jurisdicciones."
           }
         ],
-        "excerpt": "Aunque Macri contrapone discursivamente a una clase media trabajadora con los habitantes de barrios populares, datos oficiales de la Ciudad muestran una brecha mínima de ocupación (66,6% frente a 64,1%), aunque con un 6…"
+        "excerpt": "Digitalizó el presentismo docente por huella dactilar, aplicó recortes de contratos y gestiona una brecha de precariedad del 69,3% en villas frente al 19,2% formal."
       },
       "tarifas": {
         "score": 1.17,
@@ -2100,7 +2100,7 @@ export const IDEOLOGY_MODEL = {
             "note": "Acompañó el rumbo desregulador con matices locales."
           }
         ],
-        "excerpt": "La gestión de Jorge Macri sostiene el equilibrio fiscal y la baja de impuestos a sectores medios y productivos, proyectando para 2027 gastos por $24,094 billones y un superávit de $1.000 millones con rebajas en patentes…"
+        "excerpt": "Aplicó ajustes mensuales en subte, colectivos y peajes de IPC más 2% en 2026 (subte a $1.684) y propuso llevar el boleto a $2.104 en 2027 por Decreto 390/26."
       },
       "educacion": {
         "score": -0.01,
@@ -2118,7 +2118,7 @@ export const IDEOLOGY_MODEL = {
             "note": "Expresó apoyo a la UBA pidiendo diálogo y auditorías."
           }
         ],
-        "excerpt": "Gremios docentes, cooperadoras e investigaciones periodísticas denuncian un ajuste encubierto con fusión de escuelas, cierre de unos 50 cursos de adultos y recorte en educación especial sin debate legislativo."
+        "excerpt": "Destinó 19,7% del Presupuesto 2027 a Educación e implementó Gemini desde 5° grado bajo Buenos Aires Aprende, con fusión de escuelas y cierre de 50 cursos de adultos."
       },
       "seguridad": {
         "score": 1.6,
@@ -2126,19 +2126,19 @@ export const IDEOLOGY_MODEL = {
         "dossierScore": 1.6,
         "hasEvidence": true,
         "clarity": "Definida",
-        "quote": "",
+        "quote": "La seguridad de los porteños es nuestra prioridad máxima.",
         "voteEvidence": [],
-        "excerpt": "Seguridad absorbe el 15% del Presupuesto 2026 y exhibe cifras oficiales de fuerte descenso en 2025: el delito total cayó casi 30%, los homicidios tocaron su piso en 30 años y los robos alcanzaron el nivel más bajo en 25…"
+        "excerpt": "Redujo el delito casi 30% en 2025 con 36.512 detenciones y mínimo de robos en 25 años, aunque las alcaidías porteñas duplican su capacidad de alojamiento."
       },
       "exterior": {
         "score": 1.3,
         "voteScore": null,
         "dossierScore": 1.3,
-        "hasEvidence": true,
-        "clarity": "Parcial",
+        "hasEvidence": false,
+        "clarity": "Sin definiciones",
         "quote": "",
         "voteEvidence": [],
-        "excerpt": "Aprobación de presupuestos 2026 y 2027 mediante acuerdos con LLA, UCR y larretismo."
+        "excerpt": "No registra definiciones programáticas propias sobre política exterior nacional en las fuentes consultadas."
       },
       "deuda": {
         "score": 1.15,
@@ -2146,7 +2146,7 @@ export const IDEOLOGY_MODEL = {
         "dossierScore": 1.2,
         "hasEvidence": true,
         "clarity": "Definida",
-        "quote": "",
+        "quote": "Después de meses de trabajo conjunto, diálogo permanente con el ministro de Economía, Luis Caputo.",
         "voteEvidence": [
           {
             "lawId": "ley-bases-2024",
@@ -2156,7 +2156,7 @@ export const IDEOLOGY_MODEL = {
             "note": "Como Jefe de Gobierno de CABA respaldó la sanción de la ley."
           }
         ],
-        "excerpt": "Acuerdo de mayo por $800.000 millones en bonos excluye deuda histórica de US$6.000 millones."
+        "excerpt": "Acordó con Nación saldar $813.000 millones de deuda de coparticipación 2025 en bonos a 7 meses, manteniendo el reclamo judicial por USD 6.000 millones (2020–2023)."
       }
     }
   },
@@ -2181,7 +2181,7 @@ export const IDEOLOGY_MODEL = {
         "dossierScore": -0.6,
         "hasEvidence": true,
         "clarity": "Definida",
-        "quote": "",
+        "quote": "El Estado tiene que demostrar que puede bajar impuestos y mejorar la calidad de los bienes y servicios.",
         "voteEvidence": [
           {
             "lawId": "ley-bases-2024",
@@ -2198,7 +2198,7 @@ export const IDEOLOGY_MODEL = {
             "note": "Votó por el rechazo del DNU 70/2023 en el Senado en marzo de 2024."
           }
         ],
-        "excerpt": "En su dictamen propio de la Ley Bases propuso disolver el RIGI por considerarlo excesivamente beneficioso, excluir de las privatizaciones a Aerolíneas Argentinas, Correo Argentino y Radio y Televisión Argentina, y eleva…"
+        "excerpt": "Excluyó a Aerolíneas, Correo y RTA de privatizaciones en su dictamen propio de Ley Bases y exigió terminar obras públicas con más del 75% de avance."
       },
       "industria": {
         "score": -0.72,
@@ -2206,7 +2206,7 @@ export const IDEOLOGY_MODEL = {
         "dossierScore": -0.5,
         "hasEvidence": true,
         "clarity": "Definida",
-        "quote": "",
+        "quote": "Mi primera pelea fue para que no intervinieran en el precio de la leche en polvo.",
         "voteEvidence": [
           {
             "lawId": "ley-bases-2024",
@@ -2216,7 +2216,7 @@ export const IDEOLOGY_MODEL = {
             "note": "Votó en contra en el Senado (presentó dictamen propio de minoría)."
           }
         ],
-        "excerpt": "Admitió en 2025 errores en la Resolución 125 de 2008, pero defendió las retenciones."
+        "excerpt": "En su dictamen de Ley Bases disolvió el RIGI por considerarlo excesivamente generoso para grandes capitales frente a las PyMEs e impulsó proyectos de GNL y minería."
       },
       "trabajo": {
         "score": -0.26,
@@ -2241,7 +2241,7 @@ export const IDEOLOGY_MODEL = {
             "note": "Votó en contra del paquete fiscal del Ejecutivo en el Senado."
           }
         ],
-        "excerpt": "En su dictamen alternativo de la Ley Bases incorporó una reforma laboral propia, distinta a la del bloque radical en Diputados, para estandarizar multas, crear incentivos a la formalización y limitar la ultraactividad d…"
+        "excerpt": "Propuso en su dictamen laboral estandarizar multas, incentivar la formalización de PyMEs y actualizar la ultraactividad de convenios colectivos."
       },
       "tarifas": {
         "score": -0.95,
@@ -2266,7 +2266,7 @@ export const IDEOLOGY_MODEL = {
             "note": "Votó por el rechazo del DNU 70/2023 en el Senado en marzo de 2024."
           }
         ],
-        "excerpt": "La jubilación mínima con bono cayó 5,8% real en septiembre de 2024 pese a su rechazo."
+        "excerpt": "En el Senado (2022) advirtió contra el atraso tarifario por su impacto en el déficit fiscal, proponiendo esquemas sostenibles sin subsidios regresivos."
       },
       "educacion": {
         "score": -1.39,
@@ -2284,7 +2284,7 @@ export const IDEOLOGY_MODEL = {
             "note": "Votó a favor de la ley universitaria en el Senado."
           }
         ],
-        "excerpt": "Presentó en julio de 2024 el proyecto de ley 1092/24 para declarar la emergencia presupuestaria del sistema universitario e incluyó en su dictamen de la Ley Bases la actualización bimestral de partidas por inflación y l…"
+        "excerpt": "Votó a favor del financiamiento universitario, presentó el Expediente 1092/24 de emergencia universitaria y propuso actualizar partidas bimestralmente por inflación."
       },
       "seguridad": {
         "score": -0.2,
@@ -2294,17 +2294,17 @@ export const IDEOLOGY_MODEL = {
         "clarity": "Ambigua",
         "quote": "",
         "voteEvidence": [],
-        "excerpt": "No constan en el archivo propuestas suyas sobre seguridad ciudadana, delito o fuerzas policiales."
+        "excerpt": "Preside desde agosto de 2024 la Bicameral de Inteligencia, votó contra el DNU de fondos reservados de la SIDE y exigió control estatal sobre Nucleoeléctrica."
       },
       "exterior": {
         "score": 0.9,
         "voteScore": null,
         "dossierScore": 0.9,
-        "hasEvidence": true,
-        "clarity": "Definida",
+        "hasEvidence": false,
+        "clarity": "Sin definiciones",
         "quote": "",
         "voteEvidence": [],
-        "excerpt": "Rechazó el DNU 70/2023 en el Senado (42 votos negativos) y eliminó facultades delegadas."
+        "excerpt": "No registra una plataforma propia de política exterior en el archivo consultado, más allá de críticas puntuales a los viajes presidenciales."
       },
       "deuda": {
         "score": 0.14,
@@ -2312,7 +2312,7 @@ export const IDEOLOGY_MODEL = {
         "dossierScore": 0.6,
         "hasEvidence": true,
         "clarity": "Definida",
-        "quote": "",
+        "quote": "Evitarle mayores dolores al pueblo argentino.",
         "voteEvidence": [
           {
             "lawId": "ley-bases-2024",
@@ -2322,7 +2322,7 @@ export const IDEOLOGY_MODEL = {
             "note": "Votó en contra en el Senado (presentó dictamen propio de minoría)."
           }
         ],
-        "excerpt": "Presentó dictamen de 150 páginas disolviendo el RIGI y subiendo Ganancias y Bienes Personales."
+        "excerpt": "Votó a favor del acuerdo con el FMI en el Senado (2022) para evitar el default, reclamando reducir déficit fiscal, emisión monetaria y acumular reservas."
       }
     }
   },
@@ -2347,7 +2347,7 @@ export const IDEOLOGY_MODEL = {
         "dossierScore": 0.5,
         "hasEvidence": true,
         "clarity": "Definida",
-        "quote": "",
+        "quote": "Cuando el Estado no ejerce su rol, alguien ocupa ese lugar y nunca es para cuidar a la sociedad.",
         "voteEvidence": [
           {
             "lawId": "ley-bases-2024",
@@ -2364,7 +2364,7 @@ export const IDEOLOGY_MODEL = {
             "note": "Acompañó el orden fiscal con reclamos por industria y biodiesel."
           }
         ],
-        "excerpt": "Pullaro orientó su gestión a equilibrar cuentas fiscales mediante una reforma previsional que recortó a la mitad el déficit de la Caja de Jubilaciones y a sostener obra pública contracíclica por $70.000 millones en infr…"
+        "excerpt": "Impulsó la reforma constitucional santafesina 2025, la Ley 14.283 para bajar el déficit previsional y sostuvo obra pública provincial frente al recorte nacional."
       },
       "industria": {
         "score": 0.51,
@@ -2372,7 +2372,7 @@ export const IDEOLOGY_MODEL = {
         "dossierScore": 0.3,
         "hasEvidence": true,
         "clarity": "Definida",
-        "quote": "",
+        "quote": "No le vamos a permitir a ningún gobierno nacional que venga por más retenciones al campo y a la industria.",
         "voteEvidence": [
           {
             "lawId": "ley-bases-2024",
@@ -2382,7 +2382,7 @@ export const IDEOLOGY_MODEL = {
             "note": "Como Gobernador de Santa Fe acompañó la sanción tras negociar retenciones."
           }
         ],
-        "excerpt": "Desequilibrio mensual de la Caja previsional bajó del 28,75% en 2024 al 11,91% en 2026."
+        "excerpt": "Lanzó el programa Genera (hasta $300 millones para energía productiva) y créditos con el CFI, rechazando cualquier suba de retenciones al campo y la industria."
       },
       "trabajo": {
         "score": 0.82,
@@ -2390,7 +2390,7 @@ export const IDEOLOGY_MODEL = {
         "dossierScore": 0.7,
         "hasEvidence": true,
         "clarity": "Definida",
-        "quote": "",
+        "quote": "Nosotros somos gente de trabajo en cada pueblo y en cada ciudad.",
         "voteEvidence": [
           {
             "lawId": "ley-bases-2024",
@@ -2407,7 +2407,7 @@ export const IDEOLOGY_MODEL = {
             "note": "Respaldó el paquete fiscal por su impacto coparticipable en provincias."
           }
         ],
-        "excerpt": "Cesa el aporte solidario en 2026 pero AMSAFE denuncia salarios docentes bajo línea de pobreza."
+        "excerpt": "Aplicó el plus Asistencia Perfecta a docentes, subió aportes estatales al 21% con la Ley 14.283 y fijó piso salarial policial de $1.350.000 en 2026."
       },
       "tarifas": {
         "score": 0.22,
@@ -2415,7 +2415,7 @@ export const IDEOLOGY_MODEL = {
         "dossierScore": 0.6,
         "hasEvidence": true,
         "clarity": "Definida",
-        "quote": "",
+        "quote": "Nos vamos a arreglar, vamos a readecuar las tarifas y vamos a salir adelante.",
         "voteEvidence": [
           {
             "lawId": "movilidad-jubilatoria-2024",
@@ -2432,7 +2432,7 @@ export const IDEOLOGY_MODEL = {
             "note": "Acompañó el orden fiscal con reclamos por industria y biodiesel."
           }
         ],
-        "excerpt": "Las fuentes reflejan una gestión sanitaria centrada en la digitalización y control prestacional de la obra social estatal IAPOS, junto a programas específicos de salud mental policial y compensación de medicamentos para…"
+        "excerpt": "Ante el corte nacional de $1.500 millones mensuales al transporte, mantuvo $2.000 millones provinciales y advirtió que readecuaría tarifas de forma gradual."
       },
       "educacion": {
         "score": -0.61,
@@ -2440,7 +2440,7 @@ export const IDEOLOGY_MODEL = {
         "dossierScore": -0.3,
         "hasEvidence": true,
         "clarity": "Definida",
-        "quote": "",
+        "quote": "El futuro de Santa Fe está en sus escuelas, con los niños aprendiendo.",
         "voteEvidence": [
           {
             "lawId": "financiamiento-universitario-2024",
@@ -2450,7 +2450,7 @@ export const IDEOLOGY_MODEL = {
             "note": "Defendió el presupuesto de las universidades públicas (UNR/UNL)."
           }
         ],
-        "excerpt": "Asistencia Perfecta sumó 377% más docentes sin faltas, pero Goity admitió injusticias y sumó excepciones."
+        "excerpt": "Eliminó la no repitencia secundaria el 11/12/2023, escaló el Plan Raíz de alfabetización a 104.827 alumnos e inauguró 25 edificios escolares en Santa Fe."
       },
       "seguridad": {
         "score": 1.8,
@@ -2458,19 +2458,19 @@ export const IDEOLOGY_MODEL = {
         "dossierScore": 1.8,
         "hasEvidence": true,
         "clarity": "Definida",
-        "quote": "",
+        "quote": "No hay seguridad en la calle si no hay control en las cárceles.",
         "voteEvidence": [],
-        "excerpt": "La seguridad constituye el principal activo reivindicado por Pullaro, quien exhibe una caída provincial de homicidios de 399 casos en 2023 a 210 en 2025 y el control estricto de las cárceles. No obstante, verificaciones…"
+        "excerpt": "Articuló el Plan Bandera, sumó 2.000 policías y 7.000 cámaras, invirtió $119.000 millones en cárceles de alto perfil y bajó homicidios provinciales a 210 en 2025."
       },
       "exterior": {
         "score": 0.8,
         "voteScore": null,
         "dossierScore": 0.8,
-        "hasEvidence": true,
-        "clarity": "Definida",
+        "hasEvidence": false,
+        "clarity": "Sin definiciones",
         "quote": "",
         "voteEvidence": [],
-        "excerpt": "Impulsó reforma constitucional tras 63 años obteniendo cerca del 35% en elecciones de abril 2025."
+        "excerpt": "No registra definiciones programáticas propias sobre política exterior nacional, más allá de misiones comerciales provinciales."
       },
       "deuda": {
         "score": 0.77,
@@ -2478,7 +2478,7 @@ export const IDEOLOGY_MODEL = {
         "dossierScore": 0.7,
         "hasEvidence": true,
         "clarity": "Definida",
-        "quote": "",
+        "quote": "Firmamos un acuerdo para que se reconozca y se empiece a saldar lo que le corresponde a los santafesinos.",
         "voteEvidence": [
           {
             "lawId": "ley-bases-2024",
@@ -2488,7 +2488,7 @@ export const IDEOLOGY_MODEL = {
             "note": "Como Gobernador de Santa Fe acompañó la sanción tras negociar retenciones."
           }
         ],
-        "excerpt": "Desequilibrio mensual de la Caja previsional bajó del 28,75% en 2024 al 11,91% en 2026."
+        "excerpt": "Judicializó ante la Corte una deuda previsional nacional de $1,5–$2 billones y en 2026 firmó acuerdos de cobro con ANSES ($120.000M) y el REOR."
       }
     }
   },
@@ -2498,7 +2498,7 @@ export const IDEOLOGY_MODEL = {
     "confidence": "Media",
     "scores": {
       "estado": 0.73,
-      "industria": 0.44,
+      "industria": 0.16,
       "trabajo": 0.82,
       "tarifas": 0.16,
       "educacion": -0.61,
@@ -2513,7 +2513,7 @@ export const IDEOLOGY_MODEL = {
         "dossierScore": 0.5,
         "hasEvidence": true,
         "clarity": "Definida",
-        "quote": "",
+        "quote": "Es hora de darle instrumentos al gobierno; por más que uno no esté de acuerdo es momento de acompañar.",
         "voteEvidence": [
           {
             "lawId": "ley-bases-2024",
@@ -2530,15 +2530,15 @@ export const IDEOLOGY_MODEL = {
             "note": "Acompañó con reparos sobre biocombustibles y retenciones."
           }
         ],
-        "excerpt": "La gestión sostiene el equilibrio fiscal con un Presupuesto 2025 superior a los $9 billones y un plan de obra pública de $935.398 millones, combinando fuertes reclamos contra las retenciones nacionales (estimadas en US$…"
+        "excerpt": "Administra Córdoba con Presupuesto 2025 superior a $9 billones, superávit fiscal, $935.398 millones en obra pública y apoyo legislativo inicial a la Ley Bases."
       },
       "industria": {
-        "score": 0.44,
+        "score": 0.16,
         "voteScore": 1,
-        "dossierScore": 0.2,
+        "dossierScore": -0.2,
         "hasEvidence": true,
         "clarity": "Definida",
-        "quote": "",
+        "quote": "Los biocombustibles industrializan y generan miles de puestos de trabajo, además de mejorar la competitividad.",
         "voteEvidence": [
           {
             "lawId": "ley-bases-2024",
@@ -2548,7 +2548,7 @@ export const IDEOLOGY_MODEL = {
             "note": "Los diputados cordobeses que responden a su gestión votaron a favor en general."
           }
         ],
-        "excerpt": "La gestión sostiene el equilibrio fiscal con un Presupuesto 2025 superior a los $9 billones y un plan de obra pública de $935.398 millones, combinando fuertes reclamos contra las retenciones nacionales (estimadas en US$…"
+        "excerpt": "Impulsó la nueva Ley de Biocombustibles junto a Pullaro y Frigerio, defendió la cadena del maní y reclamó eliminar retenciones y ampliar gasoductos productivos."
       },
       "trabajo": {
         "score": 0.82,
@@ -2556,7 +2556,7 @@ export const IDEOLOGY_MODEL = {
         "dossierScore": 0.7,
         "hasEvidence": true,
         "clarity": "Parcial",
-        "quote": "",
+        "quote": "Sigamos defendiendo la producción, porque gobernar es generar trabajo y ustedes son parte de eso.",
         "voteEvidence": [
           {
             "lawId": "ley-bases-2024",
@@ -2573,14 +2573,14 @@ export const IDEOLOGY_MODEL = {
             "note": "Respaldó la recomposición de recursos coparticipables."
           }
         ],
-        "excerpt": "Los indicadores oficiales del INDEC muestran un severo deterioro del mercado laboral en el Gran Córdoba durante 2026, con una tasa de desocupación que saltó al 10,9% en el tercer trimestre y una informalidad laboral del…"
+        "excerpt": "Atribuye al parate nacional el salto del desempleo en Gran Córdoba al 10,9% y 47,7% de informalidad en 2026, mientras el sindicato estatal alerta por contratos."
       },
       "tarifas": {
         "score": 0.16,
         "voteScore": -0.25,
         "dossierScore": 0.5,
-        "hasEvidence": true,
-        "clarity": "Definida",
+        "hasEvidence": false,
+        "clarity": "Sin definiciones",
         "quote": "",
         "voteEvidence": [
           {
@@ -2598,7 +2598,7 @@ export const IDEOLOGY_MODEL = {
             "note": "Acompañó con reparos sobre biocombustibles y retenciones."
           }
         ],
-        "excerpt": "En el Presupuesto 2025, Salud recibió el 16% de la partida de inversión social ($5,8 billones) y compartió con Educación el 32% del plan de obra pública ($296.148 millones para hospitales y escuelas). Aunque el Ejecutiv…"
+        "excerpt": "No registra definiciones programáticas propias sobre tarifas nacionales en las fuentes consultadas, más allá de reportes fiscales acordados con Nación."
       },
       "educacion": {
         "score": -0.61,
@@ -2616,17 +2616,17 @@ export const IDEOLOGY_MODEL = {
             "note": "Defendió el financiamiento de la UNC y las universidades nacionales."
           }
         ],
-        "excerpt": "Llaryora buscó diferenciarse del ajuste nacional lanzando la Red de Educación Superior Córdoba con la Universidad Provincial y reclamando fondos universitarios y la restitución del FONID docente."
+        "excerpt": "Asigna 47% de la inversión social provincial a Educación, creó la Red de Educación Superior con 185 institutos en la UPC y reclamó por el FONID y universidades."
       },
       "seguridad": {
         "score": 1,
         "voteScore": null,
         "dossierScore": 1,
-        "hasEvidence": false,
+        "hasEvidence": true,
         "clarity": "Parcial",
         "quote": "",
         "voteEvidence": [],
-        "excerpt": "Seguridad absorbe el 21% de la inversión social en el Presupuesto 2025 ($5,8 billones) y recibe recursos específicos en zonas productivas mediante el Fondo de Desarrollo Agropecuario ($251 mil millones en 2025 para infr…"
+        "excerpt": "Destina 21% de la inversión social 2025 a Seguridad y el 98% del impuesto inmobiliario rural ($251.000 millones) a infraestructura, conectividad y patrullas rurales."
       },
       "exterior": {
         "score": 0.8,
@@ -2634,9 +2634,9 @@ export const IDEOLOGY_MODEL = {
         "dossierScore": 0.8,
         "hasEvidence": true,
         "clarity": "Definida",
-        "quote": "",
+        "quote": "Nuestro país niega el cambio climático. En Córdoba no y además seguimos la Agenda 2030.",
         "voteEvidence": [],
-        "excerpt": "Gastó al menos $30.332 millones en publicidad oficial durante 2025 en 19.154 pagos."
+        "excerpt": "Alinea la producción exportadora cordobesa con la Agenda 2030, compara el corte de biocombustibles con Brasil y EE. UU. y rechaza castigar exportaciones."
       },
       "deuda": {
         "score": 0.7,
@@ -2644,7 +2644,7 @@ export const IDEOLOGY_MODEL = {
         "dossierScore": 0.6,
         "hasEvidence": true,
         "clarity": "Definida",
-        "quote": "",
+        "quote": "Ahora es momento de que el gobierno nacional cumpla con la ley.",
         "voteEvidence": [
           {
             "lawId": "ley-bases-2024",
@@ -2654,7 +2654,7 @@ export const IDEOLOGY_MODEL = {
             "note": "Los diputados cordobeses que responden a su gestión votaron a favor en general."
           }
         ],
-        "excerpt": "Eliminó 50 tasas, Mera Compra y eximió Ingresos Brutos a facturaciones menores a $2.512 millones."
+        "excerpt": "Pactó con ANSES $60.000 millones ante la Corte y compensó $142.959 millones con Nación, dejando un saldo de $295.746 millones a pagar hasta diciembre de 2027."
       }
     }
   },
@@ -2664,7 +2664,7 @@ export const IDEOLOGY_MODEL = {
     "confidence": "Alta",
     "scores": {
       "estado": 0.67,
-      "industria": 0.52,
+      "industria": -0.11,
       "trabajo": 1.1,
       "tarifas": 0.09,
       "educacion": -0.4,
@@ -2679,7 +2679,7 @@ export const IDEOLOGY_MODEL = {
         "dossierScore": 0.7,
         "hasEvidence": true,
         "clarity": "Definida",
-        "quote": "",
+        "quote": "Se puede avanzar a un modelo de empresas mixtas, con participación del Estado y capital privado.",
         "voteEvidence": [
           {
             "lawId": "ley-bases-2024",
@@ -2696,15 +2696,15 @@ export const IDEOLOGY_MODEL = {
             "note": "Planteó reformas vía leyes en lugar de mega-DNU."
           }
         ],
-        "excerpt": "Propone un sendero fiscal alternativo con un superávit del 0,9% del PBI en el Presupuesto 2026 frente al 1,5% del Ejecutivo."
+        "excerpt": "Votó facultades delegadas en la Ley Bases y propuso empresas mixtas ante déficits públicos, pero luego defendió al INTA y al INTI frente a la demolición estatal."
       },
       "industria": {
-        "score": 0.52,
+        "score": -0.11,
         "voteScore": 1.25,
-        "dossierScore": 0.2,
+        "dossierScore": -0.7,
         "hasEvidence": true,
         "clarity": "Definida",
-        "quote": "",
+        "quote": "El Estado tiene la responsabilidad de defender el entramado productivo.",
         "voteEvidence": [
           {
             "lawId": "ley-bases-2024",
@@ -2714,7 +2714,7 @@ export const IDEOLOGY_MODEL = {
             "note": "Votó a favor en general como jefe del bloque Hacemos/Encuentro Federal en Diputados."
           }
         ],
-        "excerpt": "Articuló los 142 votos para la Ley Bases y pidió créditos pymes por US$5.000 millones."
+        "excerpt": "Impulsó aranceles al acero chino, objetó el Decreto 1366/2026 del RIGI y criticó la apertura importadora irrestricta ante la crisis de fábricas nacionales."
       },
       "trabajo": {
         "score": 1.1,
@@ -2722,7 +2722,7 @@ export const IDEOLOGY_MODEL = {
         "dossierScore": 1,
         "hasEvidence": true,
         "clarity": "Parcial",
-        "quote": "",
+        "quote": "El proyecto de reforma laboral que presentó la diputada Diez es aberrante.",
         "voteEvidence": [
           {
             "lawId": "ley-bases-2024",
@@ -2739,14 +2739,14 @@ export const IDEOLOGY_MODEL = {
             "note": "Acompañó el restablecimiento en el paquete fiscal."
           }
         ],
-        "excerpt": "Acotó la reforma laboral de Ley Bases de 60 a 14 artículos sin tocar sindicatos."
+        "excerpt": "Acotó la reforma laboral de Ley Bases de 60 a 14 artículos sin tocar sindicatos, retomó tres puntos del DNU 70/2023 y rechazó reformas laborales extremas."
       },
       "tarifas": {
         "score": 0.09,
         "voteScore": -0.78,
         "dossierScore": 0.8,
-        "hasEvidence": true,
-        "clarity": "Definida",
+        "hasEvidence": false,
+        "clarity": "Sin definiciones",
         "quote": "",
         "voteEvidence": [
           {
@@ -2764,7 +2764,7 @@ export const IDEOLOGY_MODEL = {
             "note": "Planteó reformas vía leyes en lugar de mega-DNU."
           }
         ],
-        "excerpt": "Respaldó activamente la emergencia en discapacidad y el presupuesto del Hospital Garrahan frente a los vetos de Milei, incluyéndolos en el dictamen alternativo de Presupuesto 2026. Sin embargo, sectores de izquierda lo…"
+        "excerpt": "No registra definiciones programáticas propias sobre cuadros tarifarios, salvo menciones a zonas frías en la Ley Bases y auditorías a CAMMESA."
       },
       "educacion": {
         "score": -0.4,
@@ -2772,7 +2772,7 @@ export const IDEOLOGY_MODEL = {
         "dossierScore": 0.3,
         "hasEvidence": true,
         "clarity": "Definida",
-        "quote": "",
+        "quote": "La propuesta no es ir a buscar si alguien se robó una partida, es ver cómo están las universidades.",
         "voteEvidence": [
           {
             "lawId": "financiamiento-universitario-2024",
@@ -2782,7 +2782,7 @@ export const IDEOLOGY_MODEL = {
             "note": "Votó a favor de la ley universitaria y de rechazar el veto en Diputados."
           }
         ],
-        "excerpt": "Defendió la Ley de Financiamiento Universitario destacando su bajo costo OPC del 0,14% del PBI."
+        "excerpt": "Votó a favor del financiamiento universitario citando su costo de 0,14% del PBI según la OPC e impulsó auditorías de la AGN sobre la UBA."
       },
       "seguridad": {
         "score": 1.5,
@@ -2790,9 +2790,9 @@ export const IDEOLOGY_MODEL = {
         "dossierScore": 1.5,
         "hasEvidence": true,
         "clarity": "Definida",
-        "quote": "",
+        "quote": "Debemos recuperar el sentido de la patria y fortalecer las Fuerzas Armadas para que cuiden la frontera.",
         "voteEvidence": [],
-        "excerpt": "Sostiene una agenda de mano dura centrada en la creación de una Agencia Federal contra el narcotráfico, el fortalecimiento de las Fuerzas Armadas para el control fronterizo y la expulsión de inmigrantes que cometan deli…"
+        "excerpt": "Propuso una Agencia Federal antinarco, delegar el narcomenudeo a provincias, desplegar militares en fronteras y expulsar a extranjeros que cometan delitos."
       },
       "exterior": {
         "score": 1,
@@ -2800,9 +2800,9 @@ export const IDEOLOGY_MODEL = {
         "dossierScore": 1,
         "hasEvidence": true,
         "clarity": "Ambigua",
-        "quote": "",
+        "quote": "Mientras la Justicia demora, se pueden concretar esas ventas, con grave riesgo para el patrimonio nacional.",
         "voteEvidence": [],
-        "excerpt": "Presentó cautelar contra artículo 154 del DNU 70/2023 para proteger la Ley de Tierras."
+        "excerpt": "Criticó la apertura importadora desde China, relativizó el impacto económico de la cercanía con Trump y judicializó la venta de tierras a extranjeros del DNU 70/23."
       },
       "deuda": {
         "score": 0.91,
@@ -2810,7 +2810,7 @@ export const IDEOLOGY_MODEL = {
         "dossierScore": 0.8,
         "hasEvidence": true,
         "clarity": "Definida",
-        "quote": "",
+        "quote": "En la medida que haya una propuesta seria que se eleve al Congreso la acompañaremos para evitar el default.",
         "voteEvidence": [
           {
             "lawId": "ley-bases-2024",
@@ -2820,7 +2820,7 @@ export const IDEOLOGY_MODEL = {
             "note": "Votó a favor en general como jefe del bloque Hacemos/Encuentro Federal en Diputados."
           }
         ],
-        "excerpt": "Defiende el equilibrio fiscal y la desregulación económica, pero critica duramente el programa de Javier Milei al afirmar que no existe un plan económico sino una mesa de dinero siguiendo al dólar."
+        "excerpt": "Apoyó acordar con el FMI en 2022 para evitar el default y exigió en 2025 que toda nueva deuda o swap pase por el Congreso nacional."
       }
     }
   },
@@ -2843,7 +2843,7 @@ export const IDEOLOGY_MODEL = {
         "score": -0.89,
         "voteScore": -1,
         "dossierScore": -0.8,
-        "hasEvidence": false,
+        "hasEvidence": true,
         "clarity": "Parcial",
         "quote": "",
         "voteEvidence": [
@@ -2862,15 +2862,15 @@ export const IDEOLOGY_MODEL = {
             "note": "Criticó la desregulación y apertura de tierras/empresas estratégicas."
           }
         ],
-        "excerpt": "Propone microredes de autonomía energética y frenar la especulación inmobiliaria en sus 14 propuestas porteñas."
+        "excerpt": "Propone ampliar capacidades estatales locales con policía judicial, microredes energéticas y control soberano sobre recursos estratégicos."
       },
       "industria": {
         "score": -1.42,
         "voteScore": -1,
         "dossierScore": -1.6,
-        "hasEvidence": false,
+        "hasEvidence": true,
         "clarity": "Parcial",
-        "quote": "",
+        "quote": "Lo peor de los argentinos es mejor que cualquier extranjero.",
         "voteEvidence": [
           {
             "lawId": "ley-bases-2024",
@@ -2880,15 +2880,15 @@ export const IDEOLOGY_MODEL = {
             "note": "Rechazó públicamente la ley y el RIGI por postura nacionalista-proteccionista."
           }
         ],
-        "excerpt": "Propone microredes de autonomía energética y frenar la especulación inmobiliaria en sus 14 propuestas porteñas."
+        "excerpt": "Defiende al empresariado nacional frente al capital extranjero en Vaca Muerta y criticó la disputa del gobierno de Milei con Techint en febrero de 2026."
       },
       "trabajo": {
         "score": -0.88,
         "voteScore": -1,
         "dossierScore": -0.8,
-        "hasEvidence": false,
+        "hasEvidence": true,
         "clarity": "Parcial",
-        "quote": "",
+        "quote": "Una de ellas busca generar en cuatro años unos 150 mil puestos de empleo.",
         "voteEvidence": [
           {
             "lawId": "ley-bases-2024",
@@ -2905,14 +2905,14 @@ export const IDEOLOGY_MODEL = {
             "note": "Se manifestó contra impuestos al salario."
           }
         ],
-        "excerpt": "Identifica la falta de empleo como una de las dos principales preocupaciones porteñas y promete generar unos 150.000 puestos de trabajo en cuatro años mediante su paquete de 14 propuestas."
+        "excerpt": "Señaló la falta de empleo como problema central en CABA y prometió un plan local para generar 150.000 puestos de trabajo en cuatro años (La Ciudad Debate 2025)."
       },
       "tarifas": {
         "score": -1,
         "voteScore": -1,
         "dossierScore": -1,
         "hasEvidence": false,
-        "clarity": "Parcial",
+        "clarity": "Sin definiciones",
         "quote": "",
         "voteEvidence": [
           {
@@ -2930,14 +2930,14 @@ export const IDEOLOGY_MODEL = {
             "note": "Criticó la desregulación y apertura de tierras/empresas estratégicas."
           }
         ],
-        "excerpt": "Sin propuestas sanitarias sobre hospitales, presupuesto o atención primaria en campañas 2023 y 2025."
+        "excerpt": "No registra definiciones ni propuestas propias sobre tarifas o subsidios de servicios públicos en las fuentes consultadas."
       },
       "educacion": {
         "score": -0.73,
         "voteScore": -1,
         "dossierScore": -0.5,
         "hasEvidence": false,
-        "clarity": "Ambigua",
+        "clarity": "Sin definiciones",
         "quote": "",
         "voteEvidence": [
           {
@@ -2948,7 +2948,7 @@ export const IDEOLOGY_MODEL = {
             "note": "Defendió la universidad pública con arancelamiento a extranjeros."
           }
         ],
-        "excerpt": "No fijó postura ante caída del presupuesto educativo porteño del 27% al 17% denunciada."
+        "excerpt": "No registra propuestas ni declaraciones propias sobre presupuesto escolar, universidades o política educativa en el archivo."
       },
       "seguridad": {
         "score": 2,
@@ -2956,9 +2956,9 @@ export const IDEOLOGY_MODEL = {
         "dossierScore": 2,
         "hasEvidence": true,
         "clarity": "Definida",
-        "quote": "",
+        "quote": "Planteamos la reforma de la policía de la Ciudad.",
         "voteEvidence": [],
-        "excerpt": "Propone una reforma integral de la Policía de la Ciudad y la creación de una policía judicial especializada como eje central de su campaña porteña de 2025, en línea con la doctrina de tolerancia cero y servicio militar…"
+        "excerpt": "Plantea reformar la Policía de la Ciudad y crear una policía judicial especializada en CABA bajo la doctrina de tolerancia cero del Frente Patriota Federal."
       },
       "exterior": {
         "score": -1.5,
@@ -2966,15 +2966,15 @@ export const IDEOLOGY_MODEL = {
         "dossierScore": -1.5,
         "hasEvidence": true,
         "clarity": "Definida",
-        "quote": "",
+        "quote": "Milei quiere convertir a la Argentina en un protectorado de Estados Unidos.",
         "voteEvidence": [],
-        "excerpt": "Defiende soberanía estatal y empresarial nacional en Vaca Muerta frente al conflicto Milei-Techint."
+        "excerpt": "Sostiene una postura nacionalista contraria al alineamiento con Estados Unidos y acusó en octubre de 2025 a Milei de buscar un protectorado."
       },
       "deuda": {
         "score": -1.23,
         "voteScore": -1,
         "dossierScore": -1.3,
-        "hasEvidence": false,
+        "hasEvidence": true,
         "clarity": "Parcial",
         "quote": "",
         "voteEvidence": [
@@ -2986,7 +2986,7 @@ export const IDEOLOGY_MODEL = {
             "note": "Rechazó públicamente la ley y el RIGI por postura nacionalista-proteccionista."
           }
         ],
-        "excerpt": "Propone microredes de autonomía energética y frenar la especulación inmobiliaria en sus 14 propuestas porteñas."
+        "excerpt": "Como precandidato presidencial en agosto de 2023 (Crónica TV), manifestó su rechazo frontal a los acuerdos con el Fondo Monetario Internacional."
       }
     }
   }

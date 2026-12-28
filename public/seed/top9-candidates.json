@@ -55,7 +55,8 @@
                 "signal": "alerta",
                 "text": "Devaluación inicial del 118% (dic. 2023) y posterior inflación en dólares por crawling peg del 2%."
               }
-            ]
+            ],
+            "quote": "El ajuste tenía que hacerlo la política."
           },
           {
             "id": "trabajo",
@@ -89,7 +90,8 @@
                 "signal": "alerta",
                 "text": "Desempleo subió de 5,7% a 7,9%-8,3% y el salario mínimo perdió 40,8% real."
               }
-            ]
+            ],
+            "quote": "Aprobamos la ley de modernización laboral."
           },
           {
             "id": "salud",
@@ -157,7 +159,8 @@
                 "signal": "alerta",
                 "text": "Partidas universitarias cayeron entre 34,3% y 45,6% real y salarios docentes bajaron hasta 47%."
               }
-            ]
+            ],
+            "quote": "El gasto en educación también aumenta un 8% por encima de la inflación."
           },
           {
             "id": "seguridad",
@@ -191,7 +194,8 @@
                 "signal": "alerta",
                 "text": "Justicia anuló protocolo antipiquetes por inconstitucional tras registrarse entre 1.399 y 5.600 heridos."
               }
-            ]
+            ],
+            "quote": "Hemos terminado con los piquetes de una vez por todas."
           },
           {
             "id": "institucionalidad",
@@ -225,7 +229,8 @@
                 "signal": "alerta",
                 "text": "Congreso rechazó 6 decretos; SIDE subió 90,3% real y demandó a 8 periodistas."
               }
-            ]
+            ],
+            "quote": "El ajuste tenía que hacerlo la política."
           }
         ],
         "fallacies": [
@@ -585,7 +590,8 @@
                 "signal": "alerta",
                 "text": "Segundo mandato cerró con déficit primario de -3,8% del PBI y reservas 44% menores."
               }
-            ]
+            ],
+            "quote": "No basta con la consigna del \"Estado presente\" para resolver los problemas del país."
           },
           {
             "id": "trabajo",
@@ -619,7 +625,8 @@
                 "signal": "alerta",
                 "text": "INDEC intervenido distorsionó la EPH reclasificando trabajadores desocupados como población inactiva."
               }
-            ]
+            ],
+            "quote": "Resulta ineludible discutir seriamente un plan de actualización laboral."
           },
           {
             "id": "salud",
@@ -683,7 +690,8 @@
                 "signal": "alerta",
                 "text": "Spot educativo fue calificado exagerado por Chequeado y deserción universitaria inicial rondó el 60%."
               }
-            ]
+            ],
+            "quote": "Tenemos que ir a una escuela de jornada completa en serio."
           },
           {
             "id": "seguridad",
@@ -713,7 +721,8 @@
                 "signal": "alerta",
                 "text": "Gestiones combinaron retórica garantista con Leyes Blumberg sin resolver el autogobierno policial."
               }
-            ]
+            ],
+            "quote": "Se debe desarrollar más inteligencia para desarmar la criminalidad organizada y policía de proximidad."
           },
           {
             "id": "institucionalidad",
@@ -747,7 +756,8 @@
                 "signal": "alerta",
                 "text": "INDEC intervenido subestimó inflación, sobreestimó PBI y ocultó pobreza desde 2013; PJ fracturado."
               }
-            ]
+            ],
+            "quote": "No basta con la consigna del \"Estado presente\" para resolver los problemas del país."
           }
         ],
         "fallacies": [
@@ -1116,7 +1126,8 @@
                 "signal": "alerta",
                 "text": "Deuda bruta saltó de 52,6% a 89,8% del PBI tras acuerdo récord con el FMI."
               }
-            ]
+            ],
+            "quote": "Un Estado plagado de clientelismo, de despilfarro y corrupción."
           },
           {
             "id": "trabajo",
@@ -1150,7 +1161,8 @@
                 "signal": "mixto",
                 "text": "PRO impulsa reforma laboral contra bloqueos sindicales en 2024; gestión enfrentó 4 paros generales."
               }
-            ]
+            ],
+            "quote": "Camuflaron el desempleo con empleo público, nos mintieron."
           },
           {
             "id": "salud",
@@ -1214,7 +1226,8 @@
                 "signal": "mixto",
                 "text": "Bloque del PRO priorizó en 2024 declarar la educación como servicio esencial en el Congreso."
               }
-            ]
+            ],
+            "quote": "Pese a que hubo más recursos, no hubo mejoras en escuelas ni en la seguridad."
           },
           {
             "id": "seguridad",
@@ -1248,7 +1261,8 @@
                 "signal": "alerta",
                 "text": "CORREPI atribuyó 1.206 muertes a fuerzas estatales; CELS criticó el protocolo de protesta."
               }
-            ]
+            ],
+            "quote": "Estimamos en 3.400 homicidios por año, lo que representa un aumento de 40 por ciento."
           },
           {
             "id": "institucionalidad",
@@ -1282,7 +1296,8 @@
                 "signal": "mixto",
                 "text": "PRO impulsó boleta única, ficha limpia y fin de PASO obligatorias en 2024-2026."
               }
-            ]
+            ],
+            "quote": "Un Estado plagado de clientelismo, de despilfarro y corrupción."
           }
         ],
         "fallacies": [
@@ -1625,7 +1640,8 @@
                 "signal": "alerta",
                 "text": "Recortó 30,8% real la inversión de capital en 1S 2026 y 57,9% en Presupuesto 2027."
               }
-            ]
+            ],
+            "quote": "Debe actuar como escudo y red ante la ausencia del Estado nacional."
           },
           {
             "id": "trabajo",
@@ -1659,7 +1675,8 @@
                 "signal": "alerta",
                 "text": "Chequeado calificó engañosa su cita salarial INDEC 2025: cayeron 2% real, no 14%."
               }
-            ]
+            ],
+            "quote": "Sellamos el acuerdo paritario y salarial con prácticamente todos los trabajadores de la provincia."
           },
           {
             "id": "salud",
@@ -1723,7 +1740,8 @@
                 "signal": "alerta",
                 "text": "No compensó el recorte del FONID y cayó al puesto 21 frente a canastas regionales."
               }
-            ]
+            ],
+            "quote": "Sin Estado no hay educación."
           },
           {
             "id": "seguridad",
@@ -1757,7 +1775,8 @@
                 "signal": "mixto",
                 "text": "Creó fondo municipal de $71.500 millones en 2025 tras derogación nacional del FOFOFI."
               }
-            ]
+            ],
+            "quote": "En los seis años de gestión, la Provincia registró niveles de homicidios inferiores a los 25 años anteriores."
           },
           {
             "id": "institucionalidad",
@@ -1791,7 +1810,8 @@
                 "signal": "alerta",
                 "text": "Chequeado reveló que el grupo Indalo concentró el 18% de su pauta oficial."
               }
-            ]
+            ],
+            "quote": "Debe actuar como escudo y red ante la ausencia del Estado nacional."
           }
         ],
         "fallacies": [
@@ -2254,7 +2274,8 @@
                 "signal": "mixto",
                 "text": "Pese al debate con Bullrich, Defensa solo aportó apoyo logístico con 5 helicópteros y Hércules."
               }
-            ]
+            ],
+            "quote": "La función de las Fuerzas Armadas no es combatir a civiles."
           },
           {
             "id": "institucionalidad",
@@ -2288,7 +2309,8 @@
                 "signal": "alerta",
                 "text": "Sus dichos sobre Francia exigieron disculpas de Karina Milei y Milei la llamó 'traidora'."
               }
-            ]
+            ],
+            "quote": "Ningún país colonialista nos va a amedrentar por una canción de cancha."
           }
         ],
         "fallacies": [
@@ -2657,7 +2679,8 @@
                 "signal": "mixto",
                 "text": "Exigió a CABA bajar gastos frente al reclamo de Macri por fondos de coparticipación."
               }
-            ]
+            ],
+            "quote": "El Estado no va a pagar por el uso de la fuerza de seguridad."
           },
           {
             "id": "trabajo",
@@ -2691,7 +2714,8 @@
                 "signal": "alerta",
                 "text": "Sostuvo falsamente que solo Argentina tiene paros generales; Grecia tuvo tres en 2025."
               }
-            ]
+            ],
+            "quote": "El empleo privado formal no crece desde hace casi 15 años."
           },
           {
             "id": "salud",
@@ -2751,7 +2775,8 @@
                 "signal": "alerta",
                 "text": "Protocolo antipiquetes dispuso sancionar a quienes lleven niños en edad escolar a manifestaciones."
               }
-            ]
+            ],
+            "quote": "Se procederá a sancionar a aquellos que lleven niños que deben estar en la escuela."
           },
           {
             "id": "seguridad",
@@ -2785,7 +2810,8 @@
                 "signal": "alerta",
                 "text": "Piquetes bajaron 27% en 2024 (5.996), lejos de cero; hubo 21 días presos por talco."
               }
-            ]
+            ],
+            "quote": "La ley no se cumple a medias. Se cumple o no se cumple y nosotros la vamos a cumplir."
           },
           {
             "id": "institucionalidad",
@@ -2819,7 +2845,8 @@
                 "signal": "mixto",
                 "text": "Rompió con Macri en Asamblea PRO de julio 2024 tras ser rechazada fusión con LLA."
               }
-            ]
+            ],
+            "quote": "El Estado no va a pagar por el uso de la fuerza de seguridad."
           }
         ],
         "fallacies": [
@@ -3198,7 +3225,8 @@
                 "signal": "alerta",
                 "text": "Su pronóstico de déficit de 7%–10% mensual choca con datos OPC (-$1,6B en 2025)."
               }
-            ]
+            ],
+            "quote": "El peronismo es la comunidad organizada: un gobierno esclavo de un pueblo libre."
           },
           {
             "id": "trabajo",
@@ -3232,7 +3260,8 @@
                 "signal": "alerta",
                 "text": "CEPA registra caída real del 16,5% en salarios privados y 35,2% en públicos nacionales."
               }
-            ]
+            ],
+            "quote": "La sociedad que nosotros tenemos que construir es con trabajo; el trabajo es el ordenador."
           },
           {
             "id": "salud",
@@ -3292,7 +3321,8 @@
                 "signal": "alerta",
                 "text": "Critica vetos y desinversión universitaria; el cuaderno carece de ejecución presupuestaria educativa oficial."
               }
-            ]
+            ],
+            "quote": "Vamos a presentar un libro sobre la cátedra de economía peronista."
           },
           {
             "id": "seguridad",
@@ -3322,7 +3352,8 @@
                 "signal": "alerta",
                 "text": "Controversia por avalar 'robar con códigos' y prometer fin narco en Nordelta en un día."
               }
-            ]
+            ],
+            "quote": "Hay que declarar la emergencia en seguridad."
           },
           {
             "id": "institucionalidad",
@@ -3356,7 +3387,8 @@
                 "signal": "alerta",
                 "text": "Contradicción: defendió su INDEC 2007–2015 pero critica hoy la canasta 2004/05 (11,1% brecha)."
               }
-            ]
+            ],
+            "quote": "El peronismo es la comunidad organizada: un gobierno esclavo de un pueblo libre."
           }
         ],
         "fallacies": [
@@ -3725,7 +3757,8 @@
                 "signal": "alerta",
                 "text": "Pobreza INDEC alcanzó 32,3% en el primer semestre de 2026, con 7,5% de indigencia."
               }
-            ]
+            ],
+            "quote": "Lograr que toda familia tenga un techo, todo campesino tierra, todo trabajador sus derechos."
           },
           {
             "id": "trabajo",
@@ -3759,7 +3792,8 @@
                 "signal": "alerta",
                 "text": "Chequeado calificó como falso su dato de que el empleo registrado estancó en 6 millones."
               }
-            ]
+            ],
+            "quote": "Planteamos la adopción del salario básico universal como una medida para mitigar los daños del acuerdo."
           },
           {
             "id": "salud",
@@ -3823,7 +3857,8 @@
                 "signal": "alerta",
                 "text": "Pobreza infantil INDEC llegó al 44,5% en el primer semestre de 2026 (0-14 años)."
               }
-            ]
+            ],
+            "quote": "Se puede hacer una transformación sideral."
           },
           {
             "id": "seguridad",
@@ -3853,7 +3888,8 @@
                 "signal": "alerta",
                 "text": "Atribuyó a Nación el allanamiento a Fernanda Miño; fue ejecutado por Policía bonaerense."
               }
-            ]
+            ],
+            "quote": "Implacables contra el narcotráfico, contra el crimen organizado y contra el dinero sucio."
           },
           {
             "id": "institucionalidad",
@@ -3887,7 +3923,8 @@
                 "signal": "alerta",
                 "text": "Detenido en junio de 2025 tras ocupar el edificio del disuelto Instituto Perón."
               }
-            ]
+            ],
+            "quote": "Lograr que toda familia tenga un techo, todo campesino tierra, todo trabajador sus derechos."
           }
         ],
         "fallacies": [
@@ -4230,7 +4267,8 @@
                 "signal": "alerta",
                 "text": "Chequeado calificó como insostenible su comparación de pobreza 1974 (4,6% GBA) versus 2021 (40,6%)."
               }
-            ]
+            ],
+            "quote": "Le están dando a Milei ese poder de monarca."
           },
           {
             "id": "trabajo",
@@ -4264,7 +4302,8 @@
                 "signal": "alerta",
                 "text": "Chequeado calificó como exagerado su 56% de mujeres porteñas precarizadas; el INDEC midió 47,6%."
               }
-            ]
+            ],
+            "quote": "A este gobierno hay que derrotarlo empezando por tirar abajo la nefasta reforma laboral."
           },
           {
             "id": "salud",
@@ -4324,7 +4363,8 @@
                 "signal": "alerta",
                 "text": "Su capítulo de garantía presupuestaria universitaria en Ley Bases fue rechazado por la mayoría oficialista."
               }
-            ]
+            ],
+            "quote": "Se propone poner a la educación como servicio esencial, pero no como derecho."
           },
           {
             "id": "seguridad",
@@ -4358,7 +4398,8 @@
                 "signal": "alerta",
                 "text": "Chequeado calificó como exagerado su 97% de alza carcelaria; el SNEEP registró 72% en 2012-2022."
               }
-            ]
+            ],
+            "quote": "El derecho a la protesta es el primero de los derechos."
           },
           {
             "id": "institucionalidad",
@@ -4392,7 +4433,8 @@
                 "signal": "alerta",
                 "text": "Chequeado calificó como engañosa su denuncia de 2023 sobre recorte de espacios gratuitos en medios."
               }
-            ]
+            ],
+            "quote": "Le están dando a Milei ese poder de monarca."
           }
         ],
         "fallacies": [
@@ -4869,7 +4911,8 @@
                 "signal": "alerta",
                 "text": "Denuncia ante Ramos Padilla señala más del 50% de legisladores bonaerenses sin afiliación válida."
               }
-            ]
+            ],
+            "quote": "No representan la posición del Gobierno."
           }
         ],
         "fallacies": [
@@ -5204,7 +5247,8 @@
                 "signal": "mixto",
                 "text": "Cuestionó ante Guzmán en 2022 el acuerdo con el FMI por US$ 45.000 millones sin bloquearlo."
               }
-            ]
+            ],
+            "quote": "Un legislador no tiene que ser un privilegiado."
           },
           {
             "id": "trabajo",
@@ -5236,7 +5280,8 @@
                 "signal": "alerta",
                 "text": "Su proyecto de 6 horas no avanzó mientras se perdieron 130.000 asalariados privados desde 2023."
               }
-            ]
+            ],
+            "quote": "Queremos hacer un gran movimiento de lucha histórica similar al que conquistó las 8 horas."
           },
           {
             "id": "salud",
@@ -5292,7 +5337,8 @@
                 "signal": "favorable",
                 "text": "Defendió el régimen docente Ley 27.546 ante el FMI y propuso pisos de $700.000."
               }
-            ]
+            ],
+            "quote": "Que a los docentes y al resto de los trabajadores se les reponga lo perdido en sus salarios."
           },
           {
             "id": "seguridad",
@@ -5320,7 +5366,8 @@
                 "signal": "alerta",
                 "text": "Chequeado calificó exagerado su dato de +600% en violencia policial; el alza diaria fue 441%."
               }
-            ]
+            ],
+            "quote": "Vamos a manifestarnos y a marchar por las calles porque no estamos en estado de sitio. Esto es inconstitucional."
           },
           {
             "id": "institucionalidad",
@@ -5352,7 +5399,8 @@
                 "signal": "alerta",
                 "text": "Sus proyectos para igualar dietas a docentes y derogar el DNU 70/23 no prosperaron."
               }
-            ]
+            ],
+            "quote": "Un legislador no tiene que ser un privilegiado."
           }
         ],
         "fallacies": [
@@ -5673,7 +5721,8 @@
                 "signal": "alerta",
                 "text": "Reservas brutas cayeron de US$ 37.819 millones a US$ 25.646 millones en su primer año."
               }
-            ]
+            ],
+            "quote": "¿Sabés qué es el GDE? ¿Cómo vas a presidir si no conocés el Estado?"
           },
           {
             "id": "trabajo",
@@ -5705,7 +5754,8 @@
                 "signal": "alerta",
                 "text": "Salarios reales cayeron 4,2% según RIPTE y 1,98% según INDEC hasta septiembre de 2023."
               }
-            ]
+            ],
+            "quote": "He propuesto transformar los planes sociales en puestos de trabajo."
           },
           {
             "id": "salud",
@@ -5761,7 +5811,8 @@
                 "signal": "alerta",
                 "text": "Oposición señaló que solo 16% termina la secundaria en tiempo y forma tras 16 años."
               }
-            ]
+            ],
+            "quote": "8 puntos del PBI van a estar asignados a la inversión educativa."
           },
           {
             "id": "seguridad",
@@ -5793,7 +5844,8 @@
                 "signal": "alerta",
                 "text": "Milei criticó falta de policías presos o muertos en narcotráfico y avance sobre provincias."
               }
-            ]
+            ],
+            "quote": "La seguridad no es de jurisdicciones, la seguridad es un derecho a que vos seas dueño de la calle."
           },
           {
             "id": "institucionalidad",
@@ -5825,7 +5877,8 @@
                 "signal": "alerta",
                 "text": "Pasó de llamar 'porquería' al kirchnerismo en 2017 a ser su candidato en 2023."
               }
-            ]
+            ],
+            "quote": "¿Sabés qué es el GDE? ¿Cómo vas a presidir si no conocés el Estado?"
           }
         ],
         "fallacies": [
@@ -6185,7 +6238,8 @@
                 "signal": "alerta",
                 "text": "Subte, colectivos y peajes suben mensualmente 2% sobre IPC; subte proyectado a $2.104."
               }
-            ]
+            ],
+            "quote": "En esta Ciudad se bajan impuestos."
           },
           {
             "id": "trabajo",
@@ -6213,7 +6267,8 @@
                 "signal": "alerta",
                 "text": "Presentismo biométrico, 10 despidos en el ISTRYL y cesantías sin sumario por decreto."
               }
-            ]
+            ],
+            "quote": "Buenos Aires no se hizo grande poniéndole la pata encima a los que trabajan, invierten y producen."
           },
           {
             "id": "salud",
@@ -6305,7 +6360,8 @@
                 "signal": "alerta",
                 "text": "Alcaidías duplican capacidad con más de 2.000 presos; 40% de detenidos tenía antecedentes."
               }
-            ]
+            ],
+            "quote": "La seguridad de los porteños es nuestra prioridad máxima."
           },
           {
             "id": "institucionalidad",
@@ -6337,7 +6393,8 @@
                 "signal": "alerta",
                 "text": "Nación demoró giros de coparticipación desde julio 2025 pese a cautelar de Corte Suprema."
               }
-            ]
+            ],
+            "quote": "En esta Ciudad se bajan impuestos."
           }
         ],
         "fallacies": [
@@ -6697,7 +6754,8 @@
                 "signal": "alerta",
                 "text": "Su dictamen alternativo quedó aislado y fracasó ante la Ley Bases aprobada en el Senado."
               }
-            ]
+            ],
+            "quote": "El Estado tiene que demostrar que puede bajar impuestos y mejorar la calidad de los bienes y servicios."
           },
           {
             "id": "trabajo",
@@ -6845,7 +6903,8 @@
                 "signal": "alerta",
                 "text": "Bajo su presidencia, la UCR cayó en 2025 a su menor bancada senatorial desde 1983."
               }
-            ]
+            ],
+            "quote": "El Estado tiene que demostrar que puede bajar impuestos y mejorar la calidad de los bienes y servicios."
           }
         ],
         "fallacies": [
@@ -7166,7 +7225,8 @@
                 "signal": "alerta",
                 "text": "Caja proyecta déficit de $420.000 millones en 2026 y convenio REOR dejó saldo deudor."
               }
-            ]
+            ],
+            "quote": "Cuando el Estado no ejerce su rol, alguien ocupa ese lugar y nunca es para cuidar a la sociedad."
           },
           {
             "id": "trabajo",
@@ -7198,7 +7258,8 @@
                 "signal": "mixto",
                 "text": "Cesa el aporte solidario en 2026 pero AMSAFE denuncia salarios docentes bajo línea de pobreza."
               }
-            ]
+            ],
+            "quote": "Nosotros somos gente de trabajo en cada pueblo y en cada ciudad."
           },
           {
             "id": "salud",
@@ -7258,7 +7319,8 @@
                 "signal": "alerta",
                 "text": "Pruebas censales mostraron 40% de 2do grado sin lectura fluida y mayor repitencia secundaria."
               }
-            ]
+            ],
+            "quote": "El futuro de Santa Fe está en sus escuelas, con los niños aprendiendo."
           },
           {
             "id": "seguridad",
@@ -7290,7 +7352,8 @@
                 "signal": "alerta",
                 "text": "Santa Fe lideró homicidios en 2024 (4,64) y 60% en Rosario sigue ligado a narcotráfico."
               }
-            ]
+            ],
+            "quote": "No hay seguridad en la calle si no hay control en las cárceles."
           },
           {
             "id": "institucionalidad",
@@ -7322,7 +7385,8 @@
                 "signal": "alerta",
                 "text": "Oposición criticó sanción exprés previsional y decretos REOR; Provincias Unidas quedó tercera nacionalmente."
               }
-            ]
+            ],
+            "quote": "Cuando el Estado no ejerce su rol, alguien ocupa ese lugar y nunca es para cuidar a la sociedad."
           }
         ],
         "fallacies": [
@@ -7656,7 +7720,8 @@
                 "signal": "alerta",
                 "text": "La recaudación propia acumula siete meses seguidos de caída real interanual hacia fines de 2026."
               }
-            ]
+            ],
+            "quote": "Es hora de darle instrumentos al gobierno; por más que uno no esté de acuerdo es momento de acompañar."
           },
           {
             "id": "trabajo",
@@ -7684,7 +7749,8 @@
                 "signal": "mixto",
                 "text": "Prometió paritarias según inflación, pero el SEP alertó por posibles bajas de contratos estatales."
               }
-            ]
+            ],
+            "quote": "Sigamos defendiendo la producción, porque gobernar es generar trabajo y ustedes son parte de eso."
           },
           {
             "id": "salud",
@@ -7804,7 +7870,8 @@
                 "signal": "mixto",
                 "text": "Respaldó la Ley Bases y el Pacto de Mayo, pero luego endureció críticas a Nación."
               }
-            ]
+            ],
+            "quote": "Es hora de darle instrumentos al gobierno; por más que uno no esté de acuerdo es momento de acompañar."
           }
         ],
         "fallacies": [
@@ -8151,7 +8218,8 @@
                 "signal": "alerta",
                 "text": "Chequeado desmintió su 70% en Seguridad Social macrista: cifra oficial fue 45,6% en 2019."
               }
-            ]
+            ],
+            "quote": "Se puede avanzar a un modelo de empresas mixtas, con participación del Estado y capital privado."
           },
           {
             "id": "trabajo",
@@ -8183,7 +8251,8 @@
                 "signal": "alerta",
                 "text": "Ley 27.791 (+7,2% y bono $110.000) fracasó tras ratificarse el veto con 160 votos."
               }
-            ]
+            ],
+            "quote": "El proyecto de reforma laboral que presentó la diputada Diez es aberrante."
           },
           {
             "id": "salud",
@@ -8243,7 +8312,8 @@
                 "signal": "mixto",
                 "text": "Incorporó financiamiento universitario al Presupuesto 2026 tras caída real del 30% en 2025."
               }
-            ]
+            ],
+            "quote": "La propuesta no es ir a buscar si alguien se robó una partida, es ver cómo están las universidades."
           },
           {
             "id": "seguridad",
@@ -8271,7 +8341,8 @@
                 "signal": "alerta",
                 "text": "Chequeado desmintió en 2021 su afirmación sobre 400 mil venezolanos ingresados y todos trabajando."
               }
-            ]
+            ],
+            "quote": "Debemos recuperar el sentido de la patria y fortalecer las Fuerzas Armadas para que cuiden la frontera."
           },
           {
             "id": "institucionalidad",
@@ -8303,7 +8374,8 @@
                 "signal": "alerta",
                 "text": "Su bloque cayó de 23 diputados en 2023 a 2 integrantes en diciembre de 2025."
               }
-            ]
+            ],
+            "quote": "Se puede avanzar a un modelo de empresas mixtas, con participación del Estado y capital privado."
           }
         ],
         "fallacies": [
@@ -8621,7 +8693,8 @@
                 "signal": "alerta",
                 "text": "Alegó parálisis habitacional omitiendo récord de 6.370 escrituras porteñas en agosto de 2025 (+20,2%)."
               }
-            ]
+            ],
+            "quote": "Lo peor de los argentinos es mejor que cualquier extranjero."
           },
           {
             "id": "trabajo",
@@ -8649,7 +8722,8 @@
                 "signal": "alerta",
                 "text": "Obtuvo 0 bancas legislativas porteñas en mayo de 2025, impidiendo impulsar proyectos laborales propios."
               }
-            ]
+            ],
+            "quote": "Una de ellas busca generar en cuatro años unos 150 mil puestos de empleo."
           },
           {
             "id": "salud",
@@ -8733,7 +8807,8 @@
                 "signal": "alerta",
                 "text": "En 2023 CABA omitió enviar estadísticas al Sistema Nacional de Información Criminal, con 17 fugados."
               }
-            ]
+            ],
+            "quote": "Planteamos la reforma de la policía de la Ciudad."
           },
           {
             "id": "institucionalidad",
@@ -8765,7 +8840,8 @@
                 "signal": "alerta",
                 "text": "Corte Suprema disolvió al antecesor PNT en 2009 por apología del odio y simbología nazi."
               }
-            ]
+            ],
+            "quote": "Milei quiere convertir a la Argentina en un protectorado de Estados Unidos."
           }
         ],
         "fallacies": [
