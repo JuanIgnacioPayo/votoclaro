@@ -21,7 +21,7 @@ function ChartInflacionPesosVsDolares() {
       <text x="111" y="203" textAnchor="middle" fill="rgba(255,255,255,0.65)" fontSize="11" fontWeight="700">2023</text>
 
       <rect x="235" y="104" width="52" height="81" rx="6" fill="rgba(56,189,248,0.82)" />
-      <text x="261" y="96" textAnchor="middle" fill="#7dd3fc" fontSize="11" fontWeight="800">117,8%</text>
+      <text x="261" y="124" textAnchor="middle" fill="#05070d" fontSize="10.5" fontWeight="900">117,8%</text>
       <text x="261" y="203" textAnchor="middle" fill="rgba(255,255,255,0.65)" fontSize="11" fontWeight="700">2024</text>
 
       <rect x="385" y="160" width="52" height="25" rx="6" fill="rgba(56,189,248,0.82)" />
@@ -725,18 +725,9 @@ export default function DataStoriesSection() {
         </div>
       </div>
 
-      {/* Barra inferior llamativa para avanzar al siguiente gráfico + puntitos */}
-      <div className="mt-4 flex flex-wrap items-center justify-between gap-3">
-        <button
-          type="button"
-          disabled={activeIdx === 0}
-          onClick={() => goTo(activeIdx - 1)}
-          className="inline-flex items-center gap-1.5 rounded-xl border border-white/15 bg-white/[0.06] px-3.5 py-2 text-xs font-bold text-white/85 transition hover:border-brand-400/50 hover:bg-white/10 disabled:opacity-30"
-        >
-          <ChevronLeft size={15} /> Anterior
-        </button>
-
-        <div className="flex items-center gap-1.5">
+      {/* Barra inferior responsive: en móvil puntitos centrados arriba + 2 botones 50/50 simétricos */}
+      <div className="mt-4 flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
+        <div className="flex items-center justify-center gap-1.5 sm:order-2">
           {SLIDES.map((s, idx) => (
             <button
               key={s.id}
@@ -750,17 +741,31 @@ export default function DataStoriesSection() {
           ))}
         </div>
 
-        <button
-          type="button"
-          disabled={activeIdx === SLIDES.length - 1}
-          onClick={() => goTo(activeIdx + 1)}
-          className="inline-flex items-center gap-1.5 rounded-xl bg-brand-400 px-3.5 py-2 text-xs font-extrabold text-ink-950 shadow-md transition hover:bg-brand-300 disabled:opacity-30"
-        >
-          <span className="max-w-[150px] truncate sm:max-w-[220px]">
-            {activeIdx + 1 < SLIDES.length ? `Siguiente: ${SLIDES[activeIdx + 1].tag}` : 'Último gráfico'}
-          </span>
-          <ChevronRight size={15} />
-        </button>
+        <div className="grid grid-cols-2 gap-2.5 sm:contents">
+          <button
+            type="button"
+            disabled={activeIdx === 0}
+            onClick={() => goTo(activeIdx - 1)}
+            className="inline-flex items-center justify-center gap-1.5 rounded-xl border border-white/15 bg-white/[0.06] px-3.5 py-2.5 text-xs font-bold text-white/85 transition hover:border-brand-400/50 hover:bg-white/10 disabled:opacity-30 sm:order-1 sm:py-2"
+          >
+            <ChevronLeft size={15} /> Anterior
+          </button>
+
+          <button
+            type="button"
+            disabled={activeIdx === SLIDES.length - 1}
+            onClick={() => goTo(activeIdx + 1)}
+            className="inline-flex items-center justify-center gap-1.5 rounded-xl bg-brand-400 px-3.5 py-2.5 text-xs font-extrabold text-ink-950 shadow-md transition hover:bg-brand-300 disabled:opacity-30 sm:order-3 sm:py-2"
+          >
+            <span className="truncate sm:hidden">
+              {activeIdx + 1 < SLIDES.length ? 'Siguiente' : 'Último'}
+            </span>
+            <span className="hidden max-w-[220px] truncate sm:inline">
+              {activeIdx + 1 < SLIDES.length ? `Siguiente: ${SLIDES[activeIdx + 1].tag}` : 'Último gráfico'}
+            </span>
+            <ChevronRight size={15} className="shrink-0" />
+          </button>
+        </div>
       </div>
     </section>
   );
