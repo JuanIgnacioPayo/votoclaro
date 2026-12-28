@@ -115,7 +115,8 @@ export default function CompassPage() {
   const { politiciansById } = useData();
   const overrides = useIdeologyOverrides();
   const [step, setStep] = useState(0);
-  const [answers, setAnswers] = useState({});
+  // multiSelections: { [questionId]: number[] } — permite elegir 1 o más opciones por ronda
+  const [multiSelections, setMultiSelections] = useState({});
   const [done, setDone] = useState(false);
   const [copied, setCopied] = useState(false);
   const [showAll, setShowAll] = useState(false);
@@ -124,7 +125,21 @@ export default function CompassPage() {
   const [downloadingCard, setDownloadingCard] = useState(false);
 
   const current = COMPASS_QUESTIONS[step];
-  const answeredCount = Object.keys(answers).filter((k) => typeof answers[k] === 'number').length;
+
+  // Convierte selecciones múltiples en un puntaje promedio por eje (-2..+2) para Radar, Podio y Mapa
+  const answers = useMemo(() => {
+    const out = {};
+    for (const [qId, vals] of Object.entries(multiSelections)) {
+      if (Array.isArray(vals) && vals.length > 0) {
+        const avg = vals.reduce((a, b) => a + b, 0) / vals.length;
+        out[qId] = Math.round(avg * 100) / 100;
+      }
+    }
+    return out;
+  }, [multiSelections]);
+
+  const currentSelected = multiSelections[current?.id] || [];
+  const answeredCount = Object.keys(answers).length;
 
   // Radar en vivo: calcula el Top 3 parcial mientras jugás (¡carrera en tiempo real!)
   const liveMatches = useMemo(() => {
@@ -139,14 +154,31 @@ export default function CompassPage() {
   const archetype = useMemo(() => (done ? computeArchetype(answers) : null), [done, answers]);
   const opposite = matches.length >= 2 ? matches[matches.length - 1] : null;
 
-  const handleChoose = (val) => {
-    const nextAnswers = { ...answers, [current.id]: val };
-    setAnswers(nextAnswers);
+  const persistAnswers = (nextMulti) => {
+    const out = {};
+    for (const [qId, vals] of Object.entries(nextMulti)) {
+      if (Array.isArray(vals) && vals.length > 0) {
+        out[qId] = Math.round((vals.reduce((a, b) => a + b, 0) / vals.length) * 100) / 100;
+      }
+    }
     try {
-      localStorage.setItem('vc_compass_answers_v1', JSON.stringify(nextAnswers));
+      localStorage.setItem('vc_compass_answers_v1', JSON.stringify(out));
     } catch {
       // ignore
     }
+  };
+
+  const handleToggleOption = (val) => {
+    const prev = multiSelections[current.id] || [];
+    const exists = prev.includes(val);
+    const nextVals = exists ? prev.filter((v) => v !== val) : [...prev, val];
+    const nextMulti = { ...multiSelections, [current.id]: nextVals };
+    if (nextVals.length === 0) delete nextMulti[current.id];
+    setMultiSelections(nextMulti);
+    persistAnswers(nextMulti);
+  };
+
+  const handleNext = () => {
     if (step + 1 < COMPASS_QUESTIONS.length) {
       setStep(step + 1);
     } else {
@@ -155,26 +187,28 @@ export default function CompassPage() {
   };
 
   const handleSkip = () => {
-    const nextAnswers = { ...answers };
-    delete nextAnswers[current.id];
-    setAnswers(nextAnswers);
-    if (step + 1 < COMPASS_QUESTIONS.length) {
-      setStep(step + 1);
-    } else {
-      setDone(true);
-    }
+    const nextMulti = { ...multiSelections };
+    delete nextMulti[current.id];
+    setMultiSelections(nextMulti);
+    persistAnswers(nextMulti);
+    handleNext();
   };
 
-  // Atajos de teclado 1–4 para jugar rápido en PC / stream
+  // Atajos de teclado 1–4 para marcar/desmarcar y Enter para avanzar
   useEffect(() => {
     if (done || !current) return undefined;
     const onKey = (e) => {
       const tag = document.activeElement?.tagName;
       if (['INPUT', 'TEXTAREA', 'SELECT'].includes(tag)) return;
+      if (e.key === 'Enter' && (multiSelections[current.id]?.length || 0) > 0) {
+        e.preventDefault();
+        handleNext();
+        return;
+      }
       const idx = ['1', '2', '3', '4'].indexOf(e.key);
       if (idx !== -1 && current.options[idx]) {
         e.preventDefault();
-        handleChoose(current.options[idx].value);
+        handleToggleOption(current.options[idx].value);
       }
     };
     window.addEventListener('keydown', onKey);
@@ -182,7 +216,7 @@ export default function CompassPage() {
   });
 
   const reset = () => {
-    setAnswers({});
+    setMultiSelections({});
     setWeights({});
     setStep(0);
     setDone(false);
@@ -359,18 +393,24 @@ export default function CompassPage() {
               </div>
             </div>
 
-            <h2 className="text-base font-extrabold leading-snug text-white sm:text-xl">
-              {current.question}
-            </h2>
+            <div>
+              <h2 className="text-base font-extrabold leading-snug text-white sm:text-xl">
+                {current.question}
+              </h2>
+              <p className="mt-1 text-[11px] font-medium text-white/50">
+                Podés elegir una o varias opciones si coincidís con más de una.
+              </p>
+            </div>
 
             <div className="space-y-2.5">
               {current.options.map((opt, idx) => {
-                const selected = answers[current.id] === opt.value;
+                const selected = currentSelected.includes(opt.value);
                 return (
                   <button
                     key={opt.value}
                     type="button"
-                    onClick={() => handleChoose(opt.value)}
+                    onClick={() => handleToggleOption(opt.value)}
+                    aria-pressed={selected}
                     className={`group flex w-full items-start gap-3 rounded-xl border p-3.5 text-left text-xs leading-relaxed transition active:scale-[0.99] sm:text-sm ${
                       selected
                         ? 'border-brand-400 bg-brand-400/15 text-white shadow-[0_0_20px_rgba(56,189,248,0.18)]'
@@ -392,7 +432,7 @@ export default function CompassPage() {
               })}
             </div>
 
-            <div className="flex items-center justify-between pt-1">
+            <div className="flex flex-wrap items-center justify-between gap-2 pt-1">
               <button
                 type="button"
                 disabled={step === 0}
@@ -401,10 +441,19 @@ export default function CompassPage() {
               >
                 Anterior
               </button>
-              <span className="hidden text-[10px] text-white/35 sm:inline">Tip: podés usar teclas 1–4</span>
-              <button type="button" onClick={handleSkip} className="btn-ghost py-2 text-xs text-white/55">
-                Me da igual / Saltar <ArrowRight size={13} />
-              </button>
+              <span className="hidden text-[10px] text-white/35 sm:inline">
+                Teclas 1–4 para marcar · Enter para seguir
+              </span>
+              {currentSelected.length > 0 ? (
+                <button type="button" onClick={handleNext} className="btn-primary py-2 text-xs">
+                  {step + 1 < COMPASS_QUESTIONS.length ? 'Siguiente ronda' : 'Ver mi resultado'}{' '}
+                  <ArrowRight size={13} />
+                </button>
+              ) : (
+                <button type="button" onClick={handleSkip} className="btn-ghost py-2 text-xs text-white/55">
+                  Me da igual / Saltar <ArrowRight size={13} />
+                </button>
+              )}
             </div>
           </section>
         </div>
