@@ -75,6 +75,8 @@ export default function CompassPage() {
   const [copied, setCopied] = useState(false);
   const [downloading, setDownloading] = useState(false);
   const [expandedCardId, setExpandedCardId] = useState(null);
+  const [pickedKey, setPickedKey] = useState(null);
+  const [leaving, setLeaving] = useState(false);
 
   usePageMeta({
     title: 'Brújula «¿A quién voto?» · Oráculo Político Verificable | A Quién Voto',
@@ -137,24 +139,31 @@ export default function CompassPage() {
   }, [done, currentThesis, answeredCount]);
 
   const handleAnswer = (opt) => {
-    if (!currentThesis) return;
+    if (!currentThesis || leaving) return;
     const tid = currentThesis.id;
-    const nextHistory = [...history, tid];
-    let nextAnswered = answeredCount;
+    setPickedKey(opt.key);
+    setLeaving(true);
 
-    if (opt.isSkip) {
-      setSkipped((prev) => (prev.includes(tid) ? prev : [...prev, tid]));
-    } else {
-      setAnswers((prev) => ({ ...prev, [tid]: opt.value }));
-      nextAnswered += 1;
-    }
-    setHistory(nextHistory);
+    setTimeout(() => {
+      const nextHistory = [...history, tid];
+      let nextAnswered = answeredCount;
 
-    const nextTotal = nextHistory.length;
-    const moreLeft = ACTIVE_THESES.length - nextTotal > 0;
-    if (nextAnswered >= targetRounds || !moreLeft) {
-      setDone(true);
-    }
+      if (opt.isSkip) {
+        setSkipped((prev) => (prev.includes(tid) ? prev : [...prev, tid]));
+      } else {
+        setAnswers((prev) => ({ ...prev, [tid]: opt.value }));
+        nextAnswered += 1;
+      }
+      setHistory(nextHistory);
+
+      const nextTotal = nextHistory.length;
+      const moreLeft = ACTIVE_THESES.length - nextTotal > 0;
+      if (nextAnswered >= targetRounds || !moreLeft) {
+        setDone(true);
+      }
+      setPickedKey(null);
+      setLeaving(false);
+    }, 190);
   };
 
   const handleUndo = () => {
@@ -372,14 +381,29 @@ export default function CompassPage() {
             )}
           </div>
 
-          {/* Tarjeta principal de la Tesis Atómica */}
-          <div className="card border-white/15 bg-ink-900/95 p-5 sm:p-6">
+          {/* Tarjeta principal de la Tesis Atómica con transición clara al responder */}
+          <div
+            key={currentThesis.id}
+            className={`card overflow-hidden border-white/15 bg-ink-900/95 p-5 transition-all duration-200 sm:p-6 ${
+              leaving
+                ? 'pointer-events-none -translate-x-5 scale-[0.98] opacity-0'
+                : 'compass-card-enter translate-x-0 scale-100 opacity-100'
+            }`}
+          >
+            {/* Barra superior de progreso de rondas */}
+            <div className="-mx-5 -mt-5 mb-4 h-1 bg-white/[0.06] sm:-mx-6 sm:-mt-6">
+              <div
+                className="h-full bg-brand-400 transition-all duration-300"
+                style={{ width: `${Math.min(100, Math.round(((answeredCount + 1) / targetRounds) * 100))}%` }}
+              />
+            </div>
+
             <div className="flex flex-wrap items-center justify-between gap-2">
               <span className="inline-flex items-center gap-1.5 rounded-full border border-white/10 bg-white/[0.04] px-2.5 py-0.5 text-[11px] font-bold text-brand-200">
                 <span>{currentThesis.emoji}</span>
                 <span>{currentThesis.category}</span>
               </span>
-              <span className="text-[11px] font-semibold text-white/50">
+              <span className="rounded-full border border-brand-400/25 bg-brand-400/10 px-2.5 py-0.5 text-[11px] font-extrabold text-brand-200">
                 Pregunta {answeredCount + 1} de {targetRounds}
               </span>
             </div>
@@ -394,19 +418,30 @@ export default function CompassPage() {
 
             {/* 5 botones estilo Akinator */}
             <div className="mt-5 grid grid-cols-1 gap-2 sm:grid-cols-5">
-              {ANSWER_OPTIONS.map((opt) => (
-                <button
-                  key={opt.key}
-                  type="button"
-                  onClick={() => handleAnswer(opt)}
-                  className={`group flex items-center justify-between rounded-xl border px-3.5 py-3 text-left text-xs font-extrabold transition sm:flex-col sm:items-center sm:justify-center sm:py-3.5 sm:text-center ${TONE_BTN[opt.tone]}`}
-                >
-                  <span>{opt.label}</span>
-                  <span className="rounded border border-white/15 bg-black/25 px-1.5 py-0.5 font-mono text-[10px] text-white/60 sm:mt-1.5">
-                    {opt.key}
-                  </span>
-                </button>
-              ))}
+              {ANSWER_OPTIONS.map((opt) => {
+                const isPicked = pickedKey === opt.key;
+                return (
+                  <button
+                    key={opt.key}
+                    type="button"
+                    disabled={leaving}
+                    onClick={() => handleAnswer(opt)}
+                    className={`group flex items-center justify-between rounded-xl border px-3.5 py-3 text-left text-xs font-extrabold transition-all duration-150 active:scale-[0.96] sm:flex-col sm:items-center sm:justify-center sm:py-3.5 sm:text-center ${
+                      isPicked
+                        ? 'scale-[0.97] border-brand-300 bg-brand-400/30 text-white ring-2 ring-brand-400/70'
+                        : TONE_BTN[opt.tone]
+                    }`}
+                  >
+                    <span className="inline-flex items-center gap-1">
+                      {isPicked && <Check size={13} className="shrink-0 text-brand-200" />}
+                      {opt.label}
+                    </span>
+                    <span className="rounded border border-white/15 bg-black/25 px-1.5 py-0.5 font-mono text-[10px] text-white/60 sm:mt-1.5">
+                      {opt.key}
+                    </span>
+                  </button>
+                );
+              })}
             </div>
 
             {/* Controles inferiores: Importa doble, Anterior y Ver resultado anticipado */}
