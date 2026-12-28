@@ -22,6 +22,19 @@ import { useIdeologyOverrides } from '../lib/useIdeologyOverrides';
 import { usePageMeta } from '../lib/usePageMeta';
 
 const AXIS_LABEL = Object.fromEntries(COMPASS_QUESTIONS.map((q) => [q.id, q.axis]));
+const COMPASS_STATE_KEY = 'vc_compass_state_v2';
+
+function loadSavedCompassState() {
+  try {
+    const raw = localStorage.getItem(COMPASS_STATE_KEY);
+    if (!raw) return null;
+    const parsed = JSON.parse(raw);
+    if (!parsed || typeof parsed !== 'object') return null;
+    return parsed;
+  } catch {
+    return null;
+  }
+}
 
 const AXIS_EMOJI = {
   estado: '🏛️',
@@ -114,15 +127,28 @@ export default function CompassPage() {
   const navigate = useNavigate();
   const { politiciansById } = useData();
   const overrides = useIdeologyOverrides();
-  const [step, setStep] = useState(0);
+  const initialSaved = useMemo(() => loadSavedCompassState(), []);
+  const [step, setStep] = useState(() => Number(initialSaved?.step) || 0);
   // multiSelections: { [questionId]: number[] } — permite elegir 1 o más opciones por ronda
-  const [multiSelections, setMultiSelections] = useState({});
-  const [done, setDone] = useState(false);
+  const [multiSelections, setMultiSelections] = useState(() => initialSaved?.multiSelections || {});
+  const [done, setDone] = useState(() => Boolean(initialSaved?.done));
   const [copied, setCopied] = useState(false);
   const [showAll, setShowAll] = useState(false);
-  const [weights, setWeights] = useState({});
+  const [weights, setWeights] = useState(() => initialSaved?.weights || {});
   const [showWeights, setShowWeights] = useState(false);
   const [downloadingCard, setDownloadingCard] = useState(false);
+
+  // Guardar automáticamente el estado completo de la Brújula para que persista al salir y volver
+  useEffect(() => {
+    try {
+      localStorage.setItem(
+        COMPASS_STATE_KEY,
+        JSON.stringify({ step, multiSelections, done, weights }),
+      );
+    } catch {
+      // ignore
+    }
+  }, [step, multiSelections, done, weights]);
 
   const current = COMPASS_QUESTIONS[step];
 
@@ -223,6 +249,12 @@ export default function CompassPage() {
     setShowAll(false);
     setShowWeights(false);
     setCopied(false);
+    try {
+      localStorage.removeItem(COMPASS_STATE_KEY);
+      localStorage.removeItem('vc_compass_answers_v1');
+    } catch {
+      // ignore
+    }
   };
 
   const top1 = matches[0];
