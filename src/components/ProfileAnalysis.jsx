@@ -107,24 +107,96 @@ const MEASURE_SIGNAL_STYLE = {
   },
 };
 
-function matchEvidenceForMeasure(measureText = '', evidenceList = []) {
-  if (!evidenceList.length) return [];
-  const norm = (s) =>
-    String(s || '')
-      .toLowerCase()
-      .normalize('NFD')
-      .replace(/[\u0300-\u036f]/g, '');
-  const tokens = norm(measureText)
-    .split(/[^a-z0-9%]+/)
-    .filter((w) => w.length >= 4 || /\d/.test(w));
-  const scored = evidenceList.map((ev) => {
-    const ne = norm(ev);
-    const hits = tokens.reduce((acc, tk) => acc + (ne.includes(tk) ? 1 : 0), 0);
-    return { ev, hits };
+const GENERIC_WORDS = new Set([
+  'para', 'como', 'entre', 'sobre', 'desde', 'hasta', 'contra', 'segun', 'durante',
+  'espacio', 'propone', 'defiende', 'critica', 'rechaza', 'datos', 'real', 'anos',
+  'deficit', 'superavit', 'fiscal', 'publico', 'publica', 'nacional', 'economia',
+  'trabajo', 'salud', 'educacion', 'seguridad', 'estado', 'gobierno', 'pais',
+]);
+
+function normMatchText(s = '') {
+  return String(s || '')
+    .toLowerCase()
+    .normalize('NFD')
+    .replace(/[\u0300-\u036f]/g, '');
+}
+
+function extractYears(s = '') {
+  return [...new Set((String(s).match(/\b(19\d{2}|20\d{2})\b/g) || []))];
+}
+
+function scorePair(measureText, candidateText) {
+  const mYears = extractYears(measureText);
+  const cYears = extractYears(candidateText);
+  // Si la tarjeta habla de un año concreto (ej. 2009) y la evidencia habla de otros años (ej. 2025/2026) sin mencionar 2009, descartar
+  if (mYears.length > 0 && cYears.length > 0 && !mYears.some((y) => cYears.includes(y))) {
+    return 0;
+  }
+
+  const nm = normMatchText(measureText);
+  const nc = normMatchText(candidateText);
+  const tokens = [...new Set(nm.split(/[^a-z0-9%]+/).filter((w) => (w.length >= 4 && !GENERIC_WORDS.has(w)) || /\d/.test(w)))];
+
+  let score = 0;
+  let strongHits = 0;
+  for (const tk of tokens) {
+    if (!nc.includes(tk)) continue;
+    const isStrong = /\d/.test(tk) || tk.length >= 7;
+    score += isStrong ? 3 : 1.5;
+    if (isStrong) strongHits += 1;
+  }
+  // Exigir al menos 1 coincidencia fuerte (cifra/año/término específico) o 2 palabras clave
+  if (strongHits === 0 && score < 3) return 0;
+  return score;
+}
+
+/**
+ * Asigna evidencia específica a cada tarjeta SIN duplicar la misma evidencia en 2 tarjetas del mismo eje.
+ * Si una tarjeta no tiene evidencia numérica directa en `evidenceList`, busca la oración exacta en `deepAnalysis`/`stance`.
+ */
+function buildMeasureEvidenceMap(keyMeasures = [], evidenceList = [], deepAnalysis = '', summaryText = '') {
+  // 1) Asignar cada línea de `evidenceList` SOLO a la tarjeta donde mejor encaja (anti-duplicado)
+  const assigned = keyMeasures.map(() => []);
+  for (const ev of evidenceList) {
+    let bestIdx = -1;
+    let bestScore = 0;
+    keyMeasures.forEach((m, idx) => {
+      const s = scorePair(m.text, ev);
+      if (s > bestScore) {
+        bestScore = s;
+        bestIdx = idx;
+      }
+    });
+    if (bestIdx !== -1 && assigned[bestIdx].length < 2) {
+      assigned[bestIdx].push(ev);
+    }
+  }
+
+  // 2) Para tarjetas sin línea directa en `evidenceList`, buscar la oración más específica del análisis (también sin repetir)
+  const sentences = `${deepAnalysis || ''} ${summaryText || ''}`
+    .replace(/\s+/g, ' ')
+    .split(/(?<=[.!?])\s+/)
+    .map((s) => s.trim())
+    .filter((s) => s.length >= 40);
+  const usedSentences = new Set();
+
+  return keyMeasures.map((m, idx) => {
+    if (assigned[idx].length > 0) {
+      return { items: assigned[idx], contextSentence: '' };
+    }
+    let bestSent = '';
+    let bestScore = 0;
+    for (const s of sentences) {
+      if (usedSentences.has(s)) continue;
+      const sc = scorePair(m.text, s);
+      if (sc > bestScore) {
+        bestScore = sc;
+        bestSent = s;
+      }
+    }
+    if (bestSent) usedSentences.add(bestSent);
+    return { items: [], contextSentence: bestSent };
   });
-  scored.sort((a, b) => b.hits - a.hits);
-  const matched = scored.filter((x) => x.hits > 0).slice(0, 2).map((x) => x.ev);
-  return matched.length > 0 ? matched : evidenceList.slice(0, 2);
 }
 
 /** Pestaña: Mapa de posturas por los 6 ejes temáticos (con punteo rápido visual + fuentes cliqueables + desarrollo extensible) */
@@ -150,6 +222,7 @@ export function AxesPanel({
         const summaryText = ax.summary || ax.stance || '';
         const evidenceList = Array.isArray(ax.evidence) ? ax.evidence.filter(Boolean) : [];
         const keyMeasures = Array.isArray(ax.keyMeasures) ? ax.keyMeasures.filter((m) => m && m.text) : [];
+        const measureEvidenceMap = buildMeasureEvidenceMap(keyMeasures, evidenceList, ax.deepAnalysis, summaryText);
         const hasDeep = Boolean(ax.deepAnalysis || evidenceList.length > 0);
         const isOpen = Boolean(expanded[axisKey]);
         const hasData = ax.clarity !== 'Sin datos' && (summaryText || ax.quote || keyMeasures.length > 0);
@@ -181,7 +254,7 @@ export function AxesPanel({
                         const sig = MEASURE_SIGNAL_STYLE[m.signal] ?? MEASURE_SIGNAL_STYLE.mixto;
                         const mKey = `${axisKey}-${idx}`;
                         const isMeasureOpen = Boolean(openMeasure[mKey]);
-                        const matchedEv = isMeasureOpen ? matchEvidenceForMeasure(m.text, evidenceList) : [];
+                        const evMatch = measureEvidenceMap[idx] || { items: [], contextSentence: '' };
                         return (
                           <li
                             key={idx}
@@ -216,16 +289,17 @@ export function AxesPanel({
                                 {m.source && (
                                   <p className="font-semibold text-white/90">{m.source}</p>
                                 )}
-                                {matchedEv.length > 0 ? (
+                                {evMatch.items.length > 0 ? (
                                   <ul className="list-disc space-y-1 pl-4 text-white/75">
-                                    {matchedEv.map((ev, i) => (
+                                    {evMatch.items.map((ev, i) => (
                                       <li key={i}>{ev}</li>
                                     ))}
                                   </ul>
+                                ) : evMatch.contextSentence ? (
+                                  <p className="text-white/80">{evMatch.contextSentence}</p>
                                 ) : (
                                   <p className="text-white/60">
-                                    Respaldado por el expediente verificado de {politicianName || 'este dirigente'} en el eje {ax.label || meta.label}.
-                                    {summaryText ? ` «${summaryText.slice(0, 180)}${summaryText.length > 180 ? '…' : ''}»` : ''}
+                                    Síntesis documental extraída del cuaderno verificado de {politicianName || 'este dirigente'} en el eje {ax.label || meta.label}. Usá «Profundizar análisis y datos» para ver el desarrollo completo.
                                   </p>
                                 )}
 
