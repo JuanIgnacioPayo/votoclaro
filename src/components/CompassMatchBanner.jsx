@@ -1,152 +1,55 @@
 import { useMemo, useState } from 'react';
 import { Link, useSearchParams } from 'react-router-dom';
 import { AlertCircle, CheckCircle2, ChevronDown, ChevronUp, Compass } from 'lucide-react';
-import { COMPASS_QUESTIONS, computeCompassMatches } from '../data/compassData';
-import { IDEOLOGY_MODEL } from '../data/ideologyModel.generated';
-import { useIdeologyOverrides } from '../lib/useIdeologyOverrides';
+import {
+  formatPosLabel,
+  formatUserAnswerLabel,
+  scoreCandidatesFromTheses,
+} from '../data/akinatorEngine';
+import { AKINATOR_STATE_KEY } from '../pages/CompassPage';
 import BetaTrainingNotice from './BetaTrainingNotice';
 
-const COMPASS_STATE_KEY = 'vc_compass_state_v4';
-const QUESTION_BY_ID = Object.fromEntries(COMPASS_QUESTIONS.map((q) => [q.id, q]));
-
-function readUserCompass() {
+function readUserAkinatorState() {
   try {
-    const raw = localStorage.getItem(COMPASS_STATE_KEY);
-    if (raw) {
-      const parsed = JSON.parse(raw);
-      if (parsed && typeof parsed === 'object' && Object.keys(parsed.multiSelections || {}).length > 0) {
-        const answers = {};
-        for (const [k, vals] of Object.entries(parsed.multiSelections)) {
-          if (Array.isArray(vals) && vals.length > 0) {
-            answers[k] = Math.round((vals.reduce((a, b) => a + b, 0) / vals.length) * 100) / 100;
-          }
-        }
-        return { answers, multiSelections: parsed.multiSelections, weights: parsed.weights || {}, done: Boolean(parsed.done) };
-      }
+    const raw = localStorage.getItem(AKINATOR_STATE_KEY);
+    if (!raw) return null;
+    const parsed = JSON.parse(raw);
+    if (parsed?.answers && Object.keys(parsed.answers).length > 0) {
+      return {
+        answers: parsed.answers,
+        weights: parsed.weights || {},
+      };
     }
-    const legacyRaw = localStorage.getItem('vc_compass_answers_v1');
-    if (legacyRaw) {
-      const legacy = JSON.parse(legacyRaw);
-      if (legacy && typeof legacy === 'object' && Object.keys(legacy).length > 0) {
-        const multiSelections = {};
-        for (const [k, v] of Object.entries(legacy)) {
-          if (typeof v === 'number') multiSelections[k] = [v];
-        }
-        return { answers: legacy, multiSelections, weights: {}, done: true };
-      }
-    }
+    return null;
   } catch {
-    // ignore
+    return null;
   }
-  return null;
-}
-
-/** Traduce un puntaje (-2..+2) a la descripción exacta de la opción correspondiente de ESE mismo eje. */
-function describeStanceOnAxis(qId, val) {
-  const q = QUESTION_BY_ID[qId];
-  if (!q) return '';
-  if (Math.abs(val) < 0.35) {
-    return 'Postura intermedia / pragmática según el contexto de cada medida.';
-  }
-  let best = q.options[0];
-  let bestDiff = Infinity;
-  for (const o of q.options) {
-    const d = Math.abs(o.value - val);
-    if (d < bestDiff) {
-      bestDiff = d;
-      best = o;
-    }
-  }
-  return best?.label || '';
-}
-
-function describeUserChoice(qId, multiSelections, avgVal) {
-  const q = QUESTION_BY_ID[qId];
-  if (!q) return '';
-  const picked = multiSelections?.[qId];
-  if (Array.isArray(picked) && picked.length > 0) {
-    const labels = picked
-      .map((v) => q.options.find((o) => o.value === v)?.label)
-      .filter(Boolean);
-    if (labels.length > 0) return labels.join(' + ');
-  }
-  return describeStanceOnAxis(qId, avgVal);
 }
 
 /**
- * Explica arriba de la ficha de un dirigente POR QUÉ le salió al usuario en su Brújula,
- * comparando sus respuestas exactas contra la postura documentada y los votos reales del dirigente en CADA eje.
+ * Explica arriba de la ficha de un dirigente POR QUÉ le salió al usuario en la Brújula Adaptativa,
+ * mostrando las tesis concretas donde coincidieron y dónde chocaron, con la evidencia real verificada.
  */
 export default function CompassMatchBanner({ politician }) {
   const [searchParams] = useSearchParams();
-  const overrides = useIdeologyOverrides();
   const fromCompass = searchParams.get('desde') === 'brujula';
   const [expanded, setExpanded] = useState(true);
 
-  const userCompass = useMemo(() => readUserCompass(), []);
+  const userState = useMemo(() => readUserAkinatorState(), []);
 
   const matchInfo = useMemo(() => {
-    if (!politician?.id || !userCompass || !userCompass.done) return null;
-    const ranked = computeCompassMatches(userCompass.answers, overrides, userCompass.weights);
-    const rankIdx = ranked.findIndex((r) => r.id === politician.id);
-    if (rankIdx === -1) return null;
-
-    if (!fromCompass && rankIdx >= 3) return null;
-
-    const entry = ranked[rankIdx];
-    const modelEntry = IDEOLOGY_MODEL?.[politician.id];
-    const breakdown = modelEntry?.breakdown || {};
-
-    const axisDetails = Object.entries(userCompass.answers).map(([qId, userVal]) => {
-      const ovVal = overrides?.[politician.id]?.[qId];
-      const candVal =
-        typeof ovVal === 'number'
-          ? ovVal
-          : typeof modelEntry?.scores?.[qId] === 'number'
-            ? modelEntry.scores[qId]
-            : 0;
-      const diff = Math.abs(userVal - candVal);
-      const q = QUESTION_BY_ID[qId];
-      const bd = breakdown[qId] || {};
-      const hasEvidence = typeof ovVal === 'number' || bd.hasEvidence !== false;
-      const sameSide = userVal * candVal > 0.05 || (Math.abs(userVal) < 0.35 && Math.abs(candVal) < 0.35);
-      return {
-        qId,
-        axisLabel: q?.axis || qId,
-        diff,
-        candVal,
-        hasEvidence,
-        sameSide,
-        quote: bd.quote || '',
-        userChoiceText: describeUserChoice(qId, userCompass.multiSelections, userVal),
-        candStanceText: hasEvidence
-          ? describeStanceOnAxis(qId, candVal)
-          : 'Sin definiciones programáticas propias documentadas en las fuentes públicas sobre este tema.',
-        voteEvidence: bd.voteEvidence || [],
-      };
-    });
-
-    const strongestMatches = axisDetails
-      .filter((x) => x.hasEvidence && x.sameSide)
-      .sort((a, b) => a.diff - b.diff)
-      .slice(0, 3);
-    const biggestGaps = axisDetails
-      .filter((x) => !x.hasEvidence || x.diff >= 1.1)
-      .sort((a, b) => b.diff - a.diff)
-      .slice(0, 2);
-
+    if (!userState || !politician?.id) return null;
+    const ranked = scoreCandidatesFromTheses(userState.answers, userState.weights);
+    const idx = ranked.findIndex((r) => r.id === politician.id);
+    if (idx === -1) return null;
     return {
-      rank: rankIdx + 1,
-      isTop3: rankIdx < 3,
-      pct: entry.pct,
-      agreedCount: entry.agreedCount,
-      answeredTotal: entry.answeredTotal,
-      strongestMatches,
-      biggestGaps,
+      ...ranked[idx],
+      rank: idx + 1,
+      isTop3: idx < 3,
     };
-  }, [politician?.id, userCompass, overrides, fromCompass]);
+  }, [userState, politician?.id]);
 
-  if (!matchInfo) return null;
+  if (!matchInfo || (!fromCompass && !matchInfo.isTop3)) return null;
 
   const medal =
     matchInfo.rank === 1 ? '🥇 #1' : matchInfo.rank === 2 ? '🥈 #2' : matchInfo.rank === 3 ? '🥉 #3' : `#${matchInfo.rank}`;
@@ -164,27 +67,41 @@ export default function CompassMatchBanner({ politician }) {
               <Compass size={12} /> {medal} en tu Brújula · {matchInfo.pct}% afinidad
             </span>
             <span className="text-[11px] font-semibold text-white/55">
-              Coinciden en {matchInfo.agreedCount} de {matchInfo.answeredTotal} temas
+              Coinciden en {matchInfo.matchedCount} de {matchInfo.documentedCount} tesis documentadas
             </span>
           </div>
           <h2 className="text-base font-extrabold text-white sm:text-lg">
             ¿Por qué {politician.name} te salió {matchInfo.isTop3 ? 'entre tus 3 ganadores' : `en el puesto #${matchInfo.rank}`}?
           </h2>
           <p className="text-xs leading-relaxed text-white/75">
-            Al cruzar tus respuestas con los votos y posturas documentadas de <strong>{politician.name}</strong>, sus mayores coincidencias aparecen en{' '}
-            <strong className="text-emerald-200">
-              {matchInfo.strongestMatches.map((m) => m.axisLabel).join(', ')}
-            </strong>
-            {matchInfo.biggestGaps.length > 0 ? (
+            {matchInfo.matchedTheses.length > 0 ? (
               <>
-                , mientras que las principales diferencias surgen en{' '}
-                <strong className="text-amber-200">
-                  {matchInfo.biggestGaps.map((g) => g.axisLabel).join(' y ')}
+                Tus respuestas coincidieron con votos y declaraciones verificadas de <strong>{politician.name}</strong> en{' '}
+                <strong className="text-emerald-200">
+                  {matchInfo.matchedTheses
+                    .slice(0, 3)
+                    .map((t) => t.short)
+                    .join(', ')}
                 </strong>
-                .
+                {matchInfo.conflictTheses.length > 0 ? (
+                  <>
+                    , mientras que chocaron en{' '}
+                    <strong className="text-amber-200">
+                      {matchInfo.conflictTheses
+                        .slice(0, 2)
+                        .map((t) => t.short)
+                        .join(' y ')}
+                    </strong>
+                    .
+                  </>
+                ) : (
+                  ', sin choques frontales en las tesis documentadas.'
+                )}
               </>
             ) : (
-              '.'
+              <>
+                {politician.name} tiene pocas definiciones propias documentadas en las tesis que respondiste ({matchInfo.documentedCount} de {matchInfo.answeredTotal}).
+              </>
             )}
           </p>
         </div>
@@ -215,75 +132,63 @@ export default function CompassMatchBanner({ politician }) {
       </div>
 
       {expanded && (
-        <div className="mt-4 space-y-3 border-t border-white/[0.08] pt-4">
-          {/* Coincidencias concretas en el mismo idioma de la Brújula + hechos verificables */}
-          <div>
-            <p className="mb-2 flex items-center gap-1.5 text-[10px] font-extrabold uppercase tracking-wider text-emerald-300">
-              <CheckCircle2 size={13} /> En qué coincidiste con {politician.name}
-            </p>
-            <div className="grid grid-cols-1 gap-2.5 md:grid-cols-3">
-              {matchInfo.strongestMatches.map((m) => (
-                <div
-                  key={m.qId}
-                  className="rounded-xl border border-emerald-400/20 bg-black/35 p-3 text-xs"
-                >
-                  <p className="text-[11px] font-extrabold text-emerald-200">{m.axisLabel}</p>
-                  <p className="mt-1.5 text-[11px] leading-snug text-white/85">
-                    <span className="font-bold text-white/55">Vos elegiste: </span>
-                    {m.userChoiceText}
-                  </p>
-                  <p className="mt-1.5 border-t border-white/[0.06] pt-1.5 text-[11px] leading-snug text-white/75">
-                    <span className="font-bold text-brand-300">Postura de {firstName}: </span>
-                    {m.candStanceText}
-                  </p>
-                  {m.quote && (
-                    <p className="mt-1.5 italic text-[10px] leading-snug text-white/55">
-                      «{m.quote}»
-                    </p>
-                  )}
-                  {m.voteEvidence.length > 0 && (
-                    <div className="mt-2 space-y-1 border-t border-white/[0.06] pt-1.5">
-                      {m.voteEvidence.map((ve) => (
-                        <p key={ve.lawId} className="text-[10px] leading-snug text-white/60">
-                          <strong className="text-white/80">{ve.lawTitle} ({ve.badge}):</strong> {ve.note}
-                        </p>
-                      ))}
-                    </div>
-                  )}
-                </div>
-              ))}
-            </div>
-          </div>
-
-          {/* Diferencias a tener en cuenta */}
-          {matchInfo.biggestGaps.length > 0 && (
+        <div className="mt-4 space-y-3 border-t border-white/[0.08] pt-3.5">
+          {matchInfo.matchedTheses.length > 0 && (
             <div>
-              <p className="mb-2 flex items-center gap-1.5 text-[10px] font-extrabold uppercase tracking-wider text-amber-300">
-                <AlertCircle size={13} /> Dónde se diferencian (para tener en cuenta)
+              <p className="mb-2 flex items-center gap-1.5 text-[11px] font-extrabold uppercase tracking-wider text-emerald-300">
+                <CheckCircle2 size={13} /> Tesis concretas donde coincidiste con {politician.name}
               </p>
-              <div className="grid grid-cols-1 gap-2.5 md:grid-cols-2">
-                {matchInfo.biggestGaps.map((g) => (
+              <div className="grid grid-cols-1 gap-2 sm:grid-cols-2">
+                {matchInfo.matchedTheses.slice(0, 6).map((t) => (
                   <div
-                    key={g.qId}
-                    className="rounded-xl border border-amber-400/20 bg-amber-400/[0.04] p-3 text-xs"
+                    key={t.id}
+                    className="rounded-xl border border-emerald-400/20 bg-emerald-400/[0.04] p-3"
                   >
-                    <p className="text-[11px] font-extrabold text-amber-200">{g.axisLabel}</p>
-                    <p className="mt-1 text-[11px] leading-snug text-white/85">
-                      <span className="font-bold text-white/55">Vos elegiste: </span>
-                      {g.userChoiceText}
-                    </p>
-                    <p className="mt-1.5 border-t border-white/[0.06] pt-1.5 text-[11px] leading-snug text-white/75">
-                      <span className="font-bold text-amber-300">Postura de {firstName}: </span>
-                      {g.candStanceText}
-                    </p>
-                    {g.voteEvidence.length > 0 && (
-                      <p className="mt-1.5 text-[10px] leading-snug text-white/60">
-                        <strong className="text-white/80">
-                          {g.voteEvidence[0].lawTitle} ({g.voteEvidence[0].badge}):
-                        </strong>{' '}
-                        {g.voteEvidence[0].note}
+                    <div className="flex items-start justify-between gap-2">
+                      <p className="text-[11px] font-extrabold text-emerald-200">
+                        {t.emoji} {t.short}
                       </p>
-                    )}
+                      <span className="shrink-0 rounded-full bg-emerald-400/15 px-2 py-0.5 text-[10px] font-bold text-emerald-200">
+                        {formatPosLabel(t.candPos)}
+                      </span>
+                    </div>
+                    <p className="mt-1 text-[11px] text-white/60">
+                      <strong className="text-white/80">Vos:</strong> {formatUserAnswerLabel(t.userVal)}
+                    </p>
+                    <p className="mt-1.5 border-t border-white/[0.06] pt-1.5 text-[11px] leading-snug text-white/80">
+                      <strong className="text-brand-300">{firstName}:</strong> {t.evidence}
+                    </p>
+                  </div>
+                ))}
+              </div>
+            </div>
+          )}
+
+          {matchInfo.conflictTheses.length > 0 && (
+            <div>
+              <p className="mb-2 flex items-center gap-1.5 text-[11px] font-extrabold uppercase tracking-wider text-amber-300">
+                <AlertCircle size={13} /> Tesis donde se diferencian (para tener en cuenta)
+              </p>
+              <div className="grid grid-cols-1 gap-2 sm:grid-cols-2">
+                {matchInfo.conflictTheses.slice(0, 4).map((t) => (
+                  <div
+                    key={t.id}
+                    className="rounded-xl border border-amber-400/20 bg-amber-400/[0.04] p-3"
+                  >
+                    <div className="flex items-start justify-between gap-2">
+                      <p className="text-[11px] font-extrabold text-amber-200">
+                        {t.emoji} {t.short}
+                      </p>
+                      <span className="shrink-0 rounded-full bg-amber-400/15 px-2 py-0.5 text-[10px] font-bold text-amber-200">
+                        {formatPosLabel(t.candPos)}
+                      </span>
+                    </div>
+                    <p className="mt-1 text-[11px] text-white/60">
+                      <strong className="text-white/80">Vos:</strong> {formatUserAnswerLabel(t.userVal)}
+                    </p>
+                    <p className="mt-1.5 border-t border-white/[0.06] pt-1.5 text-[11px] leading-snug text-white/80">
+                      <strong className="text-amber-300">{firstName}:</strong> {t.evidence}
+                    </p>
                   </div>
                 ))}
               </div>

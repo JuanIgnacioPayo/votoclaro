@@ -1,38 +1,58 @@
 import { useEffect, useMemo, useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
-import BetaTrainingNotice from '../components/BetaTrainingNotice';
 import {
+  AlertCircle,
   ArrowLeft,
-  ArrowRight,
   Check,
+  CheckCircle2,
   Compass,
   Download,
   Flame,
   RotateCcw,
   Scale,
   Share2,
-  SlidersHorizontal,
   Sparkles,
+  Star,
   Trophy,
   Zap,
 } from 'lucide-react';
-import { COMPASS_QUESTIONS, computeCompassMatches } from '../data/compassData';
-import { generateCompassCardBlob } from '../lib/compassShareCard';
 import { useData } from '../lib/DataContext';
-import { useIdeologyOverrides } from '../lib/useIdeologyOverrides';
 import { usePageMeta } from '../lib/usePageMeta';
+import { generateCompassCardBlob } from '../lib/compassShareCard';
+import BetaTrainingNotice from '../components/BetaTrainingNotice';
+import { THESES_BANK, THESIS_BY_ID } from '../data/thesesBank';
+import {
+  ACTIVE_THESES,
+  ANSWER_OPTIONS,
+  computeAkinatorArchetype,
+  computeOracleConfidence,
+  formatPosLabel,
+  formatUserAnswerLabel,
+  pickNextAdaptiveThesis,
+  scoreCandidatesFromTheses,
+} from '../data/akinatorEngine';
 
-const AXIS_LABEL = Object.fromEntries(COMPASS_QUESTIONS.map((q) => [q.id, q.axis]));
-const COMPASS_STATE_KEY = 'vc_compass_state_v4';
+export const AKINATOR_STATE_KEY = 'vc_akinator_state_v1';
+const INITIAL_TARGET_ROUNDS = 12;
+const REFINE_STEP_ROUNDS = 5;
+const THESIS_SHORT_LABELS = Object.fromEntries(THESES_BANK.map((t) => [t.id, t.short]));
 
-function loadSavedCompassState() {
+const TONE_BTN = {
+  emerald:
+    'border-emerald-400/35 bg-emerald-500/[0.10] text-emerald-100 hover:border-emerald-400 hover:bg-emerald-500/20',
+  teal: 'border-teal-400/30 bg-teal-500/[0.08] text-teal-100 hover:border-teal-400 hover:bg-teal-500/18',
+  neutral: 'border-white/15 bg-white/[0.04] text-white/75 hover:border-white/35 hover:bg-white/10',
+  amber: 'border-amber-400/30 bg-amber-500/[0.08] text-amber-100 hover:border-amber-400 hover:bg-amber-500/18',
+  rose: 'border-rose-400/35 bg-rose-500/[0.10] text-rose-100 hover:border-rose-400 hover:bg-rose-500/20',
+};
+
+function loadSavedState() {
   try {
-    const raw = localStorage.getItem(COMPASS_STATE_KEY);
-    if (raw) {
-      const parsed = JSON.parse(raw);
-      if (parsed && typeof parsed === 'object' && Object.keys(parsed.multiSelections || {}).length > 0) {
-        return parsed;
-      }
+    const raw = localStorage.getItem(AKINATOR_STATE_KEY);
+    if (!raw) return null;
+    const parsed = JSON.parse(raw);
+    if (parsed && typeof parsed === 'object' && Array.isArray(parsed.history)) {
+      return parsed;
     }
     return null;
   } catch {
@@ -40,277 +60,172 @@ function loadSavedCompassState() {
   }
 }
 
-const AXIS_EMOJI = {
-  estado: '🏛️',
-  industria: '🏭',
-  trabajo: '🛠️',
-  tarifas: '💡',
-  educacion: '🎓',
-  seguridad: '🛡️',
-  exterior: '🌎',
-  deuda: '💵',
-  soberania: '🇦🇷',
-};
-
-/** Calcula un arquetipo ciudadano divertido y respetuoso según las respuestas del jugador. */
-function computeArchetype(answers) {
-  const econKeys = ['estado', 'industria', 'trabajo', 'tarifas', 'deuda'];
-  const econVals = econKeys.map((k) => answers[k]).filter((v) => typeof v === 'number');
-  const econAvg = econVals.length ? econVals.reduce((a, b) => a + b, 0) / econVals.length : 0;
-  const seg = typeof answers.seguridad === 'number' ? answers.seguridad : 0;
-  const ind = typeof answers.industria === 'number' ? answers.industria : econAvg;
-
-  // Chequeo de mezcla transversal (posturas de ambos polos)
-  const allVals = Object.values(answers).filter((v) => typeof v === 'number');
-  const hasStrongPos = allVals.some((v) => v >= 1.5);
-  const hasStrongNeg = allVals.some((v) => v <= -1.5);
-
-  if (econAvg >= 1.35) {
-    return {
-      emoji: '⚡',
-      title: 'Liberal de Shock',
-      tagline: 'Estado mínimo, desregulación rápida y precios libres.',
-      desc: 'Priorizás achicar el gasto público, abrir la economía y terminar con las regulaciones estatales.',
-    };
-  }
-  if (econAvg >= 0.55) {
-    return {
-      emoji: '🧭',
-      title: 'Pragmático de Mercado',
-      tagline: 'Orden fiscal, reglas claras y apertura ordenada.',
-      desc: 'Buscás equilibrio en las cuentas y protagonismo privado, pero con reformas graduales e institucionales.',
-    };
-  }
-  if (econAvg <= -1.35 && seg <= -0.5) {
-    return {
-      emoji: '✊',
-      title: 'Progresista de Derechos',
-      tagline: 'Estado garante, salario protegido y derechos ampliados.',
-      desc: 'Ponés el acento en la educación y salud públicas, la redistribución del ingreso y el control civil.',
-    };
-  }
-  if (ind <= -1 && seg >= 0.5) {
-    return {
-      emoji: '🏭',
-      title: 'Industrialista con Orden',
-      tagline: 'Producción nacional, cuidado PyME y firmeza en la calle.',
-      desc: 'Combinás defensa fuerte de la industria local y el mercado interno con una postura firme en seguridad.',
-    };
-  }
-  if (hasStrongPos && hasStrongNeg) {
-    return {
-      emoji: '🧩',
-      title: 'Votante Inclasiﬁcable',
-      tagline: 'Rompés la grieta: mezclás ideas de distintos polos.',
-      desc: 'No te casa ninguna etiqueta partidaria: elegís soluciones distintas según cada problema concreto.',
-    };
-  }
-  if (econAvg <= -0.5) {
-    return {
-      emoji: '🏗️',
-      title: 'Desarrollista Social',
-      tagline: 'Estado activo, mercado interno y obra pública.',
-      desc: 'Creés que el Estado debe impulsar la producción, cuidar las tarifas y sostener el poder adquisitivo.',
-    };
-  }
-  return {
-    emoji: '⚖️',
-    title: 'Centro Equilibrado',
-    tagline: 'Ni extremos ni recetas rígidas: buscás consensos.',
-    desc: 'Preferís soluciones intermedias que combinen responsabilidad fiscal con contención social.',
-  };
-}
-
 export default function CompassPage() {
+  const navigate = useNavigate();
+  const { politiciansById } = useData();
+
+  const saved = useMemo(() => loadSavedState(), []);
+  // answers: { [thesisId]: 1 | 0.5 | -0.5 | -1 }
+  const [answers, setAnswers] = useState(() => saved?.answers || {});
+  const [skipped, setSkipped] = useState(() => saved?.skipped || []);
+  const [weights, setWeights] = useState(() => saved?.weights || {});
+  const [history, setHistory] = useState(() => saved?.history || []);
+  const [targetRounds, setTargetRounds] = useState(() => saved?.targetRounds || INITIAL_TARGET_ROUNDS);
+  const [done, setDone] = useState(() => Boolean(saved?.done));
+  const [copied, setCopied] = useState(false);
+  const [downloading, setDownloading] = useState(false);
+  const [expandedCardId, setExpandedCardId] = useState(null);
+
   usePageMeta({
-    title: 'Brújula ¿A quién voto? Juego político interactivo | A Quién Voto',
+    title: 'Brújula «¿A quién voto?» · Oráculo Político Verificable | A Quién Voto',
     description:
-      'Jugá la brújula de 8 rondas sobre economía, trabajo, tarifas, educación y seguridad. Mirá el radar en vivo, descubrí tu arquetipo de votante y compartí tu tarjeta PNG. Sin baits, sin fakes, sin mentiras ni manipulaciones.',
+      'Responde 12 tesis concretas adaptativas estilo Akinator/Wahl-O-Mat y descubrí qué dirigentes argentinos coinciden de verdad con tus ideas, con votos y citas verificables.',
     path: '/brujula',
   });
 
-  const navigate = useNavigate();
-  const { politiciansById } = useData();
-  const overrides = useIdeologyOverrides();
-  const initialSaved = useMemo(() => loadSavedCompassState(), []);
-  const [step, setStep] = useState(() => Number(initialSaved?.step) || 0);
-  // multiSelections: { [questionId]: number[] } — permite elegir 1 o más opciones por ronda
-  const [multiSelections, setMultiSelections] = useState(() => initialSaved?.multiSelections || {});
-  const [done, setDone] = useState(() => Boolean(initialSaved?.done));
-  const [copied, setCopied] = useState(false);
-  const [showAll, setShowAll] = useState(false);
-  const [weights, setWeights] = useState(() => initialSaved?.weights || {});
-  const [showWeights, setShowWeights] = useState(false);
-  const [downloadingCard, setDownloadingCard] = useState(false);
+  // Ranking en vivo sobre las tesis respondidas hasta ahora
+  const rawRanking = useMemo(() => scoreCandidatesFromTheses(answers, weights), [answers, weights]);
 
-  // Guardar automáticamente el estado completo de la Brújula para que persista al salir y volver
+  const matches = useMemo(
+    () =>
+      rawRanking.map((r) => ({
+        ...r,
+        pol: politiciansById?.[r.id] || { id: r.id, name: r.id, role: '', party: '' },
+        closestAxes: r.matchedTheses.slice(0, 3).map((t) => t.id),
+      })),
+    [rawRanking, politiciansById],
+  );
+
+  const answeredCount = Object.keys(answers).filter((k) => typeof answers[k] === 'number' && answers[k] !== 0).length;
+  const totalStepsDone = answeredCount + skipped.length;
+  const oracleConfidence = useMemo(
+    () => computeOracleConfidence(rawRanking, answeredCount),
+    [rawRanking, answeredCount],
+  );
+  const archetype = useMemo(() => computeAkinatorArchetype(answers), [answers]);
+
+  // Selección adaptativa de la próxima tesis (Information Gain sobre el Top 4)
+  const nextPick = useMemo(
+    () => pickNextAdaptiveThesis(answers, skipped, rawRanking, history),
+    [answers, skipped, rawRanking, history],
+  );
+
+  const currentThesis = nextPick?.thesis || null;
+  const remainingCount = ACTIVE_THESES.length - new Set([...Object.keys(answers), ...skipped]).size;
+
+  // Persistencia automática en localStorage (se conserva al volver a entrar hasta apretar Reiniciar)
   useEffect(() => {
     try {
-      localStorage.setItem(
-        COMPASS_STATE_KEY,
-        JSON.stringify({ step, multiSelections, done, weights }),
-      );
+      if (history.length > 0 || answeredCount > 0 || done) {
+        localStorage.setItem(
+          AKINATOR_STATE_KEY,
+          JSON.stringify({ answers, skipped, weights, history, targetRounds, done }),
+        );
+      } else {
+        localStorage.removeItem(AKINATOR_STATE_KEY);
+      }
     } catch {
       // ignore
     }
-  }, [step, multiSelections, done, weights]);
+  }, [answers, skipped, weights, history, targetRounds, done, answeredCount]);
 
-  const current = COMPASS_QUESTIONS[step];
-
-  // Convierte selecciones múltiples en un puntaje promedio por eje (-2..+2) para Radar, Podio y Mapa
-  const answers = useMemo(() => {
-    const out = {};
-    for (const [qId, vals] of Object.entries(multiSelections)) {
-      if (Array.isArray(vals) && vals.length > 0) {
-        const avg = vals.reduce((a, b) => a + b, 0) / vals.length;
-        out[qId] = Math.round(avg * 100) / 100;
-      }
+  // Si ya no quedan preguntas en el banco, finalizar automáticamente
+  useEffect(() => {
+    if (!done && !currentThesis && answeredCount > 0) {
+      setDone(true);
     }
-    return out;
-  }, [multiSelections]);
+  }, [done, currentThesis, answeredCount]);
 
-  const currentSelected = multiSelections[current?.id] || [];
-  const answeredCount = Object.keys(answers).length;
+  const handleAnswer = (opt) => {
+    if (!currentThesis) return;
+    const tid = currentThesis.id;
+    const nextHistory = [...history, tid];
+    let nextAnswered = answeredCount;
 
-  // Radar en vivo: calcula el Top 3 parcial mientras jugás (¡carrera en tiempo real!)
-  const liveMatches = useMemo(() => {
-    if (answeredCount === 0) return [];
-    return computeCompassMatches(answers, overrides, weights).map((m) => ({
-      ...m,
-      pol: politiciansById?.[m.id] || { id: m.id, name: m.id, role: '' },
-    }));
-  }, [answers, answeredCount, overrides, weights, politiciansById]);
-
-  const matches = done ? liveMatches : [];
-  const archetype = useMemo(() => (done ? computeArchetype(answers) : null), [done, answers]);
-  const opposite = matches.length >= 2 ? matches[matches.length - 1] : null;
-
-  const persistAnswers = (nextMulti) => {
-    const out = {};
-    for (const [qId, vals] of Object.entries(nextMulti)) {
-      if (Array.isArray(vals) && vals.length > 0) {
-        out[qId] = Math.round((vals.reduce((a, b) => a + b, 0) / vals.length) * 100) / 100;
-      }
-    }
-    try {
-      localStorage.setItem('vc_compass_answers_v1', JSON.stringify(out));
-    } catch {
-      // ignore
-    }
-  };
-
-  const handleToggleOption = (val) => {
-    const prev = multiSelections[current.id] || [];
-    const exists = prev.includes(val);
-    const nextVals = exists ? prev.filter((v) => v !== val) : [...prev, val];
-    const nextMulti = { ...multiSelections, [current.id]: nextVals };
-    if (nextVals.length === 0) delete nextMulti[current.id];
-    setMultiSelections(nextMulti);
-    persistAnswers(nextMulti);
-  };
-
-  const handleNext = () => {
-    if (step + 1 < COMPASS_QUESTIONS.length) {
-      setStep(step + 1);
+    if (opt.isSkip) {
+      setSkipped((prev) => (prev.includes(tid) ? prev : [...prev, tid]));
     } else {
+      setAnswers((prev) => ({ ...prev, [tid]: opt.value }));
+      nextAnswered += 1;
+    }
+    setHistory(nextHistory);
+
+    const nextTotal = nextHistory.length;
+    const moreLeft = ACTIVE_THESES.length - nextTotal > 0;
+    if (nextAnswered >= targetRounds || !moreLeft) {
       setDone(true);
     }
   };
 
-  const handleSkip = () => {
-    const nextMulti = { ...multiSelections };
-    delete nextMulti[current.id];
-    setMultiSelections(nextMulti);
-    persistAnswers(nextMulti);
-    handleNext();
+  const handleUndo = () => {
+    if (history.length === 0) return;
+    const lastId = history[history.length - 1];
+    setHistory((prev) => prev.slice(0, -1));
+    setAnswers((prev) => {
+      const next = { ...prev };
+      delete next[lastId];
+      return next;
+    });
+    setSkipped((prev) => prev.filter((id) => id !== lastId));
+    setDone(false);
   };
 
-  // Atajos de teclado 1–4 para marcar/desmarcar y Enter para avanzar
+  const toggleDoubleWeight = () => {
+    if (!currentThesis) return;
+    const tid = currentThesis.id;
+    setWeights((prev) => ({ ...prev, [tid]: prev[tid] === 2 ? 1 : 2 }));
+  };
+
+  const handleRefineMore = () => {
+    if (remainingCount <= 0) return;
+    setTargetRounds((prev) => prev + Math.min(REFINE_STEP_ROUNDS, remainingCount));
+    setDone(false);
+  };
+
+  const handleReset = () => {
+    setAnswers({});
+    setSkipped([]);
+    setWeights({});
+    setHistory([]);
+    setTargetRounds(INITIAL_TARGET_ROUNDS);
+    setDone(false);
+    setExpandedCardId(null);
+    try {
+      localStorage.removeItem(AKINATOR_STATE_KEY);
+    } catch {
+      // ignore
+    }
+  };
+
+  // Atajos de teclado 1–5 para responder rápido
   useEffect(() => {
-    if (done || !current) return undefined;
+    if (done || !currentThesis) return undefined;
     const onKey = (e) => {
-      const tag = document.activeElement?.tagName;
-      if (['INPUT', 'TEXTAREA', 'SELECT'].includes(tag)) return;
-      if (e.key === 'Enter' && (multiSelections[current.id]?.length || 0) > 0) {
-        e.preventDefault();
-        handleNext();
-        return;
-      }
-      const idx = ['1', '2', '3', '4'].indexOf(e.key);
-      if (idx !== -1 && current.options[idx]) {
-        e.preventDefault();
-        handleToggleOption(current.options[idx].value);
+      if (e.target && ['INPUT', 'TEXTAREA', 'SELECT'].includes(e.target.tagName)) return;
+      const idx = Number(e.key) - 1;
+      if (idx >= 0 && idx < ANSWER_OPTIONS.length) {
+        handleAnswer(ANSWER_OPTIONS[idx]);
       }
     };
     window.addEventListener('keydown', onKey);
     return () => window.removeEventListener('keydown', onKey);
   });
 
-  const reset = () => {
-    setMultiSelections({});
-    setWeights({});
-    setStep(0);
-    setDone(false);
-    setShowAll(false);
-    setShowWeights(false);
-    setCopied(false);
-    try {
-      localStorage.removeItem(COMPASS_STATE_KEY);
-      localStorage.removeItem('vc_compass_answers_v1');
-    } catch {
-      // ignore
-    }
-  };
+  const top3 = matches.slice(0, 3);
+  const winner = top3[0] || null;
+  const opposite = matches.length > 3 ? matches[matches.length - 1] : null;
+  const duelNames = (nextPick?.duelIds || []).map(
+    (id) => politiciansById?.[id]?.name?.split(' ')[0] || id,
+  );
 
-  const top1 = matches[0];
-  const top2 = matches[1];
-  const shareText = top1
-    ? `${archetype?.emoji || '🧭'} Me salió "${archetype?.title || 'Mi Brújula'}" en aquienvoto.com.ar (sin baits ni fakes). Top coincidencias: 1° ${top1.pol.name} (${top1.pct}%)${top2 ? `, 2° ${top2.pol.name} (${top2.pct}%)` : ''}${opposite ? ` · Polo opuesto: ${opposite.pol.name} (${opposite.pct}%)` : ''}. ¿A vos quién te sale? https://aquienvoto.com.ar/brujula`
-    : 'Probá la brújula política interactiva de aquienvoto.com.ar: https://aquienvoto.com.ar/brujula';
-
-  const handleDownloadCard = async () => {
-    if (downloadingCard || matches.length === 0) return;
-    setDownloadingCard(true);
-    try {
-      const blob = await generateCompassCardBlob({
-        matches,
-        answeredCount,
-        axisLabels: AXIS_LABEL,
-        archetype,
-      });
-      if (!blob) return;
-      const file = new File([blob], 'mi-brujula-aquienvoto.png', { type: 'image/png' });
-      if (navigator.canShare && navigator.canShare({ files: [file] })) {
-        try {
-          await navigator.share({
-            files: [file],
-            title: 'Mi resultado en aquienvoto.com.ar',
-            text: shareText,
-          });
-          return;
-        } catch {
-          // fallback a descarga directa
-        }
-      }
-      const url = URL.createObjectURL(blob);
-      const a = document.createElement('a');
-      a.href = url;
-      a.download = 'mi-brujula-aquienvoto.png';
-      a.click();
-      setTimeout(() => URL.revokeObjectURL(url), 1500);
-    } finally {
-      setDownloadingCard(false);
-    }
-  };
+  const shareText = winner
+    ? `Hice la Brújula Adaptativa de A Quién Voto (${answeredCount} tesis verificadas): mi perfil es ${archetype.title} y mi #1 fue ${winner.pol.name} (${winner.pct}%). Probalo gratis en https://aquienvoto.com.ar/brujula`
+    : 'Probá la Brújula «¿A quién voto?» en https://aquienvoto.com.ar/brujula';
 
   const handleShare = async () => {
     if (navigator.share) {
       try {
-        await navigator.share({
-          title: 'Mi resultado en la Brújula ¿A quién voto?',
-          text: shareText,
-          url: 'https://aquienvoto.com.ar/brujula',
-        });
+        await navigator.share({ title: 'Mi resultado en A Quién Voto', text: shareText, url: 'https://aquienvoto.com.ar/brujula' });
         return;
       } catch {
         // ignore
@@ -325,8 +240,33 @@ export default function CompassPage() {
     }
   };
 
+  const handleDownloadCard = async () => {
+    if (!winner || downloading) return;
+    setDownloading(true);
+    try {
+      const blob = await generateCompassCardBlob({
+        matches: top3,
+        answeredCount,
+        axisLabels: THESIS_SHORT_LABELS,
+        archetype,
+      });
+      if (!blob) return;
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = `aquienvoto-brujula-${winner.id}.png`;
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+      setTimeout(() => URL.revokeObjectURL(url), 1500);
+    } finally {
+      setDownloading(false);
+    }
+  };
+
   return (
     <div className="mx-auto w-full max-w-3xl px-4 pb-16 pt-6 sm:px-6 sm:pt-9">
+      {/* Navegación superior */}
       <div className="mb-5 flex items-center justify-between gap-2">
         <button
           type="button"
@@ -336,406 +276,413 @@ export default function CompassPage() {
           <ArrowLeft size={15} /> Volver
         </button>
 
-        <Link
-          to="/mapa"
-          className="inline-flex items-center gap-1.5 rounded-xl border border-white/10 bg-white/[0.04] px-3 py-1.5 text-xs font-semibold text-white/75 transition hover:border-brand-400/40 hover:text-white"
-        >
-          <Scale size={14} /> Espectro y votos
-        </Link>
+        <div className="flex items-center gap-2">
+          {history.length > 0 && (
+            <button
+              type="button"
+              onClick={handleReset}
+              className="inline-flex items-center gap-1.5 rounded-xl border border-white/10 bg-white/[0.04] px-3 py-1.5 text-xs font-semibold text-white/70 transition hover:border-rose-400/40 hover:text-rose-200"
+            >
+              <RotateCcw size={13} /> Reiniciar
+            </button>
+          )}
+          <Link
+            to="/mapa"
+            className="inline-flex items-center gap-1.5 rounded-xl border border-white/10 bg-white/[0.04] px-3 py-1.5 text-xs font-semibold text-white/75 transition hover:border-brand-400/40 hover:text-white"
+          >
+            <Scale size={14} /> Espectro y votos
+          </Link>
+        </div>
       </div>
 
       {/* Cabecera */}
       <header className="mb-4 text-center">
         <span className="inline-flex items-center gap-1.5 rounded-full border border-brand-400/35 bg-brand-400/10 px-3 py-1 text-[11px] font-bold text-brand-200">
-          <Compass size={13} /> Desafío ciudadano · {COMPASS_QUESTIONS.length} rondas · Beta
+          <Compass size={13} /> Oráculo Político Adaptativo · {ACTIVE_THESES.length} tesis verificadas · Beta
         </span>
         <h1 className="mt-2.5 text-2xl font-extrabold tracking-tight text-white sm:text-3xl">
           ¿A quién voto?
         </h1>
         <p className="mt-1 text-xs text-white/60 sm:text-sm">
-          Sin baits, sin fakes, sin mentiras ni manipulaciones. Elegí tu postura en cada tema y mirá quién lidera tu radar en tiempo real.
+          Sin baits, sin fakes, sin mentiras ni manipulaciones. Cada pregunta se adapta en tiempo real para desempatar entre tus candidatos según sus <strong>votos y dichos verificables</strong>.
         </p>
       </header>
 
-      <BetaTrainingNotice featureName="La Brújula ciudadana" />
+      <BetaTrainingNotice featureName="La Brújula Adaptativa" />
 
-      {!done ? (
+      {!done && currentThesis ? (
         <div className="space-y-3.5">
-          {/* Radar en vivo (carrera en tiempo real mientras respondés) */}
-          <div className="card flex flex-wrap items-center justify-between gap-2 border-brand-400/20 bg-brand-400/[0.05] px-3.5 py-2.5">
-            <div className="flex items-center gap-1.5 text-[11px] font-extrabold text-brand-200">
-              <Flame size={14} className="text-amber-300" />
-              <span>{answeredCount === 0 ? 'Radar en vivo' : 'Liderando tu afinidad ahora:'}</span>
+          {/* Barra de Certeza del Oráculo + Hint estilo Akinator */}
+          <div className="card border-brand-400/25 bg-gradient-to-r from-brand-400/[0.07] via-ink-900/90 to-violet-500/[0.07] p-3.5">
+            <div className="flex flex-wrap items-center justify-between gap-2 text-[11px]">
+              <div className="flex items-center gap-1.5 font-extrabold text-brand-200">
+                <Sparkles size={14} className="text-amber-300" />
+                {duelNames.length === 2 ? (
+                  <span>
+                    Desempatando entre <strong className="text-white">{duelNames[0]}</strong> y{' '}
+                    <strong className="text-white">{duelNames[1]}</strong>…
+                  </span>
+                ) : answeredCount === 0 ? (
+                  <span>Respondé con sinceridad: el oráculo afina las preguntas según tus respuestas</span>
+                ) : (
+                  <span>Afinando tu perfil ciudadano…</span>
+                )}
+              </div>
+              <span className="font-mono text-[11px] font-bold text-brand-300">
+                Certeza {oracleConfidence}%
+              </span>
             </div>
 
-            {answeredCount === 0 ? (
-              <span className="text-[11px] text-white/50">Respondé la ronda 1 para ver quién pica en punta</span>
-            ) : (
-              <div className="flex flex-wrap items-center gap-2">
-                {liveMatches.slice(0, 3).map((m, i) => (
-                  <div
-                    key={m.id}
-                    className={`flex items-center gap-1.5 rounded-full border px-2 py-0.5 text-[11px] font-bold transition-all ${
-                      i === 0
-                        ? 'border-brand-400/50 bg-brand-400/15 text-white'
-                        : 'border-white/10 bg-black/35 text-white/75'
-                    }`}
-                  >
-                    <img
-                      src={`/avatars/${m.id}.jpg?v=2`}
-                      alt=""
-                      className="h-5 w-5 rounded-full object-cover object-top"
-                    />
-                    <span>{m.pol.name.split(' ').slice(-1)[0]}</span>
-                    <span className="tabular-nums text-brand-300">{m.pct}%</span>
-                  </div>
-                ))}
+            <div className="mt-2 h-2 w-full overflow-hidden rounded-full bg-white/[0.08]">
+              <div
+                className="h-full rounded-full bg-gradient-to-r from-brand-400 via-sky-300 to-emerald-400 transition-all duration-500"
+                style={{ width: `${Math.max(4, oracleConfidence)}%` }}
+              />
+            </div>
+
+            {/* Carrera en vivo Top 3 */}
+            {answeredCount > 0 && top3.length > 0 && (
+              <div className="mt-3 flex flex-wrap items-center justify-between gap-2 border-t border-white/[0.07] pt-2.5">
+                <div className="flex items-center gap-1.5 text-[11px] font-bold text-white/60">
+                  <Flame size={13} className="text-amber-300" /> Liderando ahora:
+                </div>
+                <div className="flex flex-wrap items-center gap-1.5">
+                  {top3.map((m, idx) => (
+                    <div
+                      key={m.id}
+                      className={`flex items-center gap-1.5 rounded-full border px-2 py-0.5 text-[11px] font-bold ${
+                        idx === 0
+                          ? 'border-brand-400/50 bg-brand-400/15 text-white'
+                          : 'border-white/10 bg-black/35 text-white/75'
+                      }`}
+                    >
+                      {m.pol.photoUrl && (
+                        <img
+                          src={m.pol.photoUrl}
+                          alt={m.pol.name}
+                          className="h-4 w-4 rounded-full object-cover object-top"
+                        />
+                      )}
+                      <span>{m.pol.name.split(' ')[0]}</span>
+                      <span className={idx === 0 ? 'text-brand-300' : 'text-white/50'}>{m.pct}%</span>
+                    </div>
+                  ))}
+                </div>
               </div>
             )}
           </div>
 
-          {/* Tarjeta de la ronda actual */}
-          <section key={current.id} className="card animate-fade-up space-y-5 p-5 sm:p-7">
-            {/* Progreso por rondas con emojis */}
-            <div className="space-y-2.5">
-              <div className="flex items-center justify-between gap-1">
-                {COMPASS_QUESTIONS.map((q, idx) => {
-                  const isDone = typeof answers[q.id] === 'number';
-                  const isCurr = idx === step;
-                  return (
-                    <button
-                      key={q.id}
-                      type="button"
-                      onClick={() => setStep(idx)}
-                      title={q.axis}
-                      className={`flex h-7 flex-1 items-center justify-center rounded-lg border text-xs transition ${
-                        isCurr
-                          ? 'border-brand-400 bg-brand-400/20 text-white scale-105'
-                          : isDone
-                            ? 'border-emerald-400/35 bg-emerald-400/10 text-emerald-200'
-                            : 'border-white/[0.08] bg-white/[0.02] text-white/40 hover:text-white/75'
-                      }`}
-                    >
-                      <span>{AXIS_EMOJI[q.id] || idx + 1}</span>
-                    </button>
-                  );
-                })}
-              </div>
-
-              <div className="flex items-center justify-between text-[11px] font-bold text-white/55">
-                <span className="text-brand-300">
-                  {AXIS_EMOJI[current.id]} {current.axis}
-                </span>
-                <span>
-                  Ronda {step + 1} de {COMPASS_QUESTIONS.length}
-                </span>
-              </div>
-            </div>
-
-            <div>
-              <h2 className="text-base font-extrabold leading-snug text-white sm:text-xl">
-                {current.question}
-              </h2>
-              <p className="mt-1 text-[11px] font-medium text-white/50">
-                Podés elegir una o varias opciones si coincidís con más de una.
-              </p>
-            </div>
-
-            <div className="space-y-2.5">
-              {current.options.map((opt, idx) => {
-                const selected = currentSelected.includes(opt.value);
-                return (
-                  <button
-                    key={opt.value}
-                    type="button"
-                    onClick={() => handleToggleOption(opt.value)}
-                    aria-pressed={selected}
-                    className={`group flex w-full items-start gap-3 rounded-xl border p-3.5 text-left text-xs leading-relaxed transition active:scale-[0.99] sm:text-sm ${
-                      selected
-                        ? 'border-brand-400 bg-brand-400/15 text-white shadow-[0_0_20px_rgba(56,189,248,0.18)]'
-                        : 'border-white/10 bg-white/[0.03] text-white/85 hover:border-brand-400/50 hover:bg-white/[0.07]'
-                    }`}
-                  >
-                    <span
-                      className={`mt-0.5 grid h-5 w-5 shrink-0 place-items-center rounded-md border font-mono text-[10px] font-bold transition ${
-                        selected
-                          ? 'border-brand-400 bg-brand-400 text-ink-950'
-                          : 'border-white/20 bg-black/30 text-white/55 group-hover:border-brand-400/60 group-hover:text-brand-200'
-                      }`}
-                    >
-                      {selected ? <Check size={11} /> : idx + 1}
-                    </span>
-                    <span>{opt.label}</span>
-                  </button>
-                );
-              })}
-            </div>
-
-            <div className="flex flex-wrap items-center justify-between gap-2 pt-1">
-              <button
-                type="button"
-                disabled={step === 0}
-                onClick={() => setStep((s) => Math.max(0, s - 1))}
-                className="btn-ghost py-2 text-xs disabled:opacity-30"
-              >
-                Anterior
-              </button>
-              <span className="hidden text-[10px] text-white/35 sm:inline">
-                Teclas 1–4 para marcar · Enter para seguir
+          {/* Tarjeta principal de la Tesis Atómica */}
+          <div className="card border-white/15 bg-ink-900/95 p-5 sm:p-6">
+            <div className="flex flex-wrap items-center justify-between gap-2">
+              <span className="inline-flex items-center gap-1.5 rounded-full border border-white/10 bg-white/[0.04] px-2.5 py-0.5 text-[11px] font-bold text-brand-200">
+                <span>{currentThesis.emoji}</span>
+                <span>{currentThesis.category}</span>
               </span>
-              {currentSelected.length > 0 ? (
-                <button type="button" onClick={handleNext} className="btn-primary py-2 text-xs">
-                  {step + 1 < COMPASS_QUESTIONS.length ? 'Siguiente ronda' : 'Ver mi resultado'}{' '}
-                  <ArrowRight size={13} />
+              <span className="text-[11px] font-semibold text-white/50">
+                Pregunta {answeredCount + 1} de {targetRounds}
+              </span>
+            </div>
+
+            <h2 className="mt-4 text-lg font-extrabold leading-snug text-white sm:text-xl">
+              «{currentThesis.statement}»
+            </h2>
+
+            <p className="mt-1.5 text-[11px] text-white/45">
+              Postura documentada en {currentThesis.stats.covered} de 18 dirigentes con votos o fuentes verificables.
+            </p>
+
+            {/* 5 botones estilo Akinator */}
+            <div className="mt-5 grid grid-cols-1 gap-2 sm:grid-cols-5">
+              {ANSWER_OPTIONS.map((opt) => (
+                <button
+                  key={opt.key}
+                  type="button"
+                  onClick={() => handleAnswer(opt)}
+                  className={`group flex items-center justify-between rounded-xl border px-3.5 py-3 text-left text-xs font-extrabold transition sm:flex-col sm:items-center sm:justify-center sm:py-3.5 sm:text-center ${TONE_BTN[opt.tone]}`}
+                >
+                  <span>{opt.label}</span>
+                  <span className="rounded border border-white/15 bg-black/25 px-1.5 py-0.5 font-mono text-[10px] text-white/60 sm:mt-1.5">
+                    {opt.key}
+                  </span>
                 </button>
-              ) : (
-                <button type="button" onClick={handleSkip} className="btn-ghost py-2 text-xs text-white/55">
-                  Me da igual / Saltar <ArrowRight size={13} />
+              ))}
+            </div>
+
+            {/* Controles inferiores: Importa doble, Anterior y Ver resultado anticipado */}
+            <div className="mt-4 flex flex-wrap items-center justify-between gap-2 border-t border-white/[0.07] pt-3.5">
+              <div className="flex items-center gap-2">
+                <button
+                  type="button"
+                  onClick={handleUndo}
+                  disabled={history.length === 0}
+                  className="inline-flex items-center gap-1 rounded-xl border border-white/10 bg-white/[0.03] px-3 py-1.5 text-xs font-semibold text-white/70 transition hover:bg-white/10 hover:text-white disabled:opacity-35"
+                >
+                  ← Anterior
+                </button>
+                <button
+                  type="button"
+                  onClick={toggleDoubleWeight}
+                  className={`inline-flex items-center gap-1 rounded-xl border px-3 py-1.5 text-xs font-bold transition ${
+                    weights[currentThesis.id] === 2
+                      ? 'border-amber-400 bg-amber-400/20 text-amber-200'
+                      : 'border-white/10 bg-white/[0.03] text-white/65 hover:border-amber-400/40 hover:text-amber-200'
+                  }`}
+                >
+                  <Star size={12} className={weights[currentThesis.id] === 2 ? 'fill-amber-300 text-amber-300' : ''} />
+                  {weights[currentThesis.id] === 2 ? 'Importa doble (×2)' : 'Tema decisivo (×2)'}
+                </button>
+              </div>
+
+              {answeredCount >= 6 && (
+                <button
+                  type="button"
+                  onClick={() => setDone(true)}
+                  className="inline-flex items-center gap-1 rounded-xl border border-brand-400/40 bg-brand-400/15 px-3 py-1.5 text-xs font-extrabold text-brand-200 hover:bg-brand-400/25"
+                >
+                  Ver mi resultado ya →
                 </button>
               )}
             </div>
-          </section>
+          </div>
+
+          <p className="text-center text-[11px] text-white/40">
+            Atajo rápido en PC: usá las teclas <kbd className="rounded bg-white/10 px-1 py-0.5 font-mono">1</kbd> a{' '}
+            <kbd className="rounded bg-white/10 px-1 py-0.5 font-mono">5</kbd>. Tu progreso se guarda automáticamente.
+          </p>
         </div>
       ) : (
-        <section className="animate-fade-up space-y-5">
-          {answeredCount === 0 ? (
-            <div className="card p-6 text-center">
-              <p className="text-sm text-white/75">Saltaste todas las rondas. Respondé al menos una para calcular tu resultado.</p>
-              <button type="button" onClick={reset} className="btn-primary mt-4 text-xs">
-                <RotateCcw size={13} /> Empezar de nuevo
-              </button>
-            </div>
-          ) : (
+        /* Pantalla de Revelación estilo Akinator + Podio Verificable */
+        <div className="space-y-5">
+          {winner ? (
             <>
-              {/* Tarjeta revelación: Tu Arquetipo de Votante */}
-              {archetype && (
-                <div className="card relative overflow-hidden border-brand-400/35 bg-gradient-to-br from-brand-400/[0.14] via-violet-500/[0.08] to-black/50 p-5 text-center sm:p-6">
-                  <span className="inline-flex items-center gap-1.5 rounded-full border border-brand-400/40 bg-black/40 px-3 py-1 text-[10px] font-extrabold uppercase tracking-wider text-brand-200">
-                    <Sparkles size={12} /> Tu perfil ciudadano ({answeredCount}/8 rondas)
+              {/* Banner de Revelación del Oráculo */}
+              <section className="card border-brand-400/40 bg-gradient-to-br from-brand-400/[0.13] via-ink-900/95 to-violet-500/[0.09] p-5 sm:p-6">
+                <div className="flex flex-wrap items-center justify-between gap-2">
+                  <span className="inline-flex items-center gap-1.5 rounded-full border border-brand-400/45 bg-brand-400/15 px-3 py-1 text-[11px] font-extrabold text-brand-200">
+                    <Sparkles size={13} /> ¡Creo que ya sé quién te representa! · Certeza {oracleConfidence}%
                   </span>
-                  <p className="mt-3 text-4xl">{archetype.emoji}</p>
-                  <h2 className="mt-1.5 text-2xl font-extrabold tracking-tight text-white sm:text-3xl">
-                    {archetype.title}
-                  </h2>
-                  <p className="mt-1 text-xs font-bold text-brand-200 sm:text-sm">{archetype.tagline}</p>
-                  <p className="mx-auto mt-2 max-w-xl text-xs leading-relaxed text-white/75">{archetype.desc}</p>
-
-                  <div className="mt-4 flex flex-wrap items-center justify-center gap-2">
-                    <button
-                      type="button"
-                      onClick={handleDownloadCard}
-                      disabled={downloadingCard}
-                      className="btn-primary py-2 text-xs"
-                    >
-                      <Download size={13} />
-                      {downloadingCard ? 'Generando…' : 'Descargar tarjeta PNG'}
-                    </button>
-                    <button type="button" onClick={handleShare} className="btn-ghost py-2 text-xs">
-                      {copied ? <Check size={13} /> : <Share2 size={13} />}
-                      {copied ? 'Copiado para WhatsApp/X' : 'Desafiar amigos'}
-                    </button>
-                    <button
-                      type="button"
-                      onClick={() => setShowWeights((v) => !v)}
-                      className={`btn-ghost py-2 text-xs ${showWeights ? 'border-brand-400/50 text-brand-200' : ''}`}
-                    >
-                      <SlidersHorizontal size={13} /> Prioridades
-                    </button>
-                    <button type="button" onClick={reset} className="btn-ghost py-2 text-xs">
-                      <RotateCcw size={13} /> Jugar otra vez
-                    </button>
-                  </div>
-                </div>
-              )}
-
-              {/* Podio Top 3 + Prioridades */}
-              <div className="card border-white/12 bg-white/[0.03] p-5 sm:p-6">
-                <div className="flex items-center gap-2">
-                  <Trophy size={16} className="text-amber-300" />
-                  <h3 className="text-base font-extrabold text-white sm:text-lg">
-                    Tu podio de coincidencias
-                  </h3>
+                  <span className="text-[11px] font-semibold text-white/55">
+                    {answeredCount} tesis respondidas ({totalStepsDone} vistas)
+                  </span>
                 </div>
 
-                {/* Peso temático opcional */}
-                {showWeights && (
-                  <div className="mt-4 rounded-2xl border border-white/10 bg-black/35 p-3.5">
-                    <p className="text-[11px] font-bold text-brand-200">
-                      ¿Qué temas pesan más en tu voto? (recalcula tu podio al instante)
+                <div className="mt-4 flex flex-col items-center gap-4 sm:flex-row sm:items-start">
+                  {winner.pol.photoUrl && (
+                    <img
+                      src={winner.pol.photoUrl}
+                      alt={winner.pol.name}
+                      className="h-24 w-24 shrink-0 rounded-2xl border-2 border-brand-400/60 object-cover object-top shadow-lg"
+                    />
+                  )}
+                  <div className="flex-1 text-center sm:text-left">
+                    <div className="flex flex-wrap items-center justify-center gap-2 sm:justify-start">
+                      <h2 className="text-xl font-extrabold text-white sm:text-2xl">{winner.pol.name}</h2>
+                      <span className="rounded-full bg-brand-400 px-2.5 py-0.5 text-xs font-black text-ink-950">
+                        {winner.pct}% afinidad
+                      </span>
+                    </div>
+                    <p className="mt-0.5 text-xs text-white/60">
+                      {winner.pol.role} · Coincidís en{' '}
+                      <strong className="text-emerald-300">
+                        {winner.matchedCount} de {winner.documentedCount}
+                      </strong>{' '}
+                      tesis documentadas
+                      {winner.conflictCount > 0 ? ` (${winner.conflictCount} diferencia${winner.conflictCount > 1 ? 's' : ''})` : ' (sin choques frontales)'}.
                     </p>
-                    <div className="mt-2.5 grid grid-cols-1 gap-2 sm:grid-cols-2">
-                      {COMPASS_QUESTIONS.filter((q) => typeof answers[q.id] === 'number').map((q) => {
-                        const w = weights[q.id] ?? 1;
-                        return (
-                          <div
-                            key={q.id}
-                            className="flex items-center justify-between gap-2 rounded-xl border border-white/[0.06] bg-white/[0.03] px-2.5 py-1.5"
-                          >
-                            <span className="truncate text-[11px] font-semibold text-white/80">
-                              {AXIS_EMOJI[q.id]} {q.axis}
-                            </span>
-                            <div className="flex shrink-0 items-center gap-1">
-                              {[
-                                { v: 0.5, l: 'Poco' },
-                                { v: 1, l: 'Normal' },
-                                { v: 2, l: 'Clave' },
-                              ].map((opt) => (
-                                <button
-                                  key={opt.v}
-                                  type="button"
-                                  onClick={() => setWeights((prev) => ({ ...prev, [q.id]: opt.v }))}
-                                  className={`rounded-md px-2 py-0.5 text-[10px] font-bold transition ${
-                                    w === opt.v
-                                      ? 'bg-brand-400 text-ink-950'
-                                      : 'bg-white/[0.05] text-white/55 hover:text-white'
-                                  }`}
-                                >
-                                  {opt.l}
-                                </button>
-                              ))}
-                            </div>
-                          </div>
-                        );
-                      })}
+
+                    {/* Arquetipo */}
+                    <div className="mt-3 inline-flex items-center gap-2 rounded-xl border border-white/10 bg-black/30 px-3 py-1.5 text-xs">
+                      <span>{archetype.emoji}</span>
+                      <span className="font-bold text-white">{archetype.title}:</span>
+                      <span className="text-white/65">{archetype.tagline}</span>
+                    </div>
+
+                    {/* Botones estilo Akinator: Confirmar o Seguir afinando */}
+                    <div className="mt-4 flex flex-wrap justify-center gap-2 sm:justify-start">
+                      <Link
+                        to={`/perfiles/${winner.id}?desde=brujula`}
+                        className="inline-flex items-center gap-1.5 rounded-xl bg-brand-400 px-4 py-2 text-xs font-extrabold text-ink-950 transition hover:bg-brand-300"
+                      >
+                        <CheckCircle2 size={14} /> Ver ficha y explicación completa
+                      </Link>
+                      {remainingCount > 0 && (
+                        <button
+                          type="button"
+                          onClick={handleRefineMore}
+                          className="inline-flex items-center gap-1.5 rounded-xl border border-amber-400/45 bg-amber-400/15 px-3.5 py-2 text-xs font-extrabold text-amber-200 transition hover:bg-amber-400/25"
+                        >
+                          <Zap size={14} /> ¿No te convence? Afiná con +{Math.min(REFINE_STEP_ROUNDS, remainingCount)} preguntas
+                        </button>
+                      )}
                     </div>
                   </div>
-                )}
+                </div>
+              </section>
 
-                <div className="mt-4 space-y-3">
-                  {(showAll ? matches : matches.slice(0, 3)).map((m, idx) => (
-                    <div
-                      key={m.id}
-                      className={`flex flex-col gap-3 rounded-2xl border p-3.5 sm:flex-row sm:items-center sm:justify-between ${
-                        idx === 0
-                          ? 'border-brand-400/45 bg-brand-400/[0.08]'
-                          : 'border-white/10 bg-black/35'
-                      }`}
-                    >
-                      <div className="flex items-center gap-3">
-                        <span className="w-6 text-center text-sm font-black text-amber-300">
-                          {idx === 0 ? '🥇' : idx === 1 ? '🥈' : idx === 2 ? '🥉' : `#${idx + 1}`}
-                        </span>
-                        <img
-                          src={`/avatars/${m.id}.jpg?v=2`}
-                          alt={m.pol.name}
-                          className="h-12 w-12 shrink-0 rounded-xl border border-white/15 object-cover object-top"
-                        />
-                        <div className="min-w-0">
-                          <Link
-                            to={`/perfiles/${m.id}?desde=brujula`}
-                            className="text-sm font-extrabold text-white hover:text-brand-300"
-                          >
-                            {m.pol.name}
-                          </Link>
-                          {m.pol.role && (
-                            <p className="truncate text-[11px] text-white/55">
-                              {m.pol.role}
-                              {typeof m.agreedCount === 'number'
-                                ? ` · Coinciden en ${m.agreedCount}/${m.answeredTotal} temas`
-                                : ''}
-                            </p>
-                          )}
-                          <p className="mt-1 text-[10px] text-white/55">
-                            <span className="font-semibold text-emerald-300">Coinciden en:</span>{' '}
-                            <span className="text-white/80">
-                              {m.closestAxes.map((a) => AXIS_LABEL[a] || a).join(' · ')}
-                            </span>
-                          </p>
-                          {m.furthestAxis && m.furthestDiff >= 1.5 && (
-                            <p className="mt-0.5 text-[10px] text-white/50">
-                              <span className="font-semibold text-amber-300">Mayor diferencia:</span>{' '}
-                              {AXIS_LABEL[m.furthestAxis] || m.furthestAxis}
-                            </p>
-                          )}
-                        </div>
-                      </div>
-
-                      <div className="flex items-center justify-between gap-3 sm:justify-end">
-                        <div className="w-28 sm:w-32">
-                          <div className="flex items-center justify-between text-[11px] font-bold">
-                            <span className="text-white/50">Afinidad</span>
-                            <span className="tabular-nums text-brand-300">{m.pct}%</span>
-                          </div>
-                          <div className="mt-1 h-1.5 overflow-hidden rounded-full bg-white/10">
-                            <div
-                              className="h-full rounded-full bg-brand-400"
-                              style={{ width: `${m.pct}%` }}
-                            />
-                          </div>
-                        </div>
-                        <Link
-                          to={`/perfiles/${m.id}?desde=brujula`}
-                          className="shrink-0 rounded-lg border border-white/15 bg-white/[0.05] px-2.5 py-1.5 text-[11px] font-bold text-white/85 hover:border-brand-400/50 hover:text-white"
-                        >
-                          Ver ficha
-                        </Link>
-                      </div>
-                    </div>
-                  ))}
+              {/* Podio Top 3 con evidencia expandible tesis por tesis */}
+              <section className="card border-white/10 bg-ink-900/80 p-4 sm:p-5">
+                <div className="mb-3 flex items-center justify-between">
+                  <h3 className="inline-flex items-center gap-1.5 text-sm font-extrabold text-white">
+                    <Trophy size={15} className="text-amber-300" /> Tu podio de coincidencias verificadas
+                  </h3>
+                  <span className="text-[11px] text-white/45">Tocá un dirigente para ver sus tesis</span>
                 </div>
 
-                {/* Tu polo opuesto (lo que más genera charla y debate) */}
-                {opposite && !showAll && (
-                  <div className="mt-4 flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-rose-500/25 bg-rose-500/[0.06] p-3.5">
-                    <div className="flex items-center gap-3">
-                      <Zap size={16} className="shrink-0 text-rose-300" />
-                      <img
-                        src={`/avatars/${opposite.id}.jpg?v=2`}
-                        alt={opposite.pol.name}
-                        className="h-10 w-10 shrink-0 rounded-full border border-rose-400/40 object-cover object-top"
-                      />
+                <div className="space-y-3">
+                  {top3.map((m, idx) => {
+                    const medal = idx === 0 ? '🥇' : idx === 1 ? '🥈' : '🥉';
+                    const isOpen = expandedCardId === m.id;
+                    return (
+                      <div
+                        key={m.id}
+                        className={`rounded-2xl border p-3.5 transition ${
+                          idx === 0
+                            ? 'border-brand-400/40 bg-brand-400/[0.06]'
+                            : 'border-white/10 bg-white/[0.02]'
+                        }`}
+                      >
+                        <div className="flex flex-wrap items-center justify-between gap-3">
+                          <button
+                            type="button"
+                            onClick={() => setExpandedCardId(isOpen ? null : m.id)}
+                            className="flex flex-1 items-center gap-3 text-left"
+                          >
+                            <span className="text-lg">{medal}</span>
+                            {m.pol.photoUrl && (
+                              <img
+                                src={m.pol.photoUrl}
+                                alt={m.pol.name}
+                                className="h-11 w-11 rounded-xl object-cover object-top"
+                              />
+                            )}
+                            <div className="min-w-0 flex-1">
+                              <p className="text-sm font-extrabold text-white">{m.pol.name}</p>
+                              <p className="text-[11px] text-white/55">
+                                {m.pol.role} · Coinciden en {m.matchedCount}/{m.documentedCount} tesis documentadas
+                              </p>
+                              {m.matchedTheses.length > 0 && (
+                                <p className="mt-1 truncate text-[11px] text-emerald-300/90">
+                                  Coinciden en: {m.matchedTheses.slice(0, 2).map((t) => t.short).join(' · ')}
+                                </p>
+                              )}
+                            </div>
+                          </button>
+
+                          <div className="flex items-center gap-2.5">
+                            <div className="text-right">
+                              <span className="text-sm font-black text-brand-300">{m.pct}%</span>
+                              <div className="mt-0.5 h-1.5 w-16 overflow-hidden rounded-full bg-white/10">
+                                <div className="h-full rounded-full bg-brand-400" style={{ width: `${m.pct}%` }} />
+                              </div>
+                            </div>
+                            <Link
+                              to={`/perfiles/${m.id}?desde=brujula`}
+                              className="rounded-xl border border-white/15 bg-white/[0.05] px-2.5 py-1.5 text-[11px] font-bold text-white/85 hover:border-brand-400/50 hover:text-white"
+                            >
+                              Ver ficha
+                            </Link>
+                          </div>
+                        </div>
+
+                        {/* Detalle expandible tesis por tesis */}
+                        {isOpen && (
+                          <div className="mt-3 space-y-2 border-t border-white/[0.08] pt-3">
+                            {m.matchedTheses.slice(0, 4).map((t) => (
+                              <div key={t.id} className="rounded-xl border border-emerald-400/20 bg-emerald-400/[0.04] p-2.5 text-[11px]">
+                                <div className="flex items-center justify-between gap-2">
+                                  <span className="font-bold text-emerald-200">
+                                    <CheckCircle2 size={11} className="mr-1 inline" /> {t.short}
+                                  </span>
+                                  <span className="rounded-full bg-emerald-400/15 px-2 py-0.5 text-[10px] font-bold text-emerald-200">
+                                    {formatPosLabel(t.candPos)}
+                                  </span>
+                                </div>
+                                <p className="mt-1 text-white/75">{t.evidence}</p>
+                              </div>
+                            ))}
+                            {m.conflictTheses.slice(0, 2).map((t) => (
+                              <div key={t.id} className="rounded-xl border border-amber-400/20 bg-amber-400/[0.04] p-2.5 text-[11px]">
+                                <div className="flex items-center justify-between gap-2">
+                                  <span className="font-bold text-amber-200">
+                                    <AlertCircle size={11} className="mr-1 inline" /> Choque: {t.short}
+                                  </span>
+                                  <span className="rounded-full bg-amber-400/15 px-2 py-0.5 text-[10px] font-bold text-amber-200">
+                                    Vos: {formatUserAnswerLabel(t.userVal)} · Él/Ella: {formatPosLabel(t.candPos)}
+                                  </span>
+                                </div>
+                                <p className="mt-1 text-white/75">{t.evidence}</p>
+                              </div>
+                            ))}
+                          </div>
+                        )}
+                      </div>
+                    );
+                  })}
+                </div>
+              </section>
+
+              {/* Polo opuesto + Compartir */}
+              <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
+                {opposite && (
+                  <div className="card flex items-center justify-between gap-3 border-rose-400/25 bg-rose-500/[0.06] p-3.5">
+                    <div className="flex items-center gap-2.5">
+                      {opposite.pol.photoUrl && (
+                        <img
+                          src={opposite.pol.photoUrl}
+                          alt={opposite.pol.name}
+                          className="h-10 w-10 rounded-full object-cover object-top"
+                        />
+                      )}
                       <div>
                         <p className="text-[10px] font-extrabold uppercase tracking-wider text-rose-300">
-                          Tu polo opuesto ({opposite.pct}% afinidad)
+                          Tu polo opuesto ({opposite.pct}%)
                         </p>
-                        <p className="text-xs font-bold text-white">{opposite.pol.name}</p>
+                        <p className="text-xs font-extrabold text-white">{opposite.pol.name}</p>
                       </div>
                     </div>
-                    {top1 && (
-                      <Link
-                        to={`/comparar/${top1.id}-vs-${opposite.id}`}
-                        className="rounded-lg border border-rose-400/35 bg-rose-500/15 px-2.5 py-1.5 text-[11px] font-bold text-rose-200 hover:bg-rose-500/25"
-                      >
-                        Ver choque vs. {top1.pol.name.split(' ')[0]} →
-                      </Link>
-                    )}
+                    <Link
+                      to={`/comparar/${winner.id}-vs-${opposite.id}`}
+                      className="rounded-xl border border-rose-400/35 bg-rose-500/15 px-2.5 py-1.5 text-[11px] font-bold text-rose-100 hover:bg-rose-500/25"
+                    >
+                      Ver choque →
+                    </Link>
                   </div>
                 )}
 
-                <div className="mt-4 flex flex-wrap items-center justify-between gap-2 border-t border-white/[0.08] pt-4">
+                <div className="card flex flex-wrap items-center justify-between gap-2 border-white/10 bg-white/[0.03] p-3.5">
                   <button
                     type="button"
-                    onClick={() => setShowAll((v) => !v)}
-                    className="text-xs font-bold text-brand-300 hover:text-brand-200"
+                    onClick={handleDownloadCard}
+                    disabled={downloading}
+                    className="inline-flex flex-1 items-center justify-center gap-1.5 rounded-xl bg-brand-400 px-3 py-2 text-xs font-extrabold text-ink-950 hover:bg-brand-300 disabled:opacity-50"
                   >
-                    {showAll ? 'Mostrar solo el podio' : `Ver ranking completo (${matches.length} dirigentes)`}
+                    <Download size={14} /> {downloading ? 'Generando…' : 'Bajar tarjeta PNG'}
                   </button>
-
-                  <div className="flex flex-wrap items-center gap-2">
-                    <Link
-                      to="/mapa"
-                      className="inline-flex items-center gap-1.5 rounded-xl border border-emerald-400/35 bg-emerald-400/15 px-3 py-1.5 text-xs font-bold text-emerald-200 hover:bg-emerald-400 hover:text-ink-950"
-                    >
-                      Ver mi punto en el Espectro
-                    </Link>
-                    {top1 && top2 && (
-                      <Link
-                        to={`/comparar/${top1.id}-vs-${top2.id}`}
-                        className="inline-flex items-center gap-1.5 rounded-xl border border-brand-400/35 bg-brand-400/15 px-3 py-1.5 text-xs font-bold text-brand-200 hover:bg-brand-400 hover:text-ink-950"
-                      >
-                        <Scale size={13} /> Comparar {top1.pol.name.split(' ')[0]} vs. {top2.pol.name.split(' ')[0]}
-                      </Link>
-                    )}
-                  </div>
+                  <button
+                    type="button"
+                    onClick={handleShare}
+                    className="inline-flex items-center gap-1.5 rounded-xl border border-white/15 bg-white/[0.05] px-3 py-2 text-xs font-bold text-white/85 hover:bg-white/10"
+                  >
+                    {copied ? <Check size={14} /> : <Share2 size={14} />}
+                    {copied ? 'Copiado' : 'Compartir'}
+                  </button>
                 </div>
               </div>
-
-              <p className="text-center text-[11px] leading-relaxed text-white/45">
-                Nota metodológica: esta brújula no recomienda votos ni califica ideas. Solo mide distancia matemática entre tus respuestas y las posturas públicas documentadas en las fichas verificables y votos en leyes clave.
-              </p>
             </>
+          ) : (
+            <div className="card p-6 text-center">
+              <p className="text-sm text-white/75">No respondiste suficientes tesis para calcular tu podio.</p>
+              <button
+                type="button"
+                onClick={handleReset}
+                className="mt-3 rounded-xl bg-brand-400 px-4 py-2 text-xs font-extrabold text-ink-950"
+              >
+                Empezar de nuevo
+              </button>
+            </div>
           )}
-        </section>
+        </div>
       )}
     </div>
   );
