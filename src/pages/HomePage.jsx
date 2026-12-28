@@ -499,6 +499,9 @@ export default function HomePage() {
         <p className="mt-1 text-xs text-white/45 sm:text-sm">
           Tocá un perfil para ver posturas y fuentes, o el botón de play para escuchar su resumen.
         </p>
+        <p className="mx-auto mt-1.5 max-w-2xl text-[11px] text-white/40">
+          Incluimos a los 18 dirigentes y referentes de mayor peso en el debate público argentino: aparecer acá no implica que tengan candidatura oficializada.
+        </p>
       </div>
 
       {loading ? (

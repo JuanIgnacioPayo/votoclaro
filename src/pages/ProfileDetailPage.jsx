@@ -190,6 +190,14 @@ export default function ProfileDetailPage() {
                     <MapPin size={11} /> {politician.district}
                   </span>
                 )}
+                {!politician.isOfficialCandidate && (
+                  <span
+                    className="inline-flex items-center rounded-full border border-white/10 bg-white/[0.03] px-2 py-0.5 text-[10px] font-semibold text-white/50"
+                    title="Dirigente analizado por relevancia pública; no implica candidatura electoral oficializada"
+                  >
+                    Referente público · Sin candidatura oficializada
+                  </span>
+                )}
               </div>
               {(politician.role || politician.party) && (
                 <p className="mt-0.5 text-xs font-medium text-white/65 sm:text-sm">

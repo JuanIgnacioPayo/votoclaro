@@ -563,6 +563,9 @@ export default function CompassPage() {
                   </h3>
                   <span className="text-[11px] text-white/45">Tocá un dirigente para ver sus tesis</span>
                 </div>
+                <p className="mb-3 rounded-xl border border-white/[0.07] bg-white/[0.03] px-3 py-2 text-[11px] leading-relaxed text-white/55">
+                  <strong className="text-white/75">Aclaración:</strong> el test compara tus ideas con 18 dirigentes y referentes públicos de peso en Argentina. Figurar en el podio no implica que esa persona sea candidata oficializada en las próximas elecciones.
+                </p>
 
                 <div className="space-y-3">
                   {top3.map((m, idx) => {
