@@ -4,6 +4,7 @@ import { ArrowLeft, Check, Compass, Scale, Share2 } from 'lucide-react';
 import { useData } from '../lib/DataContext';
 import { TOP_COMPARISONS } from '../data/compassData';
 import { usePageMeta } from '../lib/usePageMeta';
+import BetaTrainingNotice from '../components/BetaTrainingNotice';
 
 const SIGNAL_STYLE = {
   favorable: 'border-emerald-400/30 bg-emerald-400/10 text-emerald-200',
@@ -122,9 +123,9 @@ export default function ComparePage() {
       </div>
 
       {/* Header + Selectores */}
-      <header className="mb-6 text-center">
+      <header className="mb-4 text-center">
         <span className="inline-flex items-center gap-1.5 rounded-full border border-brand-400/35 bg-brand-400/10 px-3 py-1 text-[11px] font-bold text-brand-200">
-          <Scale size={13} /> Comparador cara a cara
+          <Scale size={13} /> Comparador cara a cara · Beta
         </span>
         <h1 className="mt-3 text-xl font-extrabold tracking-tight text-white sm:text-3xl">
           {polA.name} <span className="text-brand-300">vs.</span> {polB.name}
@@ -133,6 +134,8 @@ export default function ComparePage() {
           Sin baits, sin fakes, sin mentiras ni manipulaciones. Posturas y medidas clave lado a lado.
         </p>
       </header>
+
+      <BetaTrainingNotice featureName="El Comparador cara a cara" />
 
       {/* Tarjetas selectoras */}
       <section className="mb-6 grid grid-cols-1 gap-3 sm:grid-cols-2">

@@ -1,5 +1,6 @@
 import { useMemo, useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
+import BetaTrainingNotice from '../components/BetaTrainingNotice';
 import { doc, serverTimestamp, setDoc } from 'firebase/firestore';
 import {
   ArrowLeft,
@@ -369,9 +370,9 @@ export default function IdeologyMapPage() {
       </div>
 
       {/* Header */}
-      <header className="mb-6 text-center">
+      <header className="mb-4 text-center">
         <span className="inline-flex items-center gap-1.5 rounded-full border border-brand-400/35 bg-brand-400/10 px-3 py-1 text-[11px] font-bold text-brand-200">
-          Espectro simple por tema · 1 eje a la vez
+          Espectro simple por tema · 1 eje a la vez · Beta
         </span>
         <h1 className="mt-3 text-xl font-extrabold tracking-tight text-white sm:text-3xl">
           Dónde está cada dirigente, tema por tema
@@ -380,6 +381,8 @@ export default function IdeologyMapPage() {
           Sin mezclar ejes ni etiquetas confusas. Elegí un tema concreto para ver el espectro completo de los 18 dirigentes y sus votos reales.
         </p>
       </header>
+
+      <BetaTrainingNotice featureName="El Espectro ideológico" />
 
       {/* Selector de tema (1D) */}
       <div className="mb-5 flex flex-wrap justify-center gap-1.5">

@@ -4,6 +4,7 @@ import { AlertCircle, CheckCircle2, ChevronDown, ChevronUp, Compass } from 'luci
 import { COMPASS_QUESTIONS, computeCompassMatches } from '../data/compassData';
 import { IDEOLOGY_MODEL } from '../data/ideologyModel.generated';
 import { useIdeologyOverrides } from '../lib/useIdeologyOverrides';
+import BetaTrainingNotice from './BetaTrainingNotice';
 
 const COMPASS_STATE_KEY = 'vc_compass_state_v2';
 const QUESTION_BY_ID = Object.fromEntries(COMPASS_QUESTIONS.map((q) => [q.id, q]));
@@ -290,6 +291,12 @@ export default function CompassMatchBanner({ politician }) {
           )}
         </div>
       )}
+
+      <BetaTrainingNotice
+        compact
+        featureName="El cálculo de coincidencia de la Brújula"
+        className="mt-3.5"
+      />
     </section>
   );
 }

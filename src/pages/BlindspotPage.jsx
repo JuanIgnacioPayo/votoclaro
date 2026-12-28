@@ -6,6 +6,7 @@ import { BLINDSPOT_ITEMS } from '../data/blindspotData';
 import { db } from '../lib/firebase';
 import { usePageMeta } from '../lib/usePageMeta';
 import ClaimFeedbackBar from '../components/ClaimFeedbackBar';
+import BetaTrainingNotice from '../components/BetaTrainingNotice';
 
 const FILTERS = [
   { id: 'all', label: 'Todos los puntos ciegos' },
@@ -75,9 +76,9 @@ export default function BlindspotPage() {
       </div>
 
       {/* Header */}
-      <header className="mb-6 text-center">
+      <header className="mb-4 text-center">
         <span className="inline-flex items-center gap-1.5 rounded-full border border-amber-400/35 bg-amber-400/10 px-3 py-1 text-[11px] font-bold text-amber-200">
-          <EyeOff size={13} /> Punto Ciego Argentino
+          <EyeOff size={13} /> Punto Ciego Argentino · Beta
         </span>
         <h1 className="mt-3 text-xl font-extrabold tracking-tight text-white sm:text-3xl">
           Lo que tu burbuja no te mostró
@@ -86,6 +87,8 @@ export default function BlindspotPage() {
           Sin baits, sin fakes, sin mentiras ni manipulaciones. Mostramos hechos relevantes que un polo político-mediático amplifica y el otro omite, siempre con el <strong>dato oficial verificable gratis</strong>.
         </p>
       </header>
+
+      <BetaTrainingNotice featureName="Punto Ciego Argentino" />
 
       {/* Filtros */}
       <div className="mb-6 flex flex-wrap justify-center gap-1.5">

@@ -1,5 +1,6 @@
 import { useEffect, useMemo, useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
+import BetaTrainingNotice from '../components/BetaTrainingNotice';
 import {
   ArrowLeft,
   ArrowRight,
@@ -360,9 +361,9 @@ export default function CompassPage() {
       </div>
 
       {/* Cabecera */}
-      <header className="mb-5 text-center">
+      <header className="mb-4 text-center">
         <span className="inline-flex items-center gap-1.5 rounded-full border border-brand-400/35 bg-brand-400/10 px-3 py-1 text-[11px] font-bold text-brand-200">
-          <Compass size={13} /> Desafío ciudadano · 8 rondas
+          <Compass size={13} /> Desafío ciudadano · 8 rondas · Beta
         </span>
         <h1 className="mt-2.5 text-2xl font-extrabold tracking-tight text-white sm:text-3xl">
           ¿A quién voto?
@@ -371,6 +372,8 @@ export default function CompassPage() {
           Sin baits, sin fakes, sin mentiras ni manipulaciones. Elegí tu postura en cada tema y mirá quién lidera tu radar en tiempo real.
         </p>
       </header>
+
+      <BetaTrainingNotice featureName="La Brújula ciudadana" />
 
       {!done ? (
         <div className="space-y-3.5">
