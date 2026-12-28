@@ -447,11 +447,36 @@ def _process_pending_messages(db: Any, config: PipelineConfig) -> int:
     return processed
 
 
+def _enrich_notebook_for_revision(nb_id: str, pol_name: str, claim_title: str) -> str:
+    """Usa NotebookLM fast research ($0) para buscar e importar nuevas fuentes web sobre el tema objetado."""
+    import re
+
+    query = f"{pol_name} {claim_title[:85]} datos oficiales chequeado".strip()
+    try:
+        start_out = _run_nlm_cmd(
+            ["research", "start", query, "--notebook-id", nb_id, "--mode", "fast"],
+            timeout=90,
+        )
+        m_task = re.search(r"([0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12})", start_out, re.I)
+        task_id = m_task.group(1) if m_task else ""
+        # Esperar a que termine la búsqueda rápida (máx ~40s)
+        _run_nlm_cmd(["research", "status", nb_id, "--max-wait", "40"], timeout=60)
+        import_args = ["research", "import", nb_id]
+        if task_id:
+            import_args.append(task_id)
+        imp_out = _run_nlm_cmd(import_args, timeout=60)
+        logger.info("Búsqueda web NLM completada para %s (%s): %s", pol_name, nb_id[:8], imp_out[:140])
+        return "Se buscaron e importaron nuevas fuentes web en NotebookLM antes de verificar."
+    except Exception as exc:
+        logger.warning("Búsqueda web NLM omitida/falló para %s (%s): %s", pol_name, nb_id[:8], exc)
+        return ""
+
+
 def _process_pending_revision_requests(db: Any) -> int:
     """Evalúa con NotebookLM ($0) solicitudes públicas de revisión en `revision_requests` (`status == pending_ai`).
 
-    Si el argumento tiene sustento verificable o plantea un matiz/error real, pasa a `needs_human_review`
-    para que el editor humano reciba notificación en `/estudio`. Si es spam/opinión sin sustento, marca `rejected_ai`.
+    Primero busca e importa nuevas fuentes web en el cuaderno del dirigente (fast research $0)
+    para cubrir faltantes, y luego contrasta la afirmación con reintento automático ante errores 500/502.
     """
     import re
     from firebase_admin import firestore as fb_fs
@@ -488,54 +513,76 @@ def _process_pending_revision_requests(db: Any) -> int:
 
         valid_for_human = False
         reason = ""
+        research_note = ""
 
-        # Heurística mínima anti-spam si no hay notebook_id
+        # Heurística mínima si no hay notebook_id
         if not nb_id or not shutil.which("nlm"):
-            is_substantive = len(argument) >= 35 and (bool(source_url) or any(ch.isdigit() for ch in argument))
+            is_substantive = len(argument) >= 25
             valid_for_human = is_substantive
             reason = (
-                "El argumento aporta datos o fuente específica y fue derivado a revisión humana."
+                "No se encontró cuaderno de NotebookLM vinculado; derivado a revisión humana."
                 if is_substantive
-                else "El planteo no incluye datos verificables ni precisión concreta que permita revisar la afirmación."
+                else "El planteo no incluye datos verificables."
             )
         else:
-            eval_prompt = f"""Sos el filtro verificador automático de VotoClaro. Un usuario solicitó revisar esta afirmación sobre {pol_name}:
-- Afirmación publicada: "{claim_title}" — {claim_text}
-- Argumento del usuario: "{argument}"
-- Fuente aportada por el usuario: {source_url or 'Ninguna'}
+            # 1) Buscar nuevas fuentes web en NotebookLM ($0) para reforzar el cuaderno antes de juzgar
+            research_note = _enrich_notebook_for_revision(nb_id, pol_name, claim_title or claim_text)
 
-Evaluá con estricto rigor periodístico e imparcialidad usando las fuentes del cuaderno:
-1. ¿El argumento del usuario es serio, específico y plantea un posible error fáctico, omisión relevante, actualización o matiz verificable (es decir, NO es spam, insulto ni pura opinión partidaria sin datos)?
+            eval_prompt = f"""Sos el verificador editorial automático de A Quién Voto (aquienvoto.com.ar).
+Un lector pidió revisar esta afirmación publicada en la ficha de {pol_name}:
+- Título: "{claim_title}"
+- Texto publicado: "{claim_text}"
+- Observación del lector: "{argument}"
+- Fuente aportada: {source_url or 'Ninguna'}
+
+Contrastá la afirmación contra TODAS las fuentes del cuaderno (incluidas las recién importadas) con rigor periodístico:
+- Devolvé "valid": true si detectás un posible error fáctico, desactualización, dato del gobierno actual mal atribuido a un opositor, meta-texto interno o falta de fuente oficial suficiente (para que lo corrija un editor humano).
+- Devolvé "valid": false SOLO si las fuentes oficiales del cuaderno confirman con claridad que la afirmación es exacta y está bien atribuida a {pol_name}.
 Respondé SOLO un JSON válido (sin markdown):
-{{"valid": true o false, "reason": "Explicación clara y respetuosa en 2 oraciones para el usuario y el editor humano."}}"""
-            try:
-                raw = _run_nlm_cmd(["notebook", "query", nb_id, eval_prompt, "--json"], timeout=120)
-                txt = raw
+{{"valid": true o false, "reason": "Explicación clara, concreta y con fuentes en 2 oraciones."}}"""
+
+            last_exc = None
+            raw = ""
+            for attempt in range(2):
                 try:
-                    outer = json.loads(raw)
-                    if isinstance(outer, dict) and isinstance(outer.get("value"), dict) and "answer" in outer["value"]:
-                        txt = str(outer["value"]["answer"])
-                except Exception:
-                    pass
-                m = re.search(r"\{[\s\S]*\}", txt)
-                parsed = json.loads(m.group(0)) if m else {}
-                valid_for_human = bool(parsed.get("valid"))
-                reason = str(parsed.get("reason") or "").strip()[:600]
-            except Exception as exc:
-                logger.warning("Fallo filtro NLM en revisión %s (%s); escalando a revisión humana por seguridad.", doc_id, exc)
-                valid_for_human = len(argument) >= 25
-                reason = (
-                    "No pudimos completar el contraste automático en este momento; derivamos tu argumento a revisión humana."
-                    if valid_for_human
-                    else "Argumento demasiado breve para revisión."
-                )
+                    raw = _run_nlm_cmd(["notebook", "query", nb_id, eval_prompt, "--json"], timeout=130)
+                    last_exc = None
+                    break
+                except Exception as exc:
+                    last_exc = exc
+                    logger.warning("Intento %d/2 filtro NLM falló en %s: %s", attempt + 1, doc_id, exc)
+                    if attempt == 0:
+                        time.sleep(6)
+
+            if last_exc is None and raw:
+                try:
+                    txt = raw
+                    try:
+                        outer = json.loads(raw)
+                        if isinstance(outer, dict) and isinstance(outer.get("value"), dict) and "answer" in outer["value"]:
+                            txt = str(outer["value"]["answer"])
+                    except Exception:
+                        pass
+                    m = re.search(r"\{[\s\S]*\}", txt)
+                    parsed = json.loads(m.group(0)) if m else {}
+                    valid_for_human = bool(parsed.get("valid", True))
+                    reason = str(parsed.get("reason") or "").strip()[:600]
+                except Exception as exc:
+                    logger.warning("Error parseando JSON NLM en %s (%s); escalando a revisión humana.", doc_id, exc)
+                    valid_for_human = True
+                    reason = "El contraste automático requirió validación adicional; derivado a revisión humana."
+            else:
+                logger.warning("Fallo filtro NLM en revisión %s (%s); escalando a revisión humana por seguridad.", doc_id, last_exc)
+                valid_for_human = True
+                reason = "NotebookLM devolvió un error temporal al contrastar; derivamos el caso a revisión humana (podés re-intentarlo desde /estudio)."
 
         new_status = "needs_human_review" if valid_for_human else "rejected_ai"
         db.collection(COLLECTION_REVISIONS).document(doc_id).set(
             {
                 "status": new_status,
                 "aiValid": valid_for_human,
-                "aiReason": reason or ("Derivado a revisión humana." if valid_for_human else "Desestimado por filtro automático."),
+                "aiReason": reason or ("Derivado a revisión humana." if valid_for_human else "Verificado contra fuentes oficiales."),
+                "webResearchNote": research_note,
                 "aiReviewedAt": fb_fs.SERVER_TIMESTAMP,
             },
             merge=True,

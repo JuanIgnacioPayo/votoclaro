@@ -663,12 +663,22 @@ export default function StudioPage() {
 
                         {r.aiReason && (
                           <div className="rounded-xl border border-brand-400/20 bg-brand-400/[0.06] p-2.5 text-xs text-brand-100/90">
-                            <strong>Filtro IA:</strong> {r.aiReason}
+                            <strong>Filtro IA (NotebookLM):</strong> {r.aiReason}
+                            {r.webResearchNote && (
+                              <p className="mt-1 text-[11px] text-emerald-300/90">✓ {r.webResearchNote}</p>
+                            )}
                           </div>
                         )}
 
                         {r.status === 'needs_human_review' && (
                           <div className="flex flex-wrap items-center gap-2 pt-1">
+                            <button
+                              type="button"
+                              onClick={() => updateRevisionStatus(r.id, 'pending_ai')}
+                              className="inline-flex items-center gap-1.5 rounded-xl border border-brand-400/40 bg-brand-400/15 px-3 py-1.5 text-xs font-bold text-brand-200 transition hover:bg-brand-400/25"
+                            >
+                              Re-analizar buscando fuentes nuevas (NotebookLM)
+                            </button>
                             <button
                               type="button"
                               onClick={() => updateRevisionStatus(r.id, 'resolved')}

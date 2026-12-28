@@ -280,7 +280,7 @@ export default function ClaimFeedbackBar({
                 {requestState.aiReason ? ` ${requestState.aiReason}` : ''}
               </p>
             )}
-            {requestState.status === 'rejected_by_ai' && (
+            {(requestState.status === 'rejected_ai' || requestState.status === 'rejected_by_ai') && (
               <p>
                 <strong className="font-bold text-white">Verificado:</strong>{' '}
                 {requestState.aiReason || 'El dato coincide con las fuentes oficiales registradas en el archivo.'}
