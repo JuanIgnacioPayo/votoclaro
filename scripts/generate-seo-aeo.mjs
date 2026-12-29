@@ -17,6 +17,7 @@ import { GESTIONES } from '../src/data/gestiones.js';
 import { COMPASS_QUESTIONS, TOP_COMPARISONS } from '../src/data/compassData.js';
 import { BLINDSPOT_ITEMS } from '../src/data/blindspotData.js';
 import { JUDICIAL_PROFILES, JUDICIAL_STATUS } from '../src/data/judicialCases.js';
+import { HISTORICAL_FIGURES } from '../src/data/historicalFigures.js';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const ROOT = path.resolve(__dirname, '..');
@@ -575,6 +576,17 @@ function main() {
       canonicalPath: '/justicia',
       jsonLdList: [orgSchema],
       bodyHtml: `<h1>Expediente Judicial de Presidentes y Dirigentes</h1><p><strong>${escHtml(SLOGAN)}</strong></p>${JUDICIAL_PROFILES.map((p) => `<section><h2>${escHtml(p.name)}</h2><ul>${p.cases.map((c) => `<li><strong>${escHtml(JUDICIAL_STATUS[c.status]?.label || c.status)}:</strong> ${escHtml(c.caseName)} — ${escHtml(c.summary)} (${escHtml(c.source)})</li>`).join('')}</ul></section>`).join('')}`,
+    }),
+  );
+
+  writeRouteHtml(
+    '/historia',
+    renderPageHtml(template, {
+      title: 'Mapa de Personajes de la Historia Argentina | A Quién Voto',
+      description: `Figuras históricas políticas, militares, económicas y científicas que moldearon la Argentina actual — para bien o para mal — con resúmenes verificables. ${SLOGAN}.`,
+      canonicalPath: '/historia',
+      jsonLdList: [orgSchema],
+      bodyHtml: `<h1>Mapa de Personajes de la Historia Argentina</h1><p><strong>${escHtml(SLOGAN)}</strong></p><ul>${HISTORICAL_FIGURES.map((f) => `<li><strong>${escHtml(f.name)} (${escHtml(f.years)}):</strong> ${escHtml(f.summary)}</li>`).join('')}</ul>`,
     }),
   );
 

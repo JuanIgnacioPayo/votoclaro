@@ -18,6 +18,7 @@ import ComparePage from './pages/ComparePage';
 import IdeologyMapPage from './pages/IdeologyMapPage';
 import BlindspotPage from './pages/BlindspotPage';
 import JudicialPage from './pages/JudicialPage';
+import HistoricalFiguresPage from './pages/HistoricalFiguresPage';
 
 const StudioPage = lazy(() => import('./pages/StudioPage'));
 
@@ -93,6 +94,7 @@ function AppShell() {
           <Route path="/mapa" element={<IdeologyMapPage />} />
           <Route path="/punto-ciego" element={<BlindspotPage />} />
           <Route path="/justicia" element={<JudicialPage />} />
+          <Route path="/historia" element={<HistoricalFiguresPage />} />
           <Route path="/comparar" element={<ComparePage />} />
           <Route path="/comparar/:slug" element={<ComparePage />} />
           <Route

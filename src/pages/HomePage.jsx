@@ -569,12 +569,20 @@ export default function HomePage() {
               Cambiá el indicador en el eje Y para comparar gestiones con datos oficiales. Tocá cualquier presidente para abrir su ficha completa.
             </p>
           </div>
-          <Link
-            to="/gestion/2019-2023"
-            className="text-xs font-bold text-brand-300 hover:text-brand-200 hover:underline"
-          >
-            Ver fichas históricas →
-          </Link>
+          <div className="flex flex-wrap items-center gap-3">
+            <Link
+              to="/historia"
+              className="text-xs font-bold text-amber-300 hover:text-amber-200 hover:underline"
+            >
+              Mapa de personajes históricos →
+            </Link>
+            <Link
+              to="/gestion/2019-2023"
+              className="text-xs font-bold text-brand-300 hover:text-brand-200 hover:underline"
+            >
+              Ver fichas históricas →
+            </Link>
+          </div>
         </div>
 
         {/* Gráfico interactivo en línea de tiempo (1983–2027) */}
