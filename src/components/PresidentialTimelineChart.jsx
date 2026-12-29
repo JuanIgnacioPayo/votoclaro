@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { ArrowUpRight, ChevronLeft, ChevronRight, History, LineChart } from 'lucide-react';
 import { PRESIDENTIAL_TIMELINE, TIMELINE_INDICATORS } from '../data/presidentialHistory';
+import { computeIndicatorRankMap } from './PresidentScorecardChart';
 
 /**
  * Gráfico interactivo en línea de tiempo (eje X: presidencias, eje Y: indicador seleccionable).
@@ -87,6 +88,15 @@ export default function PresidentialTimelineChart({ activeGestionId = '' }) {
 
   const validPoints = points.filter((pt) => pt.hasValue);
   const validSecondaryPoints = points.filter((pt) => pt.hasSecondary);
+  const rankMap = computeIndicatorRankMap(visibleTimeline, indicator);
+
+  const NAME_TIER_SVG = {
+    best: { bg: 'rgba(251,191,36,0.22)', stroke: '#f59e0b', strokeW: 1.5, text: '#fde047' },
+    good: { bg: 'rgba(16,185,129,0.16)', stroke: '#10b981', strokeW: 1.1, text: '#6ee7b7' },
+    mid: { bg: 'transparent', stroke: 'transparent', strokeW: 0, text: 'rgba(255,255,255,0.82)' },
+    bad: { bg: 'rgba(244,63,94,0.14)', stroke: 'rgba(244,63,94,0.5)', strokeW: 1.1, text: '#fda4af' },
+    worst: { bg: 'rgba(220,38,38,0.34)', stroke: '#881337', strokeW: 2.0, text: '#fecaca' },
+  };
 
   const linePath = validPoints
     .map((pt, i) => `${i === 0 ? 'M' : 'L'} ${pt.x.toFixed(1)} ${pt.y.toFixed(1)}`)
@@ -433,26 +443,47 @@ export default function PresidentialTimelineChart({ activeGestionId = '' }) {
                     {pt.datum.display}
                   </text>
 
-                  {/* Nombre y período en eje X */}
+                  {/* Nombre coloreado según desempeño en el índice + período en eje X */}
+                  {(() => {
+                    const rankInfo = rankMap[pt.id];
+                    const tier = rankInfo?.tier || 'mid';
+                    const badgeStyle = NAME_TIER_SVG[tier] || NAME_TIER_SVG.mid;
+                    const labelText = tier === 'best' ? `★ ${pt.shortName}` : pt.shortName;
+                    const pillW = Math.max(54, Math.min(colWidth - 4, labelText.length * 6.3 + 14));
+                    return (
+                      <>
+                        {tier !== 'mid' && (
+                          <rect
+                            x={pt.x - pillW / 2}
+                            y={PAD_T + plotH + 9}
+                            width={pillW}
+                            height={18}
+                            rx="6"
+                            fill={badgeStyle.bg}
+                            stroke={badgeStyle.stroke}
+                            strokeWidth={badgeStyle.strokeW}
+                          />
+                        )}
+                        <text
+                          x={pt.x}
+                          y={PAD_T + plotH + 21.5}
+                          textAnchor="middle"
+                          fill={
+                            isCurrentPage && tier === 'mid'
+                              ? '#7dd3fc'
+                              : badgeStyle.text
+                          }
+                          fontSize="10"
+                          fontWeight="800"
+                        >
+                          {labelText}
+                        </text>
+                      </>
+                    );
+                  })()}
                   <text
                     x={pt.x}
-                    y={PAD_T + plotH + 22}
-                    textAnchor="middle"
-                    fill={
-                      isFocused || isCurrentPage
-                        ? '#7dd3fc'
-                        : pt.deFacto
-                          ? '#fcd34d'
-                          : 'rgba(255,255,255,0.82)'
-                    }
-                    fontSize="10.5"
-                    fontWeight="800"
-                  >
-                    {pt.shortName}
-                  </text>
-                  <text
-                    x={pt.x}
-                    y={PAD_T + plotH + 37}
+                    y={PAD_T + plotH + 39}
                     textAnchor="middle"
                     fill="rgba(255,255,255,0.45)"
                     fontSize="9.5"
@@ -463,7 +494,7 @@ export default function PresidentialTimelineChart({ activeGestionId = '' }) {
                   {pt.deFacto && (
                     <text
                       x={pt.x}
-                      y={PAD_T + plotH + 50}
+                      y={PAD_T + plotH + 52}
                       textAnchor="middle"
                       fill="rgba(251,191,36,0.75)"
                       fontSize="8.5"
@@ -477,6 +508,22 @@ export default function PresidentialTimelineChart({ activeGestionId = '' }) {
             })}
           </svg>
         </div>
+      </div>
+
+      {/* Leyenda del código de colores en los nombres */}
+      <div className="mt-2 flex flex-wrap items-center justify-center gap-3 text-[10px] font-bold text-white/55">
+        <span className="inline-flex items-center gap-1">
+          <span className="inline-block h-2.5 w-2.5 rounded border border-amber-400 bg-amber-400/30" /> ★ Mejor
+        </span>
+        <span className="inline-flex items-center gap-1">
+          <span className="inline-block h-2.5 w-2.5 rounded border border-emerald-400 bg-emerald-400/20" /> Mejores
+        </span>
+        <span className="inline-flex items-center gap-1">
+          <span className="inline-block h-2.5 w-2.5 rounded border border-rose-400/60 bg-rose-500/20" /> Peores
+        </span>
+        <span className="inline-flex items-center gap-1">
+          <span className="inline-block h-2.5 w-2.5 rounded border-2 border-[#881337] bg-red-600/40" /> Peor (borde bordó)
+        </span>
       </div>
 
       {/* Pie interactivo con detalle del presidente enfocado + botón directo */}
