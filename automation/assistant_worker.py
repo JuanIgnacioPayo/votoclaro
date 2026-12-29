@@ -454,7 +454,7 @@ def _enrich_notebook_for_revision(nb_id: str, pol_name: str, claim_title: str) -
     query = f"{pol_name} {claim_title[:85]} datos oficiales chequeado".strip()
     try:
         start_out = _run_nlm_cmd(
-            ["research", "start", query, "--notebook-id", nb_id, "--mode", "fast"],
+            ["research", "start", query, "--notebook-id", nb_id, "--mode", "fast", "--force"],
             timeout=90,
         )
         m_task = re.search(r"([0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12})", start_out, re.I)
@@ -559,14 +559,27 @@ Respondé SOLO un JSON válido (sin markdown):
                     txt = raw
                     try:
                         outer = json.loads(raw)
-                        if isinstance(outer, dict) and isinstance(outer.get("value"), dict) and "answer" in outer["value"]:
-                            txt = str(outer["value"]["answer"])
+                        if isinstance(outer, dict):
+                            if isinstance(outer.get("value"), dict) and "answer" in outer["value"]:
+                                txt = str(outer["value"]["answer"])
+                            elif isinstance(outer.get("answer"), str):
+                                txt = outer["answer"]
+                            elif isinstance(outer.get("response"), str):
+                                txt = outer["response"]
                     except Exception:
                         pass
                     m = re.search(r"\{[\s\S]*\}", txt)
-                    parsed = json.loads(m.group(0)) if m else {}
+                    if m:
+                        body = re.sub(r'\\(?!["\\/bfnrtu])', "", m.group(0))
+                        parsed = json.loads(body)
+                    else:
+                        parsed = {}
                     valid_for_human = bool(parsed.get("valid", True))
-                    reason = str(parsed.get("reason") or "").strip()[:600]
+                    reason = re.sub(r"\[\d+(?:,\s*\d+)*\]", "", str(parsed.get("reason") or "")).strip()[:600]
+                    if not reason and txt.strip():
+                        clean_txt = re.sub(r"\[\d+(?:,\s*\d+)*\]", "", txt).strip()
+                        if not clean_txt.startswith("{"):
+                            reason = clean_txt[:500]
                 except Exception as exc:
                     logger.warning("Error parseando JSON NLM en %s (%s); escalando a revisión humana.", doc_id, exc)
                     valid_for_human = True

@@ -69,9 +69,18 @@ const SCHEDULED_VPS_JOBS = [
   },
 ];
 
+function parseTimestampMs(ts) {
+  if (!ts) return 0;
+  if (typeof ts?.toMillis === 'function') return ts.toMillis();
+  if (typeof ts === 'string') {
+    const parsed = Date.parse(ts);
+    return Number.isNaN(parsed) ? 0 : parsed;
+  }
+  return Number(ts) || 0;
+}
+
 function formatRelativeSeconds(ts) {
-  if (!ts) return 'sin reporte';
-  const ms = typeof ts?.toMillis === 'function' ? ts.toMillis() : Number(ts) || 0;
+  const ms = parseTimestampMs(ts);
   if (!ms) return 'sin reporte';
   const diffSec = Math.max(0, Math.round((Date.now() - ms) / 1000));
   if (diffSec < 60) return `hace ${diffSec}s`;
@@ -102,7 +111,7 @@ export default function AdminQueueDrawer() {
 
     const qRev = query(
       collection(db, 'revision_requests'),
-      where('status', 'in', ['pending_ai', 'pending_human']),
+      where('status', 'in', ['pending_ai', 'needs_human_review']),
       limit(20),
     );
     const unsubRev = onSnapshot(
@@ -136,11 +145,9 @@ export default function AdminQueueDrawer() {
   if (!isAdmin) return null;
 
   const totalActive = pendingRevisions.length + pendingInbox.length;
-  const hbMs =
-    typeof heartbeat?.updatedAt?.toMillis === 'function'
-      ? heartbeat.updatedAt.toMillis()
-      : 0;
-  const isWorkerOnline = hbMs > 0 && Date.now() - hbMs < 180_000;
+  const hbRaw = heartbeat?.lastSeenAt || heartbeat?.updatedAt;
+  const hbMs = parseTimestampMs(hbRaw);
+  const isWorkerOnline = heartbeat?.status === 'online' && hbMs > 0 && Date.now() - hbMs < 180_000;
 
   return (
     <>
@@ -220,8 +227,9 @@ export default function AdminQueueDrawer() {
                     </span>
                   </div>
                   <p className="mt-1.5 text-xs text-white/65">
-                    Último latido: <strong className="text-white">{formatRelativeSeconds(heartbeat?.updatedAt)}</strong>
-                    {heartbeat?.host ? ` · ${heartbeat.host}` : ''}
+                    Último latido: <strong className="text-white">{formatRelativeSeconds(hbRaw)}</strong>
+                    {heartbeat?.hostname || heartbeat?.host ? ` · ${heartbeat.hostname || heartbeat.host}` : ''}
+                    {heartbeat?.notebooklmReady ? ' · NotebookLM OK' : ''}
                   </p>
                 </section>
 
