@@ -164,6 +164,44 @@ def fetch_rss_x_radar(name: str, max_items: int = 8) -> list[dict]:
     return items
 
 
+def fetch_rss_defense_radar(name: str, max_items: int = 4) -> list[dict]:
+    """Fase 1D ($0): Radar de defensas oficialistas/afines (respuestas a críticas, logros y argumentos en X/medios)."""
+    query = f'"{name}" (defendió OR respondió OR destacó OR explicó OR logró OR rechazó) economía OR gestión Argentina'
+    url = (
+        "https://news.google.com/rss/search?q="
+        + urllib.parse.quote(query)
+        + "&hl=es-419&gl=AR&ceid=AR:es-419"
+    )
+    items = []
+    seen = set()
+    headers = {"User-Agent": "Mozilla/5.0 (compatible; AquienVotoRadar/1.0)"}
+    try:
+        req = urllib.request.Request(url, headers=headers)
+        with urllib.request.urlopen(req, timeout=15) as resp:
+            xml_data = resp.read()
+        root = ET.fromstring(xml_data)
+        for item in root.findall("./channel/item"):
+            raw_title = html.unescape((item.findtext("title") or "").strip())
+            source = html.unescape((item.findtext("source") or "Medios/X").strip())
+            clean_title = re.sub(r"\s+-\s+[^-]+$", "", raw_title).strip()
+            norm = re.sub(r"\W+", "", clean_title.lower())[:55]
+            if not clean_title or norm in seen:
+                continue
+            seen.add(norm)
+            items.append(
+                {
+                    "fromPole": f"Defensa/Afín ({source[:20]})",
+                    "topic": "Descargo / Defensa",
+                    "critique": clean_title[:125],
+                }
+            )
+            if len(items) >= max_items:
+                break
+    except Exception as exc:
+        log(f"  Aviso Radar Defensa RSS ({name}): {exc}")
+    return items
+
+
 def fetch_youtube_critique_radar(name: str, max_items: int = 4) -> list[dict]:
     """Fase 1B ($0): Radar de críticas recientes en YouTube (economistas, periodistas, opositores)."""
     ytdlp = find_bin("yt-dlp")
@@ -268,28 +306,38 @@ def discover_and_verify_critiques(pid: str, pols_by_id: dict) -> dict:
             log(f"  Aviso adversario {adv_id}: {exc}")
         time.sleep(1.5)
 
-    # Mezcla balanceada de los 3 radares (máximo 10 señales compactas <= 1.350 chars para respetar límite de NotebookLM)
-    combined = adv_attacks[:4] + rss_attacks[:4] + yt_attacks[:2]
+    # FASE 1D: Radar de defensas oficialistas / afines ($0)
+    log(f"[Fase 1D/3] Radar de defensas oficialistas/afines ($0) para {name}...")
+    defense_attacks = fetch_rss_defense_radar(name, max_items=4)
+
+    # Mezcla balanceada de los radares (máximo 8 críticas + 3 defensas, <= 1.400 chars para respetar límite de NotebookLM)
+    combined = adv_attacks[:3] + rss_attacks[:3] + yt_attacks[:2]
     attacks_text = "\n".join(
-        f"- ({a['fromPole'][:24]}): {a['critique'][:110]}" for a in combined
+        f"- ({a['fromPole'][:22]}): {a['critique'][:100]}" for a in combined
     ) or f"- Críticas generales documentadas a la gestión, propuestas y trayectoria de {name}."
+    defense_text = "\n".join(
+        f"- ({d['fromPole'][:22]}): {d['critique'][:100]}" for d in defense_attacks[:3]
+    ) or f"- Argumentos y descargos de {name} y su espacio frente a las críticas."
 
     log(
-        f"[Fase 2-3/3] Auditando {len(combined)} señales "
-        f"(RSS/X={len(rss_attacks)}, YT={len(yt_attacks)}, Polos={len(adv_attacks)}) con fuentes serias..."
+        f"[Fase 2-3/3] Auditando {len(combined)} críticas + {len(defense_attacks)} defensas "
+        f"(RSS/X={len(rss_attacks)}, YT={len(yt_attacks)}, Polos={len(adv_attacks)}, Defensa={len(defense_attacks)})..."
     )
 
     verify_prompt = (
-        f"Auditor editorial de 'A Quién Voto' (Argentina). Señales críticas crudas (X/medios, YouTube y oposición) contra {name} ({role}):\n"
-        f"{attacks_text}\n\n"
+        f"Auditor editorial imparcial de 'A Quién Voto' (Argentina) para {name} ({role}).\n"
+        f"CRÍTICAS CRUDAS (X/medios, YT, oposición):\n{attacks_text}\n"
+        f"DEFENSAS / DESCARGOS OFICIALISTAS O AFINES:\n{defense_text}\n\n"
         f"TAREA:\n"
         f"1) Contrastá cada crítica (y sumá críticas graves verificadas faltantes) con fuentes serias "
         f"(INDEC, BCRA, OPC, SIPA, FMI, CIJ, Boletín Oficial, Congreso).\n"
-        f"2) Clasificá: 'verificada' (dato oficial/voto/condena firme), 'en_debate' (hecho real discutido o causa en trámite/apelada), "
-        f"'desmentida' (chicana falsa, recorte sacado de contexto o dato mal atribuido).\n"
-        f"3) Asigná 'priority' 1-10 (impacto ciudadano × solidez documental) y ordená de MAYOR a MENOR.\n"
-        f"4) Reglas: nunca culpar a un opositor por cifras del gobierno actual; sin 'VotoClaro', 'en el cuaderno' ni citas [1].\n"
-        f'SOLO JSON válido: {{"verified_critiques":[{{"topic":"str","critique":"crítica con dato","verdict":"verificada|en_debate","priority":9,"source":"fuente"}}],"debunked_attacks":[{{"topic":"str","claim":"ataque","why_false":"motivo","source":"fuente"}}]}}'
+        f"2) En CADA crítica incluí obligatoriamente 'defense': cómo responden {name}, sus defensores o técnicos afines "
+        f"(con sus propios datos/argumentos verificables) para que el lector vea las dos campanas en equilibrio.\n"
+        f"3) Clasificá: 'verificada' (dato oficial/voto/condena firme), 'en_debate' (interpretación discutida o causa en trámite/apelada), "
+        f"'desmentida' (chicana falsa o mal atribuida).\n"
+        f"4) Asigná 'priority' 1-10 (impacto ciudadano × solidez documental) y ordená de MAYOR a MENOR.\n"
+        f"5) Sin culpar opositores por cifras del gobierno actual; sin 'VotoClaro', 'en el cuaderno' ni citas [1].\n"
+        f'SOLO JSON válido: {{"verified_critiques":[{{"topic":"str","critique":"crítica con dato","defense":"respuesta/descargo afín con dato","verdict":"verificada|en_debate","priority":9,"source":"fuentes"}}],"debunked_attacks":[{{"topic":"str","claim":"ataque","why_false":"motivo","source":"fuente"}}]}}'
     )
 
     last_err = None
@@ -315,6 +363,7 @@ def discover_and_verify_critiques(pid: str, pols_by_id: dict) -> dict:
             {
                 "topic": str(c.get("topic") or "").strip(),
                 "critique": re.sub(r"\[\d+(?:,\s*\d+)*\]", "", str(c.get("critique"))).strip(),
+                "defense": re.sub(r"\[\d+(?:,\s*\d+)*\]", "", str(c.get("defense") or "")).strip(),
                 "verdict": c.get("verdict") if c.get("verdict") in ("verificada", "en_debate") else "en_debate",
                 "priority": max(1, min(10, int(c.get("priority") or 5))),
                 "source": str(c.get("source") or "Fuentes públicas verificables").strip(),
@@ -329,6 +378,7 @@ def discover_and_verify_critiques(pid: str, pols_by_id: dict) -> dict:
             "rssXSignals": len(rss_attacks),
             "youtubeSignals": len(yt_attacks),
             "adversaryPoleSignals": len(adv_attacks),
+            "defenseSignals": len(defense_attacks),
             "adversariesQueried": adversary_ids,
         },
         "verifiedCritiques": critiques,

@@ -138,29 +138,34 @@ def enrich_side(nb_id: str, query: str) -> None:
 
 
 def audit_balance_50_50(nb_id: str, pid: str, name: str, role: str, pols_by_id: dict) -> dict:
-    # 0) Descubrimiento adversarial automático desde el espectro opositor (si aún no está cacheado)
+    # 0) Descubrimiento adversarial + defensas oficialistas (si no está cacheado o le falta 'defense', refresca)
     adv_file = CRITIQUES_DIR / f"{pid}.json"
     adv_critiques = []
-    if not adv_file.exists():
+    loaded_ok = False
+    if adv_file.exists():
+        try:
+            adv_data = json.loads(adv_file.read_text(encoding="utf-8"))
+            vc = adv_data.get("verifiedCritiques") or []
+            if vc and any(c.get("defense") for c in vc[:3]):
+                adv_critiques = vc
+                loaded_ok = True
+        except Exception:
+            adv_critiques = []
+    if not loaded_ok:
         try:
             from automation.adversarial_critique_engine import discover_and_verify_critiques
             adv_data = discover_and_verify_critiques(pid, pols_by_id)
             adv_critiques = adv_data.get("verifiedCritiques") or []
         except Exception as exc:
             log(f"  Aviso motor adversarial ({pid}): {exc}")
-    else:
-        try:
-            adv_data = json.loads(adv_file.read_text(encoding="utf-8"))
-            adv_critiques = adv_data.get("verifiedCritiques") or []
-        except Exception:
-            adv_critiques = []
 
     mandatory = MANDATORY_TOPICS.get(pid) or {}
     if mandatory.get("extra_cons_query"):
         enrich_side(nb_id, mandatory["extra_cons_query"])
 
     prioritized_cons_hint = "; ".join(
-        f"[Prioridad {c.get('priority', 5)}/10 · {c.get('verdict', 'en_debate')}] {c.get('critique')} (Fuente: {c.get('source')})"
+        f"[P{c.get('priority', 5)}] {c.get('critique', '')[:120]}"
+        + (f" (Defensa afín: {c['defense'][:95]})" if c.get("defense") else "")
         for c in adv_critiques[:5]
     )
     cons_requirement = " | ".join(x for x in (mandatory.get("cons", ""), prioritized_cons_hint) if x) or (
@@ -214,7 +219,7 @@ def generate_rioplatense_dialogue(nb_id: str, pid: str, name: str, role: str, in
         f"para 'A Quién Voto' sobre {name} ({role}), entre Tomás (M) y Elena (F).\n"
         f"REGLAS:\n"
         f"1) 28 a 32 turnos de 35 a 60 palabras (~8 a 11 min).\n"
-        f"2) EQUILIBRIO 50/50 ESTRICTO: mitad a favor, mitad críticas duras verificables. Cero benevolencia.\n"
+        f"2) EQUILIBRIO 50/50 DIALÉCTICO: por cada crítica fuerte que tire uno, el otro debe plantear también el descargo/defensa oficialista o afín con datos, y viceversa. Ni propaganda ni linchamiento.\n"
         f"3) Incluí TODOS estos puntos con sus fuentes (INDEC, BCRA, OPC, FMI, SIPA, CIJ, Congreso):\n"
         f"PROS:\n{pros_txt}\n\n"
         f"CRÍTICAS:\n{cons_txt}\n\n"
