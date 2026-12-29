@@ -27,6 +27,8 @@ from pathlib import Path
 import edge_tts
 
 ROOT = Path(__file__).resolve().parent.parent
+if str(ROOT) not in sys.path:
+    sys.path.insert(0, str(ROOT))
 SEED_PATH = ROOT / "public" / "seed" / "top9-candidates.json"
 AUDIO_DIR = ROOT / "public" / "audio"
 AUDIO_INDEX_PATH = AUDIO_DIR / "index.json"
@@ -122,8 +124,8 @@ def parse_nlm_json(raw: str) -> dict:
     e = txt.rfind("}")
     if s == -1 or e == -1:
         raise ValueError(f"Sin JSON en respuesta NLM: {txt[:200]}")
-    body = re.sub(r'\\(?!["\\/bfnrtu])', "", txt[s : e + 1])
-    return json.loads(body)
+    body = re.sub(r'\\(?!["\\/bfnrt]|u[0-9a-fA-F]{4})', "", txt[s : e + 1])
+    return json.loads(body, strict=False)
 
 
 def enrich_side(nb_id: str, query: str) -> None:
