@@ -1,7 +1,11 @@
 import { useEffect, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
-import { ArrowUpRight, ChevronLeft, ChevronRight, History, LineChart } from 'lucide-react';
-import { PRESIDENTIAL_TIMELINE, TIMELINE_INDICATORS } from '../data/presidentialHistory';
+import { ArrowUpRight, ChevronLeft, ChevronRight, CloudLightning, History, LineChart } from 'lucide-react';
+import {
+  EXTERNAL_SHOCKS_BY_PERIOD,
+  PRESIDENTIAL_TIMELINE,
+  TIMELINE_INDICATORS,
+} from '../data/presidentialHistory';
 import { computeIndicatorRankMap } from './PresidentScorecardChart';
 
 /**
@@ -13,6 +17,7 @@ export default function PresidentialTimelineChart({ activeGestionId = '' }) {
   const navigate = useNavigate();
   const [indicatorIdx, setIndicatorIdx] = useState(0);
   const [hoveredId, setHoveredId] = useState(null);
+  const [showShocks, setShowShocks] = useState(true);
 
   const hasSigloXX = PRESIDENTIAL_TIMELINE.some((p) => p.era === 'sigloXX');
   const [eraMode, setEraMode] = useState(() => {
@@ -45,10 +50,10 @@ export default function PresidentialTimelineChart({ activeGestionId = '' }) {
 
   // Dimensiones SVG responsivas (se expande automáticamente al sumar presidencias desde 1900)
   const W = Math.max(900, visibleTimeline.length * 88);
-  const H = 305;
+  const H = showShocks ? 332 : 305;
   const PAD_L = 62;
   const PAD_R = 38;
-  const PAD_T = 36;
+  const PAD_T = showShocks ? 56 : 36;
   const PAD_B = 72;
   const plotW = W - PAD_L - PAD_R;
   const plotH = H - PAD_T - PAD_B;
@@ -144,8 +149,22 @@ export default function PresidentialTimelineChart({ activeGestionId = '' }) {
           </span>
         </p>
 
-        {/* Toggle de extensión histórica */}
-        <div className="inline-flex shrink-0 flex-wrap items-center rounded-xl border border-white/10 bg-black/35 p-0.5 text-[11px] font-bold">
+        {/* Toggle de extensión histórica + contexto externo */}
+        <div className="flex flex-wrap items-center gap-2">
+          <button
+            type="button"
+            onClick={() => setShowShocks((v) => !v)}
+            aria-pressed={showShocks}
+            className={`inline-flex items-center gap-1.5 rounded-xl border px-2.5 py-1 text-[11px] font-bold transition ${
+              showShocks
+                ? 'border-violet-400/45 bg-violet-500/15 text-violet-200'
+                : 'border-white/10 bg-black/30 text-white/50 hover:text-white'
+            }`}
+          >
+            <CloudLightning size={12} /> Contexto externo
+          </button>
+
+          <div className="inline-flex shrink-0 flex-wrap items-center rounded-xl border border-white/10 bg-black/35 p-0.5 text-[11px] font-bold">
           <button
             type="button"
             onClick={() => setEraMode('democracia')}
@@ -181,6 +200,7 @@ export default function PresidentialTimelineChart({ activeGestionId = '' }) {
               <History size={11} /> Desde 1900
             </button>
           )}
+          </div>
         </div>
       </div>
 
@@ -377,6 +397,60 @@ export default function PresidentialTimelineChart({ activeGestionId = '' }) {
                     />
                   )}
 
+                  {/* Etiqueta superior de acontecimiento externo (ajeno al presidente) */}
+                  {showShocks && EXTERNAL_SHOCKS_BY_PERIOD[pt.id] && (() => {
+                    const shock = EXTERNAL_SHOCKS_BY_PERIOD[pt.id];
+                    const isTailwind = shock.direction === 'tailwind';
+                    const isMixed = shock.direction === 'mixed';
+                    const icon = isTailwind ? '☀' : '⚡';
+                    const tagText = `${icon} ${shock.shortLabel}`;
+                    const tagW = Math.min(colWidth - 2, Math.max(58, tagText.length * 5.2 + 10));
+                    const fill = isTailwind
+                      ? 'rgba(45,212,191,0.16)'
+                      : isMixed
+                        ? 'rgba(251,191,36,0.14)'
+                        : 'rgba(167,139,250,0.18)';
+                    const stroke = isTailwind
+                      ? 'rgba(45,212,191,0.5)'
+                      : isMixed
+                        ? 'rgba(251,191,36,0.45)'
+                        : 'rgba(167,139,250,0.55)';
+                    const textColor = isTailwind ? '#5eead4' : isMixed ? '#fde68a' : '#ddd6fe';
+                    return (
+                      <g>
+                        <line
+                          x1={pt.x}
+                          y1={24}
+                          x2={pt.x}
+                          y2={PAD_T}
+                          stroke={stroke}
+                          strokeDasharray="2 2"
+                          strokeWidth="1"
+                        />
+                        <rect
+                          x={pt.x - tagW / 2}
+                          y={6}
+                          width={tagW}
+                          height={18}
+                          rx="6"
+                          fill={fill}
+                          stroke={stroke}
+                          strokeWidth="1"
+                        />
+                        <text
+                          x={pt.x}
+                          y={18}
+                          textAnchor="middle"
+                          fill={textColor}
+                          fontSize="8.3"
+                          fontWeight="700"
+                        >
+                          {tagText.length > 17 ? `${tagText.slice(0, 16)}…` : tagText}
+                        </text>
+                      </g>
+                    );
+                  })()}
+
                   {/* Línea vertical guía al enfocar */}
                   {isFocused && (
                     <line
@@ -565,6 +639,15 @@ export default function PresidentialTimelineChart({ activeGestionId = '' }) {
               <p className="mt-1 text-[11px] leading-snug text-white/70">
                 {activePoint.datum.note}
               </p>
+              {showShocks && EXTERNAL_SHOCKS_BY_PERIOD[activePoint.id] && (
+                <p className="mt-1.5 inline-flex items-start gap-1.5 rounded-lg border border-violet-400/25 bg-violet-500/10 px-2.5 py-1 text-[11px] leading-snug text-violet-100">
+                  <CloudLightning size={13} className="mt-0.5 shrink-0 text-violet-300" />
+                  <span>
+                    <strong className="font-bold text-violet-200">Contexto externo:</strong>{' '}
+                    {EXTERNAL_SHOCKS_BY_PERIOD[activePoint.id].detail}
+                  </span>
+                </p>
+              )}
             </div>
           </div>
 

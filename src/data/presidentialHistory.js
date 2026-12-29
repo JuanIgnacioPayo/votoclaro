@@ -376,3 +376,96 @@ export const PRESIDENTIAL_TIMELINE = [
   ...HISTORICAL_TIMELINE_1900,
   ...BASE_PRESIDENTIAL_TIMELINE,
 ];
+
+/**
+ * Acontecimientos externos relevantes (shocks climáticos, pandemias, crisis internacionales
+ * o vientos de cola globales) que no dependen de la voluntad del presidente de turno.
+ * direction: 'adverse' (shock negativo) | 'mixed' (mixto) | 'tailwind' (viento de cola externo)
+ */
+export const EXTERNAL_SHOCKS_BY_PERIOD = {
+  '1910-1916': {
+    shortLabel: '1ª Guerra Mundial',
+    direction: 'adverse',
+    detail: 'Estallido de la Primera Guerra Mundial (1914): frenó el ingreso de capitales europeos y desplomó el comercio exterior.',
+  },
+  '1916-1922': {
+    shortLabel: '1ª Guerra + Posguerra',
+    direction: 'adverse',
+    detail: 'Primera Guerra Mundial (1914–1918), pandemia de gripe de 1918 y caída de precios ganaderos en la posguerra (1921).',
+  },
+  '1928-1930': {
+    shortLabel: 'Crack del 29',
+    direction: 'adverse',
+    detail: 'Crack de Wall Street (octubre 1929) y Gran Depresión mundial: hundió las exportaciones y la recaudación aduanera.',
+  },
+  '1930-1932': {
+    shortLabel: 'Gran Depresión',
+    direction: 'adverse',
+    detail: 'Pleno impacto de la Gran Depresión mundial y cierre proteccionista de los mercados europeos.',
+  },
+  '1938-1943': {
+    shortLabel: '2ª Guerra Mundial',
+    direction: 'mixed',
+    detail: 'Segunda Guerra Mundial (1939–1945): bloqueó importaciones industriales pero generó fuertes saldos exportadores de alimentos.',
+  },
+  '1946-1955': {
+    shortLabel: 'Sequía 1951–52',
+    direction: 'mixed',
+    detail: 'Viento de cola inicial de posguerra europea (1946–48) seguido por las graves sequías de 1951–1952 que frenaron exportaciones.',
+  },
+  '1973-1976': {
+    shortLabel: 'Shock Petrolero 73',
+    direction: 'adverse',
+    detail: 'Crisis mundial del petróleo (1973–74) y cierre del Mercado Común Europeo a las carnes argentinas (1974).',
+  },
+  '1976-1983': {
+    shortLabel: 'Suba tasas EEUU',
+    direction: 'adverse',
+    detail: 'Shock de tasas de interés de la Reserva Federal de EE.UU. (Volcker, 1979–82) que encareció drásticamente la deuda latinoamericana.',
+  },
+  '1983-1989': {
+    shortLabel: 'Crisis Deuda Latam',
+    direction: 'adverse',
+    detail: 'Crisis de la deuda latinoamericana ("década perdida"), tasas globales altas y caída de precios internacionales de granos.',
+  },
+  '1989-1999': {
+    shortLabel: 'Tequila + Brasil 99',
+    direction: 'adverse',
+    detail: 'Efecto Tequila (México 1995), crisis asiática y rusa (1997–98) y devaluación de Brasil (enero 1999, principal socio comercial).',
+  },
+  '1999-2001': {
+    shortLabel: 'Brasil + Dólar fuerte',
+    direction: 'adverse',
+    detail: 'Apreciación global del dólar, recesión regional tras la devaluación brasileña (1999) y cierre del crédito emergente (2001).',
+  },
+  '2002-2003': {
+    shortLabel: 'Inicio boom soja',
+    direction: 'tailwind',
+    detail: 'Comienzo del ciclo alcista de commodities por la demanda china y baja de tasas de interés internacionales.',
+  },
+  '2003-2007': {
+    shortLabel: 'Boom commodities',
+    direction: 'tailwind',
+    detail: 'Fuerte viento de cola internacional: boom de precios de soja y granos impulsado por China y liquidez global récord.',
+  },
+  '2007-2015': {
+    shortLabel: 'Crisis 2008 + Soja',
+    direction: 'mixed',
+    detail: 'Crisis financiera global (2008–09) y sequía 2008–09; compensadas por precios récord de la soja (2008–2012) que luego cayeron en 2014–15.',
+  },
+  '2015-2019': {
+    shortLabel: 'Sequía 18 + Fed',
+    direction: 'adverse',
+    detail: 'Sequía severa en 2018 (~US$ 8.000M menos de cosecha), suba de tasas de la Fed y guerra comercial EE.UU.–China que cerró el crédito.',
+  },
+  '2019-2023': {
+    shortLabel: 'COVID + Sequía 23',
+    direction: 'adverse',
+    detail: 'Pandemia COVID-19 (2020), Guerra en Ucrania (2022, alza energía/alimentos) y la peor sequía en 60 años (2022–23, ~US$ 20.000M menos).',
+  },
+  '2023-2027': {
+    shortLabel: 'Normalización agro',
+    direction: 'mixed',
+    detail: 'Recuperación climática tras la sequía de 2023 y expansión energética (Vaca Muerta), con precios internacionales de granos más bajos y tasas globales aún altas.',
+  },
+};

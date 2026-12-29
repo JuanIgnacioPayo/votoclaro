@@ -1,6 +1,10 @@
 import { useMemo } from 'react';
-import { BarChart3, Award, AlertOctagon } from 'lucide-react';
-import { PRESIDENTIAL_TIMELINE, TIMELINE_INDICATORS } from '../data/presidentialHistory';
+import { BarChart3, Award, AlertOctagon, CloudLightning } from 'lucide-react';
+import {
+  EXTERNAL_SHOCKS_BY_PERIOD,
+  PRESIDENTIAL_TIMELINE,
+  TIMELINE_INDICATORS,
+} from '../data/presidentialHistory';
 
 /**
  * Calcula el ranking y el nivel de calidad (mejor/bueno/intermedio/malo/peor)
@@ -148,6 +152,32 @@ export default function PresidentScorecardChart({ gestionId }) {
           </span>
         </div>
       </div>
+
+      {/* Acontecimientos externos que condicionaron el mandato */}
+      {EXTERNAL_SHOCKS_BY_PERIOD[presidentEntry.id] && (() => {
+        const shock = EXTERNAL_SHOCKS_BY_PERIOD[presidentEntry.id];
+        const isTailwind = shock.direction === 'tailwind';
+        return (
+          <div
+            className={`mt-4 flex items-start gap-2.5 rounded-xl border p-3 text-xs leading-snug ${
+              isTailwind
+                ? 'border-teal-400/30 bg-teal-500/10 text-teal-100'
+                : 'border-violet-400/30 bg-violet-500/10 text-violet-100'
+            }`}
+          >
+            <CloudLightning
+              size={16}
+              className={`mt-0.5 shrink-0 ${isTailwind ? 'text-teal-300' : 'text-violet-300'}`}
+            />
+            <div>
+              <p className="text-[10px] font-extrabold uppercase tracking-wider text-white/70">
+                Factores externos ajenos al presidente · {shock.shortLabel}
+              </p>
+              <p className="mt-0.5">{shock.detail}</p>
+            </div>
+          </div>
+        );
+      })()}
 
       {/* Barras horizontales con color según calidad */}
       <div className="mt-4 grid grid-cols-1 gap-2.5 md:grid-cols-2">
