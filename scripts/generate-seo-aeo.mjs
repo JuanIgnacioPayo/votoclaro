@@ -16,6 +16,7 @@ import { fileURLToPath } from 'node:url';
 import { GESTIONES } from '../src/data/gestiones.js';
 import { COMPASS_QUESTIONS, TOP_COMPARISONS } from '../src/data/compassData.js';
 import { BLINDSPOT_ITEMS } from '../src/data/blindspotData.js';
+import { JUDICIAL_PROFILES, JUDICIAL_STATUS } from '../src/data/judicialCases.js';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const ROOT = path.resolve(__dirname, '..');
@@ -563,6 +564,17 @@ function main() {
         ),
       ],
       bodyHtml: `<h1>Punto Ciego Argentino · Lo que tu burbuja no te mostró</h1><p><strong>${escHtml(SLOGAN)}</strong></p>${BLINDSPOT_ITEMS.map((it) => `<article><h2>${escHtml(it.title)}</h2><p>${escHtml(it.officialFact)}</p></article>`).join('')}`,
+    }),
+  );
+
+  writeRouteHtml(
+    '/justicia',
+    renderPageHtml(template, {
+      title: 'Expediente Judicial · Causas, procesamientos y condenas | A Quién Voto',
+      description: `Registro judicial independiente de presidentes, expresidentes y principales dirigentes argentinos, diferenciando condenas firmes, condenas apeladas, causas en trámite y sobreseimientos. ${SLOGAN}.`,
+      canonicalPath: '/justicia',
+      jsonLdList: [orgSchema],
+      bodyHtml: `<h1>Expediente Judicial de Presidentes y Dirigentes</h1><p><strong>${escHtml(SLOGAN)}</strong></p>${JUDICIAL_PROFILES.map((p) => `<section><h2>${escHtml(p.name)}</h2><ul>${p.cases.map((c) => `<li><strong>${escHtml(JUDICIAL_STATUS[c.status]?.label || c.status)}:</strong> ${escHtml(c.caseName)} — ${escHtml(c.summary)} (${escHtml(c.source)})</li>`).join('')}</ul></section>`).join('')}`,
     }),
   );
 

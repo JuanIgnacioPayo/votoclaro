@@ -16,6 +16,9 @@ import { fileURLToPath } from 'node:url';
 import { COMPASS_EVIDENCE } from '../src/data/compassEvidence.js';
 import { ACTIVE_THESES } from '../src/data/akinatorEngine.js';
 import { SELF_PERCEPTION } from '../src/data/selfPerception.js';
+import { ALL_CURATED_MYTHS } from '../src/data/candidateMyths.js';
+import { GENERATED_CANDIDATE_MYTHS } from '../src/data/candidateMyths.generated.js';
+import { JUDICIAL_PROFILES, JUDICIAL_STATUS } from '../src/data/judicialCases.js';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const ROOT = path.resolve(__dirname, '..');
@@ -79,6 +82,36 @@ for (const [polId, sp] of Object.entries(SELF_PERCEPTION)) {
   const combined = `${sp?.label || ''} ${sp?.quote || ''} ${sp?.trajectory || ''}`;
   if (FORBIDDEN_META_RE.test(combined) || /sin autodefinici[oó]n/i.test(combined)) {
     errors.push(`[AUTOPERCEPCION] ${polId}: contiene meta-texto o falta de autodefinición ("${combined.slice(0, 80)}").`);
+  }
+}
+
+// 4b) Mitos y Realidades + Expediente Judicial: cero afirmaciones sin fuente y cero meta-texto
+const allMythGroups = { ...ALL_CURATED_MYTHS, ...GENERATED_CANDIDATE_MYTHS };
+for (const [polId, items] of Object.entries(allMythGroups)) {
+  for (const item of items || []) {
+    if (!item?.source || String(item.source).trim().length < 3) {
+      errors.push(`[MITOS] ${polId}/${item?.id}: falta fuente verificable.`);
+    }
+    const text = `${item?.claim || ''} ${item?.explanation || ''} ${item?.source || ''}`;
+    if (FORBIDDEN_META_RE.test(text)) {
+      errors.push(`[MITOS] ${polId}/${item?.id}: contiene meta-texto interno prohibido.`);
+    }
+  }
+}
+
+const validJudicialStatuses = new Set(Object.keys(JUDICIAL_STATUS));
+for (const profile of JUDICIAL_PROFILES) {
+  for (const c of profile.cases || []) {
+    if (!validJudicialStatuses.has(c.status)) {
+      errors.push(`[JUSTICIA] ${profile.id}/${c.id}: estado judicial inválido "${c.status}".`);
+    }
+    if (!c.source || String(c.source).trim().length < 3) {
+      errors.push(`[JUSTICIA] ${profile.id}/${c.id}: falta fuente judicial verificable.`);
+    }
+    const text = `${c.caseName || ''} ${c.summary || ''} ${c.source || ''}`;
+    if (FORBIDDEN_META_RE.test(text)) {
+      errors.push(`[JUSTICIA] ${profile.id}/${c.id}: contiene meta-texto interno prohibido.`);
+    }
   }
 }
 
