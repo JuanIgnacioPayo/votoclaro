@@ -1,5 +1,8 @@
-import { useMemo } from 'react';
-import { BarChart3, Award, AlertOctagon, CloudLightning } from 'lucide-react';
+import { useMemo, useState } from 'react';
+import { AlertOctagon, Award, Compass } from 'lucide-react';
+import {
+  CloudLightning,
+} from 'lucide-react';
 import {
   EXTERNAL_SHOCKS_BY_PERIOD,
   PRESIDENTIAL_TIMELINE,
@@ -7,7 +10,7 @@ import {
 } from '../data/presidentialHistory';
 
 /**
- * Calcula el ranking y el nivel de calidad (mejor/bueno/intermedio/malo/peor)
+ * Calcula el ranking y el nivel de calidad (mejor/bueno/intermedio/malo/peor/neutral)
  * de un valor frente a todas las presidencias comparables en un indicador.
  */
 export function computeIndicatorRankMap(points, indicator) {
@@ -22,7 +25,7 @@ export function computeIndicatorRankMap(points, indicator) {
     const map = {};
     sortedDesc.forEach((p, idx) => {
       const v = p[indicator.id].value;
-      const pct = maxV > minV ? Math.round(22 + ((v - minV) / (maxV - minV)) * 74) : 55;
+      const pct = maxV > minV ? Math.round(28 + ((v - minV) / (maxV - minV)) * 66) : 55;
       map[p.id] = { rank: idx + 1, total: sortedDesc.length, tier: 'neutral', pct };
     });
     return map;
@@ -50,9 +53,7 @@ export function computeIndicatorRankMap(points, indicator) {
     else if (idx < topCutoff) tier = 'good';
     else if (idx >= n - bottomCutoff) tier = 'bad';
 
-    // Salvaguardas absolutas de calidad (aplicadas con la misma vara a TODOS los presidentes):
-    // Evita pintar de celeste ("intermedio") o verde ("destacado") caídas severas reales
-    // solo porque otros gobiernos también tuvieron malos resultados.
+    // Salvaguardas absolutas de calidad (aplicadas con la misma vara a TODOS los presidentes)
     if (typeof indicator.badThreshold === 'number') {
       const isAbsolutelyBad = indicator.higherIsBetter
         ? val <= indicator.badThreshold
@@ -64,15 +65,13 @@ export function computeIndicatorRankMap(points, indicator) {
     if (typeof indicator.noGoodAbove === 'number' && val >= indicator.noGoodAbove) {
       if (tier === 'good') tier = 'mid';
     }
-    // En Reservas BCRA, si las reservas NETAS son negativas (< 0), nunca puede ser "destacado" ni "intermedio" positivo
     if (indicator.id === 'reservas' && typeof datum.secondaryValue === 'number' && datum.secondaryValue < 0) {
       if (tier !== 'worst') tier = 'bad';
     }
 
-    // Score 14..100 para longitud visual de barra (limitado si cayó en salvaguarda 'bad')
-    let pct = n > 1 ? Math.round(14 + ((n - 1 - idx) / (n - 1)) * 86) : 55;
-    if (tier === 'bad') pct = Math.min(pct, 36);
-    if (tier === 'worst') pct = Math.min(pct, 18);
+    let pct = n > 1 ? Math.round(22 + ((n - 1 - idx) / (n - 1)) * 78) : 55;
+    if (tier === 'bad') pct = Math.min(pct, 42);
+    if (tier === 'worst') pct = Math.min(pct, 26);
 
     map[p.id] = { rank, total: n, tier, pct };
   });
@@ -80,56 +79,106 @@ export function computeIndicatorRankMap(points, indicator) {
   return map;
 }
 
-const TIER_STYLES = {
+const TIER_META = {
   best: {
-    bar: 'bg-gradient-to-r from-emerald-500 via-emerald-400 to-amber-300',
+    fill: 'url(#polar-best-grad)',
+    stroke: '#fbbf24',
+    strokeW: 2.2,
+    valColor: '#fde68a',
     badge: 'border-amber-300/80 bg-emerald-500/25 text-emerald-100 ring-1 ring-amber-300/40',
-    rowBorder: 'border-amber-400/45 bg-emerald-500/[0.08]',
-    label: 'Mejor',
+    panelBorder: 'border-amber-400/45 bg-emerald-500/[0.08]',
+    dot: 'border-2 border-amber-300 bg-emerald-400',
+    label: '★ Mejor',
   },
   good: {
-    bar: 'bg-gradient-to-r from-emerald-600 to-emerald-400',
+    fill: 'rgba(16, 185, 129, 0.72)',
+    stroke: '#34d399',
+    strokeW: 1.5,
+    valColor: '#6ee7b7',
     badge: 'border-emerald-400/50 bg-emerald-400/15 text-emerald-200',
-    rowBorder: 'border-emerald-400/20 bg-emerald-400/[0.03]',
+    panelBorder: 'border-emerald-400/30 bg-emerald-500/[0.05]',
+    dot: 'bg-emerald-400',
     label: 'Destacado',
   },
   mid: {
-    bar: 'bg-gradient-to-r from-sky-600/80 to-sky-400/80',
-    badge: 'border-white/15 bg-white/[0.06] text-white/75',
-    rowBorder: 'border-white/[0.07] bg-black/25',
+    fill: 'rgba(14, 165, 233, 0.56)',
+    stroke: '#38bdf8',
+    strokeW: 1.4,
+    valColor: '#7dd3fc',
+    badge: 'border-sky-400/35 bg-sky-400/15 text-sky-200',
+    panelBorder: 'border-sky-400/25 bg-sky-500/[0.04]',
+    dot: 'bg-sky-400',
     label: 'Intermedio',
   },
   neutral: {
-    bar: 'bg-gradient-to-r from-orange-500/80 to-amber-400/80',
-    badge: 'border-white/15 bg-white/[0.06] text-white/70',
-    rowBorder: 'border-white/[0.07] bg-black/25',
+    fill: 'rgba(249, 115, 22, 0.45)',
+    stroke: '#fb923c',
+    strokeW: 1.4,
+    valColor: '#fdba74',
+    badge: 'border-orange-400/35 bg-orange-400/15 text-orange-200',
+    panelBorder: 'border-orange-400/25 bg-orange-500/[0.04]',
+    dot: 'bg-orange-400',
     label: 'Descriptivo',
   },
   bad: {
-    bar: 'bg-gradient-to-r from-rose-600 to-rose-400',
+    fill: 'rgba(244, 63, 94, 0.68)',
+    stroke: '#fb7185',
+    strokeW: 1.6,
+    valColor: '#fda4af',
     badge: 'border-rose-400/50 bg-rose-500/15 text-rose-200',
-    rowBorder: 'border-rose-500/25 bg-rose-500/[0.04]',
+    panelBorder: 'border-rose-500/30 bg-rose-500/[0.05]',
+    dot: 'bg-rose-400',
     label: 'En deuda',
   },
   worst: {
-    bar: 'bg-gradient-to-r from-red-800 to-red-500',
+    fill: 'rgba(220, 38, 38, 0.84)',
+    stroke: '#881337',
+    strokeW: 2.8,
+    valColor: '#fecaca',
     badge: 'border-[#881337] bg-red-600/30 text-red-100 ring-1 ring-[#9f1239]',
-    rowBorder: 'border-[#881337] bg-red-950/35',
+    panelBorder: 'border-[#881337] bg-red-950/35',
+    dot: 'border-2 border-[#881337] bg-red-600',
     label: 'Peor',
   },
 };
 
+function polarToXY(cx, cy, r, angleDeg) {
+  const rad = (angleDeg * Math.PI) / 180;
+  return {
+    x: cx + r * Math.cos(rad),
+    y: cy + r * Math.sin(rad),
+  };
+}
+
+function describePetalPath(cx, cy, rInner, rOuter, startAngle, endAngle) {
+  const p1 = polarToXY(cx, cy, rOuter, startAngle);
+  const p2 = polarToXY(cx, cy, rOuter, endAngle);
+  const p3 = polarToXY(cx, cy, rInner, endAngle);
+  const p4 = polarToXY(cx, cy, rInner, startAngle);
+  const largeArc = endAngle - startAngle > 180 ? 1 : 0;
+
+  return [
+    `M ${p4.x.toFixed(2)} ${p4.y.toFixed(2)}`,
+    `L ${p1.x.toFixed(2)} ${p1.y.toFixed(2)}`,
+    `A ${rOuter.toFixed(2)} ${rOuter.toFixed(2)} 0 ${largeArc} 1 ${p2.x.toFixed(2)} ${p2.y.toFixed(2)}`,
+    `L ${p3.x.toFixed(2)} ${p3.y.toFixed(2)}`,
+    `A ${rInner.toFixed(2)} ${rInner.toFixed(2)} 0 ${largeArc} 0 ${p4.x.toFixed(2)} ${p4.y.toFixed(2)}`,
+    'Z',
+  ].join(' ');
+}
+
 /**
- * Radiografía integral de un presidente: reúne todos sus indicadores oficiales
- * juntos y colorea cada barra según su desempeño relativo histórico.
+ * Radiografía integral de un presidente en un ÚNICO gráfico de Rueda de Pétalos (Polar Chart):
+ * cada pétalo representa un indicador oficial, escalado y coloreado según su desempeño histórico.
  */
 export default function PresidentScorecardChart({ gestionId }) {
+  const [selectedId, setSelectedId] = useState(null);
+
   const presidentEntry = useMemo(
     () => PRESIDENTIAL_TIMELINE.find((p) => p.id === gestionId) || null,
     [gestionId],
   );
 
-  // Comparamos contra el universo de la misma era (democracia 1983-2027 si es democrático, o serie completa si es pre-1983)
   const peerGroup = useMemo(() => {
     if (!presidentEntry) return [];
     if (presidentEntry.era === 'democracia') {
@@ -151,6 +200,9 @@ export default function PresidentScorecardChart({ gestionId }) {
 
   if (!presidentEntry || rows.length === 0) return null;
 
+  const activeRow = rows.find((r) => r.ind.id === selectedId) || rows[0];
+  const activeMeta = TIER_META[activeRow.info.tier] || TIER_META.mid;
+
   const counts = rows.reduce(
     (acc, r) => {
       if (r.info.tier === 'neutral') return acc;
@@ -164,24 +216,34 @@ export default function PresidentScorecardChart({ gestionId }) {
 
   const scopeLabel =
     presidentEntry.era === 'democracia'
-      ? `comparado entre ${peerGroup.length} presidencias democráticas (1983–2027)`
-      : `comparado en la serie histórica (${peerGroup.length} períodos)`;
+      ? `entre ${peerGroup.length} presidencias democráticas (1983–2027)`
+      : `en la serie histórica (${peerGroup.length} períodos)`;
+
+  // Geometría de la rueda de pétalos
+  const SIZE = 560;
+  const CX = SIZE / 2;
+  const CY = SIZE / 2;
+  const R_INNER = 48;
+  const R_MAX = 186;
+  const sliceDeg = 360 / rows.length;
+  const gapDeg = rows.length > 10 ? 2.2 : 3.0;
 
   return (
     <section
       aria-label={`Radiografía integral de ${presidentEntry.president}`}
-      className="card overflow-hidden border-white/10 bg-ink-900/80 p-4 sm:p-6"
+      className="card overflow-hidden border-white/10 bg-ink-900/85 p-4 sm:p-6"
     >
+      {/* Cabecera */}
       <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
         <div>
           <p className="inline-flex items-center gap-1.5 text-[10px] font-extrabold uppercase tracking-wider text-brand-300">
-            <BarChart3 size={13} /> Radiografía completa del mandato
+            <Compass size={13} /> Rueda de gestión · Todos los indicadores en un solo gráfico
           </p>
           <h2 className="mt-1 text-base font-extrabold tracking-tight text-white sm:text-xl">
-            Todos los indicadores de {presidentEntry.president} ({presidentEntry.period})
+            Radiografía de {presidentEntry.president} ({presidentEntry.period})
           </h2>
           <p className="mt-0.5 text-xs text-white/55">
-            Cada barra muestra su desempeño relativo {scopeLabel}.
+            Cuanto más grande y verde el pétalo, mejor su desempeño relativo {scopeLabel}. Tocá cualquier pétalo para ver detalle y fuente.
           </p>
         </div>
 
@@ -199,7 +261,7 @@ export default function PresidentScorecardChart({ gestionId }) {
         </div>
       </div>
 
-      {/* Acontecimientos externos que condicionaron el mandato */}
+      {/* Factores externos ajenos al presidente */}
       {EXTERNAL_SHOCKS_BY_PERIOD[presidentEntry.id] && (() => {
         const shock = EXTERNAL_SHOCKS_BY_PERIOD[presidentEntry.id];
         const isTailwind = shock.direction === 'tailwind';
@@ -225,56 +287,228 @@ export default function PresidentScorecardChart({ gestionId }) {
         );
       })()}
 
-      {/* Barras horizontales con color según calidad */}
-      <div className="mt-4 grid grid-cols-1 gap-2.5 md:grid-cols-2">
-        {rows.map(({ ind, datum, info }) => {
-          const st = TIER_STYLES[info.tier] || TIER_STYLES.mid;
-          return (
-            <div
-              key={ind.id}
-              className={`rounded-xl border p-3 transition ${st.rowBorder}`}
-            >
-              <div className="flex items-start justify-between gap-2">
-                <div className="min-w-0">
-                  <p className="truncate text-xs font-extrabold text-white">
-                    {ind.label}
-                  </p>
-                  <p className="mt-0.5 text-[10px] font-semibold text-white/45">
-                    Puesto #{info.rank} de {info.total}
-                  </p>
-                </div>
+      {/* Cuerpo principal: Rueda de Pétalos (izq) + Panel de detalle interactivo (der) */}
+      <div className="mt-5 grid grid-cols-1 items-center gap-5 lg:grid-cols-12">
+        {/* Rueda SVG */}
+        <div className="flex justify-center lg:col-span-7">
+          <svg
+            viewBox={`0 0 ${SIZE} ${SIZE}`}
+            className="h-auto w-full max-w-[490px] select-none overflow-visible"
+            role="img"
+            aria-label={`Rueda de indicadores oficiales de ${presidentEntry.president}`}
+          >
+            <defs>
+              <radialGradient id="polar-best-grad" cx="50%" cy="50%" r="50%">
+                <stop offset="25%" stopColor="#059669" stopOpacity="0.88" />
+                <stop offset="72%" stopColor="#34d399" stopOpacity="0.92" />
+                <stop offset="100%" stopColor="#fbbf24" stopOpacity="0.95" />
+              </radialGradient>
+              <clipPath id={`hub-clip-${presidentEntry.id}`}>
+                <circle cx={CX} cy={CY} r={R_INNER - 4} />
+              </clipPath>
+            </defs>
 
-                <div className="flex shrink-0 flex-wrap items-center justify-end gap-1.5">
-                  <span className="text-sm font-black tabular-nums text-white">
-                    {datum.display}
-                  </span>
-                  {typeof datum.secondaryValue === 'number' && (
-                    <span className="rounded-md border border-white/15 bg-black/40 px-1.5 py-0.5 text-[10px] font-bold text-white/80">
-                      {datum.secondaryDisplay || `${datum.secondaryValue}${ind.unit}`}
-                    </span>
-                  )}
-                  <span className={`rounded-full border px-2 py-0.5 text-[9px] font-extrabold uppercase ${st.badge}`}>
-                    {info.tier === 'best' ? '★ Mejor' : st.label}
-                  </span>
-                </div>
-              </div>
+            {/* Anillos guía concéntricos */}
+            {[0.25, 0.5, 0.75, 1].map((frac) => (
+              <circle
+                key={frac}
+                cx={CX}
+                cy={CY}
+                r={R_INNER + frac * (R_MAX - R_INNER)}
+                fill="none"
+                stroke={frac === 1 ? 'rgba(255,255,255,0.14)' : 'rgba(255,255,255,0.06)'}
+                strokeDasharray={frac === 1 ? undefined : '3 4'}
+              />
+            ))}
 
-              {/* Barra visual */}
-              <div className="mt-2 h-2.5 w-full overflow-hidden rounded-full bg-black/50 ring-1 ring-white/[0.06]">
-                <div
-                  className={`h-full rounded-full transition-all duration-500 ${st.bar}`}
-                  style={{ width: `${info.pct}%` }}
-                />
-              </div>
+            {/* Pétalos */}
+            {rows.map((row, idx) => {
+              const startAngle = -90 + idx * sliceDeg + gapDeg / 2;
+              const endAngle = -90 + (idx + 1) * sliceDeg - gapDeg / 2;
+              const midAngle = (startAngle + endAngle) / 2;
+              const isSelected = activeRow.ind.id === row.ind.id;
 
-              {datum.note && (
-                <p className="mt-1.5 text-[11px] leading-snug text-white/65">
-                  {datum.note}
+              const rOuter = R_INNER + (row.info.pct / 100) * (R_MAX - R_INNER) + (isSelected ? 5 : 0);
+              const pathD = describePetalPath(CX, CY, R_INNER + 3, rOuter, startAngle, endAngle);
+              const meta = TIER_META[row.info.tier] || TIER_META.mid;
+
+              // Posición de la etiqueta exterior
+              const labelPos = polarToXY(CX, CY, R_MAX + 22, midAngle);
+              const normAngle = ((midAngle % 360) + 360) % 360;
+              let anchor = 'middle';
+              if (normAngle > 280 || normAngle < 80) anchor = 'start';
+              else if (normAngle > 100 && normAngle < 260) anchor = 'end';
+
+              // Ajuste fino en 12 y 6 en punto
+              const isTop = normAngle >= 255 && normAngle <= 285;
+              const isBottom = normAngle >= 75 && normAngle <= 105;
+              if (isTop || isBottom) anchor = 'middle';
+
+              const lineTickStart = polarToXY(CX, CY, rOuter + 2, midAngle);
+              const lineTickEnd = polarToXY(CX, CY, R_MAX + 12, midAngle);
+
+              return (
+                <g
+                  key={row.ind.id}
+                  className="cursor-pointer transition-opacity"
+                  onMouseEnter={() => setSelectedId(row.ind.id)}
+                  onClick={() => setSelectedId(row.ind.id)}
+                  onFocus={() => setSelectedId(row.ind.id)}
+                  role="button"
+                  tabIndex={0}
+                  aria-label={`${row.ind.label}: ${row.datum.display} (${meta.label})`}
+                >
+                  {/* Línea guía fina hacia la etiqueta */}
+                  <line
+                    x1={lineTickStart.x}
+                    y1={lineTickStart.y}
+                    x2={lineTickEnd.x}
+                    y2={lineTickEnd.y}
+                    stroke={isSelected ? 'rgba(255,255,255,0.45)' : 'rgba(255,255,255,0.12)'}
+                    strokeWidth={isSelected ? '1.3' : '0.8'}
+                  />
+
+                  {/* Pétalo principal */}
+                  <path
+                    d={pathD}
+                    fill={meta.fill}
+                    stroke={isSelected ? '#ffffff' : meta.stroke}
+                    strokeWidth={isSelected ? Math.max(2.4, meta.strokeW) : meta.strokeW}
+                    opacity={isSelected ? 1 : 0.86}
+                  />
+
+                  {/* Etiqueta exterior: nombre + valor */}
+                  <text
+                    x={labelPos.x}
+                    y={labelPos.y - 3}
+                    textAnchor={anchor}
+                    fill={isSelected ? '#ffffff' : 'rgba(255,255,255,0.82)'}
+                    fontSize={isSelected ? '11.5' : '10.2'}
+                    fontWeight="800"
+                  >
+                    {row.ind.label}
+                  </text>
+                  <text
+                    x={labelPos.x}
+                    y={labelPos.y + 11}
+                    textAnchor={anchor}
+                    fill={meta.valColor}
+                    fontSize={isSelected ? '11' : '9.8'}
+                    fontWeight="900"
+                  >
+                    {row.datum.display}
+                  </text>
+                </g>
+              );
+            })}
+
+            {/* Centro de la rueda: retrato del presidente o iniciales */}
+            <circle
+              cx={CX}
+              cy={CY}
+              r={R_INNER}
+              fill="#0a0f1c"
+              stroke="rgba(255,255,255,0.22)"
+              strokeWidth="2"
+            />
+            {presidentEntry.photoUrl ? (
+              <image
+                href={presidentEntry.photoUrl}
+                x={CX - (R_INNER - 4)}
+                y={CY - (R_INNER - 4)}
+                width={(R_INNER - 4) * 2}
+                height={(R_INNER - 4) * 2}
+                preserveAspectRatio="xMidYMin slice"
+                clipPath={`url(#hub-clip-${presidentEntry.id})`}
+              />
+            ) : (
+              <text
+                x={CX}
+                y={CY + 4}
+                textAnchor="middle"
+                fill="rgba(255,255,255,0.85)"
+                fontSize="11"
+                fontWeight="800"
+              >
+                {presidentEntry.shortName}
+              </text>
+            )}
+          </svg>
+        </div>
+
+        {/* Panel derecho: detalle del pétalo seleccionado + lista rápida clickeable */}
+        <div className="space-y-3 lg:col-span-5">
+          {/* Tarjeta destacada del pétalo activo */}
+          <div className={`rounded-2xl border p-4 transition ${activeMeta.panelBorder}`}>
+            <div className="flex flex-wrap items-start justify-between gap-2">
+              <div>
+                <p className="text-[10px] font-bold uppercase tracking-wider text-white/55">
+                  Indicador seleccionado
                 </p>
+                <h3 className="mt-0.5 text-base font-extrabold text-white">
+                  {activeRow.ind.title || activeRow.ind.label}
+                </h3>
+              </div>
+              <span className={`rounded-full border px-2.5 py-0.5 text-[10px] font-extrabold uppercase ${activeMeta.badge}`}>
+                {activeMeta.label}
+              </span>
+            </div>
+
+            <div className="mt-3 flex flex-wrap items-baseline gap-2">
+              <span className="text-2xl font-black tabular-nums text-white sm:text-3xl">
+                {activeRow.datum.display}
+              </span>
+              {typeof activeRow.datum.secondaryValue === 'number' && (
+                <span className="rounded-lg border border-white/15 bg-black/40 px-2 py-0.5 text-xs font-bold text-white/85">
+                  {activeRow.datum.secondaryDisplay || `${activeRow.datum.secondaryValue}${activeRow.ind.unit}`}
+                </span>
+              )}
+              {!activeRow.ind.neutral && (
+                <span className="text-xs font-bold text-white/50">
+                  · Puesto #{activeRow.info.rank} de {activeRow.info.total}
+                </span>
               )}
             </div>
-          );
-        })}
+
+            <p className="mt-2.5 text-xs leading-relaxed text-white/80">
+              {activeRow.datum.note}
+            </p>
+          </div>
+
+          {/* Índice compacto clickeable de todos los pétalos */}
+          <div className="rounded-2xl border border-white/[0.08] bg-black/30 p-3">
+            <p className="mb-2 text-[10px] font-bold uppercase tracking-wider text-white/45">
+              Tocá un indicador para resaltarlo en la rueda
+            </p>
+            <div className="grid grid-cols-1 gap-1 sm:grid-cols-2 lg:grid-cols-1 xl:grid-cols-2">
+              {rows.map((r) => {
+                const m = TIER_META[r.info.tier] || TIER_META.mid;
+                const isSel = activeRow.ind.id === r.ind.id;
+                return (
+                  <button
+                    key={r.ind.id}
+                    type="button"
+                    onClick={() => setSelectedId(r.ind.id)}
+                    onMouseEnter={() => setSelectedId(r.ind.id)}
+                    className={`flex items-center justify-between gap-2 rounded-lg border px-2.5 py-1.5 text-left text-[11px] transition ${
+                      isSel
+                        ? 'border-white/30 bg-white/10 text-white'
+                        : 'border-transparent bg-white/[0.02] text-white/70 hover:bg-white/[0.06] hover:text-white'
+                    }`}
+                  >
+                    <span className="flex min-w-0 items-center gap-1.5">
+                      <span className={`h-2 w-2 shrink-0 rounded-full ${m.dot}`} />
+                      <span className="truncate font-semibold">{r.ind.label}</span>
+                    </span>
+                    <span className="shrink-0 font-extrabold tabular-nums text-white">
+                      {r.datum.display}
+                    </span>
+                  </button>
+                );
+              })}
+            </div>
+          </div>
+        </div>
       </div>
 
       {/* Leyenda de colores */}
@@ -289,10 +523,13 @@ export default function PresidentScorecardChart({ gestionId }) {
           <span className="h-2.5 w-2.5 rounded-full bg-sky-400" /> Intermedio
         </span>
         <span className="inline-flex items-center gap-1.5">
-          <span className="h-2.5 w-2.5 rounded-full bg-rose-400" /> En deuda / entre los peores
+          <span className="h-2.5 w-2.5 rounded-full bg-rose-400" /> En deuda
         </span>
         <span className="inline-flex items-center gap-1.5">
           <span className="h-2.5 w-2.5 rounded-full border-2 border-[#881337] bg-red-600" /> Peor del ranking
+        </span>
+        <span className="inline-flex items-center gap-1.5">
+          <span className="h-2.5 w-2.5 rounded-full bg-orange-400" /> Descriptivo (gasto)
         </span>
       </div>
     </section>
