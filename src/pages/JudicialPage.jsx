@@ -52,10 +52,10 @@ export default function JudicialPage() {
         ...p,
         cases:
           selectedStatus === 'all'
-            ? p.cases
-            : p.cases.filter((c) => c.status === selectedStatus),
+            ? p.cases || []
+            : (p.cases || []).filter((c) => c.status === selectedStatus),
       }))
-      .filter((p) => p.cases.length > 0);
+      .filter((p) => selectedStatus === 'all' || p.cases.length > 0);
   }, [selectedPerson, selectedStatus]);
 
   return (
@@ -126,6 +126,13 @@ export default function JudicialPage() {
                   />
                 )}
                 <span>{p.name}</span>
+                {p.cases?.some((c) => c.status === 'condena_firme') ? (
+                  <span className="h-2 w-2 rounded-full bg-red-500" title="Tiene condena firme" />
+                ) : p.cases?.some((c) => c.status === 'condena_apelada') ? (
+                  <span className="h-2 w-2 rounded-full bg-amber-400" title="Tiene condena apelada" />
+                ) : p.cases?.some((c) => c.status === 'en_tramite') ? (
+                  <span className="h-2 w-2 rounded-full bg-sky-400" title="Tiene causas en trámite" />
+                ) : null}
               </button>
             );
           })}
@@ -204,49 +211,60 @@ export default function JudicialPage() {
                 )}
               </div>
 
-              <div className="mt-4 grid grid-cols-1 gap-3 md:grid-cols-2">
-                {person.cases.map((c) => {
-                  const st = JUDICIAL_STATUS[c.status] || JUDICIAL_STATUS.en_tramite;
-                  return (
-                    <article
-                      key={c.id}
-                      className="flex flex-col justify-between rounded-2xl border border-white/[0.08] bg-black/30 p-3.5"
-                    >
-                      <div>
-                        <div className="flex flex-wrap items-center justify-between gap-2">
-                          <span className={`inline-flex items-center gap-1.5 rounded-full border px-2.5 py-0.5 text-[10px] font-extrabold uppercase ${st.badge}`}>
-                            <Gavel size={11} /> {st.label}
-                          </span>
-                          <span className="text-[10px] font-bold text-white/45">{c.year}</span>
+              {person.cases.length === 0 ? (
+                <div className="mt-4 rounded-2xl border border-emerald-400/25 bg-emerald-500/[0.06] p-4 text-xs leading-relaxed text-emerald-100/90">
+                  <p className="font-bold text-emerald-200">
+                    Sin condenas ni procesamientos penales verificados
+                  </p>
+                  {person.auditNote && (
+                    <p className="mt-1 text-white/70">{person.auditNote}</p>
+                  )}
+                </div>
+              ) : (
+                <div className="mt-4 grid grid-cols-1 gap-3 md:grid-cols-2">
+                  {person.cases.map((c) => {
+                    const st = JUDICIAL_STATUS[c.status] || JUDICIAL_STATUS.en_tramite;
+                    return (
+                      <article
+                        key={c.id}
+                        className="flex flex-col justify-between rounded-2xl border border-white/[0.08] bg-black/30 p-3.5"
+                      >
+                        <div>
+                          <div className="flex flex-wrap items-center justify-between gap-2">
+                            <span className={`inline-flex items-center gap-1.5 rounded-full border px-2.5 py-0.5 text-[10px] font-extrabold uppercase ${st.badge}`}>
+                              <Gavel size={11} /> {st.label}
+                            </span>
+                            <span className="text-[10px] font-bold text-white/45">{c.year}</span>
+                          </div>
+
+                          <h3 className="mt-2.5 text-sm font-extrabold leading-snug text-white">
+                            {c.caseName}
+                          </h3>
+                          <p className="mt-1 text-[11px] font-semibold text-brand-300/85">
+                            {c.court}
+                          </p>
+                          <p className="mt-2 text-xs leading-relaxed text-white/75">
+                            {c.summary}
+                          </p>
                         </div>
 
-                        <h3 className="mt-2.5 text-sm font-extrabold leading-snug text-white">
-                          {c.caseName}
-                        </h3>
-                        <p className="mt-1 text-[11px] font-semibold text-brand-300/85">
-                          {c.court}
-                        </p>
-                        <p className="mt-2 text-xs leading-relaxed text-white/75">
-                          {c.summary}
-                        </p>
-                      </div>
-
-                      <div className="mt-3 space-y-2 border-t border-white/[0.07] pt-2.5">
-                        <p className="text-[10px] font-semibold text-white/50">
-                          Fuente: {c.source}
-                        </p>
-                        <ClaimFeedbackBar
-                          claimId={`judicial-${c.id}`}
-                          politicianId={person.id}
-                          politicianName={person.name}
-                          claimTitle={c.caseName}
-                          claimText={`${st.label} — ${c.summary}`}
-                        />
-                      </div>
-                    </article>
-                  );
-                })}
-              </div>
+                        <div className="mt-3 space-y-2 border-t border-white/[0.07] pt-2.5">
+                          <p className="text-[10px] font-semibold text-white/50">
+                            Fuente: {c.source}
+                          </p>
+                          <ClaimFeedbackBar
+                            claimId={`judicial-${c.id}`}
+                            politicianId={person.id}
+                            politicianName={person.name}
+                            claimTitle={c.caseName}
+                            claimText={`${st.label} — ${c.summary}`}
+                          />
+                        </div>
+                      </article>
+                    );
+                  })}
+                </div>
+              )}
             </section>
           ))
         )}

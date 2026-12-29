@@ -1,5 +1,7 @@
+import { GENERATED_JUDICIAL_PROFILES } from './judicialCases.generated.js';
+
 /**
- * Expediente Judicial verificable de presidentes, expresidentes y principales dirigentes.
+ * Expediente Judicial verificable de presidentes, expresidentes y los 18 dirigentes activos.
  * Regla editorial y constitucional estricta:
  * - Diferenciar SIEMPRE entre condena firme, condena apelada sin firmeza, causa en trámite y sobreseimiento.
  * - Toda persona es inocente hasta que exista sentencia condenatoria firme (Art. 18 Constitución Nacional).
@@ -40,7 +42,7 @@ export const JUDICIAL_STATUS = {
   },
 };
 
-export const JUDICIAL_PROFILES = [
+const CURATED_EX_PRESIDENTS = [
   {
     id: 'alberto-fernandez',
     name: 'Alberto Fernández',
@@ -276,3 +278,38 @@ export const JUDICIAL_PROFILES = [
     ],
   },
 ];
+
+// Combina los expedientes auditados de los 18 dirigentes activos (NotebookLM) con los expresidentes curados,
+// priorizando los datos más recientes y ordenando primero a quienes tienen condenas o causas en trámite.
+function buildMergedJudicialProfiles() {
+  const byId = new Map();
+  for (const p of CURATED_EX_PRESIDENTS) {
+    byId.set(p.id, p);
+  }
+  for (const [pid, gen] of Object.entries(GENERATED_JUDICIAL_PROFILES || {})) {
+    if (!gen || !gen.id) continue;
+    const prev = byId.get(pid);
+    if (prev && (!gen.cases || gen.cases.length === 0) && prev.cases?.length > 0) {
+      byId.set(pid, { ...prev, auditNote: gen.auditNote || prev.auditNote });
+    } else {
+      byId.set(pid, gen);
+    }
+  }
+
+  const severityScore = (p) => {
+    const cases = p.cases || [];
+    if (cases.some((c) => c.status === 'condena_firme')) return 0;
+    if (cases.some((c) => c.status === 'condena_apelada')) return 1;
+    if (cases.some((c) => c.status === 'en_tramite')) return 2;
+    if (cases.length > 0) return 3;
+    return 4;
+  };
+
+  return Array.from(byId.values()).sort((a, b) => {
+    const diff = severityScore(a) - severityScore(b);
+    if (diff !== 0) return diff;
+    return (b.cases?.length || 0) - (a.cases?.length || 0);
+  });
+}
+
+export const JUDICIAL_PROFILES = buildMergedJudicialProfiles();
