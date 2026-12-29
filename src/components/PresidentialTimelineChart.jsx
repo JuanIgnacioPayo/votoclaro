@@ -18,7 +18,19 @@ export default function PresidentialTimelineChart({ activeGestionId = '' }) {
   const [indicatorIdx, setIndicatorIdx] = useState(0);
   const [hoveredId, setHoveredId] = useState(null);
   const [showShocks, setShowShocks] = useState(true);
+  const [isMobile, setIsMobile] = useState(() =>
+    typeof window !== 'undefined' ? window.matchMedia('(max-width: 640px)').matches : false,
+  );
   const chartScrollRef = useRef(null);
+
+  useEffect(() => {
+    if (typeof window === 'undefined') return undefined;
+    const mq = window.matchMedia('(max-width: 640px)');
+    const onChange = (e) => setIsMobile(e.matches);
+    setIsMobile(mq.matches);
+    mq.addEventListener('change', onChange);
+    return () => mq.removeEventListener('change', onChange);
+  }, []);
 
   // Permite scrollear horizontalmente el gráfico (ej. Desde 1900) solo pasando el cursor por arriba
   useEffect(() => {
@@ -68,13 +80,18 @@ export default function PresidentialTimelineChart({ activeGestionId = '' }) {
         ? PRESIDENTIAL_TIMELINE.filter((p) => p.era === 'pre1983' || p.era === 'democracia')
         : PRESIDENTIAL_TIMELINE.filter((p) => p.era === 'democracia');
 
-  // Dimensiones SVG responsivas (relación ancha ~3.5:1 para ocupar 100% del ancho sin pasarse de alto)
-  const W = Math.max(1060, visibleTimeline.length * 108);
-  const H = showShocks ? 320 : 295;
-  const PAD_L = 56;
-  const PAD_R = 30;
-  const PAD_T = showShocks ? 52 : 32;
-  const PAD_B = 66;
+  // Dimensiones SVG responsivas:
+  // En móvil (<=640px) compactamos el paso a ~42px por presidente para que entren 9–10 de golpe (el doble que antes)
+  const W = isMobile
+    ? Math.max(350, visibleTimeline.length * 42)
+    : Math.max(1060, visibleTimeline.length * 108);
+  const H = isMobile
+    ? (showShocks ? 250 : 230)
+    : (showShocks ? 320 : 295);
+  const PAD_L = isMobile ? 36 : 56;
+  const PAD_R = isMobile ? 16 : 30;
+  const PAD_T = isMobile ? (showShocks ? 34 : 22) : (showShocks ? 52 : 32);
+  const PAD_B = isMobile ? 64 : 66;
   const plotW = W - PAD_L - PAD_R;
   const plotH = H - PAD_T - PAD_B;
 
@@ -302,7 +319,14 @@ export default function PresidentialTimelineChart({ activeGestionId = '' }) {
           ref={chartScrollRef}
           className="dark-scroll min-w-0 flex-1 overflow-x-auto overscroll-x-contain pb-1"
         >
-          <div className="w-full" style={{ minWidth: `${Math.max(660, visibleTimeline.length * 76)}px` }}>
+          <div
+            className="w-full"
+            style={{
+              minWidth: isMobile
+                ? `${Math.max(340, visibleTimeline.length * 40)}px`
+                : `${Math.max(660, visibleTimeline.length * 76)}px`,
+            }}
+          >
             <svg
               viewBox={`0 0 ${W} ${H}`}
               className="block h-auto w-full select-none"
@@ -457,8 +481,6 @@ export default function PresidentialTimelineChart({ activeGestionId = '' }) {
                     const isTailwind = shock.direction === 'tailwind';
                     const isMixed = shock.direction === 'mixed';
                     const icon = isTailwind ? '☀' : '⚡';
-                    const tagText = `${icon} ${shock.shortLabel}`;
-                    const tagW = Math.min(colWidth - 2, Math.max(58, tagText.length * 5.2 + 10));
                     const fill = isTailwind
                       ? 'rgba(45,212,191,0.16)'
                       : isMixed
@@ -470,6 +492,20 @@ export default function PresidentialTimelineChart({ activeGestionId = '' }) {
                         ? 'rgba(251,191,36,0.45)'
                         : 'rgba(167,139,250,0.55)';
                     const textColor = isTailwind ? '#5eead4' : isMixed ? '#fde68a' : '#ddd6fe';
+
+                    if (isMobile) {
+                      return (
+                        <g>
+                          <circle cx={pt.x} cy={13} r="8" fill={fill} stroke={stroke} strokeWidth="1" />
+                          <text x={pt.x} y={16.5} textAnchor="middle" fill={textColor} fontSize="8.5" fontWeight="700">
+                            {icon}
+                          </text>
+                        </g>
+                      );
+                    }
+
+                    const tagText = `${icon} ${shock.shortLabel}`;
+                    const tagW = Math.min(colWidth - 2, Math.max(58, tagText.length * 5.2 + 10));
                     return (
                       <g>
                         <line
@@ -559,7 +595,7 @@ export default function PresidentialTimelineChart({ activeGestionId = '' }) {
                   {/* Valor numérico encima del punto principal */}
                   <text
                     x={pt.x}
-                    y={pt.hasValue ? Math.max(16, pt.y - 12) : PAD_T + plotH - 8}
+                    y={pt.hasValue ? Math.max(isMobile ? 28 : 16, pt.y - (isMobile ? 9 : 12)) : PAD_T + plotH - 8}
                     textAnchor="middle"
                     fill={
                       !pt.hasValue
@@ -568,17 +604,60 @@ export default function PresidentialTimelineChart({ activeGestionId = '' }) {
                           ? '#ffffff'
                           : 'rgba(255,255,255,0.85)'
                     }
-                    fontSize={!pt.hasValue ? '9' : isFocused ? '11.5' : '10'}
+                    fontSize={isMobile ? (isFocused ? '8.5' : '7.6') : (!pt.hasValue ? '9' : isFocused ? '11.5' : '10')}
                     fontWeight="800"
                   >
-                    {pt.datum.display}
+                    {isMobile ? pt.datum.display.replace(' emp.', '').replace(' est.', '').replace('US$ ', '$') : pt.datum.display}
                   </text>
 
                   {/* Nombre coloreado según desempeño en el índice + período en eje X */}
                   {(() => {
                     const badgeStyle = getTierStyle(pt.id);
                     const tier = badgeStyle.tier;
-                    const labelText = tier === 'best' ? `★ ${pt.shortName}` : pt.shortName;
+                    const compactName = isMobile
+                      ? pt.shortName
+                          .replace('A. Fernández', 'Alberto')
+                          .replace('Cristina K.', 'Cristina')
+                          .replace('N. Kirchner', 'Néstor')
+                          .replace('De la Rúa', 'De la Rúa')
+                          .slice(0, 9)
+                      : pt.shortName;
+                    const labelText = tier === 'best' ? `★${isMobile ? '' : ' '}${compactName}` : compactName;
+
+                    if (isMobile) {
+                      const baseY = PAD_T + plotH + 16;
+                      return (
+                        <g transform={`translate(${pt.x}, ${baseY}) rotate(-38)`}>
+                          {tier !== 'mid' && tier !== 'neutral' && (
+                            <rect
+                              x={-36}
+                              y={-9}
+                              width={40}
+                              height={13}
+                              rx="4"
+                              fill={badgeStyle.bg}
+                              stroke={badgeStyle.stroke}
+                              strokeWidth={badgeStyle.strokeW}
+                            />
+                          )}
+                          <text
+                            x={0}
+                            y={0}
+                            textAnchor="end"
+                            fill={
+                              isCurrentPage && (tier === 'mid' || tier === 'neutral')
+                                ? '#7dd3fc'
+                                : badgeStyle.text
+                            }
+                            fontSize="8"
+                            fontWeight="800"
+                          >
+                            {labelText}
+                          </text>
+                        </g>
+                      );
+                    }
+
                     const pillW = Math.max(54, Math.min(colWidth - 4, labelText.length * 6.3 + 14));
                     return (
                       <>
@@ -611,17 +690,19 @@ export default function PresidentialTimelineChart({ activeGestionId = '' }) {
                       </>
                     );
                   })()}
-                  <text
-                    x={pt.x}
-                    y={PAD_T + plotH + 39}
-                    textAnchor="middle"
-                    fill="rgba(255,255,255,0.45)"
-                    fontSize="9.5"
-                    fontWeight="600"
-                  >
-                    {pt.shortYear}
-                  </text>
-                  {pt.deFacto && (
+                  {!isMobile && (
+                    <text
+                      x={pt.x}
+                      y={PAD_T + plotH + 39}
+                      textAnchor="middle"
+                      fill="rgba(255,255,255,0.45)"
+                      fontSize="9.5"
+                      fontWeight="600"
+                    >
+                      {pt.shortYear}
+                    </text>
+                  )}
+                  {!isMobile && pt.deFacto && (
                     <text
                       x={pt.x}
                       y={PAD_T + plotH + 52}
