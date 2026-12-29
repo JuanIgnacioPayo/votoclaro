@@ -702,32 +702,6 @@ export default function StudioPage() {
               </section>
             ) : (
               <>
-            {/* 0. Publicación en 1 clic de la grilla 3×3 (9 dirigentes + Milei 50 fuentes + 5 Shorts) */}
-            <section className="card border-brand-400/25 bg-brand-400/[0.05] p-5">
-              <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
-                <div>
-                  <p className="text-sm font-extrabold text-white">Grilla 3×3 lista: 9 dirigentes + Javier Milei (50 fuentes · 5 Shorts)</p>
-                  <p className="mt-0.5 text-xs text-white/60">
-                    Carga los 9 perfiles ordenados con fotos oficiales, el análisis completo de Milei, los 5 Shorts de hoy y mantiene intacto a Guillermo Moreno.
-                  </p>
-                </div>
-                <button
-                  type="button"
-                  disabled={seedingMilei}
-                  onClick={publishTop9GridSeed}
-                  className="btn-primary shrink-0 py-2 text-xs"
-                >
-                  {seedingMilei ? <Loader2 size={14} className="animate-spin" /> : <Sparkles size={14} />}
-                  {seedingMilei ? 'Publicando…' : 'Publicar grilla 3×3 en la web'}
-                </button>
-              </div>
-              {feedback && (
-                <p className={`mt-3 text-xs font-semibold ${feedback.type === 'error' ? 'text-rose-300' : 'text-emerald-300'}`}>
-                  {feedback.text}
-                </p>
-              )}
-            </section>
-
             <section className="card p-5">
               <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
                 <div className="flex items-start gap-3">
