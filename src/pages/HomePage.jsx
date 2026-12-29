@@ -546,7 +546,7 @@ export default function HomePage() {
       )}
 
       {/* 1b. Historial de Presidencias (1983–2027) — línea de tiempo interactiva + últimas 4 fichas */}
-      <section aria-label="Historial de Presidencias" className="mt-10 sm:mt-12 space-y-5">
+      <section aria-label="Historial de Presidencias" className="mt-10 snap-start scroll-mt-[68px] sm:mt-12 space-y-5">
         <div className="flex flex-col gap-1 sm:flex-row sm:items-end sm:justify-between">
           <div>
             <span className="inline-flex items-center gap-1.5 rounded-full border border-white/10 bg-white/[0.04] px-2.5 py-0.5 text-[10px] font-bold uppercase tracking-wider text-brand-200">
@@ -634,7 +634,7 @@ export default function HomePage() {
 
       {/* 2. Fila scrolleable horizontal de últimos videos (3 columnas visibles) */}
       {latestVideos.length > 0 && (
-        <section aria-label="Últimos videos publicados" className="mt-10 sm:mt-12">
+        <section aria-label="Últimos videos publicados" className="mt-10 snap-start scroll-mt-[68px] sm:mt-12">
           <div className="mb-4 flex items-center justify-between px-1 sm:mb-5">
             <h2 className="text-sm font-extrabold tracking-tight text-white/90 sm:text-base">
               Últimos videos

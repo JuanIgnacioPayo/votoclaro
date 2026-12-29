@@ -144,7 +144,7 @@ export default function PresidentialTimelineChart({ activeGestionId = '' }) {
   const colWidth = Math.max(60, Math.floor(plotW / Math.max(1, points.length)));
 
   return (
-    <div className="card overflow-hidden border-white/10 bg-ink-900/80 p-4 sm:p-6">
+    <div className="card snap-start scroll-mt-[68px] flex min-h-[calc(100svh-5.25rem)] flex-col justify-between overflow-hidden border-white/10 bg-ink-900/80 p-3.5 sm:p-5">
       {/* Fila superior: etiqueta de sección + selector de etapa histórica */}
       <div className="flex flex-col gap-2.5 sm:flex-row sm:items-center sm:justify-between">
         <p className="inline-flex items-center gap-1.5 text-[10px] font-extrabold uppercase tracking-wider text-brand-300">
@@ -211,7 +211,7 @@ export default function PresidentialTimelineChart({ activeGestionId = '' }) {
       </div>
 
       {/* Título grande del tópico actual + 2 flechas prominentes para navegar adelante y atrás */}
-      <div className="mt-4 flex items-center justify-between gap-2 sm:gap-4 rounded-2xl border border-white/[0.08] bg-black/30 px-3 py-3 sm:px-4 sm:py-3.5">
+      <div className="mt-2.5 flex items-center justify-between gap-2 sm:gap-4 rounded-2xl border border-white/[0.08] bg-black/30 px-3 py-2.5 sm:px-4 sm:py-3">
         <button
           type="button"
           onClick={goPrev}
@@ -291,11 +291,11 @@ export default function PresidentialTimelineChart({ activeGestionId = '' }) {
       )}
 
       {/* Gráfico SVG interactivo */}
-      <div className="mt-3 overflow-x-auto pb-1">
+      <div className="mt-2 overflow-x-auto pb-1">
         <div style={{ minWidth: `${Math.max(660, visibleTimeline.length * 74)}px` }}>
           <svg
             viewBox={`0 0 ${W} ${H}`}
-            className="h-auto w-full select-none"
+            className="mx-auto h-auto max-h-[38vh] w-full select-none sm:max-h-[45vh]"
             role="img"
             aria-label={`Evolución histórica de ${indicator.title || indicator.label} por presidencia`}
           >

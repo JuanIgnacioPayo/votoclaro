@@ -27,10 +27,15 @@
   color-scheme: dark;
 }
 
+html {
+  scroll-snap-type: y proximity;
+  scroll-padding-top: 68px;
+}
+
 html,
 body,
 #root {
-  height: 100%;
+  min-height: 100%;
   max-width: 100%;
   overflow-x: clip;
 }

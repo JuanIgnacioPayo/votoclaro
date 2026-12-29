@@ -231,69 +231,71 @@ export default function PresidentScorecardChart({ gestionId }) {
   return (
     <section
       aria-label={`Radiografía integral de ${presidentEntry.president}`}
-      className="card overflow-hidden border-white/10 bg-ink-900/85 p-4 sm:p-6"
+      className="card snap-start scroll-mt-[68px] flex min-h-[calc(100svh-5.25rem)] flex-col justify-between overflow-hidden border-white/10 bg-ink-900/85 p-3.5 sm:p-5"
     >
-      {/* Cabecera */}
-      <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
-        <div>
-          <p className="inline-flex items-center gap-1.5 text-[10px] font-extrabold uppercase tracking-wider text-brand-300">
-            <Compass size={13} /> Rueda de gestión · Todos los indicadores en un solo gráfico
-          </p>
-          <h2 className="mt-1 text-base font-extrabold tracking-tight text-white sm:text-xl">
-            Radiografía de {presidentEntry.president} ({presidentEntry.period})
-          </h2>
-          <p className="mt-0.5 text-xs text-white/55">
-            Cuanto más grande y verde el pétalo, mejor su desempeño relativo {scopeLabel}. Tocá cualquier pétalo para ver detalle y fuente.
-          </p>
+      <div>
+        {/* Cabecera */}
+        <div className="flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between">
+          <div>
+            <p className="inline-flex items-center gap-1.5 text-[10px] font-extrabold uppercase tracking-wider text-brand-300">
+              <Compass size={12} /> Rueda de gestión · Todos los indicadores en un solo gráfico
+            </p>
+            <h2 className="mt-0.5 text-base font-extrabold tracking-tight text-white sm:text-lg">
+              Radiografía de {presidentEntry.president} ({presidentEntry.period})
+            </h2>
+            <p className="mt-0.5 text-[11px] text-white/55">
+              Cuanto más grande y verde el pétalo, mejor su desempeño relativo {scopeLabel}. Tocá cualquier pétalo para ver detalle y fuente.
+            </p>
+          </div>
+
+          {/* Resumen rápido por color */}
+          <div className="flex flex-wrap items-center gap-1.5 text-[11px] font-bold">
+            <span className="inline-flex items-center gap-1 rounded-full border border-emerald-400/35 bg-emerald-400/15 px-2.5 py-0.5 text-emerald-200">
+              <Award size={12} /> {counts.strong} fuertes
+            </span>
+            <span className="rounded-full border border-white/15 bg-white/[0.06] px-2.5 py-0.5 text-white/75">
+              {counts.mid} intermedios
+            </span>
+            <span className="inline-flex items-center gap-1 rounded-full border border-rose-500/40 bg-rose-500/15 px-2.5 py-0.5 text-rose-200">
+              <AlertOctagon size={12} /> {counts.weak} en deuda
+            </span>
+          </div>
         </div>
 
-        {/* Resumen rápido por color */}
-        <div className="flex flex-wrap items-center gap-1.5 text-[11px] font-bold">
-          <span className="inline-flex items-center gap-1 rounded-full border border-emerald-400/35 bg-emerald-400/15 px-2.5 py-1 text-emerald-200">
-            <Award size={12} /> {counts.strong} fuertes
-          </span>
-          <span className="rounded-full border border-white/15 bg-white/[0.06] px-2.5 py-1 text-white/75">
-            {counts.mid} intermedios
-          </span>
-          <span className="inline-flex items-center gap-1 rounded-full border border-rose-500/40 bg-rose-500/15 px-2.5 py-1 text-rose-200">
-            <AlertOctagon size={12} /> {counts.weak} en deuda
-          </span>
-        </div>
+        {/* Factores externos ajenos al presidente */}
+        {EXTERNAL_SHOCKS_BY_PERIOD[presidentEntry.id] && (() => {
+          const shock = EXTERNAL_SHOCKS_BY_PERIOD[presidentEntry.id];
+          const isTailwind = shock.direction === 'tailwind';
+          return (
+            <div
+              className={`mt-2.5 flex items-start gap-2 rounded-xl border px-3 py-2 text-[11px] leading-snug ${
+                isTailwind
+                  ? 'border-teal-400/30 bg-teal-500/10 text-teal-100'
+                  : 'border-violet-400/30 bg-violet-500/10 text-violet-100'
+              }`}
+            >
+              <CloudLightning
+                size={15}
+                className={`mt-0.5 shrink-0 ${isTailwind ? 'text-teal-300' : 'text-violet-300'}`}
+              />
+              <div>
+                <span className="text-[10px] font-extrabold uppercase tracking-wider text-white/75">
+                  Factores externos · {shock.shortLabel}:{' '}
+                </span>
+                <span>{shock.detail}</span>
+              </div>
+            </div>
+          );
+        })()}
       </div>
 
-      {/* Factores externos ajenos al presidente */}
-      {EXTERNAL_SHOCKS_BY_PERIOD[presidentEntry.id] && (() => {
-        const shock = EXTERNAL_SHOCKS_BY_PERIOD[presidentEntry.id];
-        const isTailwind = shock.direction === 'tailwind';
-        return (
-          <div
-            className={`mt-4 flex items-start gap-2.5 rounded-xl border p-3 text-xs leading-snug ${
-              isTailwind
-                ? 'border-teal-400/30 bg-teal-500/10 text-teal-100'
-                : 'border-violet-400/30 bg-violet-500/10 text-violet-100'
-            }`}
-          >
-            <CloudLightning
-              size={16}
-              className={`mt-0.5 shrink-0 ${isTailwind ? 'text-teal-300' : 'text-violet-300'}`}
-            />
-            <div>
-              <p className="text-[10px] font-extrabold uppercase tracking-wider text-white/70">
-                Factores externos ajenos al presidente · {shock.shortLabel}
-              </p>
-              <p className="mt-0.5">{shock.detail}</p>
-            </div>
-          </div>
-        );
-      })()}
-
       {/* Cuerpo principal: Rueda de Pétalos (izq) + Panel de detalle interactivo (der) */}
-      <div className="mt-5 grid grid-cols-1 items-start gap-5 lg:grid-cols-12">
+      <div className="my-3 grid grid-cols-1 items-center gap-4 lg:grid-cols-12">
         {/* Rueda SVG */}
         <div className="flex justify-center lg:col-span-7">
           <svg
             viewBox={`0 0 ${SIZE} ${SIZE}`}
-            className="h-auto w-full max-w-[490px] select-none overflow-visible"
+            className="h-auto max-h-[42vh] w-auto max-w-full select-none overflow-visible sm:max-h-[50vh] lg:max-h-[54vh]"
             role="img"
             aria-label={`Rueda de indicadores oficiales de ${presidentEntry.president}`}
           >
@@ -437,42 +439,42 @@ export default function PresidentScorecardChart({ gestionId }) {
         </div>
 
         {/* Panel derecho: detalle del pétalo seleccionado + lista rápida clickeable */}
-        <div className="space-y-3 lg:col-span-5">
+        <div className="space-y-2.5 lg:col-span-5">
           {/* Tarjeta destacada del pétalo activo (altura fija estable para cero layout shift) */}
-          <div className={`flex min-h-[210px] flex-col justify-between rounded-2xl border p-4 transition-colors ${activeMeta.panelBorder}`}>
+          <div className={`flex min-h-[168px] flex-col justify-between rounded-2xl border p-3.5 transition-colors ${activeMeta.panelBorder}`}>
             <div>
               <div className="flex items-start justify-between gap-2">
                 <div className="min-w-0">
                   <p className="text-[10px] font-bold uppercase tracking-wider text-white/55">
                     Indicador seleccionado
                   </p>
-                  <h3 className="mt-0.5 line-clamp-2 min-h-[2.75rem] text-base font-extrabold leading-snug text-white">
+                  <h3 className="mt-0.5 line-clamp-2 min-h-[2.4rem] text-sm font-extrabold leading-snug text-white sm:text-base">
                     {activeRow.ind.title || activeRow.ind.label}
                   </h3>
                 </div>
-                <span className={`shrink-0 rounded-full border px-2.5 py-0.5 text-[10px] font-extrabold uppercase ${activeMeta.badge}`}>
+                <span className={`shrink-0 rounded-full border px-2 py-0.5 text-[10px] font-extrabold uppercase ${activeMeta.badge}`}>
                   {activeMeta.label}
                 </span>
               </div>
 
-              <div className="mt-2 flex flex-wrap items-baseline gap-2">
-                <span className="text-2xl font-black tabular-nums text-white sm:text-3xl">
+              <div className="mt-1.5 flex flex-wrap items-baseline gap-2">
+                <span className="text-xl font-black tabular-nums text-white sm:text-2xl">
                   {activeRow.datum.display}
                 </span>
                 {typeof activeRow.datum.secondaryValue === 'number' && (
-                  <span className="rounded-lg border border-white/15 bg-black/40 px-2 py-0.5 text-xs font-bold text-white/85">
+                  <span className="rounded-lg border border-white/15 bg-black/40 px-2 py-0.5 text-[11px] font-bold text-white/85">
                     {activeRow.datum.secondaryDisplay || `${activeRow.datum.secondaryValue}${activeRow.ind.unit}`}
                   </span>
                 )}
                 {!activeRow.ind.neutral && (
-                  <span className="text-xs font-bold text-white/50">
+                  <span className="text-[11px] font-bold text-white/50">
                     · Puesto #{activeRow.info.rank} de {activeRow.info.total}
                   </span>
                 )}
               </div>
             </div>
 
-            <p className="mt-2.5 line-clamp-3 min-h-[3.25rem] text-xs leading-relaxed text-white/80">
+            <p className="mt-1.5 line-clamp-3 min-h-[2.9rem] text-[11px] leading-snug text-white/80">
               {activeRow.datum.note}
             </p>
           </div>
@@ -514,7 +516,7 @@ export default function PresidentScorecardChart({ gestionId }) {
       </div>
 
       {/* Leyenda de colores */}
-      <div className="mt-4 flex flex-wrap items-center justify-center gap-3 border-t border-white/[0.07] pt-3 text-[10px] font-bold text-white/60">
+      <div className="mt-2 flex flex-wrap items-center justify-center gap-3 border-t border-white/[0.07] pt-2.5 text-[10px] font-bold text-white/60">
         <span className="inline-flex items-center gap-1.5">
           <span className="h-2.5 w-2.5 rounded-full border-2 border-amber-300 bg-emerald-400" /> ★ Mejor del ranking
         </span>

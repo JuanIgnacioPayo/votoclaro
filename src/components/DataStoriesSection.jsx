@@ -598,7 +598,7 @@ export default function DataStoriesSection() {
   return (
     <section
       aria-label="Gráficos explicados con analogías"
-      className="mt-12 flex min-h-[82dvh] flex-col justify-center border-t border-white/[0.07] py-10 sm:mt-16 sm:py-14"
+      className="mt-12 snap-start scroll-mt-[68px] flex min-h-[calc(100svh-5rem)] flex-col justify-center border-t border-white/[0.07] py-6 sm:mt-16 sm:py-8"
     >
       {/* Cabecera de la sección */}
       <div className="mb-5 flex flex-wrap items-end justify-between gap-3">

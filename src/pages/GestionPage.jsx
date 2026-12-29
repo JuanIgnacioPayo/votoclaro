@@ -115,7 +115,7 @@ export default function GestionPage() {
       </div>
 
       {/* Hero de la gestión */}
-      <section className="card relative overflow-hidden border-brand-400/20 bg-gradient-to-br from-brand-400/[0.07] via-white/[0.02] to-violet-500/[0.05] p-5 sm:p-7">
+      <section className="card snap-start scroll-mt-[68px] relative overflow-hidden border-brand-400/20 bg-gradient-to-br from-brand-400/[0.07] via-white/[0.02] to-violet-500/[0.05] p-5 sm:p-7">
         <div className="flex flex-col gap-4 sm:flex-row sm:items-center">
           {gestion.photoUrl && (
             <img
@@ -183,7 +183,7 @@ export default function GestionPage() {
 
       {/* Tablero visual: Termómetro de bolsillo y macro */}
       {gestion.metrics?.length > 0 && (
-        <section aria-label="Indicadores clave de bolsillo y macro" className="mt-6 space-y-3">
+        <section aria-label="Indicadores clave de bolsillo y macro" className="mt-6 snap-start scroll-mt-[68px] space-y-3">
           <div className="flex flex-wrap items-center justify-between gap-2">
             <h2 className="text-sm font-extrabold uppercase tracking-wider text-white/85 sm:text-base">
               Termómetro de bolsillo y macro ({gestion.period})
@@ -228,7 +228,7 @@ export default function GestionPage() {
       )}
 
       {/* Análisis profundos y chequeos de la gestión */}
-      <section className="mt-8 space-y-4">
+      <section className="mt-8 snap-start scroll-mt-[68px] space-y-4">
         <div className="space-y-1">
           <div className="flex items-center gap-2">
             <AlertTriangle size={17} className="text-brand-400" />
