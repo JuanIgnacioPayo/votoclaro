@@ -96,11 +96,17 @@ export default function PresidentialTimelineChart({ activeGestionId = '' }) {
   const rankMap = computeIndicatorRankMap(visibleTimeline, indicator);
 
   const NAME_TIER_SVG = {
-    best: { bg: 'rgba(16,185,129,0.28)', stroke: '#fbbf24', strokeW: 1.7, text: '#d1fae5' },
-    good: { bg: 'rgba(16,185,129,0.14)', stroke: '#10b981', strokeW: 1.1, text: '#6ee7b7' },
-    mid: { bg: 'transparent', stroke: 'transparent', strokeW: 0, text: 'rgba(255,255,255,0.82)' },
-    bad: { bg: 'rgba(244,63,94,0.14)', stroke: 'rgba(244,63,94,0.5)', strokeW: 1.1, text: '#fda4af' },
-    worst: { bg: 'rgba(220,38,38,0.34)', stroke: '#881337', strokeW: 2.0, text: '#fecaca' },
+    best: { bg: 'rgba(16,185,129,0.28)', stroke: '#fbbf24', strokeW: 1.7, text: '#d1fae5', line: '#34d399', dotStroke: '#fbbf24' },
+    good: { bg: 'rgba(16,185,129,0.14)', stroke: '#10b981', strokeW: 1.1, text: '#6ee7b7', line: '#10b981', dotStroke: '#05070d' },
+    mid: { bg: 'transparent', stroke: 'transparent', strokeW: 0, text: 'rgba(255,255,255,0.82)', line: '#38bdf8', dotStroke: '#05070d' },
+    neutral: { bg: 'transparent', stroke: 'transparent', strokeW: 0, text: 'rgba(255,255,255,0.82)', line: indicator.color, dotStroke: '#05070d' },
+    bad: { bg: 'rgba(244,63,94,0.14)', stroke: 'rgba(244,63,94,0.5)', strokeW: 1.1, text: '#fda4af', line: '#fb7185', dotStroke: '#05070d' },
+    worst: { bg: 'rgba(220,38,38,0.34)', stroke: '#881337', strokeW: 2.0, text: '#fecaca', line: '#ef4444', dotStroke: '#881337' },
+  };
+
+  const getTierStyle = (id) => {
+    const tier = rankMap[id]?.tier || (indicator.neutral ? 'neutral' : 'mid');
+    return { tier, ...(NAME_TIER_SVG[tier] || NAME_TIER_SVG.mid) };
   };
 
   const linePath = validPoints
@@ -295,9 +301,29 @@ export default function PresidentialTimelineChart({ activeGestionId = '' }) {
           >
             <defs>
               <linearGradient id={`grad-${indicator.id}`} x1="0" y1="0" x2="0" y2="1">
-                <stop offset="0%" stopColor={indicator.color} stopOpacity="0.24" />
-                <stop offset="100%" stopColor={indicator.color} stopOpacity="0.01" />
+                <stop offset="0%" stopColor={indicator.neutral ? indicator.color : '#38bdf8'} stopOpacity="0.16" />
+                <stop offset="100%" stopColor={indicator.neutral ? indicator.color : '#38bdf8'} stopOpacity="0.01" />
               </linearGradient>
+              {!indicator.neutral &&
+                validPoints.slice(0, -1).map((pt, i) => {
+                  const next = validPoints[i + 1];
+                  const c1 = getTierStyle(pt.id).line;
+                  const c2 = getTierStyle(next.id).line;
+                  return (
+                    <linearGradient
+                      key={`seg-grad-${pt.id}-${next.id}`}
+                      id={`seg-${indicator.id}-${i}`}
+                      gradientUnits="userSpaceOnUse"
+                      x1={pt.x}
+                      y1={pt.y}
+                      x2={next.x}
+                      y2={next.y}
+                    >
+                      <stop offset="0%" stopColor={c1} />
+                      <stop offset="100%" stopColor={c2} />
+                    </linearGradient>
+                  );
+                })}
             </defs>
 
             {/* Líneas de grilla horizontales */}
@@ -329,17 +355,35 @@ export default function PresidentialTimelineChart({ activeGestionId = '' }) {
               );
             })}
 
-            {/* Área y línea principal */}
+            {/* Área y línea principal (coloreada por tramo según calidad, o color temático si es indicador neutro) */}
             {areaPath && <path d={areaPath} fill={`url(#grad-${indicator.id})`} />}
-            {linePath && (
-              <path
-                d={linePath}
-                fill="none"
-                stroke={indicator.color}
-                strokeWidth="3"
-                strokeLinecap="round"
-                strokeLinejoin="round"
-              />
+            {indicator.neutral ? (
+              linePath && (
+                <path
+                  d={linePath}
+                  fill="none"
+                  stroke={indicator.color}
+                  strokeWidth="3"
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                />
+              )
+            ) : (
+              validPoints.slice(0, -1).map((pt, i) => {
+                const next = validPoints[i + 1];
+                return (
+                  <line
+                    key={`seg-${pt.id}-${next.id}`}
+                    x1={pt.x}
+                    y1={pt.y}
+                    x2={next.x}
+                    y2={next.y}
+                    stroke={`url(#seg-${indicator.id}-${i})`}
+                    strokeWidth="3.2"
+                    strokeLinecap="round"
+                  />
+                );
+              })
             )}
 
             {/* Segunda línea simultánea (ej. Deuda Neta o Reservas Netas) */}
@@ -487,17 +531,20 @@ export default function PresidentialTimelineChart({ activeGestionId = '' }) {
                     </>
                   )}
 
-                  {/* Punto principal */}
-                  {pt.hasValue && (
-                    <circle
-                      cx={pt.x}
-                      cy={pt.y}
-                      r={isFocused || isCurrentPage ? 7.5 : 5.5}
-                      fill={pt.deFacto ? '#f59e0b' : indicator.color}
-                      stroke="#05070d"
-                      strokeWidth="2.5"
-                    />
-                  )}
+                  {/* Punto principal (coloreado según desempeño en el índice) */}
+                  {pt.hasValue && (() => {
+                    const ts = getTierStyle(pt.id);
+                    return (
+                      <circle
+                        cx={pt.x}
+                        cy={pt.y}
+                        r={isFocused || isCurrentPage ? 7.5 : 5.5}
+                        fill={pt.deFacto && indicator.neutral ? '#f59e0b' : ts.line}
+                        stroke={ts.dotStroke}
+                        strokeWidth={ts.tier === 'best' || ts.tier === 'worst' ? '2.6' : '2.2'}
+                      />
+                    );
+                  })()}
 
                   {/* Valor numérico encima del punto principal */}
                   <text
@@ -519,14 +566,13 @@ export default function PresidentialTimelineChart({ activeGestionId = '' }) {
 
                   {/* Nombre coloreado según desempeño en el índice + período en eje X */}
                   {(() => {
-                    const rankInfo = rankMap[pt.id];
-                    const tier = rankInfo?.tier || 'mid';
-                    const badgeStyle = NAME_TIER_SVG[tier] || NAME_TIER_SVG.mid;
+                    const badgeStyle = getTierStyle(pt.id);
+                    const tier = badgeStyle.tier;
                     const labelText = tier === 'best' ? `★ ${pt.shortName}` : pt.shortName;
                     const pillW = Math.max(54, Math.min(colWidth - 4, labelText.length * 6.3 + 14));
                     return (
                       <>
-                        {tier !== 'mid' && (
+                        {tier !== 'mid' && tier !== 'neutral' && (
                           <rect
                             x={pt.x - pillW / 2}
                             y={PAD_T + plotH + 9}
@@ -543,7 +589,7 @@ export default function PresidentialTimelineChart({ activeGestionId = '' }) {
                           y={PAD_T + plotH + 21.5}
                           textAnchor="middle"
                           fill={
-                            isCurrentPage && tier === 'mid'
+                            isCurrentPage && (tier === 'mid' || tier === 'neutral')
                               ? '#7dd3fc'
                               : badgeStyle.text
                           }
@@ -584,21 +630,30 @@ export default function PresidentialTimelineChart({ activeGestionId = '' }) {
         </div>
       </div>
 
-      {/* Leyenda del código de colores en los nombres */}
-      <div className="mt-2 flex flex-wrap items-center justify-center gap-3 text-[10px] font-bold text-white/55">
-        <span className="inline-flex items-center gap-1">
-          <span className="inline-block h-2.5 w-2.5 rounded border-2 border-amber-300 bg-emerald-500/40" /> ★ Mejor
-        </span>
-        <span className="inline-flex items-center gap-1">
-          <span className="inline-block h-2.5 w-2.5 rounded border border-emerald-400 bg-emerald-400/20" /> Mejores
-        </span>
-        <span className="inline-flex items-center gap-1">
-          <span className="inline-block h-2.5 w-2.5 rounded border border-rose-400/60 bg-rose-500/20" /> Peores
-        </span>
-        <span className="inline-flex items-center gap-1">
-          <span className="inline-block h-2.5 w-2.5 rounded border-2 border-[#881337] bg-red-600/40" /> Peor (borde bordó)
-        </span>
-      </div>
+      {/* Leyenda del código de colores en línea y nombres */}
+      {indicator.neutral ? (
+        <p className="mt-2 text-center text-[10px] font-semibold text-white/50">
+          Indicador estructural descriptivo: el tamaño del gasto público no se califica automáticamente como bueno o malo (ver <strong>Resultado fiscal</strong> para equilibrio o déficit).
+        </p>
+      ) : (
+        <div className="mt-2 flex flex-wrap items-center justify-center gap-3 text-[10px] font-bold text-white/55">
+          <span className="inline-flex items-center gap-1">
+            <span className="inline-block h-2.5 w-2.5 rounded border-2 border-amber-300 bg-emerald-500/40" /> ★ Mejor
+          </span>
+          <span className="inline-flex items-center gap-1">
+            <span className="inline-block h-2.5 w-2.5 rounded border border-emerald-400 bg-emerald-400/20" /> Mejores
+          </span>
+          <span className="inline-flex items-center gap-1">
+            <span className="inline-block h-2.5 w-2.5 rounded bg-sky-400/70" /> Intermedio
+          </span>
+          <span className="inline-flex items-center gap-1">
+            <span className="inline-block h-2.5 w-2.5 rounded border border-rose-400/60 bg-rose-500/20" /> En deuda
+          </span>
+          <span className="inline-flex items-center gap-1">
+            <span className="inline-block h-2.5 w-2.5 rounded border-2 border-[#881337] bg-red-600/40" /> Peor (borde bordó)
+          </span>
+        </div>
+      )}
 
       {/* Pie interactivo con detalle del presidente enfocado + botón directo */}
       {activePoint && (

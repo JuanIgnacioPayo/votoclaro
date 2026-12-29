@@ -14,6 +14,20 @@ export function computeIndicatorRankMap(points, indicator) {
   const valid = points.filter((p) => p && p[indicator.id] && typeof p[indicator.id].value === 'number');
   if (valid.length < 2) return {};
 
+  if (indicator.neutral) {
+    const vals = valid.map((p) => p[indicator.id].value);
+    const minV = Math.min(...vals);
+    const maxV = Math.max(...vals);
+    const sortedDesc = [...valid].sort((a, b) => b[indicator.id].value - a[indicator.id].value);
+    const map = {};
+    sortedDesc.forEach((p, idx) => {
+      const v = p[indicator.id].value;
+      const pct = maxV > minV ? Math.round(22 + ((v - minV) / (maxV - minV)) * 74) : 55;
+      map[p.id] = { rank: idx + 1, total: sortedDesc.length, tier: 'neutral', pct };
+    });
+    return map;
+  }
+
   const sorted = [...valid].sort((a, b) => {
     const va = a[indicator.id].value;
     const vb = b[indicator.id].value;
@@ -85,6 +99,12 @@ const TIER_STYLES = {
     rowBorder: 'border-white/[0.07] bg-black/25',
     label: 'Intermedio',
   },
+  neutral: {
+    bar: 'bg-gradient-to-r from-orange-500/80 to-amber-400/80',
+    badge: 'border-white/15 bg-white/[0.06] text-white/70',
+    rowBorder: 'border-white/[0.07] bg-black/25',
+    label: 'Descriptivo',
+  },
   bad: {
     bar: 'bg-gradient-to-r from-rose-600 to-rose-400',
     badge: 'border-rose-400/50 bg-rose-500/15 text-rose-200',
@@ -133,6 +153,7 @@ export default function PresidentScorecardChart({ gestionId }) {
 
   const counts = rows.reduce(
     (acc, r) => {
+      if (r.info.tier === 'neutral') return acc;
       if (r.info.tier === 'best' || r.info.tier === 'good') acc.strong += 1;
       else if (r.info.tier === 'bad' || r.info.tier === 'worst') acc.weak += 1;
       else acc.mid += 1;
