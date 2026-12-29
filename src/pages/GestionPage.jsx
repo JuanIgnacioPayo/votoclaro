@@ -58,6 +58,7 @@ export default function GestionPage() {
   });
 
   const [expanded, setExpanded] = useState({});
+  const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [player, setPlayer] = useState(null);
   useModalBackClose(Boolean(player), () => setPlayer(null));
 
@@ -76,9 +77,9 @@ export default function GestionPage() {
   }, [statements, gestion.id]);
 
   return (
-    <div className="mx-auto w-full max-w-6xl px-3 pb-16 pt-5 sm:px-5 sm:pt-8 lg:px-6">
-      {/* Navegación superior */}
-      <div className="mb-5 flex flex-wrap items-center justify-between gap-2">
+    <div className="mx-auto w-full max-w-7xl px-3 pb-16 pt-4 sm:px-5 sm:pt-6 lg:px-6">
+      {/* Navegación móvil compacta: Volver + menú vertical desplegable de presidencias */}
+      <div className="mb-4 flex items-center justify-between gap-2 lg:hidden">
         <button
           type="button"
           onClick={() => (window.history.length > 1 ? navigate(-1) : navigate('/'))}
@@ -87,32 +88,120 @@ export default function GestionPage() {
           <ArrowLeft size={15} /> Volver
         </button>
 
-        {/* Selector de períodos (Gestión Actual + Gestiones anteriores, scrolleable horizontalmente) */}
-        <div className="flex max-w-full items-center gap-1.5 overflow-x-auto pb-1 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
+        <button
+          type="button"
+          onClick={() => setMobileMenuOpen((v) => !v)}
+          className="inline-flex items-center gap-1.5 rounded-xl border border-brand-400/35 bg-brand-400/15 px-3 py-1.5 text-xs font-bold text-brand-200"
+        >
+          <Landmark size={13} />
+          <span>{gestion.period} · {gestion.shortName || gestion.president}</span>
+          {mobileMenuOpen ? <ChevronUp size={14} /> : <ChevronDown size={14} />}
+        </button>
+      </div>
+
+      {mobileMenuOpen && (
+        <nav
+          aria-label="Selector vertical de presidencias"
+          className="card mb-4 max-h-72 space-y-1 overflow-y-auto border-white/10 bg-ink-900/95 p-2 lg:hidden"
+        >
           {GESTIONES.map((g) => (
             <Link
               key={g.id}
               to={`/gestion/${g.id}`}
-              className={`inline-flex shrink-0 items-center gap-1.5 rounded-xl px-2.5 py-1 text-[11px] font-bold transition ${
+              onClick={() => setMobileMenuOpen(false)}
+              className={`flex items-center gap-2 rounded-xl px-2.5 py-2 text-xs font-bold transition ${
                 g.id === gestion.id
                   ? 'bg-brand-400 text-ink-950'
-                  : 'border border-white/10 bg-white/[0.04] text-white/65 hover:bg-white/10 hover:text-white'
+                  : 'text-white/75 hover:bg-white/10 hover:text-white'
               }`}
             >
-              {g.photoUrl && (
+              {g.photoUrl ? (
                 <img
                   src={g.photoUrl}
                   alt={g.president || g.period}
-                  className="h-4 w-4 rounded-full object-cover object-top"
+                  className="h-5 w-5 shrink-0 rounded-full object-cover object-top"
                 />
+              ) : (
+                <span className="grid h-5 w-5 shrink-0 place-items-center rounded-full bg-white/10 text-[9px] font-black">
+                  {(g.shortName || g.period).slice(0, 2)}
+                </span>
               )}
-              <span>
+              <span className="truncate">
                 {g.period} · {g.shortName || g.president}
               </span>
             </Link>
           ))}
-        </div>
-      </div>
+        </nav>
+      )}
+
+      <div className="flex flex-col gap-5 lg:flex-row lg:items-start">
+        {/* Barra lateral vertical fija a la izquierda (escritorio) */}
+        <aside
+          aria-label="Navegación vertical de presidencias"
+          className="hidden w-56 shrink-0 lg:sticky lg:top-[74px] lg:block"
+        >
+          <div className="card border-white/10 bg-ink-900/80 p-2.5">
+            <button
+              type="button"
+              onClick={() => (window.history.length > 1 ? navigate(-1) : navigate('/'))}
+              className="mb-2.5 flex w-full items-center justify-center gap-1.5 rounded-xl border border-white/10 bg-white/[0.04] px-3 py-1.5 text-xs font-semibold text-white/75 transition hover:bg-white/10 hover:text-white"
+            >
+              <ArrowLeft size={14} /> Volver
+            </button>
+
+            <p className="mb-2 px-1.5 text-[10px] font-extrabold uppercase tracking-wider text-brand-300">
+              Presidencias ({GESTIONES.length})
+            </p>
+
+            <nav className="max-h-[calc(100vh-11rem)] space-y-1 overflow-y-auto pr-1 [scrollbar-width:thin]">
+              {GESTIONES.map((g) => {
+                const isActive = g.id === gestion.id;
+                return (
+                  <Link
+                    key={g.id}
+                    to={`/gestion/${g.id}`}
+                    className={`flex items-center gap-2 rounded-xl px-2 py-1.5 text-left transition ${
+                      isActive
+                        ? 'bg-brand-400 text-ink-950 shadow-sm'
+                        : 'border border-transparent text-white/70 hover:border-white/10 hover:bg-white/[0.06] hover:text-white'
+                    }`}
+                  >
+                    {g.photoUrl ? (
+                      <img
+                        src={g.photoUrl}
+                        alt={g.president || g.period}
+                        className="h-6 w-6 shrink-0 rounded-full border border-white/15 object-cover object-top"
+                      />
+                    ) : (
+                      <span
+                        className={`grid h-6 w-6 shrink-0 place-items-center rounded-full text-[9px] font-black ${
+                          isActive ? 'bg-ink-950/20 text-ink-950' : 'bg-white/10 text-white/70'
+                        }`}
+                      >
+                        {(g.shortName || g.period).slice(0, 2)}
+                      </span>
+                    )}
+                    <div className="min-w-0 leading-tight">
+                      <p className="truncate text-[11px] font-extrabold">
+                        {g.shortName || g.president}
+                      </p>
+                      <p
+                        className={`text-[10px] font-semibold ${
+                          isActive ? 'text-ink-950/75' : 'text-white/45'
+                        }`}
+                      >
+                        {g.period}
+                      </p>
+                    </div>
+                  </Link>
+                );
+              })}
+            </nav>
+          </div>
+        </aside>
+
+        {/* Columna principal de contenido */}
+        <div className="min-w-0 flex-1">
 
       {/* Hero de la gestión */}
       <section className="card snap-start scroll-mt-[68px] relative overflow-hidden border-brand-400/20 bg-gradient-to-br from-brand-400/[0.07] via-white/[0.02] to-violet-500/[0.05] p-5 sm:p-7">
@@ -472,6 +561,8 @@ export default function GestionPage() {
           document.body,
         );
       })()}
+        </div>
+      </div>
     </div>
   );
 }
