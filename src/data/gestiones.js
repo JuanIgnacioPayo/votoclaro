@@ -1,10 +1,12 @@
+import { HISTORICAL_GESTIONES_1900 } from './historicalPresidents1900.generated.js';
+
 /**
  * Datos estructurados por gestión presidencial (independientes de los perfiles personales).
  * Permite auditar la actualidad nacional (Gestión Actual 2023–2027) y comparar gestiones anteriores
  * (2019–2023, 2015–2019, 2007–2015) con la misma vara verificable: tablero de bolsillo, herencia, logros y costos.
  */
 
-export const GESTIONES = [
+const BASE_GESTIONES = [
   {
     id: '2023-2027',
     period: '2023–2027',
@@ -1150,6 +1152,11 @@ export const GESTIONES = [
       },
     ],
   },
+];
+
+export const GESTIONES = [
+  ...BASE_GESTIONES,
+  ...HISTORICAL_GESTIONES_1900,
 ];
 
 export const CURRENT_GESTION = GESTIONES[0];

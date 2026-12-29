@@ -1,4 +1,6 @@
-// Serie histórica verificable de presidencias argentinas (1973–2027).
+import { HISTORICAL_TIMELINE_1900 } from './historicalPresidents1900.generated.js';
+
+// Serie histórica verificable de presidencias argentinas (1898–2027).
 // Diseñada para ir extendiéndose paulatinamente con más períodos e indicadores oficiales.
 // Fuentes: INDEC, BCRA, Secretaría de Finanzas, FMI, Banco Mundial, CEDLAS, UCA, IPC Congreso y O. Ferreres.
 
@@ -86,7 +88,7 @@ export const TIMELINE_INDICATORS = [
   },
 ];
 
-export const PRESIDENTIAL_TIMELINE = [
+const BASE_PRESIDENTIAL_TIMELINE = [
   {
     id: '1973-1976',
     era: 'pre1983',
@@ -285,4 +287,9 @@ export const PRESIDENTIAL_TIMELINE = [
     gastoPublico: { value: 32.0, display: '~32%*', note: 'Recorte histórico de ~7 puntos del PBI en gasto público consolidado entre 2024 y 2025 (Min. Economía).' },
     reservas: { value: 30.0, display: '~US$ 30B*', note: 'Suba de reservas brutas respecto de dic. 2023, con reservas netas aún ajustadas (BCRA, gestión en curso).' },
   },
+];
+
+export const PRESIDENTIAL_TIMELINE = [
+  ...HISTORICAL_TIMELINE_1900,
+  ...BASE_PRESIDENTIAL_TIMELINE,
 ];

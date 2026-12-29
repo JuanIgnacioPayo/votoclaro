@@ -11,27 +11,31 @@ export default function PresidentialTimelineChart({ activeGestionId = '' }) {
   const navigate = useNavigate();
   const [indicatorId, setIndicatorId] = useState('pobreza');
   const [hoveredId, setHoveredId] = useState(null);
+  const hasSigloXX = PRESIDENTIAL_TIMELINE.some((p) => p.era === 'sigloXX');
   const [eraMode, setEraMode] = useState(() => {
     const active = PRESIDENTIAL_TIMELINE.find((p) => p.id === activeGestionId);
-    return active?.era === 'pre1983' ? 'all' : 'democracia';
+    if (active?.era === 'sigloXX') return 'sigloXX';
+    if (active?.era === 'pre1983') return 'pre1983';
+    return 'democracia';
   });
 
   useEffect(() => {
     const active = PRESIDENTIAL_TIMELINE.find((p) => p.id === activeGestionId);
-    if (active?.era === 'pre1983') {
-      setEraMode('all');
-    }
+    if (active?.era === 'sigloXX') setEraMode('sigloXX');
+    else if (active?.era === 'pre1983') setEraMode('pre1983');
   }, [activeGestionId]);
 
   const indicator = TIMELINE_INDICATORS.find((i) => i.id === indicatorId) || TIMELINE_INDICATORS[0];
 
   const visibleTimeline =
-    eraMode === 'all'
+    eraMode === 'sigloXX'
       ? PRESIDENTIAL_TIMELINE
-      : PRESIDENTIAL_TIMELINE.filter((p) => p.era === 'democracia');
+      : eraMode === 'pre1983'
+        ? PRESIDENTIAL_TIMELINE.filter((p) => p.era === 'pre1983' || p.era === 'democracia')
+        : PRESIDENTIAL_TIMELINE.filter((p) => p.era === 'democracia');
 
-  // Dimensiones SVG responsivas
-  const W = eraMode === 'all' ? 980 : 900;
+  // Dimensiones SVG responsivas (se expande automáticamente al sumar presidencias desde 1900)
+  const W = Math.max(900, visibleTimeline.length * 88);
   const H = 300;
   const PAD_L = 60;
   const PAD_R = 36;
@@ -101,7 +105,7 @@ export default function PresidentialTimelineChart({ activeGestionId = '' }) {
         <div>
           <p className="inline-flex items-center gap-1.5 text-[10px] font-extrabold uppercase tracking-wider text-brand-300">
             <LineChart size={12} /> Línea de tiempo presidencial (
-            {eraMode === 'all' ? '1973–2027' : '1983–2027'})
+            {eraMode === 'sigloXX' ? '1898–2027' : eraMode === 'pre1983' ? '1973–2027' : '1983–2027'})
           </p>
           <p className="mt-0.5 text-xs text-white/60">
             Cambiá el indicador del eje Y y <strong>cliqueá sobre cualquier presidente</strong> para abrir su ficha completa.
@@ -109,7 +113,7 @@ export default function PresidentialTimelineChart({ activeGestionId = '' }) {
         </div>
 
         {/* Toggle de extensión histórica */}
-        <div className="inline-flex shrink-0 items-center rounded-xl border border-white/10 bg-black/35 p-0.5 text-[11px] font-bold">
+        <div className="inline-flex shrink-0 flex-wrap items-center rounded-xl border border-white/10 bg-black/35 p-0.5 text-[11px] font-bold">
           <button
             type="button"
             onClick={() => setEraMode('democracia')}
@@ -123,15 +127,28 @@ export default function PresidentialTimelineChart({ activeGestionId = '' }) {
           </button>
           <button
             type="button"
-            onClick={() => setEraMode('all')}
+            onClick={() => setEraMode('pre1983')}
             className={`inline-flex items-center gap-1 rounded-lg px-2.5 py-1 transition ${
-              eraMode === 'all'
+              eraMode === 'pre1983'
                 ? 'bg-brand-400/20 text-brand-200'
                 : 'text-white/55 hover:text-white'
             }`}
           >
-            <History size={11} /> + Historia (1973–2027)
+            <History size={11} /> 1973–2027
           </button>
+          {hasSigloXX && (
+            <button
+              type="button"
+              onClick={() => setEraMode('sigloXX')}
+              className={`inline-flex items-center gap-1 rounded-lg px-2.5 py-1 transition ${
+                eraMode === 'sigloXX'
+                  ? 'bg-brand-400/25 text-brand-200'
+                  : 'text-white/55 hover:text-white'
+              }`}
+            >
+              <History size={11} /> Desde 1900
+            </button>
+          )}
         </div>
       </div>
 
@@ -162,7 +179,7 @@ export default function PresidentialTimelineChart({ activeGestionId = '' }) {
 
       {/* Gráfico SVG interactivo */}
       <div className="mt-3 overflow-x-auto pb-1">
-        <div className={eraMode === 'all' ? 'min-w-[760px]' : 'min-w-[660px]'}>
+        <div style={{ minWidth: `${Math.max(660, visibleTimeline.length * 74)}px` }}>
           <svg
             viewBox={`0 0 ${W} ${H}`}
             className="h-auto w-full select-none"

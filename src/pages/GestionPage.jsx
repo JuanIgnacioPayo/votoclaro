@@ -86,13 +86,13 @@ export default function GestionPage() {
           <ArrowLeft size={15} /> Volver
         </button>
 
-        {/* Selector de períodos (Gestión Actual + Gestiones anteriores) */}
-        <div className="flex flex-wrap items-center gap-1.5">
+        {/* Selector de períodos (Gestión Actual + Gestiones anteriores, scrolleable horizontalmente) */}
+        <div className="flex max-w-full items-center gap-1.5 overflow-x-auto pb-1 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
           {GESTIONES.map((g) => (
             <Link
               key={g.id}
               to={`/gestion/${g.id}`}
-              className={`inline-flex items-center gap-1.5 rounded-xl px-2.5 py-1 text-[11px] font-bold transition ${
+              className={`inline-flex shrink-0 items-center gap-1.5 rounded-xl px-2.5 py-1 text-[11px] font-bold transition ${
                 g.id === gestion.id
                   ? 'bg-brand-400 text-ink-950'
                   : 'border border-white/10 bg-white/[0.04] text-white/65 hover:bg-white/10 hover:text-white'
