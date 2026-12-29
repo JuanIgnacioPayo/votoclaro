@@ -288,7 +288,7 @@ export default function PresidentScorecardChart({ gestionId }) {
       })()}
 
       {/* Cuerpo principal: Rueda de Pétalos (izq) + Panel de detalle interactivo (der) */}
-      <div className="mt-5 grid grid-cols-1 items-center gap-5 lg:grid-cols-12">
+      <div className="mt-5 grid grid-cols-1 items-start gap-5 lg:grid-cols-12">
         {/* Rueda SVG */}
         <div className="flex justify-center lg:col-span-7">
           <svg
@@ -377,13 +377,13 @@ export default function PresidentScorecardChart({ gestionId }) {
                     opacity={isSelected ? 1 : 0.86}
                   />
 
-                  {/* Etiqueta exterior: nombre + valor */}
+                  {/* Etiqueta exterior: nombre + valor (tamaño fijo para evitar temblequeo) */}
                   <text
                     x={labelPos.x}
                     y={labelPos.y - 3}
                     textAnchor={anchor}
                     fill={isSelected ? '#ffffff' : 'rgba(255,255,255,0.82)'}
-                    fontSize={isSelected ? '11.5' : '10.2'}
+                    fontSize="10.5"
                     fontWeight="800"
                   >
                     {row.ind.label}
@@ -393,7 +393,7 @@ export default function PresidentScorecardChart({ gestionId }) {
                     y={labelPos.y + 11}
                     textAnchor={anchor}
                     fill={meta.valColor}
-                    fontSize={isSelected ? '11' : '9.8'}
+                    fontSize="10"
                     fontWeight="900"
                   >
                     {row.datum.display}
@@ -438,39 +438,41 @@ export default function PresidentScorecardChart({ gestionId }) {
 
         {/* Panel derecho: detalle del pétalo seleccionado + lista rápida clickeable */}
         <div className="space-y-3 lg:col-span-5">
-          {/* Tarjeta destacada del pétalo activo */}
-          <div className={`rounded-2xl border p-4 transition ${activeMeta.panelBorder}`}>
-            <div className="flex flex-wrap items-start justify-between gap-2">
-              <div>
-                <p className="text-[10px] font-bold uppercase tracking-wider text-white/55">
-                  Indicador seleccionado
-                </p>
-                <h3 className="mt-0.5 text-base font-extrabold text-white">
-                  {activeRow.ind.title || activeRow.ind.label}
-                </h3>
+          {/* Tarjeta destacada del pétalo activo (altura fija estable para cero layout shift) */}
+          <div className={`flex min-h-[210px] flex-col justify-between rounded-2xl border p-4 transition-colors ${activeMeta.panelBorder}`}>
+            <div>
+              <div className="flex items-start justify-between gap-2">
+                <div className="min-w-0">
+                  <p className="text-[10px] font-bold uppercase tracking-wider text-white/55">
+                    Indicador seleccionado
+                  </p>
+                  <h3 className="mt-0.5 line-clamp-2 min-h-[2.75rem] text-base font-extrabold leading-snug text-white">
+                    {activeRow.ind.title || activeRow.ind.label}
+                  </h3>
+                </div>
+                <span className={`shrink-0 rounded-full border px-2.5 py-0.5 text-[10px] font-extrabold uppercase ${activeMeta.badge}`}>
+                  {activeMeta.label}
+                </span>
               </div>
-              <span className={`rounded-full border px-2.5 py-0.5 text-[10px] font-extrabold uppercase ${activeMeta.badge}`}>
-                {activeMeta.label}
-              </span>
+
+              <div className="mt-2 flex flex-wrap items-baseline gap-2">
+                <span className="text-2xl font-black tabular-nums text-white sm:text-3xl">
+                  {activeRow.datum.display}
+                </span>
+                {typeof activeRow.datum.secondaryValue === 'number' && (
+                  <span className="rounded-lg border border-white/15 bg-black/40 px-2 py-0.5 text-xs font-bold text-white/85">
+                    {activeRow.datum.secondaryDisplay || `${activeRow.datum.secondaryValue}${activeRow.ind.unit}`}
+                  </span>
+                )}
+                {!activeRow.ind.neutral && (
+                  <span className="text-xs font-bold text-white/50">
+                    · Puesto #{activeRow.info.rank} de {activeRow.info.total}
+                  </span>
+                )}
+              </div>
             </div>
 
-            <div className="mt-3 flex flex-wrap items-baseline gap-2">
-              <span className="text-2xl font-black tabular-nums text-white sm:text-3xl">
-                {activeRow.datum.display}
-              </span>
-              {typeof activeRow.datum.secondaryValue === 'number' && (
-                <span className="rounded-lg border border-white/15 bg-black/40 px-2 py-0.5 text-xs font-bold text-white/85">
-                  {activeRow.datum.secondaryDisplay || `${activeRow.datum.secondaryValue}${activeRow.ind.unit}`}
-                </span>
-              )}
-              {!activeRow.ind.neutral && (
-                <span className="text-xs font-bold text-white/50">
-                  · Puesto #{activeRow.info.rank} de {activeRow.info.total}
-                </span>
-              )}
-            </div>
-
-            <p className="mt-2.5 text-xs leading-relaxed text-white/80">
+            <p className="mt-2.5 line-clamp-3 min-h-[3.25rem] text-xs leading-relaxed text-white/80">
               {activeRow.datum.note}
             </p>
           </div>
