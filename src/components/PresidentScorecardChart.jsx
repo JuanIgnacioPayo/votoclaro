@@ -27,14 +27,39 @@ export function computeIndicatorRankMap(points, indicator) {
   const map = {};
   sorted.forEach((p, idx) => {
     const rank = idx + 1;
+    const datum = p[indicator.id];
+    const val = datum.value;
+
     let tier = 'mid';
     if (idx === 0) tier = 'best';
     else if (idx === n - 1) tier = 'worst';
     else if (idx < topCutoff) tier = 'good';
     else if (idx >= n - bottomCutoff) tier = 'bad';
 
-    // Score 12..100 para longitud visual de barra (100 = mejor, 14 = peor)
-    const pct = n > 1 ? Math.round(14 + ((n - 1 - idx) / (n - 1)) * 86) : 55;
+    // Salvaguardas absolutas de calidad (aplicadas con la misma vara a TODOS los presidentes):
+    // Evita pintar de celeste ("intermedio") o verde ("destacado") caídas severas reales
+    // solo porque otros gobiernos también tuvieron malos resultados.
+    if (typeof indicator.badThreshold === 'number') {
+      const isAbsolutelyBad = indicator.higherIsBetter
+        ? val <= indicator.badThreshold
+        : val >= indicator.badThreshold;
+      if (isAbsolutelyBad && tier !== 'worst') {
+        tier = 'bad';
+      }
+    }
+    if (typeof indicator.noGoodAbove === 'number' && val >= indicator.noGoodAbove) {
+      if (tier === 'good') tier = 'mid';
+    }
+    // En Reservas BCRA, si las reservas NETAS son negativas (< 0), nunca puede ser "destacado" ni "intermedio" positivo
+    if (indicator.id === 'reservas' && typeof datum.secondaryValue === 'number' && datum.secondaryValue < 0) {
+      if (tier !== 'worst') tier = 'bad';
+    }
+
+    // Score 14..100 para longitud visual de barra (limitado si cayó en salvaguarda 'bad')
+    let pct = n > 1 ? Math.round(14 + ((n - 1 - idx) / (n - 1)) * 86) : 55;
+    if (tier === 'bad') pct = Math.min(pct, 36);
+    if (tier === 'worst') pct = Math.min(pct, 18);
+
     map[p.id] = { rank, total: n, tier, pct };
   });
 
