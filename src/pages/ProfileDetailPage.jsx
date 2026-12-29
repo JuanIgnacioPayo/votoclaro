@@ -19,6 +19,7 @@ import { isSafeHttpUrl, youTubeThumb, detectVideo } from '../lib/video';
 import { useModalBackClose } from '../lib/useModalBackClose';
 import { usePageMeta } from '../lib/usePageMeta';
 import { CANDIDATE_VOTES, KEY_LAWS, VOTE_BADGE } from '../data/legislativeVotes';
+import { FAMILY_STYLE, SELF_PERCEPTION } from '../data/selfPerception';
 import CompassMatchBanner from '../components/CompassMatchBanner';
 
 function Thumb({ statement }) {
@@ -64,6 +65,7 @@ export default function ProfileDetailPage() {
   const [selected, setSelected] = useState('');
   const [player, setPlayer] = useState(null);
   const [audioEntry, setAudioEntry] = useState(null);
+  const selfPerception = SELF_PERCEPTION[id]?.hasSelfDefinition ? SELF_PERCEPTION[id] : null;
 
   useEffect(() => {
     let active = true;
@@ -222,9 +224,35 @@ export default function ProfileDetailPage() {
           </div>
         </div>
 
-        {/* Fila 2: Resumen ejecutivo a ancho completo + Audio + Fuentes */}
-        {(analysis?.executiveSummary || analysis?.summaryAudioUrl || audioEntry?.global?.url || analysis?.notebook) && (
+        {/* Fila 2: ¿Cómo se autopercibe? (solo si tiene autodefinición explícita verificada) + Resumen ejecutivo + Audio + Fuentes */}
+        {(selfPerception || analysis?.executiveSummary || analysis?.summaryAudioUrl || audioEntry?.global?.url || analysis?.notebook) && (
           <div className="relative mt-4 space-y-3 border-t border-white/[0.07] pt-3.5">
+            {selfPerception && (
+              <div className="rounded-xl border border-white/10 bg-white/[0.03] px-3.5 py-2.5 text-left">
+                <div className="flex flex-wrap items-center gap-2">
+                  <span className="text-[10px] font-extrabold uppercase tracking-wider text-white/50">
+                    ¿Cómo se autopercibe?
+                  </span>
+                  <span
+                    className={`inline-flex items-center rounded-full border px-2.5 py-0.5 text-[11px] font-extrabold ${
+                      FAMILY_STYLE[selfPerception.family] || 'border-brand-400/35 bg-brand-400/10 text-brand-200'
+                    }`}
+                  >
+                    {selfPerception.label}
+                  </span>
+                </div>
+                {selfPerception.quote && (
+                  <p className="mt-1.5 text-xs italic text-white/85">
+                    “{selfPerception.quote}”
+                  </p>
+                )}
+                {selfPerception.trajectory && (
+                  <p className="mt-1 text-[11px] leading-relaxed text-white/60">
+                    {selfPerception.trajectory}
+                  </p>
+                )}
+              </div>
+            )}
             {analysis?.executiveSummary && (
               <p className="rounded-xl border border-white/[0.07] bg-black/25 px-3.5 py-2.5 text-left text-xs leading-relaxed text-white/80 sm:text-[13px]">
                 {analysis.executiveSummary}

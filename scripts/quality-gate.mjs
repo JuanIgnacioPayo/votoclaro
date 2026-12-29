@@ -15,6 +15,7 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { COMPASS_EVIDENCE } from '../src/data/compassEvidence.js';
 import { ACTIVE_THESES } from '../src/data/akinatorEngine.js';
+import { SELF_PERCEPTION } from '../src/data/selfPerception.js';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const ROOT = path.resolve(__dirname, '..');
@@ -68,6 +69,17 @@ for (const [polId, axesObj] of Object.entries(COMPASS_EVIDENCE)) {
 // 4) Salud del banco de tesis activas
 if (ACTIVE_THESES.length < 18) {
   warnings.push(`[TESIS] Solo ${ACTIVE_THESES.length} tesis activas (recomendado >= 18).`);
+}
+
+// 4b) Validar SELF_PERCEPTION: solo entradas con autodefinición explícita y sin meta-texto interno
+for (const [polId, sp] of Object.entries(SELF_PERCEPTION)) {
+  if (!sp?.hasSelfDefinition) {
+    errors.push(`[AUTOPERCEPCION] ${polId}: no incluir entradas con hasSelfDefinition: false en SELF_PERCEPTION.`);
+  }
+  const combined = `${sp?.label || ''} ${sp?.quote || ''} ${sp?.trajectory || ''}`;
+  if (FORBIDDEN_META_RE.test(combined) || /sin autodefinici[oó]n/i.test(combined)) {
+    errors.push(`[AUTOPERCEPCION] ${polId}: contiene meta-texto o falta de autodefinición ("${combined.slice(0, 80)}").`);
+  }
 }
 
 // 5) Marca pública: no mostrar "VotoClaro" en componentes/páginas visibles al usuario
