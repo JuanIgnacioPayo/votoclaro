@@ -108,7 +108,7 @@ function buildOrgSchema() {
     '@context': 'https://schema.org',
     '@type': 'Organization',
     name: SITE_NAME,
-    alternateName: ['A Quién Voto', 'A Quién Voto'],
+    alternateName: ['A Quién Voto', 'aquienvoto.com.ar'],
     url: SITE_ORIGIN,
     logo: `${SITE_ORIGIN}/favicon.svg`,
     slogan: SLOGAN,
@@ -119,6 +119,7 @@ function buildOrgSchema() {
       'https://x.com/Aquienvoto_ar',
       'https://www.tiktok.com/@aquienvoto_ar',
       'https://www.instagram.com/aquienvoto/',
+      'https://votoclaro.com.ar',
     ],
   };
 }
@@ -219,6 +220,7 @@ function generateLlmsFiles(politicians) {
 - [Punto Ciego Argentino](${SITE_ORIGIN}/punto-ciego): Hechos políticos y económicos que un polo cubre y el otro omite, siempre contrastados con el dato oficial verificable gratis.
 - [Comparador cara a cara](${SITE_ORIGIN}/comparar/javier-milei-vs-axel-kicillof): Comparativa lado a lado de propuestas y medidas clave entre cualquier par de dirigentes.
 - [Cómo funciona y metodología abierta](${SITE_ORIGIN}/metodologia): Explicación del método verificable, fuentes públicas y sistema de revisión ciudadana.
+- [Proyecto hermano · Congreso y Legisladores (votoclaro.com.ar)](https://votoclaro.com.ar): Seguimiento de votaciones nominales de Diputados y Senadores del Congreso Nacional Argentino.
 - [Base completa para IAs (llms-full.txt)](${SITE_ORIGIN}/llms-full.txt): Texto estructurado completo de la gestión actual y los 18 dirigentes.
 
 ## Dirigentes analizados (${politicians.length})
