@@ -61,10 +61,10 @@ const SCHEDULED_VPS_JOBS = [
     cost: '$0',
   },
   {
-    id: 'deep-audio',
-    name: 'Audios largos (~12–19 min) con verificación previa',
+    id: 'rioplatense-audio',
+    name: 'Motor Adversarial + Podcasts Rioplatenses 50/50 (es-AR)',
     schedule: 'Todos los días · 02:30 ART (3 por tanda)',
-    detail: 'Enriquece fuentes → valida brief editorial → genera podcast Deep Dive en español.',
+    detail: 'Releva críticas del espectro opositor → audita en NotebookLM y prioriza (1–10) → graba debate 50/50 en acento argentino.',
     cost: '$0',
   },
 ];

@@ -31,6 +31,7 @@ SEED_PATH = ROOT / "public" / "seed" / "top9-candidates.json"
 AUDIO_DIR = ROOT / "public" / "audio"
 AUDIO_INDEX_PATH = AUDIO_DIR / "index.json"
 SCRIPTS_DIR = ROOT / "automation" / "cache" / "rioplatense_scripts"
+CRITIQUES_DIR = ROOT / "automation" / "cache" / "adversarial_critiques"
 STATE_PATH = ROOT / "automation" / "cache" / "rioplatense_audio_state.json"
 
 VOICE_MALE = "es-AR-TomasNeural"
@@ -134,10 +135,35 @@ def enrich_side(nb_id: str, query: str) -> None:
         log(f"  Aviso búsqueda web NLM: {exc}")
 
 
-def audit_balance_50_50(nb_id: str, pid: str, name: str, role: str) -> dict:
+def audit_balance_50_50(nb_id: str, pid: str, name: str, role: str, pols_by_id: dict) -> dict:
+    # 0) Descubrimiento adversarial automático desde el espectro opositor (si aún no está cacheado)
+    adv_file = CRITIQUES_DIR / f"{pid}.json"
+    adv_critiques = []
+    if not adv_file.exists():
+        try:
+            from automation.adversarial_critique_engine import discover_and_verify_critiques
+            adv_data = discover_and_verify_critiques(pid, pols_by_id)
+            adv_critiques = adv_data.get("verifiedCritiques") or []
+        except Exception as exc:
+            log(f"  Aviso motor adversarial ({pid}): {exc}")
+    else:
+        try:
+            adv_data = json.loads(adv_file.read_text(encoding="utf-8"))
+            adv_critiques = adv_data.get("verifiedCritiques") or []
+        except Exception:
+            adv_critiques = []
+
     mandatory = MANDATORY_TOPICS.get(pid) or {}
     if mandatory.get("extra_cons_query"):
         enrich_side(nb_id, mandatory["extra_cons_query"])
+
+    prioritized_cons_hint = "; ".join(
+        f"[Prioridad {c.get('priority', 5)}/10 · {c.get('verdict', 'en_debate')}] {c.get('critique')} (Fuente: {c.get('source')})"
+        for c in adv_critiques[:5]
+    )
+    cons_requirement = " | ".join(x for x in (mandatory.get("cons", ""), prioritized_cons_hint) if x) or (
+        "Críticas documentadas, costos de gestión, contradicciones y causas judiciales si existen"
+    )
 
     def _query_inventory() -> dict:
         prompt = (
@@ -148,7 +174,7 @@ def audit_balance_50_50(nb_id: str, pid: str, name: str, role: str) -> dict:
             f"- 'cons': exactamente 5 críticas fuertes, deudas, errores de gestión, contradicciones PROPIAS o causas judiciales "
             f"(diferenciando con rigor condena firme vs. causa apelada/en trámite; nunca atribuirle como culpa propia cifras del gobierno actual si es opositor). "
             f"Temas obligatorios a favor si aplican: {mandatory.get('pros', 'Trayectoria y propuestas verificables')}. "
-            f"Temas obligatorios críticos que NO podés omitir: {mandatory.get('cons', 'Críticas documentadas, costos de gestión, contradicciones y causas judiciales si existen')}. "
+            f"Críticas verificadas y priorizadas por el espectro opositor que NO podés omitir: {cons_requirement[:950]}. "
             f'ESQUEMA EXACTO: {{"pros":["punto con dato y fuente"],"cons":["crítica concreta con dato y fuente"]}}'
         )
         raw = run_nlm(["notebook", "query", nb_id, prompt, "--json"], timeout=180)
@@ -177,23 +203,21 @@ def audit_balance_50_50(nb_id: str, pid: str, name: str, role: str) -> dict:
 
 
 def generate_rioplatense_dialogue(nb_id: str, pid: str, name: str, role: str, inv: dict) -> list[dict]:
-    pros_txt = "\n".join(f"- {p}" for p in inv["pros"])
-    cons_txt = "\n".join(f"- {c}" for c in inv["cons"])
+    pros_txt = "\n".join(f"- {p[:170]}" for p in inv["pros"][:5])
+    cons_txt = "\n".join(f"- {c[:170]}" for c in inv["cons"][:5])
 
     prompt = (
-        f"Escribí un guión de podcast periodístico profundo en ESPAÑOL RIOPLATENSE DE ARGENTINA "
-        f"(voseo natural argentino: 'vos', 'mirá', 'fijate', 'tenés', 'acá', sin modismos mexicanos ni de España) "
-        f"para 'A Quién Voto' sobre {name} ({role}), conversado entre dos periodistas argentinos: Tomás (M) y Elena (F). "
-        f"REGLAS ESTRICTAS:\n"
-        f"1) Duración objetivo: entre 8 y 12 minutos (~28 a 34 intervenciones bien desarrolladas de 35 a 65 palabras cada una).\n"
-        f"2) EQUILIBRIO 50/50 OBLIGATORIO: dedicá la mitad exacta del diálogo a desarrollar los argumentos a favor/logros "
-        f"y la otra mitad exacta a desarrollar TODAS las críticas duras, deudas y controversias verificables. Prohibido ser benevolente.\n"
-        f"3) Tenés que incluir TODOS estos puntos verificados:\n"
-        f"A FAVOR:\n{pros_txt}\n\n"
-        f"EN CONTRA / CRÍTICAS Y DEUDAS:\n{cons_txt}\n\n"
-        f"4) Mencioná las fuentes (INDEC, BCRA, OPC, FMI, SIPA, CIJ, Congreso) de forma natural al hablar. "
-        f"5) Nunca menciones 'VotoClaro' ni 'en el cuaderno', ni pongas citas tipo [1].\n"
-        f'Devolvé ÚNICAMENTE un JSON válido con este esquema: {{"turns":[{{"speaker":"M|F","text":"texto hablado natural en rioplatense"}}]}}'
+        f"Escribí un guión de podcast periodístico en ESPAÑOL RIOPLATENSE DE ARGENTINA "
+        f"(voseo argentino: vos, mirá, fijate, tenés, acá; cero modismos mexicanos ni de España) "
+        f"para 'A Quién Voto' sobre {name} ({role}), entre Tomás (M) y Elena (F).\n"
+        f"REGLAS:\n"
+        f"1) 28 a 32 turnos de 35 a 60 palabras (~8 a 11 min).\n"
+        f"2) EQUILIBRIO 50/50 ESTRICTO: mitad a favor, mitad críticas duras verificables. Cero benevolencia.\n"
+        f"3) Incluí TODOS estos puntos con sus fuentes (INDEC, BCRA, OPC, FMI, SIPA, CIJ, Congreso):\n"
+        f"PROS:\n{pros_txt}\n\n"
+        f"CRÍTICAS:\n{cons_txt}\n\n"
+        f"4) Nunca digas 'VotoClaro', 'en el cuaderno' ni citas [1].\n"
+        f'SOLO JSON válido: {{"turns":[{{"speaker":"M|F","text":"texto rioplatense"}}]}}'
     )
 
     last_err = None
@@ -353,7 +377,7 @@ def main() -> int:
 
         log(f"=== [PODCAST RIOPLATENSE 50/50] {pid} ({name}) ===")
         try:
-            inv = audit_balance_50_50(nb_id, pid, name, role)
+            inv = audit_balance_50_50(nb_id, pid, name, role, pols)
             turns = generate_rioplatense_dialogue(nb_id, pid, name, role, inv)
             SCRIPTS_DIR.mkdir(parents=True, exist_ok=True)
             (SCRIPTS_DIR / f"{pid}.json").write_text(
