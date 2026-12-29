@@ -1,16 +1,18 @@
 import { useEffect, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
-import { ArrowUpRight, History, LineChart } from 'lucide-react';
+import { ArrowUpRight, ChevronLeft, ChevronRight, History, LineChart } from 'lucide-react';
 import { PRESIDENTIAL_TIMELINE, TIMELINE_INDICATORS } from '../data/presidentialHistory';
 
 /**
  * Gráfico interactivo en línea de tiempo (eje X: presidencias, eje Y: indicador seleccionable).
- * Al hacer clic sobre cualquier presidente o punto del gráfico, abre directamente su ficha `/gestion/:id`.
+ * Soporta series dobles (ej. Deuda Bruta vs. Neta y Reservas Brutas vs. Netas),
+ * título grande con flechas Anterior/Siguiente y clic directo a `/gestion/:id`.
  */
 export default function PresidentialTimelineChart({ activeGestionId = '' }) {
   const navigate = useNavigate();
-  const [indicatorId, setIndicatorId] = useState('pobreza');
+  const [indicatorIdx, setIndicatorIdx] = useState(0);
   const [hoveredId, setHoveredId] = useState(null);
+
   const hasSigloXX = PRESIDENTIAL_TIMELINE.some((p) => p.era === 'sigloXX');
   const [eraMode, setEraMode] = useState(() => {
     const active = PRESIDENTIAL_TIMELINE.find((p) => p.id === activeGestionId);
@@ -25,7 +27,13 @@ export default function PresidentialTimelineChart({ activeGestionId = '' }) {
     else if (active?.era === 'pre1983') setEraMode('pre1983');
   }, [activeGestionId]);
 
-  const indicator = TIMELINE_INDICATORS.find((i) => i.id === indicatorId) || TIMELINE_INDICATORS[0];
+  const totalInd = TIMELINE_INDICATORS.length;
+  const indicator = TIMELINE_INDICATORS[indicatorIdx] || TIMELINE_INDICATORS[0];
+  const prevIndicator = TIMELINE_INDICATORS[(indicatorIdx - 1 + totalInd) % totalInd];
+  const nextIndicator = TIMELINE_INDICATORS[(indicatorIdx + 1) % totalInd];
+
+  const goPrev = () => setIndicatorIdx((i) => (i - 1 + totalInd) % totalInd);
+  const goNext = () => setIndicatorIdx((i) => (i + 1) % totalInd);
 
   const visibleTimeline =
     eraMode === 'sigloXX'
@@ -36,11 +44,11 @@ export default function PresidentialTimelineChart({ activeGestionId = '' }) {
 
   // Dimensiones SVG responsivas (se expande automáticamente al sumar presidencias desde 1900)
   const W = Math.max(900, visibleTimeline.length * 88);
-  const H = 300;
-  const PAD_L = 60;
-  const PAD_R = 36;
+  const H = 305;
+  const PAD_L = 62;
+  const PAD_R = 38;
   const PAD_T = 36;
-  const PAD_B = 70;
+  const PAD_B = 72;
   const plotW = W - PAD_L - PAD_R;
   const plotH = H - PAD_T - PAD_B;
 
@@ -49,7 +57,6 @@ export default function PresidentialTimelineChart({ activeGestionId = '' }) {
 
   const mapY = (val) => {
     if (indicator.logScale) {
-      // Escala logarítmica suave: log10(val + 1) para ver bien de 0% a 3.079% sin aplastar 2003–2025
       const maxLog = Math.log10(yMax + 1);
       const vLog = Math.log10(Math.max(0, val) + 1);
       const ratio = Math.max(0, Math.min(1, vLog / maxLog));
@@ -64,19 +71,29 @@ export default function PresidentialTimelineChart({ activeGestionId = '' }) {
     const x = PAD_L + (idx / Math.max(1, visibleTimeline.length - 1)) * plotW;
     const datum = p[indicator.id];
     const hasValue = datum && typeof datum.value === 'number';
+    const hasSecondary = datum && typeof datum.secondaryValue === 'number';
     const y = hasValue ? mapY(datum.value) : PAD_T + plotH;
+    const y2 = hasSecondary ? mapY(datum.secondaryValue) : null;
     return {
       ...p,
       x,
       y,
+      y2,
       hasValue,
-      datum: datum || { value: null, display: 's/d', note: 'Sin serie oficial comparable para este período.' },
+      hasSecondary,
+      datum: datum || { value: null, display: 's/d', note: 'Sin serie oficial homogénea para este período.' },
     };
   });
 
   const validPoints = points.filter((pt) => pt.hasValue);
+  const validSecondaryPoints = points.filter((pt) => pt.hasSecondary);
+
   const linePath = validPoints
     .map((pt, i) => `${i === 0 ? 'M' : 'L'} ${pt.x.toFixed(1)} ${pt.y.toFixed(1)}`)
+    .join(' ');
+
+  const secondaryLinePath = validSecondaryPoints
+    .map((pt, i) => `${i === 0 ? 'M' : 'L'} ${pt.x.toFixed(1)} ${pt.y2.toFixed(1)}`)
     .join(' ');
 
   const zeroY = yMin < 0 ? mapY(0) : PAD_T + plotH;
@@ -91,26 +108,31 @@ export default function PresidentialTimelineChart({ activeGestionId = '' }) {
       ? [0, 10, 50, 200, 1000, 3000]
       : [0, Math.round(yMax * 0.25), Math.round(yMax * 0.5), Math.round(yMax * 0.75), yMax];
 
+  const formatTick = (tick) => {
+    if (indicator.unit === 'B') return `${tick < 0 ? '-' : ''}$${Math.abs(tick)}B`;
+    if (indicator.unit === 'k') return `${tick > 0 ? '+' : ''}${tick}k`;
+    return `${tick}${indicator.unit}`;
+  };
+
   const activePoint =
     points.find((p) => p.id === hoveredId) ||
     points.find((p) => p.id === activeGestionId) ||
-    points[points.length - 2];
+    validPoints[validPoints.length - 1] ||
+    points[points.length - 1];
 
   const colWidth = Math.max(60, Math.floor(plotW / Math.max(1, points.length)));
 
   return (
-    <div className="card overflow-hidden border-white/10 bg-ink-900/80 p-4 sm:p-5">
-      {/* Cabecera + Selector de Período Histórico */}
-      <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
-        <div>
-          <p className="inline-flex items-center gap-1.5 text-[10px] font-extrabold uppercase tracking-wider text-brand-300">
-            <LineChart size={12} /> Línea de tiempo presidencial (
-            {eraMode === 'sigloXX' ? '1898–2027' : eraMode === 'pre1983' ? '1973–2027' : '1983–2027'})
-          </p>
-          <p className="mt-0.5 text-xs text-white/60">
-            Cambiá el indicador del eje Y y <strong>cliqueá sobre cualquier presidente</strong> para abrir su ficha completa.
-          </p>
-        </div>
+    <div className="card overflow-hidden border-white/10 bg-ink-900/80 p-4 sm:p-6">
+      {/* Fila superior: etiqueta de sección + selector de etapa histórica */}
+      <div className="flex flex-col gap-2.5 sm:flex-row sm:items-center sm:justify-between">
+        <p className="inline-flex items-center gap-1.5 text-[10px] font-extrabold uppercase tracking-wider text-brand-300">
+          <LineChart size={13} /> Línea de tiempo presidencial (
+          {eraMode === 'sigloXX' ? '1898–2027' : eraMode === 'pre1983' ? '1973–2027' : '1983–2027'})
+          <span className="ml-1 rounded-full border border-white/10 bg-white/[0.05] px-2 py-0.5 text-[10px] font-bold text-white/60">
+            {indicatorIdx + 1} / {totalInd}
+          </span>
+        </p>
 
         {/* Toggle de extensión histórica */}
         <div className="inline-flex shrink-0 flex-wrap items-center rounded-xl border border-white/10 bg-black/35 p-0.5 text-[11px] font-bold">
@@ -152,21 +174,61 @@ export default function PresidentialTimelineChart({ activeGestionId = '' }) {
         </div>
       </div>
 
-      {/* Selector de Indicador (Eje Y) */}
-      <div className="mt-3 flex flex-wrap gap-1.5" role="tablist" aria-label="Indicador del eje Y">
-        {TIMELINE_INDICATORS.map((ind) => {
-          const selected = ind.id === indicator.id;
+      {/* Título grande del tópico actual + 2 flechas prominentes para navegar adelante y atrás */}
+      <div className="mt-4 flex items-center justify-between gap-2 sm:gap-4 rounded-2xl border border-white/[0.08] bg-black/30 px-3 py-3 sm:px-4 sm:py-3.5">
+        <button
+          type="button"
+          onClick={goPrev}
+          aria-label={`Indicador anterior: ${prevIndicator.label}`}
+          title={`Anterior: ${prevIndicator.label}`}
+          className="inline-flex h-10 shrink-0 items-center gap-1 rounded-xl border border-white/15 bg-white/[0.06] px-2.5 text-xs font-bold text-white transition hover:border-brand-400/60 hover:bg-brand-400/20 hover:text-brand-200 active:scale-95 sm:h-11 sm:px-3.5"
+        >
+          <ChevronLeft size={18} />
+          <span className="hidden md:inline max-w-[115px] truncate">{prevIndicator.label}</span>
+        </button>
+
+        <div className="min-w-0 flex-1 text-center">
+          <div className="flex items-center justify-center gap-2">
+            <span
+              className="h-2.5 w-2.5 shrink-0 rounded-full"
+              style={{ backgroundColor: indicator.color }}
+            />
+            <h3 className="text-base font-extrabold tracking-tight text-white sm:text-xl md:text-2xl">
+              {indicator.title || indicator.label}
+            </h3>
+          </div>
+          <p className="mx-auto mt-1 max-w-2xl text-[11px] leading-snug text-white/60 sm:text-xs">
+            {indicator.subtitle}
+          </p>
+        </div>
+
+        <button
+          type="button"
+          onClick={goNext}
+          aria-label={`Siguiente indicador: ${nextIndicator.label}`}
+          title={`Siguiente: ${nextIndicator.label}`}
+          className="inline-flex h-10 shrink-0 items-center gap-1 rounded-xl border border-brand-400/45 bg-brand-400/15 px-2.5 text-xs font-bold text-brand-200 transition hover:bg-brand-400 hover:text-ink-950 active:scale-95 sm:h-11 sm:px-3.5"
+        >
+          <span className="hidden md:inline max-w-[115px] truncate">{nextIndicator.label}</span>
+          <ChevronRight size={18} />
+        </button>
+      </div>
+
+      {/* Acceso rápido por píldoras (complementario a las flechas) */}
+      <div className="mt-3 flex flex-wrap justify-center gap-1.5" role="tablist" aria-label="Indicador del eje Y">
+        {TIMELINE_INDICATORS.map((ind, idx) => {
+          const selected = idx === indicatorIdx;
           return (
             <button
               key={ind.id}
               type="button"
               role="tab"
               aria-selected={selected}
-              onClick={() => setIndicatorId(ind.id)}
-              className={`rounded-xl px-2.5 py-1.5 text-[11px] font-bold transition ${
+              onClick={() => setIndicatorIdx(idx)}
+              className={`rounded-lg px-2.5 py-1 text-[11px] font-bold transition ${
                 selected
                   ? 'bg-brand-400 text-ink-950 shadow-sm'
-                  : 'border border-white/10 bg-white/[0.04] text-white/70 hover:bg-white/10 hover:text-white'
+                  : 'border border-white/10 bg-white/[0.03] text-white/65 hover:bg-white/10 hover:text-white'
               }`}
             >
               {ind.label}
@@ -175,7 +237,22 @@ export default function PresidentialTimelineChart({ activeGestionId = '' }) {
         })}
       </div>
 
-      <p className="mt-2.5 text-[11px] text-white/45">{indicator.subtitle}</p>
+      {/* Leyenda doble cuando el indicador muestra 2 series simultáneas (ej. Bruta vs. Neta) */}
+      {indicator.secondaryLabel && (
+        <div className="mt-3 flex flex-wrap items-center justify-center gap-4 text-[11px] font-bold">
+          <span className="inline-flex items-center gap-1.5 text-white/85">
+            <span className="inline-block h-0.5 w-5 rounded-full" style={{ backgroundColor: indicator.color }} />
+            {indicator.primaryLabel || indicator.label}
+          </span>
+          <span className="inline-flex items-center gap-1.5 text-white/85">
+            <span
+              className="inline-block h-0.5 w-5 border-t-2 border-dashed"
+              style={{ borderColor: indicator.secondaryColor || '#f472b6' }}
+            />
+            {indicator.secondaryLabel}
+          </span>
+        </div>
+      )}
 
       {/* Gráfico SVG interactivo */}
       <div className="mt-3 overflow-x-auto pb-1">
@@ -184,11 +261,11 @@ export default function PresidentialTimelineChart({ activeGestionId = '' }) {
             viewBox={`0 0 ${W} ${H}`}
             className="h-auto w-full select-none"
             role="img"
-            aria-label={`Evolución histórica de ${indicator.label} por presidencia`}
+            aria-label={`Evolución histórica de ${indicator.title || indicator.label} por presidencia`}
           >
             <defs>
               <linearGradient id={`grad-${indicator.id}`} x1="0" y1="0" x2="0" y2="1">
-                <stop offset="0%" stopColor={indicator.color} stopOpacity="0.26" />
+                <stop offset="0%" stopColor={indicator.color} stopOpacity="0.24" />
                 <stop offset="100%" stopColor={indicator.color} stopOpacity="0.01" />
               </linearGradient>
             </defs>
@@ -204,18 +281,19 @@ export default function PresidentialTimelineChart({ activeGestionId = '' }) {
                     y1={y}
                     x2={W - PAD_R}
                     y2={y}
-                    stroke={isZero ? 'rgba(255,255,255,0.3)' : 'rgba(255,255,255,0.07)'}
+                    stroke={isZero ? 'rgba(255,255,255,0.34)' : 'rgba(255,255,255,0.07)'}
+                    strokeWidth={isZero ? '1.3' : '1'}
                     strokeDasharray={isZero ? undefined : '3 4'}
                   />
                   <text
                     x={PAD_L - 8}
                     y={y + 3.5}
                     textAnchor="end"
-                    fill="rgba(255,255,255,0.45)"
+                    fill={isZero ? 'rgba(255,255,255,0.75)' : 'rgba(255,255,255,0.45)'}
                     fontSize="10"
                     fontWeight="600"
                   >
-                    {indicator.unit === 'B' ? `$${tick}B` : `${tick}${indicator.unit}`}
+                    {formatTick(tick)}
                   </text>
                 </g>
               );
@@ -229,6 +307,19 @@ export default function PresidentialTimelineChart({ activeGestionId = '' }) {
                 fill="none"
                 stroke={indicator.color}
                 strokeWidth="3"
+                strokeLinecap="round"
+                strokeLinejoin="round"
+              />
+            )}
+
+            {/* Segunda línea simultánea (ej. Deuda Neta o Reservas Netas) */}
+            {secondaryLinePath && (
+              <path
+                d={secondaryLinePath}
+                fill="none"
+                stroke={indicator.secondaryColor || '#f472b6'}
+                strokeWidth="2.6"
+                strokeDasharray="6 4"
                 strokeLinecap="round"
                 strokeLinejoin="round"
               />
@@ -288,7 +379,31 @@ export default function PresidentialTimelineChart({ activeGestionId = '' }) {
                     />
                   )}
 
-                  {/* Punto */}
+                  {/* Punto secundario (Neta) */}
+                  {pt.hasSecondary && (
+                    <>
+                      <circle
+                        cx={pt.x}
+                        cy={pt.y2}
+                        r={isFocused || isCurrentPage ? 6 : 4.5}
+                        fill={indicator.secondaryColor || '#f472b6'}
+                        stroke="#05070d"
+                        strokeWidth="2"
+                      />
+                      <text
+                        x={pt.x}
+                        y={Math.min(PAD_T + plotH - 4, pt.y2 + 15)}
+                        textAnchor="middle"
+                        fill={indicator.secondaryColor || '#f472b6'}
+                        fontSize={isFocused ? '10' : '9'}
+                        fontWeight="800"
+                      >
+                        {pt.datum.secondaryDisplay || `${pt.datum.secondaryValue}${indicator.unit}`}
+                      </text>
+                    </>
+                  )}
+
+                  {/* Punto principal */}
                   {pt.hasValue && (
                     <circle
                       cx={pt.x}
@@ -300,13 +415,19 @@ export default function PresidentialTimelineChart({ activeGestionId = '' }) {
                     />
                   )}
 
-                  {/* Valor numérico encima del punto */}
+                  {/* Valor numérico encima del punto principal */}
                   <text
                     x={pt.x}
-                    y={Math.max(16, pt.y - 12)}
+                    y={pt.hasValue ? Math.max(16, pt.y - 12) : PAD_T + plotH - 8}
                     textAnchor="middle"
-                    fill={isFocused ? '#ffffff' : 'rgba(255,255,255,0.82)'}
-                    fontSize={isFocused ? '11.5' : '10'}
+                    fill={
+                      !pt.hasValue
+                        ? 'rgba(255,255,255,0.28)'
+                        : isFocused
+                          ? '#ffffff'
+                          : 'rgba(255,255,255,0.85)'
+                    }
+                    fontSize={!pt.hasValue ? '9' : isFocused ? '11.5' : '10'}
                     fontWeight="800"
                   >
                     {pt.datum.display}
@@ -383,8 +504,16 @@ export default function PresidentialTimelineChart({ activeGestionId = '' }) {
                   className="rounded-full px-2 py-0.5 text-[10px] font-extrabold text-ink-950"
                   style={{ backgroundColor: activePoint.deFacto ? '#f59e0b' : indicator.color }}
                 >
-                  {indicator.label}: {activePoint.datum.display}
+                  {indicator.primaryLabel || indicator.label}: {activePoint.datum.display}
                 </span>
+                {activePoint.hasSecondary && (
+                  <span
+                    className="rounded-full px-2 py-0.5 text-[10px] font-extrabold text-ink-950"
+                    style={{ backgroundColor: indicator.secondaryColor || '#f472b6' }}
+                  >
+                    {activePoint.datum.secondaryDisplay || `${activePoint.datum.secondaryValue}${indicator.unit}`}
+                  </span>
+                )}
               </div>
               <p className="mt-1 text-[11px] leading-snug text-white/70">
                 {activePoint.datum.note}
