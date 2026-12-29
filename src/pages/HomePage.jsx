@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
-import { ChevronLeft, ChevronRight, Clock, Compass, ExternalLink, Eye, EyeOff, Film, Landmark, Map as MapIcon, Pause, Play, Scale, Volume2, X } from 'lucide-react';
+import { ChevronLeft, ChevronRight, Clock, Compass, ExternalLink, Eye, EyeOff, Film, Gavel, Landmark, Map as MapIcon, Pause, Play, Scale, Volume2, X } from 'lucide-react';
 import { useData } from '../lib/DataContext';
 import { detectVideo, youTubeThumb } from '../lib/video';
 import { useModalBackClose } from '../lib/useModalBackClose';
@@ -441,8 +441,8 @@ export default function HomePage() {
           </span>
         </Link>
 
-        {/* Accesos rápidos de alto valor: Test ¿A quién voto?, Espectro/Votos, Punto Ciego y Comparador */}
-        <div className="mt-2.5 grid grid-cols-2 gap-2 sm:grid-cols-4 sm:gap-2.5">
+        {/* Accesos rápidos de alto valor: Test ¿A quién voto?, Espectro/Votos, Punto Ciego, Comparador y Justicia */}
+        <div className="mt-2.5 grid grid-cols-2 gap-2 sm:grid-cols-3 lg:grid-cols-5 sm:gap-2.5">
           <Link
             to="/brujula"
             className="flex items-center justify-between gap-1.5 rounded-2xl border border-brand-400/25 bg-brand-400/[0.06] px-3 py-2.5 text-xs font-bold text-white/90 transition hover:border-brand-400/55 hover:bg-brand-400/15 hover:text-white"
@@ -480,6 +480,16 @@ export default function HomePage() {
             <span className="inline-flex items-center gap-1.5 truncate">
               <Scale size={14} className="shrink-0 text-violet-300" />
               <span className="truncate">Comparar</span>
+            </span>
+            <ChevronRight size={13} className="shrink-0 text-white/40" />
+          </Link>
+          <Link
+            to="/justicia"
+            className="col-span-2 flex items-center justify-between gap-1.5 rounded-2xl border border-rose-400/25 bg-rose-500/[0.05] px-3 py-2.5 text-xs font-bold text-white/90 transition hover:border-rose-400/55 hover:bg-rose-500/15 hover:text-white sm:col-span-1"
+          >
+            <span className="inline-flex items-center gap-1.5 truncate">
+              <Gavel size={14} className="shrink-0 text-rose-300" />
+              <span className="truncate">Expediente Judicial</span>
             </span>
             <ChevronRight size={13} className="shrink-0 text-white/40" />
           </Link>

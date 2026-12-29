@@ -21,6 +21,7 @@ import { usePageMeta } from '../lib/usePageMeta';
 import { CANDIDATE_VOTES, KEY_LAWS, VOTE_BADGE } from '../data/legislativeVotes';
 import { FAMILY_STYLE, SELF_PERCEPTION } from '../data/selfPerception';
 import CompassMatchBanner from '../components/CompassMatchBanner';
+import CandidateMythsSection from '../components/CandidateMythsSection';
 
 function Thumb({ statement }) {
   const yt = statement?.youtubeId ?? detectVideo(statement?.videoUrl).youtubeId;
@@ -293,6 +294,9 @@ export default function ProfileDetailPage() {
           ))}
         </div>
       </section>
+
+      {/* Qué se dice de este dirigente: Mitos y realidades verificables */}
+      <CandidateMythsSection politician={politician} />
 
       {/* Contenido de cada pestaña */}
       <div className="mt-6">

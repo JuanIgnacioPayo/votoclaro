@@ -12,6 +12,7 @@ import {
   ExternalLink,
   Eye,
   Film,
+  Gavel,
   Landmark,
   Play,
   X,
@@ -163,10 +164,17 @@ export default function GestionPage() {
             <button
               type="button"
               onClick={() => (window.history.length > 1 ? navigate(-1) : navigate('/'))}
-              className="mb-2.5 flex w-full items-center justify-center gap-1.5 rounded-xl border border-white/10 bg-white/[0.04] px-3 py-1.5 text-xs font-semibold text-white/75 transition hover:bg-white/10 hover:text-white"
+              className="mb-1.5 flex w-full items-center justify-center gap-1.5 rounded-xl border border-white/10 bg-white/[0.04] px-3 py-1.5 text-xs font-semibold text-white/75 transition hover:bg-white/10 hover:text-white"
             >
               <ArrowLeft size={14} /> Volver
             </button>
+
+            <Link
+              to="/justicia"
+              className="mb-2.5 flex w-full items-center justify-center gap-1.5 rounded-xl border border-rose-400/30 bg-rose-500/10 px-3 py-1.5 text-[11px] font-bold text-rose-200 transition hover:bg-rose-500/20 hover:text-white"
+            >
+              <Gavel size={13} /> Expediente Judicial
+            </Link>
 
             <p className="mb-2 px-1.5 text-[10px] font-extrabold uppercase tracking-wider text-brand-300">
               Presidencias ({GESTIONES.length})
