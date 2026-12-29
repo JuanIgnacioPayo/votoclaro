@@ -717,16 +717,34 @@ export default function PresidentialTimelineChart({ activeGestionId = '' }) {
                     Gobierno de facto
                   </span>
                 )}
-                <span
-                  className="rounded-full px-2 py-0.5 text-[10px] font-extrabold text-ink-950"
-                  style={{ backgroundColor: activePoint.deFacto ? '#f59e0b' : indicator.color }}
-                >
-                  {indicator.primaryLabel || indicator.label}: {activePoint.datum.display}
-                </span>
+                {(() => {
+                  const activeTier = getTierStyle(activePoint.id).tier;
+                  const pillClasses =
+                    activeTier === 'best'
+                      ? 'border border-amber-300/80 bg-emerald-500/25 text-emerald-100'
+                      : activeTier === 'good'
+                        ? 'border border-emerald-400/50 bg-emerald-500/20 text-emerald-200'
+                        : activeTier === 'bad'
+                          ? 'border border-rose-400/60 bg-rose-500/25 text-rose-100'
+                          : activeTier === 'worst'
+                            ? 'border-2 border-[#881337] bg-red-600/35 text-red-100'
+                            : activeTier === 'neutral'
+                              ? 'border border-orange-400/45 bg-orange-500/20 text-orange-200'
+                              : 'border border-sky-400/45 bg-sky-500/20 text-sky-100';
+                  return (
+                    <span className={`rounded-full px-2.5 py-0.5 text-[10px] font-extrabold ${pillClasses}`}>
+                      {activeTier === 'best' ? '★ ' : ''}
+                      {indicator.primaryLabel || indicator.label}: {activePoint.datum.display}
+                    </span>
+                  );
+                })()}
                 {activePoint.hasSecondary && (
                   <span
-                    className="rounded-full px-2 py-0.5 text-[10px] font-extrabold text-ink-950"
-                    style={{ backgroundColor: indicator.secondaryColor || '#f472b6' }}
+                    className={`rounded-full border px-2 py-0.5 text-[10px] font-extrabold ${
+                      indicator.id === 'reservas' && activePoint.datum.secondaryValue < 0
+                        ? 'border-rose-400/60 bg-rose-500/25 text-rose-100'
+                        : 'border-white/20 bg-white/10 text-white/85'
+                    }`}
                   >
                     {activePoint.datum.secondaryDisplay || `${activePoint.datum.secondaryValue}${indicator.unit}`}
                   </span>
