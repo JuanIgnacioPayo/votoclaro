@@ -3,6 +3,44 @@
 
 export const HISTORICAL_TIMELINE_1900 = [
   {
+    "id": "1898-1904",
+    "era": "sigloXX",
+    "period": "1898–1904",
+    "shortYear": "98–04",
+    "president": "Julio Argentino Roca (2ª Pres.)",
+    "shortName": "Roca (2ª)",
+    "party": "PAN",
+    "photoUrl": "/avatars/julio-argentino-roca.jpg",
+    "pobreza": null,
+    "inflacion": {
+      "value": 0.5,
+      "display": "0,5%",
+      "note": "Inflación muy baja en el promedio del sexenio tras la Ley de Conversión de 1899, con deflación en 1898-1901 y leve repunte desde 1902 (RECyT / Ferreres)."
+    },
+    "pbiPerCapita": {
+      "value": 14.0,
+      "display": "+14%",
+      "note": "Crecimiento acumulado estimado del producto por habitante impulsado por el auge agroexportador y ferroviario (Ferreres / Maddison Project)."
+    },
+    "desocupacion": null,
+    "deudaPbi": {
+      "value": 48.0,
+      "display": "48%",
+      "note": "La deuda nacional se redujo de 548,9 millones de pesos oro en 1899 a 426,6 millones en 1904 sin asumir nuevas obligaciones (Min. Economía / Ferreres)."
+    },
+    "resultadoFiscal": {
+      "value": -1.2,
+      "display": "-1,2%",
+      "note": "Déficit presupuestario persistente en todo el sexenio por gastos administrativos, defensa y servicio de deuda; en 1904 fue de 6,2 M sobre 188,7 M de rentas (Ferreres / Min. Economía)."
+    },
+    "gastoPublico": {
+      "value": 11.0,
+      "display": "11%",
+      "note": "Estado de tamaño acotado respecto al PBI, aunque con gastos administrativos crecientes de 175,8 M en 1899 a 195,0 M en 1904 (Ferreres)."
+    },
+    "reservas": null
+  },
+  {
     "id": "1904-1910",
     "era": "sigloXX",
     "period": "1904–1910",
@@ -79,6 +117,82 @@ export const HISTORICAL_TIMELINE_1900 = [
     "reservas": null
   },
   {
+    "id": "1916-1922",
+    "era": "sigloXX",
+    "period": "1916–1922",
+    "shortYear": "16–22",
+    "president": "Hipólito Yrigoyen (1ª Pres.)",
+    "shortName": "Yrigoyen (1ª)",
+    "party": "UCR",
+    "photoUrl": "/avatars/hipolito-yrigoyen.jpg",
+    "pobreza": null,
+    "inflacion": {
+      "value": -16.3,
+      "display": "-16,3%",
+      "note": "Deflación de cierre en 1922 tras el pico inflacionario de 1920 (índice 186 a 139 en 1922, base 1914=100); promedio anual del mandato ~11% (INDEC; UTDT: Della Paolera et al.)."
+    },
+    "pbiPerCapita": {
+      "value": 5.4,
+      "display": "+5,4%",
+      "note": "Recuperación posguerra desde 1918 tras la contracción de la Primera Guerra Mundial (1914-1917); el PBI creció al 3,1% anual promedio en el mandato (UTDT: Della Paolera et al.; Maddison Project; Ferreres)."
+    },
+    "desocupacion": null,
+    "deudaPbi": {
+      "value": 26.5,
+      "display": "26,5%",
+      "note": "Reducción de la tasa relativa de endeudamiento hacia el cierre del mandato tras el alza de la deuda flotante durante la Primera Guerra Mundial (UTDT: Della Paolera et al.; Nueva Historia Argentina)."
+    },
+    "resultadoFiscal": {
+      "value": -0.9,
+      "display": "-0,9%",
+      "note": "Resultado financiero acotado en 1922 (-0,9% del PBI), con superávit fiscal primario promedio del 4,3% en el período (UTDT: Della Paolera et al.; Ferreres)."
+    },
+    "gastoPublico": {
+      "value": 8.5,
+      "display": "8,5%",
+      "note": "Gasto público contenido en torno al 8,5% del PBI en 1920 por la caída de ingresos aduaneros durante la guerra y el bloqueo opositor en el Senado (Nueva Historia Argentina; CIPPEC)."
+    },
+    "reservas": null
+  },
+  {
+    "id": "1922-1928",
+    "era": "sigloXX",
+    "period": "1922–1928",
+    "shortYear": "22–28",
+    "president": "Marcelo Torcuato de Alvear",
+    "shortName": "Alvear",
+    "party": "UCR",
+    "photoUrl": "/avatars/marcelo-t-de-alvear.jpg",
+    "pobreza": null,
+    "inflacion": {
+      "value": -1.2,
+      "display": "-1,2%",
+      "note": "Estabilidad de precios y leve deflación tras el retorno al patrón oro en 1927; el costo de la vida bajó 8 puntos entre 1922 y 1929 (Boletín del DNT; Nueva Historia Argentina)."
+    },
+    "pbiPerCapita": {
+      "value": 21.8,
+      "display": "+21,8%",
+      "note": "Fuerte expansión de posguerra superada la breve crisis ganadera de 1922-1923; el PBI per cápita creció 3,4% anual promedio entre 1917 y 1929 (Nueva Historia Argentina; CEPAL; Maddison Project)."
+    },
+    "desocupacion": null,
+    "deudaPbi": {
+      "value": 32.0,
+      "display": "32,0%",
+      "note": "La deuda pública total aumentó un 50% en el mandato por consolidación de deuda flotante y empréstitos norteamericanos cercanos a US$ 290 millones entre 1924 y 1928 (UTDT: Gerchunoff y Llach; Nueva Historia Argentina)."
+    },
+    "resultadoFiscal": {
+      "value": -1.8,
+      "display": "-1,8%",
+      "note": "Inclinación creciente al déficit fiscal financiado con crédito externo, alcanzando en 1927 el mayor desequilibrio registrado hasta entonces (UTDT: Gerchunoff y Llach; Nueva Historia Argentina)."
+    },
+    "gastoPublico": {
+      "value": 12.5,
+      "display": "12,5%",
+      "note": "Expansión sostenida del gasto público con alto peso de obras públicas, pasando del 8,5% del PBI en 1920 al 13% hacia 1929 (Nueva Historia Argentina; CIPPEC)."
+    },
+    "reservas": null
+  },
+  {
     "id": "1928-1930",
     "era": "sigloXX",
     "period": "1928–1930",
@@ -151,6 +265,86 @@ export const HISTORICAL_TIMELINE_1900 = [
       "value": 12.0,
       "display": "12,0%",
       "note": "Ajuste ortodoxo inicial con reducción de salarios de empleados estatales y restricciones presupuestarias en un contexto de caída del PIB (BCRA; CIPPEC sobre Ferreres)."
+    },
+    "reservas": null
+  },
+  {
+    "id": "1946-1955",
+    "era": "sigloXX",
+    "period": "1946–1955",
+    "shortYear": "46–55",
+    "president": "Juan Domingo Perón (1ª y 2ª Pres.)",
+    "shortName": "Perón (46–55)",
+    "party": "PJ",
+    "photoUrl": "/avatars/juan-domingo-peron.jpg",
+    "pobreza": null,
+    "inflacion": {
+      "value": 12.3,
+      "display": "12,3%",
+      "note": "Cierre anual de 1955 tras descender desde picos cercanos al 40% en 1951–1952 mediante la Comisión Nacional de Precios y Salarios (CREEBBA / INDEC histórico)."
+    },
+    "pbiPerCapita": {
+      "value": 11.2,
+      "display": "+11,2%",
+      "note": "Variación acumulada entre 1946 y 1955: fuerte expansión inicial hasta 1948, contracción por la crisis externa y sequía de 1952, y recuperación en 1953–1955 (Maddison Project / Ferreres)."
+    },
+    "desocupacion": null,
+    "deudaPbi": {
+      "value": 19.5,
+      "display": "19,5%",
+      "note": "Deuda pública total moderada al cierre de 1955; la deuda pública externa se canceló por completo en 1948 (US$ 0) y cerró en US$ 57 millones tras el crédito del Eximbank de 1950 (Min. Economía / Ferreres)."
+    },
+    "resultadoFiscal": {
+      "value": -4.8,
+      "display": "-4,8%",
+      "note": "Déficit consolidado del sector público en % del PBI en 1955, contenido parcialmente tras el ajuste de gastos de capital de 1952 pero presionado por empleo público, subsidios y transferencias (CREEBBA / Ferreres)."
+    },
+    "gastoPublico": {
+      "value": 27.5,
+      "display": "27,5%",
+      "note": "Gasto público consolidado en % del PBI hacia 1955, impulsado por la expansión del Estado empresario, infraestructura de los Planes Quinquenales y seguridad social (Ferreres)."
+    },
+    "reservas": {
+      "value": 0.45,
+      "display": "US$ 0,45 MM",
+      "note": "Stock de reservas internacionales en 1955, fuertemente reducido respecto de los niveles de posguerra tras nacionalizaciones, cancelación de deuda externa e importaciones (BCRA / Ferreres)."
+    }
+  },
+  {
+    "id": "1955-1958",
+    "era": "sigloXX",
+    "period": "1955–1958",
+    "shortYear": "55–58",
+    "president": "Revolución Libertadora (Lonardi / Aramburu)",
+    "shortName": "Rev. Libertadora",
+    "party": "De facto",
+    "deFacto": true,
+    "pobreza": null,
+    "inflacion": {
+      "value": 24.0,
+      "display": "24,0%",
+      "note": "Variación interanual del IPC GBA a abril de 1958 (25,94% en 1956 y 24,16% en 1957). Fuente: INDEC Serie histórica / Fliguer (UBA)."
+    },
+    "pbiPerCapita": {
+      "value": 4.2,
+      "display": "+4,2%",
+      "note": "Crecimiento moderado del PBI per cápita entre 1955 y 1958 tras la devaluación y los vaivenes cambiarios. Fuente: Ferreres / Maddison Project."
+    },
+    "desocupacion": null,
+    "deudaPbi": {
+      "value": 11.0,
+      "display": "11%",
+      "note": "Ingreso al FMI y Banco Mundial (1956), crédito europeo de US$ 700M y creación del Club de París; en abril de 1958 la deuda superaba en US$ 1.100M a las reservas. Fuente: BCRA / UNGS."
+    },
+    "resultadoFiscal": {
+      "value": -0.06,
+      "display": "-0,06%",
+      "note": "Déficit de -0,06% del PBI en 1957 tras pasar de -3,64% en 1955 a +0,83% en 1956, antes del salto a -7,16% en 1958. Fuente: CONADE / BID-CEPAL-OMA."
+    },
+    "gastoPublico": {
+      "value": 24.6,
+      "display": "24,6%",
+      "note": "Gasto público nacional sostenido sin privatizaciones ni recorte estatal efectivo entre 1955 y 1958. Fuente: CONADE / La Voz de Chubut."
     },
     "reservas": null
   },
@@ -621,6 +815,157 @@ export const HISTORICAL_GESTIONES_1900 = [
     "photoUrl": "/avatars/arturo-frondizi.jpg"
   },
   {
+    "id": "1955-1958",
+    "period": "1955–1958",
+    "president": "Revolución Libertadora (Lonardi / Aramburu)",
+    "shortName": "Rev. Libertadora",
+    "title": "Revolución Libertadora (1955–1958)",
+    "subtitle": "Gobierno de facto de Eduardo Lonardi y Pedro Eugenio Aramburu",
+    "isCurrent": false,
+    "status": "active",
+    "heritageSummary": "Tras derrocar a Juan Domingo Perón en septiembre de 1955, el régimen de facto proscribió al peronismo, anuló la Constitución de 1949 y restableció la de 1853 con la incorporación del artículo 14 bis en 1957. En el plano económico adoptó el Plan Prebisch, disolvió el IAPI, devaluó la moneda e incorporó a la Argentina al FMI, al Banco Mundial y al Club de París, dejando en 1958 una inflación de 24%, restricción externa y mayor endeudamiento.",
+    "metrics": [
+      {
+        "label": "Inflación minorista (IPC)",
+        "value": "24,0% i.a.",
+        "delta": "25,94% (1956) y 24,16% (1957)",
+        "signal": "alerta",
+        "note": "La devaluación inicial generó un fuerte traslado a precios de alimentos y productos importados, acelerando la inflación respecto del cierre de 1954-1955.",
+        "source": "INDEC Serie histórica / Fliguer (UBA)"
+      },
+      {
+        "label": "Resultado fiscal (% PBI)",
+        "value": "-0,06% (1957)",
+        "delta": "+3,58 p.p. vs. 1955",
+        "signal": "mixto",
+        "note": "Los gravámenes al comercio exterior permitieron pasar de -3,64% del PBI en 1955 a un superávit de +0,83% en 1956 y equilibrio en 1957, aunque en 1958 el déficit saltó a -7,16%.",
+        "source": "CONADE / Programa BID-CEPAL-OMA"
+      },
+      {
+        "label": "Posición externa neta y reservas",
+        "value": "-US$ 1.100M (abr. 1958)",
+        "delta": "-US$ 241M reservas en 1957",
+        "signal": "alerta",
+        "note": "El crédito europeo impagable de US$ 700M en 1956 originó el Club de París, y hacia abril de 1958 la deuda externa superaba en US$ 1.100M a las reservas de oro y divisas.",
+        "source": "BCRA / UNGS / Fliguer (UBA)"
+      },
+      {
+        "label": "Institucionalidad científico-técnica",
+        "value": "INTA, INTI, CONICET",
+        "delta": "Autonomía universitaria",
+        "signal": "favorable",
+        "note": "El gobierno creó organismos clave para el desarrollo agropecuario, industrial y científico, además de EFEA, YCF y la puesta en marcha del primer reactor nuclear argentino.",
+        "source": "Casa Rosada / Wikipedia"
+      }
+    ],
+    "highlights": [
+      {
+        "signal": "alerta",
+        "text": "Proscripción del peronismo mediante el Decreto-Ley 4161/56, intervención de la CGT, aplicación de la ley marcial con fusilamientos tras la sublevación de junio de 1956 y elecciones constituyentes de 1957 con mayoría de voto en blanco (24,3%)."
+      },
+      {
+        "signal": "mixto",
+        "text": "Reforma constitucional de 1957 que derogó la Carta de 1949 y restableció la de 1853, pero incorporó los derechos laborales y sociales en el artículo 14 bis antes de quedar sin quorum."
+      },
+      {
+        "signal": "alerta",
+        "text": "Giro hacia el financiamiento multilateral con el ingreso al FMI y al Banco Mundial en 1956, la disolución del IAPI, la desnacionalización de depósitos bancarios y la renegociación que dio origen al Club de París."
+      }
+    ],
+    "analyses": [
+      {
+        "id": "1955-1958-analisis-1",
+        "title": "¿Logró el Plan Prebisch estabilizar la economía y reducir el tamaño del Estado?",
+        "category": "Política económica",
+        "badge": "En debate",
+        "claim": "La Revolución Libertadora aplicó un ajuste ortodoxo integral que redujo el gasto estatal, privatizó empresas públicas y estabilizó los precios.",
+        "shortDebunk": "Aunque disolvió el IAPI y equilibró las cuentas fiscales en 1956-1957 gracias a retenciones, el gobierno no privatizó empresas públicas, no bajó el gasto estatal y la inflación se aceleró por encima del 24% anual.",
+        "deepAnalysis": "El informe de Raúl Prebisch propuso sanear la moneda, estimular las exportaciones agropecuarias mediante una devaluación y abrir la economía al crédito internacional. En la práctica, el equilibrio fiscal de 1956 (+0,83% del PBI) y 1957 (-0,06%) se apoyó en el salto de la recaudación por gravámenes al comercio exterior (20% de los ingresos tributarios) más que en un recorte del gasto público o privatizaciones. A su vez, el traslado a precios de la devaluación, la expansión del crédito privado y los aumentos salariales otorgados para contener la conflictividad social mantuvieron la inflación en 25,94% en 1956 y 24,16% en 1957, mientras el deterioro externo dejó en abril de 1958 a la deuda superando en US$ 1.100 millones a las reservas.",
+        "dataPoints": [
+          "Los impuestos sobre el comercio exterior saltaron de 651,7 millones de pesos en 1955 a 6.400,4 millones en 1956, mientras los gastos totales crecieron de 35.609,3 millones en 1955 a 77.905 millones en 1958 (CONADE).",
+          "En 1956 el país contrató un crédito de US$ 700 millones con bancos europeos que no pudo amortizar en un año, originando el Club de París y dejando en abril de 1958 una deuda externa superior en US$ 1.100 millones a las reservas (BCRA / UNGS)."
+        ],
+        "source": "Fliguer (UBA) / CONADE / La Voz de Chubut / UNGS"
+      }
+    ]
+  },
+  {
+    "id": "1946-1955",
+    "period": "1946–1955",
+    "president": "Juan Domingo Perón (1ª y 2ª Pres.)",
+    "shortName": "Perón (46–55)",
+    "title": "Juan Domingo Perón — 1ª y 2ª Presidencia (1946–1955)",
+    "subtitle": "Partido Justicialista · Presidencias constitucionales interrumpidas por el golpe de septiembre de 1955",
+    "isCurrent": false,
+    "status": "active",
+    "heritageSummary": "Entre 1946 y 1955 el peronismo transformó la estructura económica y social argentina mediante la nacionalización del Banco Central y los ferrocarriles, la creación del IAPI, los Planes Quinquenales, la expansión salarial y la sanción del voto femenino en 1947. Tras agotarse las divisas acumuladas en la posguerra y estallar la crisis externa e inflacionaria de 1951–1952, el gobierno aplicó un programa de estabilización de precios y salarios antes de ser derrocado en septiembre de 1955.",
+    "metrics": [
+      {
+        "label": "Deuda pública externa",
+        "value": "US$ 57 M",
+        "delta": "-78,5% (1945–1955)",
+        "signal": "favorable",
+        "note": "Tras cancelar la totalidad de la deuda externa en 1948 (US$ 0) mediante pagos por US$ 264,5 M y tomar US$ 125 M del Eximbank en 1950, cerró en US$ 57 M.",
+        "source": "Min. Economía / Ferreres"
+      },
+      {
+        "label": "Inflación anual (pico y cierre)",
+        "value": "12,3%",
+        "delta": "Pico cercano al 40% en 1951–1952",
+        "signal": "mixto",
+        "note": "La liquidación de divisas y la política monetaria expansiva llevaron la inflación cerca del 40% en 1951–1952; los controles y paritarias bianuales la moderaron luego.",
+        "source": "CREEBBA / INDEC histórico"
+      },
+      {
+        "label": "Reservas internacionales del BCRA",
+        "value": "US$ 450 M",
+        "delta": "-73% aprox. (1946–1955)",
+        "signal": "alerta",
+        "note": "Las divisas acumuladas durante la Segunda Guerra Mundial se agotaron en estatizaciones de servicios públicos, cancelación de deuda y abastecimiento industrial.",
+        "source": "BCRA / Ferreres"
+      },
+      {
+        "label": "PBI per cápita (variación acumulada)",
+        "value": "+11,2%",
+        "delta": "1946–1955",
+        "signal": "mixto",
+        "note": "Fuerte impulso industrial y del consumo interno hasta 1948, seguido de estrangulamiento externo entre 1949 y 1952 y recuperación en el bienio final.",
+        "source": "Maddison Project / Ferreres"
+      }
+    ],
+    "highlights": [
+      {
+        "signal": "favorable",
+        "text": "Fuerte redistribución del ingreso hacia los asalariados, ampliación de derechos laborales y sanción del voto femenino en 1947, junto con la nacionalización del BCRA, los ferrocarriles y las empresas de gas y agua."
+      },
+      {
+        "signal": "mixto",
+        "text": "Creación del IAPI y ejecución de los Planes Quinquenales para transferir excedentes del agro hacia la sustitución de importaciones e infraestructura, manteniendo al país fuera del FMI y del Banco Mundial."
+      },
+      {
+        "signal": "alerta",
+        "text": "Bloqueo comercial y financiero externo entre 1946 y 1952, agotamiento de reservas y picos inflacionarios cercanos al 40% en 1951–1952, que obligaron a instaurar controles de precios y ajustes salariales cada dos años."
+      }
+    ],
+    "analyses": [
+      {
+        "id": "1946-1955-analisis-1",
+        "title": "¿El desendeudamiento externo de 1948 garantizó la autonomía financiera?",
+        "category": "Deuda Externa y Sector Externo",
+        "badge": "En debate",
+        "claim": "La cancelación total de la deuda pública externa en 1948 liberó definitivamente a la economía argentina de las restricciones de divisas.",
+        "shortDebunk": "Si bien extinguió la deuda financiera externa por primera vez en 124 años, el uso intensivo de reservas en nacionalizaciones y pagos dejó al país sin margen ante el estrangulamiento comercial de 1949–1952.",
+        "deepAnalysis": "Al iniciar su mandato el 4 de junio de 1946, el gobierno peronista mantuvo a la Argentina fuera del FMI y del Banco Mundial y utilizó los superávits acumulados en la posguerra para nacionalizar el Banco Central, los ferrocarriles y servicios públicos, destinando además US$ 264,5 millones para cancelar por completo la deuda externa en 1948. No obstante, el bloqueo económico de Estados Unidos y Gran Bretaña entre 1946 y 1952, el impago de deudas comerciales británicas y las dificultades de abastecimiento de materias primas agotaron rápidamente el colchón de divisas. Ya en 1950 fue necesario contraer un préstamo de US$ 125 millones con el Eximbank para saldar atrasos con proveedores estadounidenses, mientras la expansión monetaria y del gasto público elevaban la inflación cerca del 40% en 1951–1952 y forzaban el plan de estabilización de la Comisión Nacional de Precios y Salarios.",
+        "dataPoints": [
+          "La deuda pública externa bajó de US$ 265 millones en 1945 a US$ 0 en 1948, subió con el crédito de US$ 125 millones del Eximbank en 1950 y cerró en US$ 57 millones en 1955.",
+          "La inflación alcanzó picos cercanos al 40% anual en 1951 y 1952 antes de moderarse mediante paritarias bianuales, congelamientos de precios y subsidios al consumo de carne, pan y productos agrícolas."
+        ],
+        "source": "Deuda Externa Argentina en la Última Década; CREEBBA (2010); BCRA / Ferreres."
+      }
+    ],
+    "photoUrl": "/avatars/juan-domingo-peron.jpg"
+  },
+  {
     "id": "1930-1932",
     "period": "1930–1932",
     "president": "José Félix Uriburu (Golpe de 1930)",
@@ -767,6 +1112,158 @@ export const HISTORICAL_GESTIONES_1900 = [
           "En apenas dos años la deuda pública aumentó un 35%, exponiendo la fragilidad fiscal que había quedado oculta durante el auge crediticio de 1924-1928 (UTDT: Gerchunoff y Llach)."
         ],
         "source": "BCRA; CIPPEC; UTDT (Gerchunoff y Llach); Nueva Historia Argentina"
+      }
+    ],
+    "photoUrl": "/avatars/hipolito-yrigoyen.jpg"
+  },
+  {
+    "id": "1922-1928",
+    "period": "1922–1928",
+    "president": "Marcelo Torcuato de Alvear",
+    "shortName": "Alvear",
+    "title": "Marcelo Torcuato de Alvear",
+    "subtitle": "1922–1928 · Unión Cívica Radical · Prosperidad agroexportadora, auge industrial y división radical",
+    "isCurrent": false,
+    "status": "active",
+    "heritageSummary": "La presidencia de Alvear coincidió con la bonanza internacional de los años veinte, logrando una notable expansión del producto, los salarios reales y la industria incipiente, junto con el impulso estratégico a YPF bajo Enrique Mosconi y el retorno al patrón oro en 1927. Sin embargo, la división del radicalismo, el fracaso de la reforma tributaria y un creciente déficit fiscal cubierto con deuda externa dejaron a la economía expuesta ante el cambio del ciclo mundial.",
+    "metrics": [
+      {
+        "label": "Crecimiento del PBI real (1917–1929)",
+        "value": "5,9% anual",
+        "delta": "+3,4% per cápita",
+        "signal": "favorable",
+        "note": "Superada la breve crisis ganadera de 1922-1923, el comercio exterior y las inversiones impulsaron un crecimiento superior al de Estados Unidos, Canadá y Australia.",
+        "source": "Nueva Historia Argentina / CEPAL"
+      },
+      {
+        "label": "Producción petrolera e YPF",
+        "value": "5x (1922–1929)",
+        "delta": "Refinería La Plata 1925",
+        "signal": "favorable",
+        "note": "De 200 mil toneladas en 1922 a más de 1 millón en 1929; bajo Mosconi, YPF inauguró la destilería de La Plata y sumó yacimientos en Plaza Huincul, Salta, Jujuy y Mendoza.",
+        "source": "Nueva Historia Argentina"
+      },
+      {
+        "label": "Deuda pública y déficit fiscal",
+        "value": "+50% deuda",
+        "delta": "Déficit récord en 1927",
+        "signal": "alerta",
+        "note": "La consolidación de deuda flotante y préstamos estadounidenses (~US$ 290 millones entre 1924 y 1928) financiaron el desequilibrio, tras fracasar el impuesto a la renta en 1923.",
+        "source": "UTDT (Gerchunoff y Llach) / CIPPEC"
+      },
+      {
+        "label": "Salarios reales y conflictividad",
+        "value": "Máximo en 1928",
+        "delta": "-50% conflictos obreros",
+        "signal": "favorable",
+        "note": "Con el costo de la vida bajando 8 puntos entre 1922 y 1929, los salarios reales alcanzaron su nivel más alto del período en 1928 y las huelgas por salarios cayeron un 30%.",
+        "source": "Boletín del DNT / Nueva Historia Argentina"
+      }
+    ],
+    "highlights": [
+      {
+        "signal": "favorable",
+        "text": "Expansión industrial incipiente con fuerte radicación de capital estadounidense (duplicación de usinas eléctricas entre 1921 y 1927), consolidación de YPF bajo Enrique Mosconi y mejora sostenida del salario real."
+      },
+      {
+        "signal": "mixto",
+        "text": "Elevación general del 60% en los aforos aduaneros (1923) y retorno a la convertibilidad del patrón oro en 1927, mientras fracasó en 1923 el proyecto de impuesto progresivo a la renta personal."
+      },
+      {
+        "signal": "alerta",
+        "text": "División del radicalismo entre personalistas y antipersonalistas, aumento del 50% en la deuda pública total y creciente dependencia del financiamiento externo norteamericano."
+      }
+    ],
+    "analyses": [
+      {
+        "id": "1922-1928-analisis-1",
+        "title": "¿Fue sólida la prosperidad alvearista o incubó vulnerabilidades externas y fiscales?",
+        "category": "Crecimiento, Deuda y Patrón Oro",
+        "badge": "En debate",
+        "claim": "El sexenio de Alvear suele recordarse como una edad dorada de orden administrativo, estabilidad monetaria y crecimiento sin sobresaltos.",
+        "shortDebunk": "Aunque hubo expansión vigorosa, aumento del salario real y reservas de oro saludables en 1928, el período acumuló un déficit fiscal creciente y un alza del 50% en la deuda pública que expusieron al país al revertirse el crédito externo.",
+        "deepAnalysis": "Según análisis de Pablo Gerchunoff, Lucas Llach y la CEPAL, entre 1922 y 1928 la economía argentina creció vigorosamente impulsada por exportaciones agropecuarias y una incipiente industrialización ligada a inversiones estadounidenses y al alza de aforos de 1923. Sin embargo, el comercio exterior estructuró un triángulo asimétrico: superávit con Gran Bretaña y déficit con Estados Unidos, cubierto mediante flujos de capital y empréstitos norteamericanos. Al mismo tiempo, tras fracasar en 1923 el proyecto de impuesto progresivo a la renta, el Estado financió la expansión del gasto y las obras públicas con deuda, llevando el déficit fiscal de 1927 a un récord histórico que quedó expuesto al cambiar el clima financiero internacional en 1929.",
+        "dataPoints": [
+          "Entre 1924 y 1928 el Estado argentino tomó préstamos norteamericanos cercanos a US$ 290 millones y la deuda pública total aumentó un 50%, alcanzando en 1927 el mayor déficit fiscal registrado hasta entonces (UTDT: Gerchunoff y Llach; Nueva Historia Argentina).",
+          "Entre 1917 y 1929 el PBI real creció al 5,9% anual (3,4% per cápita) y el gasto público subió del 8,5% al 13% del PBI entre 1920 y 1929, mientras las reservas de oro alcanzaban un nivel saludable en 1928 antes de la crisis de 1930 (Nueva Historia Argentina)."
+        ],
+        "source": "UTDT (Gerchunoff y Llach); CEPAL; CIPPEC; Nueva Historia Argentina"
+      }
+    ],
+    "photoUrl": "/avatars/marcelo-t-de-alvear.jpg"
+  },
+  {
+    "id": "1916-1922",
+    "period": "1916–1922",
+    "president": "Hipólito Yrigoyen (1ª Pres.)",
+    "shortName": "Yrigoyen (1ª)",
+    "title": "Hipólito Yrigoyen (1ª Presidencia)",
+    "subtitle": "1916–1922 · Unión Cívica Radical · Primer gobierno elegido por voto secreto y obligatorio",
+    "isCurrent": false,
+    "status": "active",
+    "heritageSummary": "Primer presidente electo bajo la Ley Sáenz Peña, Yrigoyen gobernó entre el impacto recesivo de la Primera Guerra Mundial y la posterior recuperación agroexportadora, combinando prudencia fiscal y monetaria con medidas de nacionalismo económico como la creación de YPF en 1922. Su gestión impulsó la Reforma Universitaria de 1918 e inauguró la política de masas, aunque estuvo marcada por agudos conflictos sociales reprimidos con dureza, como la Semana Trágica y la Patagonia Rebelde.",
+    "metrics": [
+      {
+        "label": "Costo de la vida (1916–1922)",
+        "value": "+20,9%",
+        "delta": "-16,3% en 1922",
+        "signal": "mixto",
+        "note": "El índice base 1914=100 subió de 115 en 1916 al pico de 186 en 1920 y bajó a 139 en 1922, permitiendo recuperar el salario real al cierre del mandato.",
+        "source": "INDEC (Serie histórica 1914-1923)"
+      },
+      {
+        "label": "Crecimiento del PBI",
+        "value": "3,1% anual",
+        "delta": "Reactivación desde 1918",
+        "signal": "favorable",
+        "note": "Tras la severa recesión de la Primera Guerra Mundial (1914-1917), la economía retomó la expansión impulsada por exportaciones agropecuarias y manufacturas locales.",
+        "source": "UTDT (Della Paolera et al.) / Nueva Historia Argentina"
+      },
+      {
+        "label": "Resultado fiscal primario",
+        "value": "+4,3% PBI",
+        "delta": "Reducción relativa de deuda",
+        "signal": "favorable",
+        "note": "Política fiscal prudente tras el derrumbe aduanero de la guerra, sosteniendo la Caja de Conversión y una política monetaria contractiva.",
+        "source": "UTDT (Della Paolera, Irigoin y Bozzoli)"
+      },
+      {
+        "label": "Desocupación urbana (1916–1917)",
+        "value": "17,7%–19,4%",
+        "delta": "Pico en 1917",
+        "signal": "alerta",
+        "note": "La fuga de oro, la caída de importaciones y la paralización comercial golpearon el empleo urbano al inicio del mandato, antes de la reactivación de 1918.",
+        "source": "Depto. Nacional del Trabajo / Historia de la deuda externa"
+      }
+    ],
+    "highlights": [
+      {
+        "signal": "favorable",
+        "text": "Neutralidad en la Primera Guerra Mundial para sostener el comercio transatlántico, Reforma Universitaria de 1918 y creación de YPF en 1922 como hito de soberanía energética."
+      },
+      {
+        "signal": "mixto",
+        "text": "Mantenimiento de la Caja de Conversión (con convertibilidad suspendida desde 1914) y austeridad fiscal; el Senado opositor bloqueó el proyecto de impuesto a los réditos (1918) y leyes laborales."
+      },
+      {
+        "signal": "alerta",
+        "text": "Fuerte conflictividad obrera y represión estatal durante la Semana Trágica (1919) y las huelgas rurales de la Patagonia Rebelde (1920-1922)."
+      }
+    ],
+    "analyses": [
+      {
+        "id": "1916-1922-analisis-1",
+        "title": "¿Fue populista en lo económico el primer gobierno de Yrigoyen?",
+        "category": "Política Fiscal y Macroeconomía",
+        "badge": "En debate",
+        "claim": "Se suele atribuir a la primera presidencia de Yrigoyen el origen del populismo económico argentino por la ampliación del empleo público y la intervención estatal.",
+        "shortDebunk": "La evidencia macroeconómica muestra que su primer mandato mantuvo superávit fiscal primario, prudencia monetaria y reducción relativa de la deuda, aunque inauguró la política de masas y el nacionalismo económico.",
+        "deepAnalysis": "Historiadores económicos como Gerardo Della Paolera, María Alejandra Irigoin, Carlos Bozzoli y Alejandro Gómez señalan que entre 1916 y 1922 Yrigoyen enfrentó un derrumbe de los ingresos aduaneros provocado por la Primera Guerra Mundial y gobernó sin mayoría legislativa en el Senado. Lejos de un desborde fiscal, sostuvo la Caja de Conversión, aplicó una política monetaria contractiva, obtuvo un superávit fiscal primario promedio del 4,3% y redujo la tasa relativa de endeudamiento. Al mismo tiempo, introdujo derechos de exportación en 1918 tras el rechazo legislativo al impuesto a los réditos, sancionó leyes de arrendamiento rural, reorganizó el Banco Hipotecario Nacional, reguló tarifas ferroviarias y creó YPF en 1922, combinando ortodoxia macroeconómica con una agenda nacionalista y social.",
+        "dataPoints": [
+          "El índice del costo de la vida (base 1914=100) pasó de 115 en 1916 a un pico de 186 en 1920 y cayó a 139 en 1922, mientras el salario diario obrero en Capital Federal subió de $3,81 (1914) a $6,50 (1922), elevando el índice de salario real a 123 puntos (INDEC).",
+          "Los gastos totales pasaron de 422 millones de pesos en 1918 (8,5% del PBI en 1920) a 614 millones en 1922, mientras el primer mandato registró un crecimiento promedio del 3,1% anual y superávit fiscal primario del 4,3% (Nueva Historia Argentina; UTDT: Della Paolera et al.)."
+        ],
+        "source": "UTDT (Della Paolera et al., Gómez); INDEC; CIPPEC; Nueva Historia Argentina; REALPOLITIK"
       }
     ],
     "photoUrl": "/avatars/hipolito-yrigoyen.jpg"
@@ -922,5 +1419,81 @@ export const HISTORICAL_GESTIONES_1900 = [
       }
     ],
     "photoUrl": "/avatars/jose-figueroa-alcorta.jpg"
+  },
+  {
+    "id": "1898-1904",
+    "period": "1898–1904",
+    "president": "Julio Argentino Roca (2ª Pres.)",
+    "shortName": "Roca (2ª)",
+    "title": "Segunda Presidencia de Julio Argentino Roca (1898–1904)",
+    "subtitle": "Partido Autonomista Nacional (PAN) · Mandato constitucional",
+    "isCurrent": false,
+    "status": "active",
+    "heritageSummary": "El segundo mandato de Roca consolidó la estabilidad monetaria mediante la Ley de Conversión de 1899, que fijó la paridad en 2,27 pesos papel por peso oro, e impulsó una fuerte expansión agroexportadora y ferroviaria. Sin embargo, el crecimiento económico y la reducción de la deuda convivieron con déficits fiscales recurrentes, conflictividad social reprimida mediante la Ley de Residencia y una marcada desigualdad distributiva.",
+    "metrics": [
+      {
+        "label": "Exportaciones anuales",
+        "value": "264,2 M $ oro",
+        "delta": "+42,9% vs. 1899",
+        "signal": "favorable",
+        "note": "Récord histórico en estadísticas oficiales de 1904, con superávit comercial sostenido durante todo el sexenio.",
+        "source": "Todo Argentina (Estadísticas oficiales)"
+      },
+      {
+        "label": "Extensión ferroviaria",
+        "value": "19.430 km",
+        "delta": "+4.116 km (+26,9%)",
+        "signal": "favorable",
+        "note": "Expansión financiada principalmente con capitales británicos; el capital invertido pasó de 522,4 M a 608,0 M de pesos oro.",
+        "source": "Todo Argentina (Obras públicas)"
+      },
+      {
+        "label": "Deuda pública nacional",
+        "value": "426,6 M $ oro",
+        "delta": "-22,3% vs. 1899",
+        "signal": "favorable",
+        "note": "Reducción neta desde 548,9 M $ oro en 1899 sin asumir nuevas obligaciones, pese al retiro del proyecto de unificación de 1901.",
+        "source": "Gerchunoff, Rocchi y Rossi / Todo Argentina"
+      },
+      {
+        "label": "Salarios reales urbanos",
+        "value": "1,15 canastas",
+        "delta": "+2,3% anual prom.",
+        "signal": "mixto",
+        "note": "Fuerte recuperación inicial impulsada por la deflación de 1898-1901 (subas de 4% a 5% anual), seguida de desaceleración desde 1902.",
+        "source": "RECyT (Salarios reales urbanos 1898-1913)"
+      }
+    ],
+    "highlights": [
+      {
+        "signal": "favorable",
+        "text": "La Ley de Conversión de 1899 fijó el tipo de cambio en 44 centavos oro por peso papel (2,27 a 1) y creó la Caja de Conversión, estabilizando la moneda hasta 1914."
+      },
+      {
+        "signal": "mixto",
+        "text": "Los Pactos de Mayo con Chile distendieron el conflicto limítrofe y la Doctrina Drago prohibió la intervención armada por deuda, aunque la modernización militar presionó el gasto fiscal."
+      },
+      {
+        "signal": "alerta",
+        "text": "El auge agroexportador coexistió con precariedad laboral, ausencia de políticas redistributivas y la sanción de la Ley de Residencia para expulsar a extranjeros por razones ideológicas."
+      }
+    ],
+    "analyses": [
+      {
+        "id": "1898-1904-analisis-1",
+        "title": "La Ley de Conversión de 1899: ¿estabilidad monetaria o sesgo distributivo?",
+        "category": "Política Monetaria",
+        "badge": "En debate",
+        "claim": "La convertibilidad de 1899 fue un éxito técnico neutral que estabilizó la economía y benefició por igual a toda la sociedad argentina.",
+        "shortDebunk": "Logró estabilidad cambiaria y un respaldo metálico de hasta 70%, pero su diseño respondió a intereses agroexportadores y su éxito dependió del flujo externo de oro.",
+        "deepAnalysis": "Impulsada por el ministro José María Rosa con respaldo de Carlos Pellegrini y Ernesto Tornquist, la Ley de Conversión de 1899 fijó la paridad en 2,27 pesos papel por peso oro (44 centavos oro por peso papel), evitando una paridad uno a uno que habría perjudicado a los exportadores. El régimen operó de forma automática gracias al ingreso neto de capitales y al superávit comercial consolidado desde 1903, alcanzando un respaldo metálico del 70% de la emisión. No obstante, investigaciones del BCRA e historiografía económica señalan que el esquema priorizó la estabilidad cambiaria para la clase terrateniente y el comercio británico, mientras los salarios reales urbanos, tras crecer con la deflación de 1898-1901, comenzaron a declinar desde 1902 en un contexto de alta desigualdad y represión sindical.",
+        "dataPoints": [
+          "Paridad fijada en 2,27 pesos papel por peso oro (0,44 pesos oro por peso papel), con un respaldo metálico que llegó a cubrir el 70% de la emisión monetaria.",
+          "Saldo comercial positivo sostenido (de 68,1 M pesos oro en 1899 a 76,9 M pesos oro en 1904) y reducción de la deuda nacional de 548,9 M a 426,6 M pesos oro."
+        ],
+        "source": "BCRA (Publicaciones de Investigaciones Económicas) / Miramardiario / Todo Argentina / RECyT"
+      }
+    ],
+    "photoUrl": "/avatars/julio-argentino-roca.jpg"
   }
 ];

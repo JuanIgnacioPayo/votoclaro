@@ -141,17 +141,10 @@ def step1_enrich_sources(nb_id: str, pid: str, name: str, role: str) -> None:
     for q in queries:
         try:
             log(f"  [Paso 1/3] Buscando e importando fuentes NLM: {q[:72]}...")
-            start_out = run_nlm(
-                ["research", "start", q, "--notebook-id", nb_id, "--mode", "fast"],
-                timeout=90,
+            run_nlm(
+                ["research", "start", q, "--notebook-id", nb_id, "--mode", "fast", "--force", "--auto-import"],
+                timeout=120,
             )
-            m_task = re.search(r"([0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12})", start_out, re.I)
-            task_id = m_task.group(1) if m_task else ""
-            run_nlm(["research", "status", nb_id, "--max-wait", "45"], timeout=70)
-            imp_args = ["research", "import", nb_id]
-            if task_id:
-                imp_args.append(task_id)
-            run_nlm(imp_args, timeout=70)
             time.sleep(4)
         except Exception as exc:
             log(f"  Aviso en enriquecimiento NLM ({pid}): {exc}")
@@ -203,11 +196,9 @@ def step3_generate_and_download_audio(nb_id: str, pid: str, name: str, brief: st
 
     create_out = run_nlm(
         [
-            "studio",
+            "audio",
             "create",
             nb_id,
-            "--type",
-            "audio",
             "--format",
             "deep_dive",
             "--length",
@@ -217,6 +208,7 @@ def step3_generate_and_download_audio(nb_id: str, pid: str, name: str, brief: st
             "--focus",
             focus[:1400],
             "--confirm",
+            "--json",
         ],
         timeout=120,
     )

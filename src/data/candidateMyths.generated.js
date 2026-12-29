@@ -212,6 +212,36 @@ export const GENERATED_CANDIDATE_MYTHS = {
       "source": "Secretaría de Seguridad Social de Santa Fe y RosarioPlus"
     }
   ],
+  "martin-llaryora": [
+    {
+      "id": "martin-llaryora-verdad-1",
+      "category": "verdad",
+      "claim": "El Gobierno de Córdoba pagó más de $64 millones en 2026 a la empresa vinculada a Fernando Cerimedo y más de $30.300 millones en pauta en 2025.",
+      "explanation": "Registros oficiales del Portal de Transparencia de Córdoba relevados por Chequeado y la red Ruido confirman pagos por al menos $64,7 millones en 2026 a Madero Media Group (holding vinculado a La Derecha Diario y a Fernando Cerimedo), sumados a $51,6 millones en 2025. Además, en 2025 la administración provincial ejecutó al menos $30.332 millones en servicios publicitarios y de propaganda.",
+      "source": "Portal de Transparencia de Córdoba / Chequeado y Red Ruido"
+    },
+    {
+      "id": "martin-llaryora-media-verdad-2",
+      "category": "media_verdad",
+      "claim": "El acuerdo alcanzado por Llaryora con ANSES ante la Corte Suprema restituyó el financiamiento necesario para cubrir el déficit de la Caja de Jubilaciones.",
+      "explanation": "Si bien Nación reconoció formalmente la deuda en mayo de 2025 y comprometió transferencias por $60.000 millones en 12 cuotas mensuales de $5.000 millones, esa suma representa una fracción de los $22.000 millones mensuales que calcula la Provincia. Además, quedaron pendientes auditorías cruzadas y en noviembre de 2026 Córdoba firmó una compensación de deudas que dejó un saldo de $295.746 millones a pagar a Nación hasta diciembre de 2027.",
+      "source": "Corte Suprema de Justicia de la Nación / Hoy Día Córdoba / Puntal / Perfil"
+    },
+    {
+      "id": "martin-llaryora-mentira-3",
+      "category": "mentira",
+      "claim": "En Argentina cuatro de cada diez personas son pobres e indigentes, según afirmó Martín Llaryora.",
+      "explanation": "La afirmación suma erróneamente dos indicadores superpuestos del INDEC correspondientes al segundo semestre de 2016: 30,3% de pobreza y 6,1% de indigencia. Según la metodología oficial, toda persona indigente ya está contabilizada dentro del total de pobres, por lo que la cifra real era de tres de cada diez personas.",
+      "source": "INDEC (EPH 2° semestre 2016) / Chequeado"
+    },
+    {
+      "id": "martin-llaryora-no-demostrado-4",
+      "category": "no_demostrado",
+      "claim": "Los contratos de publicidad oficial de Córdoba con consultoras y firmas recién creadas constituyen un delito de desvío electoral probado.",
+      "explanation": "En 2024 el Tribunal de Cuentas de Córdoba frenó pagos de publicidad oficial por sospecha de uso político tras detectarse contrataciones a empresas creadas hasta 19 días antes de recibir fondos públicos, y el Ejecutivo no informó los servicios prestados por Madero Media Group en 2026. No obstante, no existe condena judicial firme ni prueba penal concluyente que acredite delito, por lo que rige el principio de presunción de inocencia.",
+      "source": "Tribunal de Cuentas de Córdoba / Chequeado y Red Ruido"
+    }
+  ],
   "miguel-angel-pichetto": [
     {
       "id": "miguel-angel-pichetto-verdad-1",
@@ -240,6 +270,36 @@ export const GENERATED_CANDIDATE_MYTHS = {
       "claim": "El 65% del presupuesto nacional se destina a planes sociales, piqueteros y cooperativas, según sostuvo Pichetto.",
       "explanation": "La afirmación es falsa: según datos oficiales de ejecución presupuestaria de 2019, la partida de Seguridad Social representaba el 49% del gasto total, pero estaba compuesta mayoritariamente por jubilaciones y pensiones (34% del presupuesto). Los programas de Promoción y Asistencia Social apenas alcanzaban el 1,82% del presupuesto nacional, o el 4,7% al sumar la Asignación Universal por Hijo.",
       "source": "Ministerio de Economía de la Nación / ASAP / Chequeado"
+    }
+  ],
+  "cesar-biondini": [
+    {
+      "id": "cesar-biondini-verdad-1",
+      "category": "verdad",
+      "claim": "César Biondini nunca superó el piso de las PASO presidenciales ni logró bancas legislativas con el Frente Patriota Federal.",
+      "explanation": "En las PASO presidenciales de agosto de 2023, la fórmula César Biondini - Mariel Avendaño obtuvo 51.850 votos (0,21%, puesto 15 de 27), quedando por debajo del umbral legal del 1,5% para competir en las generales. En las legislativas nacionales de 2025 el Frente Patriota Federal alcanzó el 0,27% en la Ciudad de Buenos Aires y el 0,49% en Diputados a nivel nacional (114.747 votos), manteniéndose sin bancas en el Congreso Nacional ni en las legislaturas.",
+      "source": "Cámara Nacional Electoral, Parlamentario y escrutinios de las PASO 2023 y legislativas 2025"
+    },
+    {
+      "id": "cesar-biondini-media-verdad-2",
+      "category": "media_verdad",
+      "claim": "Las carnicerías argentinas empezaron a vender carne de paloma como alternativa barata por la crisis económica, según publicaciones amplificadas por César Biondini.",
+      "explanation": "Si bien existió un informe televisivo de Crónica TV sobre la venta de dos pichones de paloma a $ 4.999, correspondía a un único comercio puntual en la ciudad de Alem, Misiones, sin evidencia de réplica en el resto del país. Además, según el informe de octubre de 2026 de la Cámara de la Industria y el Comercio de Carnes y Derivados (CICCRA), el kilo de pollo ($ 4.734,2) resultaba más económico que dos pichones de paloma.",
+      "source": "Chequeado (24/11/2026) y Cámara de la Industria y el Comercio de Carnes y Derivados (CICCRA)"
+    },
+    {
+      "id": "cesar-biondini-no-demostrado-3",
+      "category": "no_demostrado",
+      "claim": "César Biondini dirige actualmente un partido condenado o proscripto judicialmente por neonazismo.",
+      "explanation": "Aunque el 17 de marzo de 2009 la Corte Suprema disolvió al Partido Nuevo Triunfo —dirigido por su padre, Alejandro Biondini— por apología del odio y simbología nazi, César Biondini no registra condena firme ni proscripción judicial vigente sobre el Frente Patriota Federal. El 27 de noviembre de 2018 la Justicia Electoral otorgó personería jurídica definitiva al Frente Patriota.",
+      "source": "Corte Suprema de Justicia de la Nación (2009) y Justicia Electoral Nacional (2018)"
+    },
+    {
+      "id": "cesar-biondini-mentira-4",
+      "category": "mentira",
+      "claim": "La Justicia anuló definitivamente los fondos de impresión de boletas del espacio de Biondini en las PASO 2017.",
+      "explanation": "Es falso que la quita de fondos haya quedado firme: aunque la Cámara Nacional Electoral redujo inicialmente los recursos asignados para las PASO 2017 tras la polémica por 20 millones de pesos, el frente nacionalista recurrió la medida judicialmente. En febrero de 2020, la Corte Suprema de Justicia de la Nación revocó la resolución de la Cámara Nacional Electoral y falló a favor del partido.",
+      "source": "Corte Suprema de Justicia de la Nación (febrero de 2020) y Cámara Nacional Electoral"
     }
   ]
 };
