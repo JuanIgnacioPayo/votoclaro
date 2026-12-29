@@ -1,4 +1,4 @@
-import { useMemo, useState } from 'react';
+import { useEffect, useMemo, useRef, useState } from 'react';
 import { createPortal } from 'react-dom';
 import { Link, useNavigate, useParams } from 'react-router-dom';
 import {
@@ -60,7 +60,25 @@ export default function GestionPage() {
   const [expanded, setExpanded] = useState({});
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [player, setPlayer] = useState(null);
+  const sidebarNavRef = useRef(null);
   useModalBackClose(Boolean(player), () => setPlayer(null));
+
+  // Permite scrollear la barra lateral con la rueda del mouse solo pasando el cursor por arriba (sin cliquear)
+  useEffect(() => {
+    const el = sidebarNavRef.current;
+    if (!el) return;
+    const onWheel = (e) => {
+      if (el.scrollHeight <= el.clientHeight + 2) return;
+      const atTop = el.scrollTop <= 0 && e.deltaY < 0;
+      const atBottom = el.scrollTop + el.clientHeight >= el.scrollHeight - 1 && e.deltaY > 0;
+      if (!atTop && !atBottom) {
+        e.preventDefault();
+        el.scrollTop += e.deltaY;
+      }
+    };
+    el.addEventListener('wheel', onWheel, { passive: false });
+    return () => el.removeEventListener('wheel', onWheel);
+  }, []);
 
   const toggle = (id) => setExpanded((prev) => ({ ...prev, [id]: !prev[id] }));
 
@@ -153,7 +171,10 @@ export default function GestionPage() {
               Presidencias ({GESTIONES.length})
             </p>
 
-            <nav className="max-h-[calc(100vh-11rem)] space-y-1 overflow-y-auto pr-1 [scrollbar-width:thin]">
+            <nav
+              ref={sidebarNavRef}
+              className="dark-scroll relative z-20 max-h-[calc(100vh-11rem)] space-y-1 overflow-y-auto overscroll-contain pr-1"
+            >
               {GESTIONES.map((g) => {
                 const isActive = g.id === gestion.id;
                 return (

@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { ArrowUpRight, ChevronLeft, ChevronRight, CloudLightning, History, LineChart } from 'lucide-react';
 import {
@@ -18,6 +18,26 @@ export default function PresidentialTimelineChart({ activeGestionId = '' }) {
   const [indicatorIdx, setIndicatorIdx] = useState(0);
   const [hoveredId, setHoveredId] = useState(null);
   const [showShocks, setShowShocks] = useState(true);
+  const chartScrollRef = useRef(null);
+
+  // Permite scrollear horizontalmente el gráfico (ej. Desde 1900) solo pasando el cursor por arriba
+  useEffect(() => {
+    const el = chartScrollRef.current;
+    if (!el) return;
+    const onWheel = (e) => {
+      if (el.scrollWidth <= el.clientWidth + 4) return;
+      if (Math.abs(e.deltaY) > Math.abs(e.deltaX)) {
+        const atLeft = el.scrollLeft <= 0 && e.deltaY < 0;
+        const atRight = el.scrollLeft + el.clientWidth >= el.scrollWidth - 2 && e.deltaY > 0;
+        if (!atLeft && !atRight) {
+          e.preventDefault();
+          el.scrollLeft += e.deltaY;
+        }
+      }
+    };
+    el.addEventListener('wheel', onWheel, { passive: false });
+    return () => el.removeEventListener('wheel', onWheel);
+  }, []);
 
   const hasSigloXX = PRESIDENTIAL_TIMELINE.some((p) => p.era === 'sigloXX');
   const [eraMode, setEraMode] = useState(() => {
@@ -278,7 +298,10 @@ export default function PresidentialTimelineChart({ activeGestionId = '' }) {
           <ChevronLeft size={22} />
         </button>
 
-        <div className="min-w-0 flex-1 overflow-x-auto pb-1">
+        <div
+          ref={chartScrollRef}
+          className="dark-scroll min-w-0 flex-1 overflow-x-auto overscroll-x-contain pb-1"
+        >
           <div className="w-full" style={{ minWidth: `${Math.max(660, visibleTimeline.length * 76)}px` }}>
             <svg
               viewBox={`0 0 ${W} ${H}`}
