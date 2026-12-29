@@ -2,8 +2,9 @@
   "guillermo-moreno": {
     "global": {
       "url": "/audio/guillermo-moreno/global.mp3",
-      "durationSec": 67.01,
-      "hash": "1c4341d53cf71f1a"
+      "durationSec": 975.41,
+      "hash": "290bb4ae262be567",
+      "format": "deep_dive_nlm"
     },
     "axes": {
       "economia": {
@@ -47,8 +48,9 @@
   "javier-milei": {
     "global": {
       "url": "/audio/javier-milei/global.mp3",
-      "durationSec": 77.09,
-      "hash": "c855bbc0f239466f"
+      "durationSec": 677.69,
+      "hash": "2f226485c4920076",
+      "format": "deep_dive_nlm"
     },
     "axes": {
       "economia": {
@@ -92,8 +94,9 @@
   "axel-kicillof": {
     "global": {
       "url": "/audio/axel-kicillof/global.mp3",
-      "durationSec": 106.84,
-      "hash": "0e54075ef3413687"
+      "durationSec": 1186.48,
+      "hash": "4f684929623c0bb6",
+      "format": "deep_dive_nlm"
     },
     "axes": {
       "economia": {
@@ -402,6 +405,14 @@
         "hash": "5b16f8dd3a980cdc",
         "voice": "Kore"
       }
+    }
+  },
+  "sergio-massa": {
+    "global": {
+      "url": "/audio/sergio-massa/global.mp3",
+      "durationSec": 758.2,
+      "hash": "96f503cdbcaa291f",
+      "format": "deep_dive_nlm"
     }
   }
 }
