@@ -96,8 +96,8 @@ export default function PresidentialTimelineChart({ activeGestionId = '' }) {
   const rankMap = computeIndicatorRankMap(visibleTimeline, indicator);
 
   const NAME_TIER_SVG = {
-    best: { bg: 'rgba(251,191,36,0.22)', stroke: '#f59e0b', strokeW: 1.5, text: '#fde047' },
-    good: { bg: 'rgba(16,185,129,0.16)', stroke: '#10b981', strokeW: 1.1, text: '#6ee7b7' },
+    best: { bg: 'rgba(16,185,129,0.28)', stroke: '#fbbf24', strokeW: 1.7, text: '#d1fae5' },
+    good: { bg: 'rgba(16,185,129,0.14)', stroke: '#10b981', strokeW: 1.1, text: '#6ee7b7' },
     mid: { bg: 'transparent', stroke: 'transparent', strokeW: 0, text: 'rgba(255,255,255,0.82)' },
     bad: { bg: 'rgba(244,63,94,0.14)', stroke: 'rgba(244,63,94,0.5)', strokeW: 1.1, text: '#fda4af' },
     worst: { bg: 'rgba(220,38,38,0.34)', stroke: '#881337', strokeW: 2.0, text: '#fecaca' },
@@ -587,7 +587,7 @@ export default function PresidentialTimelineChart({ activeGestionId = '' }) {
       {/* Leyenda del código de colores en los nombres */}
       <div className="mt-2 flex flex-wrap items-center justify-center gap-3 text-[10px] font-bold text-white/55">
         <span className="inline-flex items-center gap-1">
-          <span className="inline-block h-2.5 w-2.5 rounded border border-amber-400 bg-amber-400/30" /> ★ Mejor
+          <span className="inline-block h-2.5 w-2.5 rounded border-2 border-amber-300 bg-emerald-500/40" /> ★ Mejor
         </span>
         <span className="inline-flex items-center gap-1">
           <span className="inline-block h-2.5 w-2.5 rounded border border-emerald-400 bg-emerald-400/20" /> Mejores

@@ -68,9 +68,9 @@ export function computeIndicatorRankMap(points, indicator) {
 
 const TIER_STYLES = {
   best: {
-    bar: 'bg-gradient-to-r from-amber-500 to-yellow-300',
-    badge: 'border-amber-400/70 bg-amber-400/20 text-yellow-200',
-    rowBorder: 'border-amber-400/35 bg-amber-400/[0.06]',
+    bar: 'bg-gradient-to-r from-emerald-500 via-emerald-400 to-amber-300',
+    badge: 'border-amber-300/80 bg-emerald-500/25 text-emerald-100 ring-1 ring-amber-300/40',
+    rowBorder: 'border-amber-400/45 bg-emerald-500/[0.08]',
     label: 'Mejor',
   },
   good: {
@@ -259,7 +259,7 @@ export default function PresidentScorecardChart({ gestionId }) {
       {/* Leyenda de colores */}
       <div className="mt-4 flex flex-wrap items-center justify-center gap-3 border-t border-white/[0.07] pt-3 text-[10px] font-bold text-white/60">
         <span className="inline-flex items-center gap-1.5">
-          <span className="h-2.5 w-2.5 rounded-full bg-yellow-400" /> ★ Mejor del ranking
+          <span className="h-2.5 w-2.5 rounded-full border-2 border-amber-300 bg-emerald-400" /> ★ Mejor del ranking
         </span>
         <span className="inline-flex items-center gap-1.5">
           <span className="h-2.5 w-2.5 rounded-full bg-emerald-400" /> Entre los mejores
