@@ -112,7 +112,10 @@ def extract_json_from_nlm(raw_out: str) -> dict:
     end = txt.rfind("}")
     if start == -1 or end == -1:
         raise ValueError(f"Sin objeto JSON válido en respuesta NLM: {txt[:200]}")
-    return json.loads(txt[start : end + 1])
+    body = txt[start : end + 1]
+    # Sanitiza escapes markdown inválidos en JSON (ej. \$, \_, \ ) que a veces emite NotebookLM
+    body = re.sub(r'\\(?!["\\/bfnrtu])', "", body)
+    return json.loads(body)
 
 
 def build_prompt(pol_name: str, pol_role: str) -> str:
