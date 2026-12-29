@@ -1,6 +1,7 @@
 import { NavLink, useLocation } from 'react-router-dom';
 import Logo from './Logo';
 import { useData } from '../lib/DataContext';
+import AdminQueueDrawer from './AdminQueueDrawer';
 
 const SOCIAL_LINKS = [
   {
@@ -94,6 +95,7 @@ export default function TopNav() {
         </div>
 
         <nav className="flex shrink-0 items-center gap-1.5 sm:gap-2" aria-label="Redes sociales">
+          <AdminQueueDrawer />
           {SOCIAL_LINKS.map((s) => (
             <a
               key={s.id}
