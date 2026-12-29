@@ -59,6 +59,7 @@ export default function GestionPage() {
 
   const [expanded, setExpanded] = useState({});
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+  const [selectedIndicatorId, setSelectedIndicatorId] = useState('pobreza');
   const [player, setPlayer] = useState(null);
   const sidebarNavRef = useRef(null);
   useModalBackClose(Boolean(player), () => setPlayer(null));
@@ -283,12 +284,20 @@ export default function GestionPage() {
 
       {/* Radiografía integral de este presidente (todos los indicadores juntos con colores de calidad) */}
       <div className="mt-6">
-        <PresidentScorecardChart gestionId={gestion.id} />
+        <PresidentScorecardChart
+          gestionId={gestion.id}
+          selectedIndicatorId={selectedIndicatorId}
+          onSelectIndicator={setSelectedIndicatorId}
+        />
       </div>
 
       {/* Comparador histórico en línea de tiempo (1983–2027) */}
       <section aria-label="Línea de tiempo presidencial comparada" className="mt-6">
-        <PresidentialTimelineChart activeGestionId={gestion.id} />
+        <PresidentialTimelineChart
+          activeGestionId={gestion.id}
+          selectedIndicatorId={selectedIndicatorId}
+          onSelectIndicator={setSelectedIndicatorId}
+        />
       </section>
 
       {/* Tablero visual: Termómetro de bolsillo y macro */}

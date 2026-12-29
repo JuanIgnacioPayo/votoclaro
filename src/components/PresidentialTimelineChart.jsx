@@ -13,9 +13,27 @@ import { computeIndicatorRankMap } from './PresidentScorecardChart';
  * Soporta series dobles (ej. Deuda Bruta vs. Neta y Reservas Brutas vs. Netas),
  * título grande con flechas Anterior/Siguiente y clic directo a `/gestion/:id`.
  */
-export default function PresidentialTimelineChart({ activeGestionId = '' }) {
+export default function PresidentialTimelineChart({
+  activeGestionId = '',
+  selectedIndicatorId,
+  onSelectIndicator,
+}) {
   const navigate = useNavigate();
-  const [indicatorIdx, setIndicatorIdx] = useState(0);
+  const [localIndicatorIdx, setLocalIndicatorIdx] = useState(0);
+  const controlledIdx =
+    selectedIndicatorId != null
+      ? TIMELINE_INDICATORS.findIndex((i) => i.id === selectedIndicatorId)
+      : -1;
+  const indicatorIdx = controlledIdx >= 0 ? controlledIdx : localIndicatorIdx;
+  const setIndicatorIdx = (nextOrUpdater) => {
+    const resolved =
+      typeof nextOrUpdater === 'function' ? nextOrUpdater(indicatorIdx) : nextOrUpdater;
+    const safeIdx = ((resolved % TIMELINE_INDICATORS.length) + TIMELINE_INDICATORS.length) % TIMELINE_INDICATORS.length;
+    setLocalIndicatorIdx(safeIdx);
+    if (typeof onSelectIndicator === 'function') {
+      onSelectIndicator(TIMELINE_INDICATORS[safeIdx].id);
+    }
+  };
   const [hoveredId, setHoveredId] = useState(null);
   const [showShocks, setShowShocks] = useState(true);
   const [isMobile, setIsMobile] = useState(() =>

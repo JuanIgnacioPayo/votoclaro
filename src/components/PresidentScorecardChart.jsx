@@ -171,8 +171,19 @@ function describePetalPath(cx, cy, rInner, rOuter, startAngle, endAngle) {
  * Radiografía integral de un presidente en un ÚNICO gráfico de Rueda de Pétalos (Polar Chart):
  * cada pétalo representa un indicador oficial, escalado y coloreado según su desempeño histórico.
  */
-export default function PresidentScorecardChart({ gestionId }) {
-  const [selectedId, setSelectedId] = useState(null);
+export default function PresidentScorecardChart({
+  gestionId,
+  selectedIndicatorId,
+  onSelectIndicator,
+}) {
+  const [localSelectedId, setLocalSelectedId] = useState(null);
+  const selectedId = selectedIndicatorId ?? localSelectedId;
+  const setSelectedId = (id) => {
+    setLocalSelectedId(id);
+    if (typeof onSelectIndicator === 'function') {
+      onSelectIndicator(id);
+    }
+  };
 
   const presidentEntry = useMemo(
     () => PRESIDENTIAL_TIMELINE.find((p) => p.id === gestionId) || null,
