@@ -48,13 +48,13 @@ export default function PresidentialTimelineChart({ activeGestionId = '' }) {
         ? PRESIDENTIAL_TIMELINE.filter((p) => p.era === 'pre1983' || p.era === 'democracia')
         : PRESIDENTIAL_TIMELINE.filter((p) => p.era === 'democracia');
 
-  // Dimensiones SVG responsivas (se expande automáticamente al sumar presidencias desde 1900)
-  const W = Math.max(900, visibleTimeline.length * 88);
-  const H = showShocks ? 332 : 305;
-  const PAD_L = 62;
-  const PAD_R = 38;
-  const PAD_T = showShocks ? 56 : 36;
-  const PAD_B = 72;
+  // Dimensiones SVG responsivas (relación ancha ~3.5:1 para ocupar 100% del ancho sin pasarse de alto)
+  const W = Math.max(1060, visibleTimeline.length * 108);
+  const H = showShocks ? 320 : 295;
+  const PAD_L = 56;
+  const PAD_R = 30;
+  const PAD_T = showShocks ? 52 : 32;
+  const PAD_B = 66;
   const plotW = W - PAD_L - PAD_R;
   const plotH = H - PAD_T - PAD_B;
 
@@ -210,44 +210,20 @@ export default function PresidentialTimelineChart({ activeGestionId = '' }) {
         </div>
       </div>
 
-      {/* Título grande del tópico actual + 2 flechas prominentes para navegar adelante y atrás */}
-      <div className="mt-2.5 flex items-center justify-between gap-2 sm:gap-4 rounded-2xl border border-white/[0.08] bg-black/30 px-3 py-2.5 sm:px-4 sm:py-3">
-        <button
-          type="button"
-          onClick={goPrev}
-          aria-label={`Indicador anterior: ${prevIndicator.label}`}
-          title={`Anterior: ${prevIndicator.label}`}
-          className="inline-flex h-10 shrink-0 items-center gap-1 rounded-xl border border-white/15 bg-white/[0.06] px-2.5 text-xs font-bold text-white transition hover:border-brand-400/60 hover:bg-brand-400/20 hover:text-brand-200 active:scale-95 sm:h-11 sm:px-3.5"
-        >
-          <ChevronLeft size={18} />
-          <span className="hidden md:inline max-w-[115px] truncate">{prevIndicator.label}</span>
-        </button>
-
-        <div className="min-w-0 flex-1 text-center">
-          <div className="flex items-center justify-center gap-2">
-            <span
-              className="h-2.5 w-2.5 shrink-0 rounded-full"
-              style={{ backgroundColor: indicator.color }}
-            />
-            <h3 className="text-base font-extrabold tracking-tight text-white sm:text-xl md:text-2xl">
-              {indicator.title || indicator.label}
-            </h3>
-          </div>
-          <p className="mx-auto mt-1 max-w-2xl text-[11px] leading-snug text-white/60 sm:text-xs">
-            {indicator.subtitle}
-          </p>
+      {/* Título grande del tópico actual (limpio y centrado) */}
+      <div className="mt-2.5 rounded-2xl border border-white/[0.08] bg-black/30 px-4 py-2.5 text-center sm:py-3">
+        <div className="flex items-center justify-center gap-2">
+          <span
+            className="h-2.5 w-2.5 shrink-0 rounded-full"
+            style={{ backgroundColor: indicator.color }}
+          />
+          <h3 className="text-base font-extrabold tracking-tight text-white sm:text-xl md:text-2xl">
+            {indicator.title || indicator.label}
+          </h3>
         </div>
-
-        <button
-          type="button"
-          onClick={goNext}
-          aria-label={`Siguiente indicador: ${nextIndicator.label}`}
-          title={`Siguiente: ${nextIndicator.label}`}
-          className="inline-flex h-10 shrink-0 items-center gap-1 rounded-xl border border-brand-400/45 bg-brand-400/15 px-2.5 text-xs font-bold text-brand-200 transition hover:bg-brand-400 hover:text-ink-950 active:scale-95 sm:h-11 sm:px-3.5"
-        >
-          <span className="hidden md:inline max-w-[115px] truncate">{nextIndicator.label}</span>
-          <ChevronRight size={18} />
-        </button>
+        <p className="mx-auto mt-0.5 max-w-3xl text-[11px] leading-snug text-white/60 sm:text-xs">
+          {indicator.subtitle}
+        </p>
       </div>
 
       {/* Acceso rápido por píldoras (complementario a las flechas) */}
@@ -290,13 +266,24 @@ export default function PresidentialTimelineChart({ activeGestionId = '' }) {
         </div>
       )}
 
-      {/* Gráfico SVG interactivo */}
-      <div className="mt-2 overflow-x-auto pb-1">
-        <div style={{ minWidth: `${Math.max(660, visibleTimeline.length * 74)}px` }}>
-          <svg
-            viewBox={`0 0 ${W} ${H}`}
-            className="mx-auto h-auto max-h-[38vh] w-full select-none sm:max-h-[45vh]"
-            role="img"
+      {/* Gráfico SVG a 100% ancho flanqueado por las 2 flechas a la altura del gráfico */}
+      <div className="mt-2 flex items-center gap-2 sm:gap-3">
+        <button
+          type="button"
+          onClick={goPrev}
+          aria-label={`Indicador anterior: ${prevIndicator.label}`}
+          title={`Anterior: ${prevIndicator.label}`}
+          className="hidden h-11 w-11 shrink-0 place-items-center rounded-full border border-white/15 bg-white/[0.06] text-white shadow-lg transition hover:scale-105 hover:border-brand-400/60 hover:bg-brand-400/20 hover:text-brand-200 active:scale-95 md:grid"
+        >
+          <ChevronLeft size={22} />
+        </button>
+
+        <div className="min-w-0 flex-1 overflow-x-auto pb-1">
+          <div className="w-full" style={{ minWidth: `${Math.max(660, visibleTimeline.length * 76)}px` }}>
+            <svg
+              viewBox={`0 0 ${W} ${H}`}
+              className="block h-auto w-full select-none"
+              role="img"
             aria-label={`Evolución histórica de ${indicator.title || indicator.label} por presidencia`}
           >
             <defs>
@@ -406,7 +393,7 @@ export default function PresidentialTimelineChart({ activeGestionId = '' }) {
               return (
                 <g
                   key={pt.id}
-                  className="cursor-pointer"
+                  className="cursor-pointer focus:outline-none"
                   onMouseEnter={() => setHoveredId(pt.id)}
                   onFocus={() => setHoveredId(pt.id)}
                   onClick={() => navigate(`/gestion/${pt.id}`)}
@@ -626,8 +613,39 @@ export default function PresidentialTimelineChart({ activeGestionId = '' }) {
                 </g>
               );
             })}
-          </svg>
+            </svg>
+          </div>
         </div>
+
+        <button
+          type="button"
+          onClick={goNext}
+          aria-label={`Siguiente indicador: ${nextIndicator.label}`}
+          title={`Siguiente: ${nextIndicator.label}`}
+          className="hidden h-11 w-11 shrink-0 place-items-center rounded-full border border-brand-400/60 bg-brand-400 text-ink-950 shadow-[0_0_20px_rgba(56,189,248,0.35)] transition hover:scale-105 hover:bg-brand-300 active:scale-95 md:grid"
+        >
+          <ChevronRight size={22} />
+        </button>
+      </div>
+
+      {/* Flechas móviles (50/50) justo debajo del gráfico */}
+      <div className="mt-2 grid grid-cols-2 gap-2 md:hidden">
+        <button
+          type="button"
+          onClick={goPrev}
+          className="inline-flex items-center justify-center gap-1 rounded-xl border border-white/15 bg-white/[0.06] px-3 py-2 text-xs font-bold text-white active:scale-95"
+        >
+          <ChevronLeft size={16} />
+          <span className="truncate">{prevIndicator.label}</span>
+        </button>
+        <button
+          type="button"
+          onClick={goNext}
+          className="inline-flex items-center justify-center gap-1 rounded-xl border border-brand-400/50 bg-brand-400 text-ink-950 px-3 py-2 text-xs font-bold active:scale-95"
+        >
+          <span className="truncate">{nextIndicator.label}</span>
+          <ChevronRight size={16} />
+        </button>
       </div>
 
       {/* Leyenda del código de colores en línea y nombres */}
