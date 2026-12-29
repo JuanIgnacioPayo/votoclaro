@@ -121,7 +121,6 @@ function buildOrgSchema() {
       'https://x.com/Aquienvoto_ar',
       'https://www.tiktok.com/@aquienvoto_ar',
       'https://www.instagram.com/aquienvoto/',
-      'https://votoclaro.com.ar',
     ],
   };
 }

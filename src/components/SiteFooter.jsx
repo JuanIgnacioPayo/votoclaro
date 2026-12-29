@@ -138,27 +138,6 @@ export default function SiteFooter() {
           </div>
         </div>
 
-        {/* Puente editorial hacia proyecto hermano del Congreso */}
-        <div className="flex flex-col items-start justify-between gap-3 rounded-2xl border border-brand-400/20 bg-brand-400/[0.04] px-4 py-3 text-xs sm:flex-row sm:items-center">
-          <div className="space-y-0.5">
-            <p className="text-[10px] font-extrabold uppercase tracking-wider text-brand-300">
-              Proyecto hermano · Congreso Nacional
-            </p>
-            <p className="text-white/75">
-              ¿Querés ver cómo votó cada diputado y senador en el Congreso? Seguí el registro nominal de ambas cámaras en{' '}
-              <strong className="text-white">votoclaro.com.ar</strong>.
-            </p>
-          </div>
-          <a
-            href="https://votoclaro.com.ar"
-            target="_blank"
-            rel="noopener"
-            className="shrink-0 rounded-xl border border-brand-400/35 bg-brand-400/15 px-3 py-1.5 text-xs font-extrabold text-brand-200 transition hover:bg-brand-400/25 hover:text-white"
-          >
-            Ir a votoclaro.com.ar →
-          </a>
-        </div>
-
         {/* Pie compacto con logo y links */}
         <div className="flex flex-col items-start justify-between gap-4 border-t border-white/[0.06] pt-5 text-xs text-white/45 sm:flex-row sm:items-center">
           <div className="flex items-center gap-3">
