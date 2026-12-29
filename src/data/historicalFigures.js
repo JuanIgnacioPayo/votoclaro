@@ -493,6 +493,125 @@ const CURATED_HISTORICAL_FIGURES = [
       'Fundador del kirchnerismo y referencia central del debate económico sobre tipo de cambio competitivo, superávits gemelos e intervención estatal.',
     source: 'INDEC · Banco Mundial · BCRA · Secretaría de Finanzas',
   },
+  {
+    id: 'jose-felix-uriburu',
+    name: 'José Félix Uriburu',
+    years: '1868–1932',
+    peakYear: 1930,
+    era: 'moderna',
+    roleType: 'militar',
+    deFacto: true,
+    gestionId: '1930-1932',
+    role: 'Presidente de facto (1930–1932) · Golpe de 1930',
+    photoUrl: '/avatars/jose-felix-uriburu.jpg',
+    summary:
+      'Encabezó el golpe militar del 6 de septiembre de 1930 que derrocó al presidente constitucional Hipólito Yrigoyen. Gobernó bajo estado de sitio, instauró la proscripción del radicalismo y dio inicio a medio siglo de quiebres constitucionales en la Argentina.',
+    legacyToday:
+      'Marcó el inicio del ciclo de golpes militares del siglo XX y la convalidación judicial de los gobiernos de facto mediante la acordada de la Corte de 1930.',
+    source: 'Acordada CSJN 1930 · Archivo General de la Nación',
+  },
+  {
+    id: 'edelmiro-farrell',
+    name: 'Edelmiro Julián Farrell',
+    years: '1887–1980',
+    peakYear: 1944,
+    era: 'moderna',
+    roleType: 'militar',
+    deFacto: true,
+    gestionId: '1943-1946',
+    role: 'Presidente de facto (1944–1946) · Revolución del 43',
+    photoUrl: '/avatars/edelmiro-farrell.jpg',
+    summary:
+      'Presidió el régimen militar surgido del golpe de junio de 1943 que puso fin a la Década Infame. Bajo su gestión, Juan Domingo Perón impulsó las reformas laborales desde la Secretaría de Trabajo y Previsión y se convocó a elecciones libres en febrero de 1946.',
+    legacyToday:
+      'Período bisagra en el que se consolidaron las bases sindicales y laborales que luego definirían al peronismo.',
+    source: 'Archivo General de la Nación · Academia Nacional de la Historia',
+  },
+  {
+    id: 'pedro-eugenio-aramburu',
+    name: 'Pedro Eugenio Aramburu',
+    years: '1903–1970',
+    peakYear: 1956,
+    era: 'siglo20',
+    roleType: 'militar',
+    deFacto: true,
+    gestionId: '1955-1958',
+    role: 'Presidente de facto (1955–1958) · Rev. Libertadora',
+    photoUrl: '/avatars/pedro-eugenio-aramburu.jpg',
+    summary:
+      'Condujo la llamada «Revolución Libertadora» tras el derrocamiento de Perón: prohibió al peronismo (Decreto 4161), derogó la Constitución de 1949, ordenó los fusilamientos de 1956 e incorporó a la Argentina al FMI y al Banco Mundial. Fue secuestrado y asesinado por Montoneros en 1970.',
+    legacyToday:
+      'Inauguró 18 años de proscripción electoral del peronismo y profundizó la polarización política y violencia de las décadas siguientes.',
+    source: 'Decreto-Ley 4161/56 · Archivo General de la Nación · FMI',
+  },
+  {
+    id: 'juan-carlos-ongania',
+    name: 'Juan Carlos Onganía',
+    years: '1914–1995',
+    peakYear: 1968,
+    era: 'siglo20',
+    roleType: 'militar',
+    deFacto: true,
+    gestionId: '1966-1973',
+    role: 'Presidente de facto (1966–1970) · Rev. Argentina',
+    photoUrl: '/avatars/juan-carlos-ongania.jpg',
+    summary:
+      'Asumió tras el golpe de 1966 contra Arturo Illia, disolvió el Congreso y los partidos políticos e intervino las universidades nacionales («Noche de los Bastones Largos», que provocó una fuga masiva de científicos). Aunque el Plan Krieger Vasena bajó inicialmente la inflación, su régimen autoritario colapsó tras el Cordobazo (1969).',
+    legacyToday:
+      'Símbolo de la censura, la intervención universitaria y la fractura social que aceleró la conflictividad política de los años 70.',
+    source: 'Archivo Histórico UBA · INDEC · Academia Nacional de la Historia',
+  },
+  {
+    id: 'alejandro-agustin-lanusse',
+    name: 'Alejandro Agustín Lanusse',
+    years: '1918–1996',
+    peakYear: 1972,
+    era: 'siglo20',
+    roleType: 'militar',
+    deFacto: true,
+    gestionId: '1966-1973',
+    role: 'Presidente de facto (1971–1973) · Rev. Argentina',
+    photoUrl: '/avatars/alejandro-agustin-lanusse.jpg',
+    summary:
+      'Último presidente de facto de la «Revolución Argentina». Impulsó el Gran Acuerdo Nacional y habilitó las elecciones libres de marzo de 1973 que pusieron fin a 18 años de proscripción peronista, aunque su mandato quedó marcado por la Masacre de Trelew (agosto de 1972).',
+    legacyToday:
+      'Protagonista de la salida electoral de 1973 y testigo clave luego en el Juicio a las Juntas de 1985.',
+    source: 'Archivo General de la Nación · Fallo Masacre de Trelew',
+  },
+  {
+    id: 'jorge-rafael-videla',
+    name: 'Jorge Rafael Videla',
+    years: '1925–2013',
+    peakYear: 1978,
+    era: 'siglo20',
+    roleType: 'militar',
+    deFacto: true,
+    gestionId: '1976-1983',
+    role: 'Presidente de facto (1976–1981) · Última dictadura',
+    photoUrl: '/avatars/jorge-rafael-videla.jpg',
+    summary:
+      'Encabezó la Junta Militar del golpe del 24 de marzo de 1976 y el plan sistemático de terrorismo de Estado (desapariciones forzadas, centros clandestinos y apropiación de bebés) probado por la CONADEP y la Justicia. En lo económico, la gestión de Martínez de Hoz desindustrializó el país y multiplicó casi ×6 la deuda externa. Condenado a reclusión perpetua por crímenes de lesa humanidad.',
+    legacyToday:
+      'El «Nunca Más» y el consenso democrático argentino se construyeron en repudio directo a los crímenes de lesa humanidad y el colapso económico de este período.',
+    source: 'Informe CONADEP · Juicio a las Juntas (CSJN 1985) · BCRA',
+  },
+  {
+    id: 'leopoldo-galtieri',
+    name: 'Leopoldo Fortunato Galtieri',
+    years: '1926–2003',
+    peakYear: 1982,
+    era: 'siglo20',
+    roleType: 'militar',
+    deFacto: true,
+    gestionId: '1976-1983',
+    role: 'Presidente de facto (1981–1982) · Guerra de Malvinas',
+    photoUrl: '/avatars/leopoldo-galtieri.jpg',
+    summary:
+      'Asumió la presidencia de facto en diciembre de 1981 en medio de una crisis económica y social profunda. Ordenó el desembarco en las Islas Malvinas el 2 de abril de 1982 sin previsión diplomática ni logística frente al Reino Unido; la derrota (649 argentinos caídos) provocó su caída y el fin definitivo de la dictadura militar.',
+    legacyToday:
+      'La Guerra de Malvinas dejó una herida permanente y un reclamo soberano constitucional por vía pacífica, además de sellar el final de los golpes militares en Argentina.',
+    source: 'Informe Rattenbach · Constitución Nacional (Disp. Transitoria 1ª)',
+  },
 ];
 
 export const HISTORICAL_FIGURES = [

@@ -244,6 +244,9 @@ export default function HistoricalFiguresPage() {
             <span className="inline-flex items-center gap-1.5">
               <span className="h-2.5 w-2.5 rounded-full bg-emerald-400" /> Economía, Ciencia e Ideas
             </span>
+            <span className="inline-flex items-center gap-1.5">
+              <span className="h-2.5 w-2.5 rounded-full border-2 border-[#881337] bg-red-500" /> Gobierno de facto
+            </span>
           </div>
         </div>
 
@@ -363,10 +366,11 @@ export default function HistoricalFiguresPage() {
                 .sort((a, b) => (a.fig.id === hoveredFigure?.id ? 1 : b.fig.id === hoveredFigure?.id ? -1 : 0))
                 .map(({ fig, x, y, laneKey }) => {
                   const meta = ROLE_META[laneKey];
+                  const ringColor = fig.deFacto ? '#ef4444' : meta.ring;
                   const isHov = hoveredFigure?.id === fig.id;
                   const r = isHov ? 23 : 18;
-                  const tipText = `${fig.name} (${fig.years})`;
-                  const tipW = Math.min(260, Math.max(125, tipText.length * 6.5 + 18));
+                  const tipText = `${fig.name} (${fig.years})${fig.deFacto ? ' · De facto' : ''}`;
+                  const tipW = Math.min(295, Math.max(130, tipText.length * 6.4 + 18));
                   const tipX = Math.max(PAD_L, Math.min(W - PAD_R - tipW, x - tipW / 2));
                   const tipY = y < 86 ? y + r + 8 : y - r - 30;
 
@@ -394,8 +398,8 @@ export default function HistoricalFiguresPage() {
                           cx={x}
                           cy={y}
                           r={r + 5}
-                          fill={meta.ring}
-                          fillOpacity="0.22"
+                          fill={ringColor}
+                          fillOpacity="0.24"
                         />
                       )}
 
@@ -405,8 +409,8 @@ export default function HistoricalFiguresPage() {
                         cy={y}
                         r={r}
                         fill="#0a0f1a"
-                        stroke={isHov ? '#ffffff' : meta.ring}
-                        strokeWidth={isHov ? '2.6' : fig.isPresident ? '2.2' : '1.5'}
+                        stroke={isHov ? '#ffffff' : ringColor}
+                        strokeWidth={isHov ? '2.6' : fig.deFacto ? '2.4' : fig.isPresident ? '2.2' : '1.5'}
                       />
                       {fig.photoUrl ? (
                         <image
@@ -441,7 +445,7 @@ export default function HistoricalFiguresPage() {
                             height={24}
                             rx="7"
                             fill="#05070d"
-                            stroke={meta.ring}
+                            stroke={ringColor}
                             strokeWidth="1.4"
                           />
                           <text
@@ -500,8 +504,12 @@ export default function HistoricalFiguresPage() {
                           <span className="inline-flex items-center gap-1 text-[10px] font-bold text-white/50">
                             <Clock size={10} /> {fig.years}
                           </span>
-                          <span className={`rounded-full border px-2 py-0.5 text-[9px] font-bold ${roleMeta.badge}`}>
-                            {roleMeta.label}
+                          <span className={`rounded-full border px-2 py-0.5 text-[9px] font-bold ${
+                            fig.deFacto
+                              ? 'border-[#881337] bg-red-600/25 text-red-200'
+                              : roleMeta.badge
+                          }`}>
+                            {fig.deFacto ? 'Gobierno de facto' : roleMeta.label}
                           </span>
                         </div>
                         <h2 className="mt-0.5 truncate text-sm font-extrabold text-white group-hover:text-brand-200">
