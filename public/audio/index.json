@@ -2,9 +2,8 @@
   "guillermo-moreno": {
     "global": {
       "url": "/audio/guillermo-moreno/global.mp3",
-      "durationSec": 975.41,
-      "hash": "290bb4ae262be567",
-      "format": "deep_dive_nlm"
+      "durationSec": 67.01,
+      "hash": "1c4341d53cf71f1a"
     },
     "axes": {
       "economia": {
@@ -48,9 +47,8 @@
   "javier-milei": {
     "global": {
       "url": "/audio/javier-milei/global.mp3",
-      "durationSec": 677.69,
-      "hash": "2f226485c4920076",
-      "format": "deep_dive_nlm"
+      "durationSec": 77.09,
+      "hash": "c855bbc0f239466f"
     },
     "axes": {
       "economia": {
@@ -94,9 +92,8 @@
   "axel-kicillof": {
     "global": {
       "url": "/audio/axel-kicillof/global.mp3",
-      "durationSec": 1186.48,
-      "hash": "4f684929623c0bb6",
-      "format": "deep_dive_nlm"
+      "durationSec": 106.84,
+      "hash": "0e54075ef3413687"
     },
     "axes": {
       "economia": {
@@ -138,11 +135,6 @@
     }
   },
   "cristina-fernandez-de-kirchner": {
-    "global": {
-      "url": "/audio/cristina-fernandez-de-kirchner/global.mp3",
-      "durationSec": 875.91,
-      "hash": "83a1c643f67cd210"
-    },
     "axes": {
       "economia": {
         "url": "/audio/cristina-fernandez-de-kirchner/axis_economia.mp3",
@@ -183,11 +175,6 @@
     }
   },
   "mauricio-macri": {
-    "global": {
-      "url": "/audio/mauricio-macri/global.mp3",
-      "durationSec": 809.38,
-      "hash": "3c0ea13bcf4b75ef"
-    },
     "axes": {
       "economia": {
         "url": "/audio/mauricio-macri/axis_economia.mp3",
@@ -228,11 +215,6 @@
     }
   },
   "victoria-villarruel": {
-    "global": {
-      "url": "/audio/victoria-villarruel/global.mp3",
-      "durationSec": 855.34,
-      "hash": "dd39b6f6fded9146"
-    },
     "axes": {
       "economia": {
         "url": "/audio/victoria-villarruel/axis_economia.mp3",
@@ -273,11 +255,6 @@
     }
   },
   "patricia-bullrich": {
-    "global": {
-      "url": "/audio/patricia-bullrich/global.mp3",
-      "durationSec": 332.88,
-      "hash": "9b769de6d6187f72"
-    },
     "axes": {
       "economia": {
         "url": "/audio/patricia-bullrich/axis_economia.mp3",
@@ -318,11 +295,6 @@
     }
   },
   "juan-grabois": {
-    "global": {
-      "url": "/audio/juan-grabois/global.mp3",
-      "durationSec": 349.39,
-      "hash": "a7ee4c33d91d1c52"
-    },
     "axes": {
       "economia": {
         "url": "/audio/juan-grabois/axis_economia.mp3",
@@ -363,11 +335,6 @@
     }
   },
   "myriam-bregman": {
-    "global": {
-      "url": "/audio/myriam-bregman/global.mp3",
-      "durationSec": 828.9,
-      "hash": "69f0d35bc0991dc2"
-    },
     "axes": {
       "economia": {
         "url": "/audio/myriam-bregman/axis_economia.mp3",
@@ -405,38 +372,6 @@
         "hash": "5b16f8dd3a980cdc",
         "voice": "Kore"
       }
-    }
-  },
-  "sergio-massa": {
-    "global": {
-      "url": "/audio/sergio-massa/global.mp3",
-      "durationSec": 758.2,
-      "hash": "96f503cdbcaa291f",
-      "format": "deep_dive_nlm"
-    }
-  },
-  "karina-milei": {
-    "global": {
-      "url": "/audio/karina-milei/global.mp3",
-      "durationSec": 1025.65,
-      "hash": "5e5c50ed8ff81956",
-      "format": "deep_dive_nlm"
-    }
-  },
-  "nicolas-del-cano": {
-    "global": {
-      "url": "/audio/nicolas-del-cano/global.mp3",
-      "durationSec": 952.24,
-      "hash": "1f36a3fbdfb6e44e",
-      "format": "deep_dive_nlm"
-    }
-  },
-  "jorge-macri": {
-    "global": {
-      "url": "/audio/jorge-macri/global.mp3",
-      "durationSec": 1867.81,
-      "hash": "40ecc2aaf6d1a965",
-      "format": "deep_dive_nlm"
     }
   }
 }
