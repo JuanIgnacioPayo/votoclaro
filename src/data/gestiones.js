@@ -563,6 +563,437 @@ export const GESTIONES = [
       },
     ],
   },
+  {
+    id: '2003-2007',
+    period: '2003–2007',
+    president: 'Néstor Kirchner',
+    shortName: 'N. Kirchner',
+    title: 'Presidencia Néstor Kirchner (2003–2007)',
+    subtitle: 'Rebote poscrisis, superávits gemelos, canje de deuda 2005 e intervención del INDEC en 2007',
+    isCurrent: false,
+    status: 'active',
+    heritageSummary:
+      'Asumió en mayo de 2003 con 54% de pobreza, desocupación cercana al 18%, deuda soberana en default desde fines de 2001 y un tipo de cambio competitivo heredado de la devaluación de 2002.',
+    metrics: [
+      {
+        label: 'PBI per cápita (mandato)',
+        value: '+35,8%',
+        delta: 'Crecimiento ~8% anual',
+        signal: 'favorable',
+        note: 'Expansión sostenida con industria, consumo interno y precios internacionales favorables.',
+        source: 'Banco Mundial / INDEC',
+      },
+      {
+        label: 'Desocupación (cierre)',
+        value: '7,5%',
+        delta: 'vs. 17,8% en mayo 2003',
+        signal: 'favorable',
+        note: 'Reducción de más de 10 puntos porcentuales con fuerte creación de empleo registrado.',
+        source: 'INDEC EPH',
+      },
+      {
+        label: 'Pobreza (2006/07)',
+        value: '~26,9%',
+        delta: 'vs. 54,0% en mayo 2003',
+        signal: 'favorable',
+        note: 'Último registro comparable previo a la intervención del INDEC en enero de 2007.',
+        source: 'INDEC / CEDLAS',
+      },
+      {
+        label: 'Deuda pública (% PBI)',
+        value: '62,1%',
+        delta: 'vs. 146% en 2002–2003',
+        signal: 'favorable',
+        note: 'Canje de deuda 2005 (76% aceptación) y cancelación total al FMI en enero de 2006 (US$ 9.530M).',
+        source: 'Secretaría de Finanzas / BCRA',
+      },
+      {
+        label: 'Inflación anual (2007)',
+        value: '~25% est.',
+        delta: 'INDEC oficial marcó 8,5%',
+        signal: 'alerta',
+        note: 'La intervención del INDEC en enero de 2007 inició 8 años de subestimación estadística.',
+        source: 'IPC provinciales / Congreso',
+      },
+    ],
+    highlights: [
+      {
+        signal: 'favorable',
+        text: 'Superávits gemelos (fiscal y comercial), crecimiento del PBI per cápita (+35,8%), caída de la desocupación al 7,5%, canje de deuda 2005 y cancelación de la deuda con el FMI (2006).',
+      },
+      {
+        signal: 'mixto',
+        text: 'Congelamiento de tarifas de servicios públicos y retenciones agropecuarias sostuvieron el consumo inicial pero incubaron subsidios crecientes y tensiones sectoriales.',
+      },
+      {
+        signal: 'alerta',
+        text: 'Intervención del INDEC en enero de 2007 que distorsionó las mediciones oficiales de inflación y pobreza, y aceleración inflacionaria por encima del 20% anual.',
+      },
+    ],
+    analyses: [
+      {
+        id: '2003-2007-superavits-y-canje',
+        title: 'Superávits gemelos, canje de deuda 2005 y salida del FMI',
+        category: 'Macroeconomía y deuda',
+        badge: 'A favor',
+        claim:
+          'La gestión sostuvo disciplina fiscal y comercial combinada con una reestructuración soberana con quita.',
+        shortDebunk:
+          'Los datos oficiales de Secretaría de Finanzas, BCRA y Banco Mundial confirman superávit primario continuo, baja de la relación deuda/PBI del 146% al 62,1% y un crecimiento acumulado del PBI per cápita del 35,8%.',
+        deepAnalysis:
+          'El canje de deuda de 2005 reestructuró el 76,15% de los bonos en default con una quita significativa, aunque dejó un remanente de acreedores holdouts que litigaron en Nueva York durante la década siguiente. En enero de 2006 se canceló al contado la deuda con el FMI utilizando reservas del BCRA (US$ 9.530 millones).',
+        dataPoints: [
+          'Crecimiento del PBI real (INDEC): +8,8% (2003), +9,0% (2004), +8,9% (2005), +8,0% (2006), +9,0% (2007).',
+          'Reservas internacionales del BCRA: pasaron de ~US$ 11.000M (mayo 2003) a más de US$ 46.000M (dic. 2007).',
+        ],
+        source: 'Banco Mundial · BCRA · Secretaría de Finanzas',
+      },
+      {
+        id: '2003-2007-intervencion-indec',
+        title: 'Intervención del INDEC en enero de 2007',
+        category: 'Institucionalidad y datos',
+        badge: 'Alerta',
+        claim:
+          'En 2007 el gobierno desplazó a las autoridades técnicas del IPC alegando cambios metodológicos.',
+        shortDebunk:
+          'A partir de enero de 2007 el IPC oficial se desacopló sistemáticamente de los institutos provinciales (San Luis, CABA, Santa Fe), marcando 8,5% en 2007 frente a estimaciones reales cercanas al 25%.',
+        deepAnalysis:
+          'El desplazamiento del equipo técnico del IPC en el INDEC marcó el inicio de una brecha estadística que afectó la credibilidad de los bonos ajustados por CER, las paritarias y las series oficiales de pobreza durante casi una década.',
+        dataPoints: [
+          'IPC oficial INDEC 2007: 8,5% vs. IPC San Luis y estimaciones privadas (~22%–25%).',
+        ],
+        source: 'IPC San Luis · FMI · INDEC (revisión histórica)',
+      },
+    ],
+  },
+  {
+    id: '2002-2003',
+    period: '2002–2003',
+    president: 'Eduardo Duhalde',
+    shortName: 'Duhalde',
+    title: 'Presidencia Eduardo Duhalde (2002–2003)',
+    subtitle: 'Salida de la Convertibilidad, pesificación asimétrica, pico de pobreza y estabilización de emergencia',
+    isCurrent: false,
+    status: 'active',
+    heritageSummary:
+      'Designado por la Asamblea Legislativa en enero de 2002 tras la renuncia de De la Rúa, el default declarado por Rodríguez Saá, el corralito bancario y una parálisis total del sistema de pagos.',
+    metrics: [
+      {
+        label: 'Pobreza (cierre)',
+        value: '54,0%',
+        delta: 'Pico histórico de 57,5% (oct. 2002)',
+        signal: 'alerta',
+        note: 'La devaluación licuó los salarios reales en más de 25% en un solo año.',
+        source: 'INDEC EPH',
+      },
+      {
+        label: 'Desocupación (cierre)',
+        value: '17,8%',
+        delta: 'Bajó desde pico récord 21,5% (mayo 2002)',
+        signal: 'alerta',
+        note: 'El Plan Jefes y Jefas de Hogar alcanzó a casi 2 millones de beneficiarios.',
+        source: 'INDEC EPH',
+      },
+      {
+        label: 'Inflación anual (2002)',
+        value: '41,0%',
+        delta: 'Frenó a 3,7% en 2003',
+        signal: 'mixto',
+        note: 'Pese a la devaluación de más del 200%, se evitó una hiperinflación descontrolada.',
+        source: 'INDEC',
+      },
+      {
+        label: 'Deuda pública (% PBI)',
+        value: '146%',
+        delta: 'Deuda en default + devaluación',
+        signal: 'alerta',
+        note: 'Salto contable al derrumbarse el PBI medido en dólares tras el fin del 1 a 1.',
+        source: 'Secretaría de Finanzas',
+      },
+    ],
+    highlights: [
+      {
+        signal: 'favorable',
+        text: 'Logró frenar la espiral inflacionaria tras la devaluación, reabrir el mercado cambiario, levantar el corralito (dic. 2002) y entregar la economía en rebote con superávit comercial y fiscal.',
+      },
+      {
+        signal: 'mixto',
+        text: 'Restauró retenciones a las exportaciones y lanzó el Plan Jefes y Jefas de Hogar para contener la emergencia social.',
+      },
+      {
+        signal: 'alerta',
+        text: 'Pesificación asimétrica con fuerte pérdida para ahorristas, pico histórico de pobreza (57,5%) y represión en Avellaneda (junio 2002) que aceleró el llamado a elecciones.',
+      },
+    ],
+    analyses: [
+      {
+        id: '2002-2003-salida-convertibilidad',
+        title: 'Salida de la Convertibilidad, pesificación asimétrica y estabilización',
+        category: 'Crisis y estabilización',
+        badge: 'En debate',
+        claim:
+          'El gobierno sostuvo que la pesificación era inevitable para evitar la quiebra masiva de deudores y bancos.',
+        shortDebunk:
+          'La medida licuó pasivos privados y logró reactivar la economía desde el segundo semestre de 2002, pero transfirió el costo a ahorristas y asalariados, llevando la pobreza al récord del 57,5% en octubre de 2002.',
+        deepAnalysis:
+          'Con la Ley de Emergencia Pública (enero 2002) se abandonó la paridad 1 a 1 tras 11 años. Los depósitos en dólares se pesificaron a $1,40 + CER mientras las deudas se pesificaron 1 a 1, generando un costo fiscal compensado con bonos públicos. Hacia fines de 2002, bajo la conducción de Roberto Lavagna en Economía, el dólar se estabilizó cerca de $3 y comenzó el rebote productivo.',
+        dataPoints: [
+          'PBI real (INDEC): -10,9% en 2002; inicio de recuperación en el 3° trimestre de 2002.',
+          'Pobreza INDEC: 57,5% en octubre de 2002 y 54,0% en mayo de 2003.',
+        ],
+        source: 'INDEC · BCRA · Secretaría de Finanzas',
+      },
+    ],
+  },
+  {
+    id: '1999-2001',
+    period: '1999–2001',
+    president: 'Fernando de la Rúa',
+    shortName: 'De la Rúa',
+    title: 'Presidencia Fernando de la Rúa (1999–2001)',
+    subtitle: 'Recesión en Convertibilidad, Blindaje, Megacanje, corralito y renuncia en diciembre de 2001',
+    isCurrent: false,
+    status: 'active',
+    heritageSummary:
+      'Asumió en diciembre de 1999 en medio de una recesión iniciada en 1998 tras la devaluación de Brasil, con desocupación del 13,8%, déficit fiscal creciente y rigidez cambiaria por la Ley de Convertibilidad.',
+    metrics: [
+      {
+        label: 'Pobreza (oct. 2001)',
+        value: '38,3%',
+        delta: 'vs. 26,7% en oct. 1999',
+        signal: 'alerta',
+        note: 'Casi 12 puntos de aumento en dos años de recesión continua y caída del empleo.',
+        source: 'INDEC EPH',
+      },
+      {
+        label: 'Desocupación (oct. 2001)',
+        value: '18,3%',
+        delta: 'vs. 13,8% en 1999',
+        signal: 'alerta',
+        note: 'Fuerte destrucción de empleo formal y expansión de cuasimonedas provinciales.',
+        source: 'INDEC EPH',
+      },
+      {
+        label: 'PBI per cápita (mandato)',
+        value: '-7,6%',
+        delta: 'Contracción en 2000 y 2001',
+        signal: 'alerta',
+        note: 'Deflación (-1,5% en 2001) acompañada de parálisis productiva y fuga de depósitos.',
+        source: 'Banco Mundial / INDEC',
+      },
+      {
+        label: 'Deuda pública (% PBI)',
+        value: '53,7%',
+        delta: 'Sin acceso al crédito externo',
+        signal: 'alerta',
+        note: 'Blindaje (2000) y Megacanje (2001) postergaron vencimientos a tasas insostenibles.',
+        source: 'FMI / Secretaría de Finanzas',
+      },
+    ],
+    highlights: [
+      {
+        signal: 'mixto',
+        text: 'Mantuvo la estabilidad de precios nominales (deflación) al defender la Convertibilidad, pero a costa de una contracción severa de la actividad y el crédito.',
+      },
+      {
+        signal: 'alerta',
+        text: 'Recorte del 13% a salarios públicos y jubilaciones (Ley de Déficit Cero), Blindaje y Megacanje fallidos, corralito bancario (dic. 2001) y crisis social con 39 fallecidos que derivó en su renuncia.',
+      },
+    ],
+    analyses: [
+      {
+        id: '1999-2001-corralito-colapso',
+        title: 'Déficit Cero, Megacanje, corralito y colapso de la Convertibilidad',
+        category: 'Crisis económica e institucional',
+        badge: 'Alerta',
+        claim:
+          'El gobierno sostuvo que sostener el 1 a 1 mediante ajustes fiscales y acuerdos con el FMI evitaría el colapso financiero.',
+        shortDebunk:
+          'Los recortes procíclicos profundizaron la recesión, el FMI suspendió el desembolso en diciembre de 2001 y la fuga de depósitos forzó el corralito bancario, precipitando la mayor crisis institucional de la democracia.',
+        deepAnalysis:
+          'Sin moneda propia para absorber shocks externos (devaluación de Brasil en 1999 y tasas altas globales), la economía argentina encadenó caídas de PBI y recaudación. El Megacanje de junio de 2001 amplió plazos a tasas superiores al 14% anual en dólares, elevando la carga de intereses sin restaurar la solvencia.',
+        dataPoints: [
+          'PBI real (INDEC): -0,8% (2000) y -4,4% (2001).',
+          'Fuga de depósitos en 2001: caída superior al 20% del stock bancario antes del Decreto 1570/01 (corralito).',
+        ],
+        source: 'INDEC · BCRA · FMI (IEO 2004)',
+      },
+    ],
+  },
+  {
+    id: '1989-1999',
+    period: '1989–1999',
+    president: 'Carlos Menem',
+    shortName: 'Menem',
+    title: 'Presidencias Carlos Menem (1989–1999)',
+    subtitle: 'Fin de la hiperinflación, Ley de Convertibilidad 1 a 1, privatizaciones y desempleo de dos dígitos',
+    isCurrent: false,
+    status: 'active',
+    heritageSummary:
+      'Asumió anticipadamente en julio de 1989 en medio de una hiperinflación superior al 3.000% anual, saqueos, reservas agotadas y pobreza cercana al 47% en el Gran Buenos Aires.',
+    metrics: [
+      {
+        label: 'Inflación anual (cierre)',
+        value: '-1,8%',
+        delta: 'vs. 3.079% en 1989',
+        signal: 'favorable',
+        note: 'La Ley de Convertibilidad (abril 1991) erradicó la hiperinflación crónica.',
+        source: 'INDEC',
+      },
+      {
+        label: 'PBI per cápita (mandato)',
+        value: '+31,5%',
+        delta: 'Fuerte expansión 1991–1998',
+        signal: 'favorable',
+        note: 'Crecimiento impulsado por estabilidad, crédito e inversión, frenado en 1998–1999.',
+        source: 'Banco Mundial / INDEC',
+      },
+      {
+        label: 'Desocupación (cierre)',
+        value: '13,8%',
+        delta: 'Pico de 18,4% en mayo 1995',
+        signal: 'alerta',
+        note: 'El desempleo estructural saltó a dos dígitos tras la reconversión productiva y privatizaciones.',
+        source: 'INDEC EPH',
+      },
+      {
+        label: 'Pobreza (cierre)',
+        value: '26,7%',
+        delta: 'Bajó al 16% en 1994, subió en 1999',
+        signal: 'mixto',
+        note: 'Fuerte mejora inicial al frenar la hiperinflación; deterioro en el segundo mandato.',
+        source: 'INDEC GBA',
+      },
+      {
+        label: 'Deuda pública (% PBI)',
+        value: '43%',
+        delta: 'Creció en USD de ~65B a ~121B',
+        signal: 'alerta',
+        note: 'El ratio parecía moderado por el tipo de cambio fijo 1 a 1, pero era vulnerable a una devaluación.',
+        source: 'Secretaría de Finanzas',
+      },
+    ],
+    highlights: [
+      {
+        signal: 'favorable',
+        text: 'Erradicación de la hiperinflación mediante la Convertibilidad (1991), crecimiento del PBI per cápita (+31,5%), modernización de telecomunicaciones y creación del Mercosur.',
+      },
+      {
+        signal: 'mixto',
+        text: 'Privatizaciones masivas (YPF, ENTel, Aerolíneas, servicios públicos) y apertura comercial que atrajeron inversión pero desindustrializaron ramas locales.',
+      },
+      {
+        signal: 'alerta',
+        text: 'Salto del desempleo estructural a dos dígitos (pico 18,4% en 1995), fuerte aumento de la deuda externa en dólares, rigidez cambiaria sin salida ordenada y causas de corrupción/venta ilegal de armas.',
+      },
+    ],
+    analyses: [
+      {
+        id: '1989-1999-convertibilidad-luces-sombras',
+        title: 'Convertibilidad 1 a 1: fin de la hiperinflación vs. desempleo y vulnerabilidad externa',
+        category: 'Estabilidad y empleo',
+        badge: 'En debate',
+        claim:
+          'El régimen de Convertibilidad logró una década de estabilidad de precios y crecimiento inédito en Argentina.',
+        shortDebunk:
+          'Efectivamente eliminó la hiperinflación y expandió el PBI per cápita un 31,5% en 10 años, pero la apreciación cambiaria y la apertura abrupta dispararon el desempleo a dos dígitos (18,4% en 1995) y acumularon deuda en dólares sin red de salida.',
+        deepAnalysis:
+          'Mientras el primer mandato (1989–1995) cosechó el dividendo antiinflacionario y el ingreso de divisas por privatizaciones, el segundo mandato (1995–1999) enfrentó el Efecto Tequila, la crisis asiática y la devaluación brasileña de 1999 con déficit fiscal financiado con deuda externa, dejando una trampa macroeconómica severa para el gobierno siguiente.',
+        dataPoints: [
+          'IPC anual INDEC: 3.079% (1989), 1.344% (1990), 84% (1991), 3,9% (1994), -1,8% (1999).',
+          'Desocupación urbana INDEC: 7,1% (oct. 1989) → 18,4% (mayo 1995) → 13,8% (oct. 1999).',
+        ],
+        source: 'INDEC · Banco Mundial · Secretaría de Finanzas',
+      },
+    ],
+  },
+  {
+    id: '1983-1989',
+    period: '1983–1989',
+    president: 'Raúl Alfonsín',
+    shortName: 'Alfonsín',
+    title: 'Presidencia Raúl Alfonsín (1983–1989)',
+    subtitle: 'Recuperación democrática, Juicio a las Juntas, Plan Austral e hiperinflación de 1989',
+    isCurrent: false,
+    status: 'active',
+    heritageSummary:
+      'Asumió en diciembre de 1983 tras 7 años de dictadura militar, heredando una deuda externa multiplicada (US$ 45.000M), inflación superior al 400% anual, déficit fiscal elevado y fuerzas armadas en tensión institucional.',
+    metrics: [
+      {
+        label: 'Inflación anual (1989)',
+        value: '3.079%',
+        delta: 'Hiperinflación al cierre',
+        signal: 'alerta',
+        note: 'Tras la tregua del Plan Austral (1985), el desequilibrio fiscal derivó en hiperinflación.',
+        source: 'INDEC',
+      },
+      {
+        label: 'Pobreza (oct. 1989)',
+        value: '47,3%',
+        delta: 'vs. ~16% en 1983 (GBA)',
+        signal: 'alerta',
+        note: 'La hiperinflación de 1989 destruyó el poder adquisitivo y disparó la pobreza urbana.',
+        source: 'INDEC GBA',
+      },
+      {
+        label: 'PBI per cápita (mandato)',
+        value: '-14,2%',
+        delta: 'Década perdida latinoamericana',
+        signal: 'alerta',
+        note: 'Caída acumulada en un contexto de crisis regional de deuda y fuga de capitales.',
+        source: 'Banco Mundial / INDEC',
+      },
+      {
+        label: 'Desocupación (1989)',
+        value: '7,1%',
+        delta: 'Suba moderada vs. ~4% en 1983',
+        signal: 'mixto',
+        note: 'El ajuste del mercado laboral operó sobre todo por licuación salarial y no por despidos masivos.',
+        source: 'INDEC EPH',
+      },
+      {
+        label: 'Institucionalidad',
+        value: 'Juicio a las Juntas',
+        delta: 'CONADEP y consolidación democrática',
+        signal: 'favorable',
+        note: 'Primer proceso judicial civil en América Latina contra una dictadura militar y pacto de paz con Chile (Beagle).',
+        source: 'Archivo Histórico / CSJN',
+      },
+    ],
+    highlights: [
+      {
+        signal: 'favorable',
+        text: 'Consolidación del sistema democrático, creación de la CONADEP, Juicio a las Juntas (1985), Ley de Divorcio Vincular, Patria Potestad Compartida y Tratado de Paz con Chile.',
+      },
+      {
+        signal: 'mixto',
+        text: 'El Plan Austral (1985) logró frenar transitoriamente la inflación durante un año sin recesión inicial, pero no resolvió el déficit fiscal estructural ni el peso de la deuda externa.',
+      },
+      {
+        signal: 'alerta',
+        text: 'Agotamiento económico, cesación de pagos de facto (1988), hiperinflación de 1989 (3.079%), salto de la pobreza al 47,3% y traspaso anticipado del mando 5 meses antes de término.',
+      },
+    ],
+    analyses: [
+      {
+        id: '1983-1989-democracia-vs-hiperinflacion',
+        title: 'Consolidación democrática y Juicio a las Juntas vs. colapso hiperinflacionario de 1989',
+        category: 'Institucionalidad y macroeconomía',
+        badge: 'En debate',
+        claim:
+          'El mandato fundó la democracia moderna argentina, pero terminó asfixiado por la crisis de deuda e hiperinflación.',
+        shortDebunk:
+          'Los registros históricos confirman ambos planos: logros institucionales irreversibles (Juicio a las Juntas, libertades civiles, paz con Chile) coexistieron con un deterioro económico severo (-14,2% de PBI per cápita e IPC de 3.079% en 1989).',
+        deepAnalysis:
+          'El gobierno enfrentó 13 paros generales de la CGT, tres levantamientos carapintadas (que derivaron en las leyes de Punto Final y Obediencia Debida) y la crisis de deuda latinoamericana. Tras fracasar el Plan Primavera en febrero de 1989 y agotarse las reservas del BCRA, la corrida cambiaria desencadenó la hiperinflación y el adelanto de la entrega del poder a Carlos Menem en julio de 1989.',
+        dataPoints: [
+          'IPC anual INDEC: 688% (1984), 385% (1985), 82% (1986, efecto Plan Austral), 175% (1987), 388% (1988), 3.079% (1989).',
+          'Pobreza en Gran Buenos Aires (INDEC): pasó de ~16% (1983) a 47,3% (octubre 1989).',
+        ],
+        source: 'INDEC · Banco Mundial · Archivo CONADEP / CSJN',
+      },
+    ],
+  },
 ];
 
 export const CURRENT_GESTION = GESTIONES[0];

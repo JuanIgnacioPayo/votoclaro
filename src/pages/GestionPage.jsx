@@ -22,6 +22,7 @@ import { detectVideo, youTubeThumb } from '../lib/video';
 import { useModalBackClose } from '../lib/useModalBackClose';
 import { usePageMeta } from '../lib/usePageMeta';
 import ClaimFeedbackBar from '../components/ClaimFeedbackBar';
+import PresidentialTimelineChart from '../components/PresidentialTimelineChart';
 
 const LOCAL_THUMB_BY_YT = {
   PD31h4F2140: '/thumbs/milei-ep01-superavit.jpg',
@@ -167,6 +168,11 @@ export default function GestionPage() {
             ))}
           </ul>
         )}
+      </section>
+
+      {/* Comparador histórico en línea de tiempo (1983–2027) */}
+      <section aria-label="Línea de tiempo presidencial comparada" className="mt-6">
+        <PresidentialTimelineChart activeGestionId={gestion.id} />
       </section>
 
       {/* Tablero visual: Termómetro de bolsillo y macro */}

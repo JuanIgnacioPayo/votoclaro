@@ -8,6 +8,7 @@ import { usePageMeta } from '../lib/usePageMeta';
 import { CURRENT_GESTION, GESTIONES } from '../data/gestiones';
 import TopicSearchBar from '../components/TopicSearchBar';
 import DataStoriesSection from '../components/DataStoriesSection';
+import PresidentialTimelineChart from '../components/PresidentialTimelineChart';
 
 const BASE_TOP9 = [
   { id: 'javier-milei', displayOrder: 1, name: 'Javier Milei', role: 'Presidente de la Nación' },
@@ -544,30 +545,34 @@ export default function HomePage() {
         </div>
       )}
 
-      {/* 1b. Historial de Presidencias (2007–2027) — misma vara y métricas oficiales para todos (incl. Alberto Fernández) */}
-      <section aria-label="Historial de Presidencias" className="mt-10 sm:mt-12">
-        <div className="mb-4 flex flex-col gap-1 sm:flex-row sm:items-end sm:justify-between">
+      {/* 1b. Historial de Presidencias (1983–2027) — línea de tiempo interactiva + últimas 4 fichas */}
+      <section aria-label="Historial de Presidencias" className="mt-10 sm:mt-12 space-y-5">
+        <div className="flex flex-col gap-1 sm:flex-row sm:items-end sm:justify-between">
           <div>
             <span className="inline-flex items-center gap-1.5 rounded-full border border-white/10 bg-white/[0.04] px-2.5 py-0.5 text-[10px] font-bold uppercase tracking-wider text-brand-200">
-              <Landmark size={11} /> Historial de Presidencias (2007–2027)
+              <Landmark size={11} /> Historial de Presidencias (1983–2027)
             </span>
             <h2 className="mt-1.5 text-base font-extrabold tracking-tight text-white sm:text-lg">
-              Las últimas 4 presidencias medidas con la misma vara
+              La historia presidencial en gráficos comparables
             </h2>
             <p className="mt-0.5 text-xs text-white/50">
-              Aunque expresidentes como Alberto Fernández no sean candidatos, auditamos su mandato con las mismas métricas oficiales.
+              Cambiá el indicador en el eje Y para comparar gestiones con datos oficiales. Tocá cualquier presidente para abrir su ficha completa.
             </p>
           </div>
           <Link
             to="/gestion/2019-2023"
             className="text-xs font-bold text-brand-300 hover:text-brand-200 hover:underline"
           >
-            Comparar gestiones →
+            Ver fichas históricas →
           </Link>
         </div>
 
+        {/* Gráfico interactivo en línea de tiempo (1983–2027) */}
+        <PresidentialTimelineChart />
+
+        {/* Acceso rápido a las últimas 4 presidencias con sus métricas clave */}
         <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-4">
-          {GESTIONES.map((g) => (
+          {GESTIONES.slice(0, 4).map((g) => (
             <Link
               key={g.id}
               to={`/gestion/${g.id}`}
