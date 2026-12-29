@@ -91,13 +91,22 @@ export default function GestionPage() {
             <Link
               key={g.id}
               to={`/gestion/${g.id}`}
-              className={`rounded-xl px-2.5 py-1 text-[11px] font-bold transition ${
+              className={`inline-flex items-center gap-1.5 rounded-xl px-2.5 py-1 text-[11px] font-bold transition ${
                 g.id === gestion.id
                   ? 'bg-brand-400 text-ink-950'
-                  : 'border border-white/10 bg-white/[0.04] text-white/60 hover:bg-white/10 hover:text-white'
+                  : 'border border-white/10 bg-white/[0.04] text-white/65 hover:bg-white/10 hover:text-white'
               }`}
             >
-              {g.period}
+              {g.photoUrl && (
+                <img
+                  src={g.photoUrl}
+                  alt={g.president || g.period}
+                  className="h-4 w-4 rounded-full object-cover object-top"
+                />
+              )}
+              <span>
+                {g.period} · {g.shortName || g.president}
+              </span>
             </Link>
           ))}
         </div>
@@ -105,19 +114,30 @@ export default function GestionPage() {
 
       {/* Hero de la gestión */}
       <section className="card relative overflow-hidden border-brand-400/20 bg-gradient-to-br from-brand-400/[0.07] via-white/[0.02] to-violet-500/[0.05] p-5 sm:p-7">
-        <div className="flex flex-wrap items-center gap-2">
-          <span className="inline-flex items-center gap-1.5 rounded-full border border-brand-400/35 bg-brand-400/15 px-2.5 py-0.5 text-[10px] font-bold uppercase tracking-wider text-brand-200">
-            <Landmark size={12} /> {gestion.isCurrent ? 'Actualidad del país' : 'Archivo histórico'}
-          </span>
-          <span className="text-[11px] font-semibold text-white/45">
-            Independiente de los perfiles personales
-          </span>
-        </div>
+        <div className="flex flex-col gap-4 sm:flex-row sm:items-center">
+          {gestion.photoUrl && (
+            <img
+              src={gestion.photoUrl}
+              alt={gestion.president || gestion.title}
+              className="h-16 w-16 shrink-0 rounded-2xl border border-white/15 object-cover object-top sm:h-20 sm:w-20"
+            />
+          )}
+          <div className="min-w-0">
+            <div className="flex flex-wrap items-center gap-2">
+              <span className="inline-flex items-center gap-1.5 rounded-full border border-brand-400/35 bg-brand-400/15 px-2.5 py-0.5 text-[10px] font-bold uppercase tracking-wider text-brand-200">
+                <Landmark size={12} /> {gestion.isCurrent ? 'Actualidad del país' : 'Historial de presidencias'}
+              </span>
+              <span className="text-[11px] font-semibold text-white/45">
+                {gestion.president} · Métricas oficiales verificables
+              </span>
+            </div>
 
-        <h1 className="mt-3 text-xl font-extrabold tracking-tight text-white sm:text-3xl">
-          {gestion.title}
-        </h1>
-        <p className="mt-1 text-xs text-white/65 sm:text-sm">{gestion.subtitle}</p>
+            <h1 className="mt-2 text-xl font-extrabold tracking-tight text-white sm:text-3xl">
+              {gestion.title}
+            </h1>
+            <p className="mt-1 text-xs text-white/65 sm:text-sm">{gestion.subtitle}</p>
+          </div>
+        </div>
 
         {gestion.heritageSummary && (
           <div className="mt-4 rounded-xl border border-white/10 bg-black/30 p-3.5 text-xs leading-relaxed text-white/80">

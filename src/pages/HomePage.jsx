@@ -5,7 +5,7 @@ import { useData } from '../lib/DataContext';
 import { detectVideo, youTubeThumb } from '../lib/video';
 import { useModalBackClose } from '../lib/useModalBackClose';
 import { usePageMeta } from '../lib/usePageMeta';
-import { CURRENT_GESTION } from '../data/gestiones';
+import { CURRENT_GESTION, GESTIONES } from '../data/gestiones';
 import TopicSearchBar from '../components/TopicSearchBar';
 import DataStoriesSection from '../components/DataStoriesSection';
 
@@ -543,6 +543,89 @@ export default function HomePage() {
           </div>
         </div>
       )}
+
+      {/* 1b. Historial de Presidencias (2007–2027) — misma vara y métricas oficiales para todos (incl. Alberto Fernández) */}
+      <section aria-label="Historial de Presidencias" className="mt-10 sm:mt-12">
+        <div className="mb-4 flex flex-col gap-1 sm:flex-row sm:items-end sm:justify-between">
+          <div>
+            <span className="inline-flex items-center gap-1.5 rounded-full border border-white/10 bg-white/[0.04] px-2.5 py-0.5 text-[10px] font-bold uppercase tracking-wider text-brand-200">
+              <Landmark size={11} /> Historial de Presidencias (2007–2027)
+            </span>
+            <h2 className="mt-1.5 text-base font-extrabold tracking-tight text-white sm:text-lg">
+              Las últimas 4 presidencias medidas con la misma vara
+            </h2>
+            <p className="mt-0.5 text-xs text-white/50">
+              Aunque expresidentes como Alberto Fernández no sean candidatos, auditamos su mandato con las mismas métricas oficiales.
+            </p>
+          </div>
+          <Link
+            to="/gestion/2019-2023"
+            className="text-xs font-bold text-brand-300 hover:text-brand-200 hover:underline"
+          >
+            Comparar gestiones →
+          </Link>
+        </div>
+
+        <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-4">
+          {GESTIONES.map((g) => (
+            <Link
+              key={g.id}
+              to={`/gestion/${g.id}`}
+              className={`card group flex flex-col justify-between p-3.5 transition hover:-translate-y-0.5 hover:border-brand-400/45 ${
+                g.isCurrent ? 'border-brand-400/30 bg-brand-400/[0.04]' : ''
+              }`}
+            >
+              <div>
+                <div className="flex items-center gap-2.5">
+                  {g.photoUrl && (
+                    <img
+                      src={g.photoUrl}
+                      alt={g.president || g.title}
+                      loading="lazy"
+                      className="h-11 w-11 shrink-0 rounded-xl border border-white/15 object-cover object-top"
+                    />
+                  )}
+                  <div className="min-w-0">
+                    <span className="inline-block rounded-full border border-white/10 bg-white/[0.05] px-2 py-0.5 text-[10px] font-bold text-brand-200">
+                      {g.period}
+                    </span>
+                    <h3 className="mt-0.5 truncate text-xs font-extrabold text-white group-hover:text-brand-200 sm:text-sm">
+                      {g.president || g.title}
+                    </h3>
+                  </div>
+                </div>
+
+                <ul className="mt-3 space-y-1.5">
+                  {(g.metrics || []).slice(0, 3).map((m) => (
+                    <li
+                      key={m.label}
+                      className="flex items-center justify-between gap-2 rounded-lg border border-white/[0.06] bg-black/25 px-2.5 py-1.5 text-[11px]"
+                    >
+                      <span className="truncate text-white/60">{m.label}</span>
+                      <span
+                        className={`shrink-0 font-extrabold ${
+                          m.signal === 'favorable'
+                            ? 'text-emerald-300'
+                            : m.signal === 'alerta'
+                              ? 'text-rose-300'
+                              : 'text-amber-200'
+                        }`}
+                      >
+                        {m.value}
+                      </span>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+
+              <div className="mt-3 flex items-center justify-between border-t border-white/[0.06] pt-2 text-[11px] font-bold text-brand-300 group-hover:text-brand-200">
+                <span>{(g.analyses || []).length} informes oficiales</span>
+                <span>Ver balance →</span>
+              </div>
+            </Link>
+          ))}
+        </div>
+      </section>
 
       {/* 2. Fila scrolleable horizontal de últimos videos (3 columnas visibles) */}
       {latestVideos.length > 0 && (

@@ -8,6 +8,9 @@ export const GESTIONES = [
   {
     id: '2023-2027',
     period: '2023–2027',
+    president: 'Javier Milei',
+    shortName: 'Milei',
+    photoUrl: '/avatars/javier-milei.jpg',
     title: 'Gestión Actual (2023–2027)',
     subtitle: 'Poder Ejecutivo Nacional · Análisis macroeconómico, institucional y social verificable',
     isCurrent: true,
@@ -184,6 +187,9 @@ export const GESTIONES = [
   {
     id: '2019-2023',
     period: '2019–2023',
+    president: 'Alberto Fernández',
+    shortName: 'A. Fernández',
+    photoUrl: '/avatars/alberto-fernandez.jpg',
     title: 'Gestión Anterior (2019–2023)',
     subtitle: 'Presidencia Alberto Fernández · Pandemia, reestructuración FMI, emisión e inflación récord',
     isCurrent: false,
@@ -308,11 +314,34 @@ export const GESTIONES = [
         ],
         source: 'INDEC (EPH e Índice de Salarios) · SIPA',
       },
+      {
+        id: '2019-2023-causas-institucionales',
+        title: 'Causas judiciales e institucionales: Fiesta de Olivos, Seguros y violencia de género',
+        category: 'Institucionalidad y Justicia',
+        badge: 'Alerta',
+        claim:
+          'Durante su mandato defendió la transparencia institucional y las políticas de género como ejes centrales de su gobierno.',
+        shortDebunk:
+          'Su gestión y pospresidencia quedaron marcadas por tres expedientes judiciales verificables: la violación del aislamiento en Olivos (acuerdo de reparación de 2022), el procesamiento en la Causa Seguros por intermediarios en Nación Seguros y el procesamiento confirmado en Cámara por lesiones y amenazas contra Fabiola Yañez.',
+        deepAnalysis:
+          'Más allá del balance macroeconómico, el mandato de Alberto Fernández acumuló tres frentes judiciales de alto impacto público:\n\n' +
+          '1) Fiesta de Olivos (julio 2020): en plena vigencia del ASPO dispuesto por DNU propio, se realizó un festejo de cumpleaños en la Quinta de Olivos. En 2022 acordó una reparación económica de $1,6 millones (más $1,4 millones por Fabiola Yañez) homologada judicialmente.\n\n' +
+          '2) Causa Seguros (Decreto 823/2021): la Justicia Federal investiga presunta administración fraudulenta y negociaciones incompatibles por el direccionamiento de pólizas estatales hacia Nación Seguros con comisiones millonarias a brokers allegados.\n\n' +
+          '3) Causa por violencia de género: en 2024–2025 la Justicia Federal dictó y confirmó en Cámara su procesamiento por lesiones leves y graves agravadas por el vínculo y amenazas coactivas en perjuicio de su expareja Fabiola Yañez.',
+        dataPoints: [
+          'Mayo 2022: acuerdo de reparación económica homologado por el Juzgado Federal de San Isidro en la causa Fiesta de Olivos.',
+          '2024–2025: investigación judicial por Decreto 823/2021 (Nación Seguros) y procesamiento confirmado en Cámara Federal en la causa por violencia de género.',
+        ],
+        source: 'Poder Judicial de la Nación (CIJ) · Chequeado · La Nación · Infobae',
+      },
     ],
   },
   {
     id: '2015-2019',
     period: '2015–2019',
+    president: 'Mauricio Macri',
+    shortName: 'Macri',
+    photoUrl: '/avatars/mauricio-macri.jpg',
     title: 'Gestión Anterior (2015–2019)',
     subtitle: 'Presidencia Mauricio Macri · Salida del cepo, endeudamiento, FMI 2018 y recesión',
     isCurrent: false,
@@ -424,6 +453,9 @@ export const GESTIONES = [
   {
     id: '2007-2015',
     period: '2007–2015',
+    president: 'Cristina Fernández de Kirchner',
+    shortName: 'Cristina K.',
+    photoUrl: '/avatars/cristina-fernandez-de-kirchner.jpg',
     title: 'Gestiones Anteriores (2007–2015)',
     subtitle: 'Presidencias Cristina Fernández de Kirchner · AUH, YPF, intervención del INDEC y cepo',
     isCurrent: false,
