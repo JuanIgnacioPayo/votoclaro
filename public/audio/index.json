@@ -414,5 +414,29 @@
       "hash": "96f503cdbcaa291f",
       "format": "deep_dive_nlm"
     }
+  },
+  "karina-milei": {
+    "global": {
+      "url": "/audio/karina-milei/global.mp3",
+      "durationSec": 1025.65,
+      "hash": "5e5c50ed8ff81956",
+      "format": "deep_dive_nlm"
+    }
+  },
+  "nicolas-del-cano": {
+    "global": {
+      "url": "/audio/nicolas-del-cano/global.mp3",
+      "durationSec": 952.24,
+      "hash": "1f36a3fbdfb6e44e",
+      "format": "deep_dive_nlm"
+    }
+  },
+  "jorge-macri": {
+    "global": {
+      "url": "/audio/jorge-macri/global.mp3",
+      "durationSec": 1867.81,
+      "hash": "40ecc2aaf6d1a965",
+      "format": "deep_dive_nlm"
+    }
   }
 }
