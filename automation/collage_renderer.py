@@ -1366,9 +1366,11 @@ def render_collage_video(
             text=True,
         )
 
-    # 3. Lint y render 30fps con HyperFrames (motion blur activo)
+    # 3. Lint y render con HyperFrames: como Look A/B posterizan a 10/12fps, renderizar directo a snap_fps
+    # ahorra 3× de CPU/RAM en VPS sin perder nada del acabado CRT/Archivo (subtítulos .ass siguen a 30fps en el mux final).
     lint_hyperframes_project(hf_dir)
     smooth30_mp4 = tmp_dir / "out_smooth30.mp4"
+    hf_render_fps = int(snap_fps) if os.environ.get("COLLAGE_FULL_30FPS", "0") != "1" else VIDEO_FPS
     render_cmd = [
         _npx_executable(),
         "--yes",
@@ -1378,20 +1380,21 @@ def render_collage_video(
         "--output",
         str(smooth30_mp4),
         "--fps",
-        str(VIDEO_FPS),
+        str(hf_render_fps),
         "--quality",
-        "high",
+        "standard",
         "--no-browser-gpu",
         "--low-memory-mode",
     ]
     logger.info(
-        "Renderizando Documentary Collage con HyperFrames (%d beats, %.1fs, Look %s) → %s",
+        "Renderizando Documentary Collage con HyperFrames (%d beats, %.1fs, %dfps, Look %s) → %s",
         len(scheduled),
         target_duration,
+        hf_render_fps,
         chosen_look,
         output_mp4.name,
     )
-    proc = subprocess.run(render_cmd, capture_output=True, text=True, timeout=600)
+    proc = subprocess.run(render_cmd, capture_output=True, text=True, timeout=1200)
     if proc.returncode != 0 or not smooth30_mp4.is_file():
         detail = (proc.stderr or proc.stdout or "")[-900:]
         raise RuntimeError(f"HyperFrames render falló (exit {proc.returncode}): {detail}")
