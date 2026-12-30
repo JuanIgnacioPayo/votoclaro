@@ -47,6 +47,15 @@ export const GENERATED_JUDICIAL_PROFILES = {
         "source": "A24"
       },
       {
+        "id": "javi-6-denuncia-penal-por-envio-de-oro-del-bcra",
+        "caseName": "Denuncia penal por envío de reservas de oro del BCRA a Londres (Informe AGN)",
+        "status": "en_tramite",
+        "court": "Justicia Federal (Comodoro Py)",
+        "year": "2024–2026",
+        "summary": "Tras el informe de la AGN de noviembre de 2026 sobre el envío de 1.000 lingotes a Londres y el resultado negativo en derivados de cobertura en 2025, senadores opositores ampliaron la denuncia penal contra Milei, Caputo y Bausili. En trámite, sin procesamiento ni condena.",
+        "source": "Informe AGN (nov. 2026), Infobae, Ámbito, Perfil"
+      },
+      {
         "id": "javi-5-nulidad-del-protocolo-antipiquetes-resol",
         "caseName": "Nulidad del protocolo antipiquetes (Resolución 943/23)",
         "status": "fallo_constitucional",

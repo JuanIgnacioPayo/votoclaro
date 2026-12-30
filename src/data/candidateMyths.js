@@ -45,9 +45,9 @@ const CURATED_CANDIDATE_MYTHS = {
     {
       id: 'milei-no-demostrado-oro-londres',
       category: 'no_demostrado',
-      claim: '«Se llevó el oro del Banco Central a Inglaterra para regalarlo o arriesgarlo a un embargo geopolítico.»',
-      explanation: 'Lo verificado: el BCRA confirmó en 2024 el envío de lingotes de oro al exterior para obtener rendimiento financiero y rechazó informar destino exacto y condiciones invocando secreto de seguridad. Lo NO demostrado: no existe prueba de pérdida, venta ni embargo, aunque la falta de transparencia pública mantiene abierto el cuestionamiento de la AGN y el Congreso.',
-      source: 'Comunicados BCRA (2024) · Pedidos de informes AGN / HCDN',
+      claim: '«Se llevó el oro del Banco Central a Inglaterra y luego la disputa por Malvinas lo dejó expuesto a represalias o embargo británico.»',
+      explanation: 'Lo verificado: la AGN confirmó en noviembre de 2026 que en 2024 el BCRA envió 1.000 lingotes a Londres (115 refundidos) y señaló falta de procedimiento formal, conversión a «oro no asignado» y pérdidas en derivados de cobertura en 2025; además, tras las sanciones argentinas a petroleras en Malvinas (yacimiento Sea Lion), The Telegraph reveló a fines de 2026 que el Reino Unido evaluaba represalias sobre activos argentinos. Postura opositora: juristas y legisladores (que ampliaron una denuncia penal) advierten que esas operaciones y la tensión diplomática abren «rendijas jurídicas» de embargo como en el precedente de Venezuela. Postura oficial: el BCRA sostiene que la posición global en oro cerró con ganancia patrimonial, que los derivados son seguros habituales y que las reservas tienen inmunidad soberana. Lo NO demostrado: no existe embargo ni confiscación efectiva, ni prueba de una maniobra intencional para entregar o perder el oro.',
+      source: 'Informe AGN (nov. 2026) · Comunicados BCRA · The Telegraph · Infobae · La Nación · Perfil',
     },
     {
       id: 'milei-media-verdad-ajuste-casta',
