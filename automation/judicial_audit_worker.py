@@ -29,7 +29,7 @@ SEED_PATH = ROOT / "public" / "seed" / "top9-candidates.json"
 CACHE_PATH = ROOT / "automation" / "cache" / "judicial_audit_cache.json"
 OUT_JS_PATH = ROOT / "src" / "data" / "judicialCases.generated.js"
 
-VALID_STATUSES = {"condena_firme", "condena_apelada", "en_tramite", "sobreseido"}
+VALID_STATUSES = {"condena_firme", "condena_apelada", "en_tramite", "fallo_constitucional", "sobreseido"}
 
 
 def log(msg: str) -> None:
@@ -129,10 +129,11 @@ def audit_leader_judicial(pol: dict, enrich: bool = False) -> dict:
         f"(penales, electorales o fallos constitucionales directos contra medidas propias) de {name} ({role}) "
         f"actualizadas a 2025-2026.\n"
         f"REGLAS CONSTITUCIONALES ESTRICTAS (Art. 18 CN):\n"
-        f"1) Clasificá cada causa exactamente en uno de estos 4 estados:\n"
-        f"   - 'condena_firme': sentencia condenatoria confirmada definitivamente (CSJN o sin recursos ordinarios).\n"
-        f"   - 'condena_apelada': condena de TOF o Casación aún apelada sin firmeza.\n"
-        f"   - 'en_tramite': denuncia en investigación fiscal, imputación, procesamiento, juicio oral abierto o apelación en curso.\n"
+        f"1) Clasificá cada causa exactamente en uno de estos 5 estados:\n"
+        f"   - 'condena_firme': SOLO sentencia condenatoria PENAL confirmada definitivamente (CSJN o sin recursos ordinarios).\n"
+        f"   - 'condena_apelada': condena penal de TOF o Casación aún apelada sin firmeza.\n"
+        f"   - 'en_tramite': denuncia penal en investigación fiscal, imputación, procesamiento, juicio oral abierto o apelación en curso.\n"
+        f"   - 'fallo_constitucional': fallo judicial contra un DNU, resolución o ley de gestión (NO penal).\n"
         f"   - 'sobreseido': sobreseimiento, absolución, prescripción o extinción homologada.\n"
         f"2) NO inventes causas ni atribuyas causas de terceros si {name} no figura imputado/denunciado/alcanzado.\n"
         f"3) Si {name} no tiene causas penales ni condenas registradas, devolvé 'cases': [] y explicá en 'auditNote'.\n"
@@ -176,7 +177,7 @@ def audit_leader_judicial(pol: dict, enrich: bool = False) -> dict:
                 "id": pid,
                 "name": name,
                 "role": role,
-                "photoUrl": pol.get("photoUrl") or f"/avatars/{pid}.jpg",
+                "photoUrl": f"/avatars/{pid}.jpg",
                 "linkTo": f"/perfiles/{pid}",
                 "auditNote": clean_str(
                     parsed.get("auditNote")

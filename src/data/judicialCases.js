@@ -32,6 +32,14 @@ export const JUDICIAL_STATUS = {
     dot: 'bg-sky-400',
     description: 'Causa abierta, investigación o procesamiento sin juicio oral finalizado ni condena firme.',
   },
+  fallo_constitucional: {
+    id: 'fallo_constitucional',
+    label: 'Fallo constitucional (no penal)',
+    shortLabel: 'Fallo constitucional',
+    badge: 'border-violet-400/50 bg-violet-500/20 text-violet-100',
+    dot: 'bg-violet-400',
+    description: 'Resolución judicial contra un decreto, resolución o ley de gestión; no implica condena penal personal.',
+  },
   sobreseido: {
     id: 'sobreseido',
     label: 'Sobreseído / Absuelto / Cerrada',
@@ -301,8 +309,9 @@ function buildMergedJudicialProfiles() {
     if (cases.some((c) => c.status === 'condena_firme')) return 0;
     if (cases.some((c) => c.status === 'condena_apelada')) return 1;
     if (cases.some((c) => c.status === 'en_tramite')) return 2;
-    if (cases.length > 0) return 3;
-    return 4;
+    if (cases.some((c) => c.status === 'fallo_constitucional')) return 3;
+    if (cases.length > 0) return 4;
+    return 5;
   };
 
   return Array.from(byId.values()).sort((a, b) => {
