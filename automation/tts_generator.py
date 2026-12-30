@@ -383,9 +383,10 @@ def generate_gemini_tts_and_subtitles(
     voices: list[str] | None = None,
     alternate_gender: bool = True,
     style_prompt: str = (
-        "Lee el siguiente guion en español rioplatense neutro de Argentina, con tono de locutor "
-        "de documental periodístico serio, cálido, claro, con buen ritmo y énfasis natural en las cifras "
-        "(sin sonar publicitario ni sobreactuado):"
+        "Lee el siguiente guion en español rioplatense auténtico de Argentina (Buenos Aires, voseo natural, "
+        "cero acento mexicano ni de España), con tono de locutor de documental periodístico serio, cálido, claro "
+        "y con énfasis natural en las cifras. Cuando leas la dirección web, pronunciala de corrido como "
+        "'triple doble ve, punto aquienvoto, punto com, punto ar' (diciendo 'ar' como una sola sílaba, nunca 'a erre'):"
     ),
     chapters: list[str] | None = None,
     pause_between_chapters_sec: float = 0.28,
@@ -493,6 +494,17 @@ def generate_gemini_tts_and_subtitles(
     )
 
 
+def _normalize_spoken_urls(text: str) -> str:
+    """Convierte URLs como aquienvoto.com.ar en texto fonético claro para TTS (evita que deletree 'a erre')."""
+    s = re.sub(
+        r"(?:https?://)?(?:www\.)?aquienvoto\.com\.ar",
+        "la página web triple doble ve, punto aquienvoto, punto com, punto ar",
+        str(text or ""),
+        flags=re.IGNORECASE,
+    )
+    return s
+
+
 def generate_tts_and_subtitles(
     text: str,
     audio_path: Path,
@@ -505,13 +517,15 @@ def generate_tts_and_subtitles(
     aspect: str = "16:9",
 ) -> TTSResult:
     """Punto de entrada sincrónico para generar locución + `.ass` (`edge` o `gemini` con fallback a `edge`)."""
+    spoken_text = _normalize_spoken_urls(text)
+    spoken_chapters = [_normalize_spoken_urls(c) for c in chapters] if chapters else None
     if provider == "gemini":
         try:
             return generate_gemini_tts_and_subtitles(
-                text=text,
+                text=spoken_text,
                 audio_path=audio_path,
                 ass_path=ass_path,
-                chapters=chapters,
+                chapters=spoken_chapters,
                 alternate_gender=alternate_gender,
                 aspect=aspect,
             )
@@ -519,7 +533,7 @@ def generate_tts_and_subtitles(
             logger.warning("Gemini TTS falló (%s); usando fallback edge-tts (%s).", exc, voice)
     return asyncio.run(
         _synthesize_async(
-            text=text,
+            text=spoken_text,
             audio_path=audio_path,
             ass_path=ass_path,
             voice=voice,

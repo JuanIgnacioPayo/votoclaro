@@ -133,7 +133,7 @@ def load_judicial_context(pid: str) -> str:
         return ""
 
 
-def generate_collage_script_50_50(pol: dict, pols_by_id: dict) -> dict:
+def generate_collage_script_50_50(pol: dict, pols_by_id: dict, *, aspect: str = "16:9") -> dict:
     pid = pol["id"]
     name = pol.get("name") or pid
     role = pol.get("role") or "Dirigente político"
@@ -143,21 +143,36 @@ def generate_collage_script_50_50(pol: dict, pols_by_id: dict) -> dict:
 
     adv_ctx = load_adversarial_context(pid, pols_by_id)
     jud_ctx = load_judicial_context(pid)
+    is_long = str(aspect).strip() == "16:9"
+    dur_spec = (
+        "MINI-DOCUMENTAL HORIZONTAL 16:9 de 2:30 a 3:30 minutos (360 a 430 palabras, 14 beats visuales)"
+        if is_long
+        else "VIDEO SHORT VERTICAL 9:16 de 55 a 65 segundos (140 a 165 palabras, 10 beats visuales)"
+    )
+    beat_count = 14 if is_long else 10
+    min_words = 220 if is_long else 80
 
     prompt = (
-        f"Guionista documental de 'A Quién Voto' (Argentina). Armá un VIDEO SHORT 9:16 de 50 a 60 segundos "
+        f"Guionista documental de 'A Quién Voto' (Argentina). Armá un {dur_spec} "
         f"sobre {name} ({role}) con estética Documentary Collage Motion (Vox/EarnEdits).\n"
         f"CRÍTICAS PRIORIZADAS + DEFENSAS OFICIALISTAS:\n{adv_ctx or 'Balance verificable 50/50'}\n"
         f"ESTADO JUDICIAL: {jud_ctx or 'Según registros públicos'}\n\n"
-        f"REGLAS ESTRICTAS:\n"
-        f"1) 'guion_locucion': 135 a 160 palabras en ESPAÑOL RIOPLATENSE ARGENTINO (voseo: vos, mirá, fijate; cero modismos mexicanos ni de España). "
-        f"EQUILIBRIO 50/50 OBLIGATORIO: gancho inicial (1 frase) + mitad logros/defensa oficialista con dato y fuente + mitad críticas más fuertes con dato y fuente + 1 frase judicial + cierre 'Entrá a aquienvoto.com.ar y sacá tus propias conclusiones'.\n"
-        f"2) 'visual_beats': exactamente 10 beats alternando archetypes entre: "
+        f"REGLAS EDITORIALES ESTRICTAS:\n"
+        f"1) 'guion_locucion': en ESPAÑOL RIOPLATENSE ARGENTINO (voseo: vos, mirá, fijate; cero modismos mexicanos ni de España). "
+        f"EQUILIBRIO 50/50 DIALÉCTICO: gancho + logros y defensa oficialista con datos + críticas más fuertes con datos + estado judicial real.\n"
+        f"2) RIGOR MACRO ANTI-DATO INCOMPLETO: PROHIBIDO citar un indicador macro aislado sin su contexto o composición real "
+        f"(ej.: si citás el 211% de inflación de 2023, aclarar el salto de diciembre tras la devaluación oficial al doble; "
+        f"si citás reservas brutas, explicar su origen —FMI, blanqueo/encajes, swap, deuda— y contrastarlas con reservas netas; "
+        f"si citás superávit base caja, mencionar el debate base devengado).\n"
+        f"3) CIERRE WEB OBLIGATORIO (literal para buena pronunciación): terminá SIEMPRE diciendo exactamente "
+        f"'Entrá a la página web triple doble ve, punto aquienvoto, punto com, punto ar, y sacá tus propias conclusiones.'\n"
+        f"4) 'visual_beats': exactamente {beat_count} beats alternando archetypes entre: "
         f"flash_title, evidence_polaroid, kinetic_stat, dossier_highlight, broadsheet_swap, stamp_verdict (NUNCA repetir archetype seguido). "
-        f"Cada beat tiene hero_text (2-4 palabras en MAYÚSCULAS), quote_text (dato o cita verificable <=95 chars), highlight_phrase (3-5 palabras dentro de quote_text), source_label (ej. INDEC / OPC / CSJN), stamp_text (<=18 chars, ej. 'DATO OFICIAL' o 'EN DEBATE'), sfx (whoosh|paper_rip|stamp_slam|marker_slash|typewriter|page_flip|thud).\n"
-        f"3) 'titulo_yt': título atractivo <=75 chars sin clickbait falso.\n"
-        f"4) PROHIBIDO mencionar 'VotoClaro', 'en el cuaderno' ni citas [1].\n"
-        f'SOLO JSON válido: {{"titulo_yt":"str","guion_locucion":"str","citas_verificables":[{{"texto":"str","fuente":"str"}}],"visual_beats":[{{"archetype":"flash_title","hero_text":"str","quote_text":"str","highlight_phrase":"str","source_label":"str","stamp_text":"str","sfx":"whoosh"}}]}}'
+        f"Cada beat: hero_text (2-4 palabras MAYÚSCULAS), quote_text (dato verificable <=95 chars), highlight_phrase (3-5 palabras dentro de quote_text), "
+        f"source_label (INDEC/OPC/BCRA/CSJN), stamp_text (<=18 chars), sfx (whoosh|paper_rip|stamp_slam|marker_slash|typewriter|page_flip|thud). "
+        f"En el último beat poné source_label='WWW.AQUIENVOTO.COM.AR'.\n"
+        f"5) PROHIBIDO mencionar 'VotoClaro', 'en el cuaderno' ni citas [1].\n"
+        f'SOLO JSON válido: {{"titulo_yt":"str <=75 chars","guion_locucion":"str","citas_verificables":[{{"texto":"str","fuente":"str"}}],"visual_beats":[{{"archetype":"flash_title","hero_text":"str","quote_text":"str","highlight_phrase":"str","source_label":"str","stamp_text":"str","sfx":"whoosh"}}]}}'
     )
 
     last_err = None
@@ -167,10 +182,10 @@ def generate_collage_script_50_50(pol: dict, pols_by_id: dict) -> dict:
             parsed = parse_nlm_json(raw)
             guion = clean_public_text(parsed.get("guion_locucion") or "")
             beats = parsed.get("visual_beats") or []
-            if len(guion.split()) < 80 or len(beats) < 6:
+            if len(guion.split()) < min_words or len(beats) < 6:
                 raise ValueError(f"Guion o beats insuficientes ({len(guion.split())} palabras, {len(beats)} beats)")
             clean_beats = []
-            for b in beats[:12]:
+            for b in beats[:16]:
                 if not isinstance(b, dict):
                     continue
                 clean_beats.append(
@@ -215,9 +230,10 @@ def build_profile_video(
     pid: str,
     pols_by_id: dict,
     *,
-    aspect: str = "9:16",
+    aspect: str = "16:9",
     look: str = "A",
     voice: str = "es-AR-TomasNeural",
+    tts_provider: str = "gemini",
     upload_youtube: bool = False,
     privacy: str = "unlisted",
 ) -> Path:
@@ -227,15 +243,15 @@ def build_profile_video(
 
     name = pol.get("name") or pid
     role = pol.get("role") or "Dirigente político"
-    logger.info("=== [RADIOGRAFÍA VIDEO 50/50] %s (%s) · %s · Look %s ===", pid, name, aspect, look)
+    logger.info("=== [RADIOGRAFÍA VIDEO 50/50] %s (%s) · %s · Look %s · TTS %s ===", pid, name, aspect, look, tts_provider)
 
     # 1. Guion 50/50 + beats Documentary Collage Motion
-    script = generate_collage_script_50_50(pol, pols_by_id)
+    script = generate_collage_script_50_50(pol, pols_by_id, aspect=aspect)
     work_dir = OUT_VIDEO_DIR / f".work_{pid}"
     work_dir.mkdir(parents=True, exist_ok=True)
     (work_dir / "script.json").write_text(json.dumps(script, ensure_ascii=False, indent=2), encoding="utf-8")
 
-    # 2. Locución en español rioplatense (edge-tts, $0) + subtítulos .ass palabra por palabra
+    # 2. Locución en español rioplatense (Gemini TTS broadcast con fallback automático a edge-tts es-AR)
     audio_mp3 = work_dir / f"{pid}_voice.mp3"
     ass_path = work_dir / f"{pid}_subs.ass"
     tts_res = generate_tts_and_subtitles(
@@ -243,8 +259,9 @@ def build_profile_video(
         audio_path=audio_mp3,
         ass_path=ass_path,
         voice=voice,
-        rate="+3%",
-        provider="edge",
+        rate="+2%",
+        provider=tts_provider,
+        alternate_gender=True,
         aspect=aspect,
     )
     logger.info("Locución rioplatense lista: %.1fs (%d palabras)", tts_res.duration_sec, tts_res.word_count)
@@ -267,7 +284,7 @@ def build_profile_video(
         titulo_contexto=f"Radiografía 50/50 · {name}",
         photo_url=photo_ref,
         duration_hint_sec=tts_res.duration_sec,
-        site_label="aquienvoto.com.ar",
+        site_label="www.aquienvoto.com.ar",
         look=look,
         foley_enabled=True,
         aspect=aspect,
@@ -316,9 +333,10 @@ def build_profile_video(
 def main() -> int:
     parser = argparse.ArgumentParser()
     parser.add_argument("--only", type=str, required=True, help="ID del dirigente (ej. javier-milei)")
-    parser.add_argument("--aspect", type=str, default="9:16", choices=["9:16", "16:9"])
+    parser.add_argument("--aspect", type=str, default="16:9", choices=["9:16", "16:9"])
     parser.add_argument("--look", type=str, default="A", choices=["A", "B"])
     parser.add_argument("--voice", type=str, default="es-AR-TomasNeural")
+    parser.add_argument("--tts-provider", type=str, default="gemini", choices=["gemini", "edge"])
     parser.add_argument("--upload-youtube", action="store_true")
     parser.add_argument("--privacy", type=str, default="unlisted", choices=["private", "unlisted", "public"])
     args = parser.parse_args()
@@ -331,6 +349,7 @@ def main() -> int:
         aspect=args.aspect,
         look=args.look,
         voice=args.voice,
+        tts_provider=args.tts_provider,
         upload_youtube=args.upload_youtube,
         privacy=args.privacy,
     )

@@ -220,6 +220,8 @@ def generate_rioplatense_dialogue(nb_id: str, pid: str, name: str, role: str, in
         f"REGLAS:\n"
         f"1) 28 a 32 turnos de 35 a 60 palabras (~8 a 11 min).\n"
         f"2) EQUILIBRIO 50/50 DIALÉCTICO: por cada crítica fuerte que tire uno, el otro debe plantear también el descargo/defensa oficialista o afín con datos, y viceversa. Ni propaganda ni linchamiento.\n"
+        f"2b) RIGOR MACRO: prohibido tirar cifras aisladas sin contexto (aclarar devaluación inicial dic-2023 al citar inflación 2023; distinguir reservas brutas vs. netas y su origen; distinguir superávit caja vs. devengado).\n"
+        f"2c) CIERRE WEB: cerrar invitando a 'la página web triple doble ve, punto aquienvoto, punto com, punto ar'.\n"
         f"3) Incluí TODOS estos puntos con sus fuentes (INDEC, BCRA, OPC, FMI, SIPA, CIJ, Congreso):\n"
         f"PROS:\n{pros_txt}\n\n"
         f"CRÍTICAS:\n{cons_txt}\n\n"
