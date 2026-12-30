@@ -66,7 +66,11 @@ export default function ProfileDetailPage() {
   const [selected, setSelected] = useState('');
   const [player, setPlayer] = useState(null);
   const [audioEntry, setAudioEntry] = useState(null);
+  const [profileVideo, setProfileVideo] = useState(null);
+  const [showProfileVideoModal, setShowProfileVideoModal] = useState(false);
   const selfPerception = SELF_PERCEPTION[id]?.hasSelfDefinition ? SELF_PERCEPTION[id] : null;
+
+  useModalBackClose(showProfileVideoModal, () => setShowProfileVideoModal(false));
 
   useEffect(() => {
     let active = true;
@@ -75,6 +79,14 @@ export default function ProfileDetailPage() {
       .then((data) => {
         if (active && data && id) {
           setAudioEntry(data[id] ?? null);
+        }
+      })
+      .catch(() => {});
+    fetch('/data/profile_videos.json')
+      .then((r) => (r.ok ? r.json() : null))
+      .then((data) => {
+        if (active && data && id) {
+          setProfileVideo(data[id] ?? null);
         }
       })
       .catch(() => {});
@@ -225,8 +237,8 @@ export default function ProfileDetailPage() {
           </div>
         </div>
 
-        {/* Fila 2: ¿Cómo se autopercibe? (solo si tiene autodefinición explícita verificada) + Resumen ejecutivo + Audio + Fuentes */}
-        {(selfPerception || analysis?.executiveSummary || analysis?.summaryAudioUrl || audioEntry?.global?.url || analysis?.notebook) && (
+        {/* Fila 2: ¿Cómo se autopercibe? + Resumen ejecutivo + Video Radiografía 50/50 + Audio extendido + Fuentes */}
+        {(selfPerception || analysis?.executiveSummary || profileVideo?.youtubeId || analysis?.summaryAudioUrl || audioEntry?.global?.url || analysis?.notebook) && (
           <div className="relative mt-4 space-y-3 border-t border-white/[0.07] pt-3.5">
             {selfPerception && (
               <div className="rounded-xl border border-white/10 bg-white/[0.03] px-3.5 py-2.5 text-left">
@@ -260,17 +272,43 @@ export default function ProfileDetailPage() {
               </p>
             )}
             <div className="flex flex-col gap-2.5 lg:flex-row lg:items-center lg:justify-between">
-              {(analysis?.summaryAudioUrl || audioEntry?.global?.url) && (
-                <div className="w-full flex-1">
-                  <AudioSummaryPlayer
-                    src={analysis?.summaryAudioUrl || audioEntry?.global?.url}
-                    durationHint={analysis?.summaryAudioDurationSec || audioEntry?.global?.durationSec || 0}
-                    title={`Escuchar resumen completo de ${politician.name}`}
-                    subtitle="Resumen global a dos voces · Calidad broadcast A Quién Voto"
-                    variant="hero"
-                  />
-                </div>
-              )}
+              <div className="flex w-full flex-1 flex-col gap-2.5 sm:flex-row sm:items-stretch">
+                {profileVideo?.youtubeId && (
+                  <button
+                    type="button"
+                    onClick={() => setShowProfileVideoModal(true)}
+                    className="group flex items-center gap-3 rounded-2xl border border-rose-400/35 bg-gradient-to-r from-rose-500/[0.14] via-white/[0.04] to-transparent p-3 text-left transition hover:border-rose-400/65 hover:bg-rose-500/[0.18] sm:min-w-[270px]"
+                  >
+                    <span className="grid h-11 w-11 shrink-0 place-items-center rounded-full bg-rose-500 text-white shadow-md transition group-hover:scale-105">
+                      <Play size={18} className="ml-0.5 fill-current" />
+                    </span>
+                    <span className="min-w-0">
+                      <span className="flex items-center gap-1.5 text-xs font-extrabold text-white">
+                        <Film size={13} className="shrink-0 text-rose-300" />
+                        Ver Radiografía 50/50 en video
+                      </span>
+                      <span className="mt-0.5 block truncate text-[11px] text-white/65">
+                        Documentary Collage · {Math.round(profileVideo.durationSec || 60)}s · Voz argentina
+                      </span>
+                    </span>
+                  </button>
+                )}
+                {(analysis?.summaryAudioUrl || audioEntry?.global?.url) && (
+                  <div className="w-full flex-1">
+                    <AudioSummaryPlayer
+                      src={analysis?.summaryAudioUrl || audioEntry?.global?.url}
+                      durationHint={analysis?.summaryAudioDurationSec || audioEntry?.global?.durationSec || 0}
+                      title={
+                        profileVideo?.youtubeId
+                          ? `Escuchar debate extendido de ${politician.name}`
+                          : `Escuchar resumen completo de ${politician.name}`
+                      }
+                      subtitle="Debate 50/50 a dos voces · Español rioplatense · A Quién Voto"
+                      variant="hero"
+                    />
+                  </div>
+                )}
+              </div>
               <div className="flex shrink-0 justify-center lg:justify-end">
                 <SourcesSummaryBadge notebook={analysis?.notebook} />
               </div>
@@ -540,6 +578,41 @@ export default function ProfileDetailPage() {
               bottomOffset={8}
               initialIndex={Math.min(player.index, Math.max(0, player.items.length - 1))}
               resetKey={`${player.attrId}|${player.index}|${player.items.length}`}
+            />
+          </div>
+        </div>
+      )}
+
+      {showProfileVideoModal && profileVideo?.youtubeId && (
+        <div
+          className="animate-pop fixed inset-0 z-50 flex items-center justify-center bg-black/90 p-3 backdrop-blur-md md:p-6"
+          onClick={() => setShowProfileVideoModal(false)}
+          role="dialog"
+          aria-modal="true"
+          aria-label={`Radiografía en video de ${politician.name}`}
+        >
+          <div
+            className={`relative overflow-hidden rounded-3xl border border-white/15 bg-black shadow-2xl ${
+              profileVideo.aspect === '16:9'
+                ? 'aspect-video w-full max-w-4xl'
+                : 'aspect-[9/16] h-[min(86dvh,780px)] w-auto max-w-full'
+            }`}
+            onClick={(e) => e.stopPropagation()}
+          >
+            <button
+              type="button"
+              onClick={() => setShowProfileVideoModal(false)}
+              aria-label="Cerrar video"
+              className="absolute right-3 top-3 z-40 grid h-9 w-9 place-items-center rounded-full bg-black/70 text-white backdrop-blur transition hover:bg-black"
+            >
+              <X size={18} />
+            </button>
+            <iframe
+              src={`https://www.youtube.com/embed/${profileVideo.youtubeId}?autoplay=1&rel=0`}
+              title={profileVideo.title || `Radiografía 50/50 de ${politician.name}`}
+              allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+              allowFullScreen
+              className="h-full w-full border-0"
             />
           </div>
         </div>
