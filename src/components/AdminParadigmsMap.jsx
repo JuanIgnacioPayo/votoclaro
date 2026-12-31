@@ -30,9 +30,29 @@ function getSatellitePos(index, total) {
  * El sector elegido ocupa el centro y alrededor se despliegan únicamente SUS factores analizados,
  * eliminando cruces confusos y dejando espacio cómodo para profundizar cada eje.
  */
+const CATEGORY_FILTERS = [
+  { id: 'all', label: 'Todos' },
+  { id: 'economia', label: 'Economía' },
+  { id: 'instituciones', label: 'Instituciones' },
+  { id: 'exterior_cultura', label: 'Exterior / Cultura' },
+];
+
+function inferCategory(p) {
+  if (p?.category) return p.category;
+  const txt = `${p?.factor || ''} ${p?.shortTag || ''}`.toLowerCase();
+  if (/justicia|lawfare|dnu|institucional|protesta|medios|chequeado|ong|indec|grieta/.test(txt)) {
+    return 'instituciones';
+  }
+  if (/exterior|globalis|cultura|malvinas|seguridad|educaci/.test(txt)) {
+    return 'exterior_cultura';
+  }
+  return 'economia';
+}
+
 export default function AdminParadigmsMap() {
   const { isAdmin } = useAuth();
   const [selectedSectorId, setSelectedSectorId] = useState(IDEOLOGICAL_PARADIGM_SECTORS[0].id);
+  const [selectedCategory, setSelectedCategory] = useState('all');
   const [selectedParadigmId, setSelectedParadigmId] = useState(
     IDEOLOGICAL_PARADIGM_SECTORS[0].paradigms[0].id,
   );
@@ -43,9 +63,15 @@ export default function AdminParadigmsMap() {
     IDEOLOGICAL_PARADIGM_SECTORS.find((s) => s.id === selectedSectorId) ||
     IDEOLOGICAL_PARADIGM_SECTORS[0];
 
+  const visibleParadigms =
+    selectedCategory === 'all'
+      ? activeSector.paradigms
+      : activeSector.paradigms.filter((p) => inferCategory(p) === selectedCategory);
+  const safeParadigms = visibleParadigms.length > 0 ? visibleParadigms : activeSector.paradigms;
+
   const activeParadigm =
-    activeSector.paradigms.find((p) => p.id === selectedParadigmId) ||
-    activeSector.paradigms[0];
+    safeParadigms.find((p) => p.id === selectedParadigmId) ||
+    safeParadigms[0];
 
   const totalParadigms = IDEOLOGICAL_PARADIGM_SECTORS.reduce(
     (sum, s) => sum + s.paradigms.length,
@@ -54,6 +80,7 @@ export default function AdminParadigmsMap() {
 
   const handleSectorSwitch = (sec) => {
     setSelectedSectorId(sec.id);
+    setSelectedCategory('all');
     setSelectedParadigmId(sec.paradigms[0]?.id || '');
   };
 
@@ -120,6 +147,25 @@ export default function AdminParadigmsMap() {
             </span>
           </div>
 
+          {activeSector.paradigms.length > 5 && (
+            <div className="mb-2 flex flex-wrap gap-1">
+              {CATEGORY_FILTERS.map((cat) => (
+                <button
+                  key={cat.id}
+                  type="button"
+                  onClick={() => setSelectedCategory(cat.id)}
+                  className={`rounded-lg border px-2 py-0.5 text-[10px] font-bold transition ${
+                    selectedCategory === cat.id
+                      ? 'border-white/35 bg-white/15 text-white'
+                      : 'border-white/10 bg-black/30 text-white/55 hover:text-white'
+                  }`}
+                >
+                  {cat.label}
+                </button>
+              ))}
+            </div>
+          )}
+
           <svg
             viewBox="0 0 520 430"
             className="mx-auto h-auto w-full max-w-[540px] select-none"
@@ -146,8 +192,8 @@ export default function AdminParadigmsMap() {
             />
 
             {/* Rayos limpios desde el sector central hacia cada factor (cero cruces entre ellos) */}
-            {activeSector.paradigms.map((p, idx) => {
-              const pos = getSatellitePos(idx, activeSector.paradigms.length);
+            {safeParadigms.map((p, idx) => {
+              const pos = getSatellitePos(idx, safeParadigms.length);
               const isSel = p.id === activeParadigm.id;
               return (
                 <line
@@ -200,16 +246,16 @@ export default function AdminParadigmsMap() {
                 fontSize="9.5"
                 fontWeight="700"
               >
-                {activeSector.paradigms.length} factores
+                {safeParadigms.length} factores
               </text>
             </g>
 
             {/* Nodos satélite grandes y legibles (1 por factor) */}
-            {activeSector.paradigms.map((p, idx) => {
-              const pos = getSatellitePos(idx, activeSector.paradigms.length);
+            {safeParadigms.map((p, idx) => {
+              const pos = getSatellitePos(idx, safeParadigms.length);
               const isSel = p.id === activeParadigm.id;
-              const boxW = 148;
-              const boxH = 54;
+              const boxW = safeParadigms.length > 5 ? 132 : 148;
+              const boxH = safeParadigms.length > 5 ? 48 : 54;
               return (
                 <g
                   key={p.id}
@@ -263,7 +309,7 @@ export default function AdminParadigmsMap() {
 
           {/* Botones rápidos de factores debajo (comodísimos en móvil) */}
           <div className="mt-2 flex flex-wrap gap-1.5 border-t border-white/[0.07] pt-3">
-            {activeSector.paradigms.map((p) => {
+            {safeParadigms.map((p) => {
               const isSel = p.id === activeParadigm.id;
               return (
                 <button

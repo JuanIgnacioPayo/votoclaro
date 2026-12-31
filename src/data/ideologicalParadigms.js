@@ -1,3 +1,5 @@
+import { GENERATED_SECTOR_PARADIGMS } from './ideologicalParadigms.generated.js';
+
 /**
  * Mapa de Paradigmas y Marcos Mentales por Sector Ideológico (Solo Admin · Herramienta editorial).
  *
@@ -5,7 +7,7 @@
  * únicamente SUS factores, creencias y blancos de crítica verificados, sin cruces confusos).
  */
 
-export const IDEOLOGICAL_PARADIGM_SECTORS = [
+const CURATED_PARADIGM_SECTORS = [
   {
     id: 'libertario',
     name: 'Libertarios / La Libertad Avanza',
@@ -273,3 +275,18 @@ export const IDEOLOGICAL_PARADIGM_SECTORS = [
     ],
   },
 ];
+
+export const IDEOLOGICAL_PARADIGM_SECTORS = CURATED_PARADIGM_SECTORS.map((sec) => {
+  const extra = Array.isArray(GENERATED_SECTOR_PARADIGMS?.[sec.id])
+    ? GENERATED_SECTOR_PARADIGMS[sec.id]
+    : [];
+  const seen = new Set(sec.paradigms.map((p) => p.id));
+  const merged = [...sec.paradigms];
+  for (const item of extra) {
+    if (item?.id && !seen.has(item.id)) {
+      seen.add(item.id);
+      merged.push(item);
+    }
+  }
+  return { ...sec, paradigms: merged };
+});
