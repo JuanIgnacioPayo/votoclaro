@@ -451,7 +451,7 @@ def _enrich_notebook_for_revision(nb_id: str, pol_name: str, claim_title: str) -
     """Usa NotebookLM fast research ($0) para buscar e importar nuevas fuentes web sobre el tema objetado."""
     import re
 
-    query = f"{pol_name} {claim_title[:85]} datos oficiales chequeado".strip()
+    query = f"{pol_name} {claim_title[:85]} datos oficiales INDEC BCRA OPC CIJ".strip()
     try:
         start_out = _run_nlm_cmd(
             ["research", "start", query, "--notebook-id", nb_id, "--mode", "fast", "--force"],
@@ -536,6 +536,7 @@ Un lector pidió revisar esta afirmación publicada en la ficha de {pol_name}:
 - Fuente aportada: {source_url or 'Ninguna'}
 
 Contrastá la afirmación contra TODAS las fuentes del cuaderno (incluidas las recién importadas) con rigor periodístico:
+- PROTOCOLO DE FUENTES PRIMARIAS: NO cites a Chequeado si existen las fuentes primarias subyacentes (INDEC, BCRA, Presupuesto Abierto, OPC, IARAF, CIJ, CSJN, Boletín Oficial, Congreso). Citá siempre las fuentes primarias directas; solo usá Chequeado como último recurso si no existe ninguna otra fuente.
 - Devolvé "valid": true si detectás un posible error fáctico, desactualización, dato del gobierno actual mal atribuido a un opositor, meta-texto interno o falta de fuente oficial suficiente (para que lo corrija un editor humano).
 - Devolvé "valid": false SOLO si las fuentes oficiales del cuaderno confirman con claridad que la afirmación es exacta y está bien atribuida a {pol_name}.
 Respondé SOLO un JSON válido (sin markdown):

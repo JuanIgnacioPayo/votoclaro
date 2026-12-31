@@ -137,7 +137,7 @@ def audit_leader_judicial(pol: dict, enrich: bool = False) -> dict:
         f"   - 'sobreseido': sobreseimiento, absolución, prescripción o extinción homologada.\n"
         f"2) NO inventes causas ni atribuyas causas de terceros si {name} no figura imputado/denunciado/alcanzado.\n"
         f"3) Si {name} no tiene causas penales ni condenas registradas, devolvé 'cases': [] y explicá en 'auditNote'.\n"
-        f"4) Incluí tribunal, año/período, resumen objetivo (máx 260 chars) y fuente verificable (CIJ, CSJN, TOF, Cámara, Fiscalía, Chequeado). Sin citas [1] ni mencionar 'cuaderno'.\n"
+        f"4) Incluí tribunal, año/período, resumen objetivo (máx 260 chars) y fuente judicial primaria (CIJ, CSJN, TOF, Cámara, Fiscalía, Juzgado, Boletín Oficial). Evitá citar a Chequeado si existe el fallo o expediente oficial. Sin citas [1] ni mencionar 'cuaderno'.\n"
         f'SOLO JSON válido: {{"auditNote":"resumen breve del estado judicial general","cases":[{{"caseName":"título","status":"condena_firme|condena_apelada|en_tramite|sobreseido","court":"tribunal","year":"2024–2026","summary":"detalle procesal exacto","source":"fuente judicial"}}]}}'
     )
 

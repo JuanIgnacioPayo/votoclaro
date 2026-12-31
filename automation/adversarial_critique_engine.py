@@ -336,7 +336,8 @@ def discover_and_verify_critiques(pid: str, pols_by_id: dict) -> dict:
         f"3) Clasificá: 'verificada' (dato oficial/voto/condena firme), 'en_debate' (interpretación discutida o causa en trámite/apelada), "
         f"'desmentida' (chicana falsa o mal atribuida).\n"
         f"4) Asigná 'priority' 1-10 (impacto ciudadano × solidez documental) y ordená de MAYOR a MENOR.\n"
-        f"5) Sin culpar opositores por cifras del gobierno actual; sin 'VotoClaro', 'en el cuaderno' ni citas [1].\n"
+        f"5) Sin culpar opositores por cifras del gobierno actual; sin 'VotoClaro', 'en el cuaderno' ni citas [1]. "
+        f"PROTOCOLO FUENTES PRIMARIAS: si un dato viene de Chequeado, citá sus fuentes primarias (INDEC, BCRA, Presupuesto Abierto, OPC, IARAF, CIJ, CSJN, SRT) y NO a Chequeado, salvo que sea literalmente la única fuente existente.\n"
         f'SOLO JSON válido: {{"verified_critiques":[{{"topic":"str","critique":"crítica con dato","defense":"respuesta/descargo afín con dato","verdict":"verificada|en_debate","priority":9,"source":"fuentes"}}],"debunked_attacks":[{{"topic":"str","claim":"ataque","why_false":"motivo","source":"fuente"}}]}}'
     )
 

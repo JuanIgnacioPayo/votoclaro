@@ -82,7 +82,7 @@ export const GENERATED_JUDICIAL_PROFILES = {
         "court": "Corte Suprema de Justicia de la Nación / TOF N° 2 / CFCP Sala IV",
         "year": "2022–2026",
         "summary": "El 10/06/2025 la CSJN confirmó su condena a 6 años de prisión e inhabilitación perpetua por 51 obras viales. En mayo de 2026 Casación avaló el decomiso de 111 bienes (>$684 mil millones) y en diciembre revocó la tobillera y límites de visitas.",
-        "source": "CSJN, CFCP Sala IV, Chequeado y Perfil"
+        "source": "CSJN, CFCP Sala IV y Perfil"
       },
       {
         "id": "cris-2-causa-cuadernos-de-la-corrupci-n",
@@ -91,7 +91,7 @@ export const GENERATED_JUDICIAL_PROFILES = {
         "court": "Tribunal Oral en lo Criminal Federal",
         "year": "2018–2026",
         "summary": "Procesada como presunta jefa de asociación ilícita y elevada a juicio oral en 2019 por supuestos sobornos vinculados a la obra pública. El expediente continúa en trámite a la espera de la realización del debate oral, sin condena dictada.",
-        "source": "CIJ y Chequeado"
+        "source": "CIJ · Poder Judicial de la Nación"
       },
       {
         "id": "cris-3-causa-d-lar-futuro",
@@ -100,7 +100,7 @@ export const GENERATED_JUDICIAL_PROFILES = {
         "court": "Sala I de la Cámara Federal de Casación Penal / CSJN",
         "year": "2017–2022",
         "summary": "Procesada por presunta administración infiel, fue sobreseída en abril de 2021 por la Sala I de Casación por inexistencia de delito. El fiscal interpuso recurso de queja ante la Corte Suprema, con dictamen del procurador Eduardo Casal pendiente.",
-        "source": "CIJ, MPF y Chequeado"
+        "source": "CIJ · Ministerio Público Fiscal (MPF)"
       },
       {
         "id": "cris-4-memor-ndum-de-entendimiento-con-ir-n",
@@ -109,7 +109,7 @@ export const GENERATED_JUDICIAL_PROFILES = {
         "court": "Tribunal Oral en lo Criminal Federal N° 8 / CFCP Sala I / CSJN",
         "year": "2017–2026",
         "summary": "Sobreseída por el TOF N° 8 en octubre de 2021; la Cámara de Casación revocó ese sobreseimiento y ordenó realizar el juicio oral, con instancias de revisión pendientes y sin condena.",
-        "source": "CIJ y Chequeado"
+        "source": "CIJ · Poder Judicial de la Nación"
       },
       {
         "id": "cris-5-causa-hotesur-los-sauces-unificada",
@@ -118,7 +118,7 @@ export const GENERATED_JUDICIAL_PROFILES = {
         "court": "Tribunal Oral Federal N° 5 / Cámara Federal de Casación Penal / CSJN",
         "year": "2017–2026",
         "summary": "Causas unificadas por presunto lavado de activos. Sobreseída por el TOF N° 5 en 2021; Casación revocó el sobreseimiento en 2023 y ordenó realizar el juicio oral, sin condena dictada.",
-        "source": "CIJ y Chequeado"
+        "source": "CIJ · Poder Judicial de la Nación"
       },
       {
         "id": "cris-6-causas-conexas-gnl-subsidios-cartelizaci",
@@ -127,7 +127,7 @@ export const GENERATED_JUDICIAL_PROFILES = {
         "court": "Juzgados Federales / Cámara Federal",
         "year": "2018–2022",
         "summary": "Procesada en primera instancia por presuntos sobreprecios en gas natural licuado (GNL), subsidios a colectivos, cartelización, uso del avión presidencial y carta de San Martín; fue sobreseída posteriormente por jueces federales o la Cámara Federal.",
-        "source": "Chequeado"
+        "source": "Juzgados Federales / Cámara Federal · CIJ"
       }
     ],
     "updatedAt": "2026-12-29T23:51:06Z"
@@ -166,7 +166,7 @@ export const GENERATED_JUDICIAL_PROFILES = {
         "court": "Corte de Apelaciones del Segundo Circuito de EE. UU. / Tribunal Distrito Sur de NY",
         "year": "2015–2026",
         "summary": "Demanda civil contra Argentina e YPF (no contra Kicillof personalmente), aunque en 2023 la jueza Preska imputó sus dichos de 2012 al condenar al Estado por USD 16.100M. El 27 de marzo de 2026 la Cámara de Apelaciones revocó ese fallo y devolvió el caso.",
-        "source": "Corte de Apelaciones del Segundo Circuito de NY / Chequeado / El Ágora Digital / Sullivan & Cromwell"
+        "source": "Corte de Apelaciones del Segundo Circuito de NY / El Ágora Digital / Sullivan & Cromwell"
       },
       {
         "id": "axel-1-causa-d-lar-futuro",
@@ -205,7 +205,7 @@ export const GENERATED_JUDICIAL_PROFILES = {
         "court": "Juzgado Contencioso Administrativo Federal N° 11 / Cámara Federal",
         "year": "2023–2025",
         "summary": "El juez Cormick hizo lugar a un amparo del CELS y declaró nulo el Protocolo Antipiquetes (Res. 943/2023) por asumir facultades del Congreso. La Cámara concedió la apelación del Gobierno con efecto suspensivo y la norma sigue vigente en trámite.",
-        "source": "Chequeado / Juzgado Contencioso Administrativo Federal N° 11"
+        "source": "Juzgado Contencioso Administrativo Federal N° 11 · CIJ"
       },
       {
         "id": "patr-2-acci-n-de-inconstitucionalidad-contra-el",
@@ -281,7 +281,7 @@ export const GENERATED_JUDICIAL_PROFILES = {
         "court": "Juzgado Federal N° 12",
         "year": "2024–2025",
         "summary": "Denunciado en enero de 2024 e imputado inicialmente por supuesta asociación ilícita y malversación en el FISU; el juez Ariel Lijo lo sobreseyó el 18/07/2025 por falta de pruebas. El fiscal Franco Picardi no apeló y el fallo quedó firme.",
-        "source": "Juzgado Federal N° 12 / Fiscalía Federal N° 5 / Chequeado"
+        "source": "Juzgado Federal N° 12 / Fiscalía Federal N° 5 · CIJ"
       }
     ],
     "updatedAt": "2026-12-29T23:54:15Z"
@@ -311,7 +311,7 @@ export const GENERATED_JUDICIAL_PROFILES = {
         "court": "Juzgado Federal N.º 11 / Fiscalía de Franco Picardi",
         "year": "2025–2026",
         "summary": "Denunciada penalmente por Gregorio Dalbón tras audios de Diego Spagnuolo que la mencionaban en presuntos retornos. La causa suma 38 procesados y auditó sobreprecios en 21 licitaciones, pero Karina Milei no registra imputación ni procesamiento formal.",
-        "source": "Juzgado Federal N.º 11; Chequeado; El Cohete a la Luna"
+        "source": "Juzgado Federal N.º 11 · Ministerio Público Fiscal"
       },
       {
         "id": "kari-3-contrataci-n-estatal-de-andrea-ju-rez-pa",
@@ -338,7 +338,7 @@ export const GENERATED_JUDICIAL_PROFILES = {
         "court": "Juzgado Federal N.º 8 / Cámara Federal (Sala I)",
         "year": "2025–2026",
         "summary": "Sobreseída el 23/10/2026 (sin delito ni cobros probados); Sala I de Cámara Federal ratificó el cierre en diciembre de 2026 al rechazar quejas. Hay planteos en Casación, Corte Suprema y pedido de reapertura por 'hechos nuevos'.",
-        "source": "Juzgado Federal N.º 8; Cámara Federal; Chequeado"
+        "source": "Juzgado Federal N.º 8; Cámara Federal (Sala I)"
       }
     ],
     "updatedAt": "2026-12-29T23:55:10Z"

@@ -172,7 +172,7 @@ def generate_collage_script_50_50(pol: dict, pols_by_id: dict, *, aspect: str = 
         f"Cada beat: hero_text (2-4 palabras MAYÚSCULAS), quote_text (dato verificable <=95 chars), highlight_phrase (3-5 palabras dentro de quote_text), "
         f"source_label (INDEC/OPC/BCRA/CSJN), stamp_text (<=18 chars), sfx (whoosh|paper_rip|stamp_slam|marker_slash|typewriter|page_flip|thud). "
         f"En el último beat poné source_label='WWW.AQUIENVOTO.COM.AR'.\n"
-        f"5) PROHIBIDO mencionar 'VotoClaro', 'en el cuaderno' ni citas [1].\n"
+        f"5) PROHIBIDO mencionar 'VotoClaro', 'en el cuaderno' ni citas [1]. FUENTES PRIMARIAS: priorizá siempre organismos oficiales (INDEC, BCRA, Presupuesto Abierto, OPC, IARAF, CSJN, CIJ, SRT) y evitá citar a Chequeado salvo que no exista otra fuente primaria.\n"
         f'SOLO JSON válido: {{"titulo_yt":"str <=75 chars","guion_locucion":"str","citas_verificables":[{{"texto":"str","fuente":"str"}}],"visual_beats":[{{"archetype":"flash_title","hero_text":"str","quote_text":"str","highlight_phrase":"str","source_label":"str","stamp_text":"str","sfx":"whoosh"}}]}}'
     )
 
