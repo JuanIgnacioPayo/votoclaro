@@ -8,7 +8,7 @@ export const GENERATED_CANDIDATE_MYTHS = {
       "category": "mentira",
       "claim": "Myriam Bregman presentó un proyecto de ley para que los enchufes dejen de llamarse 'macho' y 'hembra'.",
       "explanation": "La versión circuló en redes sociales desde 2018 atribuyéndole una iniciativa contra supuestos estereotipos binarios. La Secretaría Parlamentaria de la Legislatura porteña (donde presentó 64 proyectos) y los registros del Congreso Nacional confirmaron que no existe ningún proyecto de su autoría sobre esa temática.",
-      "source": "Legislatura de la Ciudad Autónoma de Buenos Aires; HCDN; Chequeado"
+      "source": "Legislatura de la Ciudad Autónoma de Buenos Aires; HCDN"
     },
     {
       "id": "myriam-bregman-mentira-2",
@@ -22,7 +22,7 @@ export const GENERATED_CANDIDATE_MYTHS = {
       "category": "media_verdad",
       "claim": "Bregman sostuvo en el debate presidencial 2023 que la población carcelaria aumentó un 97% en una década.",
       "explanation": "Si bien los registros oficiales confirman una tendencia ascendente en la cantidad de personas privadas de su libertad, la cifra citada resultó exagerada frente a las estadísticas penitenciarias. Según el Sistema Nacional de Estadísticas sobre Ejecución de la Pena (SNEEP), entre 2012 (61.192 internos) y 2022 (105.053 internos) la población penitenciaria aumentó un 72%, mientras que la tasa de encarcelamiento cada 100.000 habitantes subió un 31%.",
-      "source": "Sistema Nacional de Estadísticas sobre Ejecución de la Pena (SNEEP); Chequeado"
+      "source": "Sistema Nacional de Estadísticas sobre Ejecución de la Pena (SNEEP)"
     },
     {
       "id": "myriam-bregman-verdad-4",
@@ -59,7 +59,7 @@ export const GENERATED_CANDIDATE_MYTHS = {
       "category": "mentira",
       "claim": "Karina Milei lució en actos oficiales un reloj Rolex Datejust 36 valuado en US$ 35.000.",
       "explanation": "La verificación fotográfica realizada por Chequeado y la alianza Reverso junto a AFP sobre imágenes de distintos actos públicos comprobó que el reloj no es marca Rolex. Se trata de un reloj marca Grovana valuado en menos de US$ 1.000, adquirido antes de la candidatura presidencial de Javier Milei.",
-      "source": "Chequeado (alianza Reverso / AFP)"
+      "source": "AFP)"
     }
   ],
   "nicolas-del-cano": [
@@ -68,21 +68,21 @@ export const GENERATED_CANDIDATE_MYTHS = {
       "category": "mentira",
       "claim": "Nicolás del Caño tiene un auto importado (Chevrolet Camaro o Audi) valuado en US$ 100 mil.",
       "explanation": "Las imágenes que circularon en redes sociales desde 2018 y volvieron a viralizarse en 2026 fueron manipuladas con Inteligencia Artificial, según determinaron cuatro herramientas de detección analizadas por Chequeado. Además, en su declaración jurada de 2025 ante la Oficina Anticorrupción no declaró vehículos ni otros inmuebles más allá del 50% de una casa heredada en San Martín, no registra multas de tránsito en PBA ni en CABA y señaló no tener licencia de conducir.",
-      "source": "Chequeado (09/04/2026), Oficina Anticorrupción (DDJJ 2025) y registros de infracciones de PBA y CABA"
+      "source": "04, 2026), Oficina Anticorrupción (DDJJ 2025), registros de infracciones de PBA, CABA"
     },
     {
       "id": "nicolas-del-cano-verdad-2",
       "category": "verdad",
       "claim": "Dona la mayor parte de su dieta de diputado nacional y declara un patrimonio austero.",
       "explanation": "Desde su asunción en enero de 2014 anunció que percibiría un ingreso equivalente al salario docente y destinaría el resto de su dieta a fondos de huelga y conflictos laborales. En su declaración jurada de 2025 ante la Oficina Anticorrupción informó un patrimonio de $5,8 millones (compuesto por el 50% de una casa heredada y $4,4 millones en ahorros en pesos), dejando constancia expresa de la donación de sus ingresos de 2024 a sectores de trabajadores en lucha.",
-      "source": "Oficina Anticorrupción (DDJJ 2025), Chequeado (11/10/2025) e Infobae (21/01/2014)"
+      "source": "Oficina Anticorrupción (DDJJ 2025), 10, 2025) e Infobae (21, 01, 2014)"
     },
     {
       "id": "nicolas-del-cano-media-verdad-3",
       "category": "media_verdad",
       "claim": "Durante la cuarentena estricta de 2020 aumentaron un 600% las denuncias por violencia policial, según afirmó Del Caño.",
       "explanation": "Si bien organismos de derechos humanos confirmaron un fuerte incremento de abusos policiales durante el aislamiento de 2020, Chequeado calificó la cifra de 600% como exagerada porque comparó 71 denuncias en los 100 días previos contra 531 en los 141 días posteriores sin ajustar por duración. Al normalizar el cálculo por promedio diario con los datos oficiales de la Secretaría de Derechos Humanos de la Nación, la suba real fue del 441%.",
-      "source": "Chequeado (07/09/2021) y Secretaría de Derechos Humanos de la Nación"
+      "source": "09, 2021), Secretaría de Derechos Humanos de la Nación"
     },
     {
       "id": "nicolas-del-cano-no-demostrado-4",
@@ -98,21 +98,21 @@ export const GENERATED_CANDIDATE_MYTHS = {
       "category": "mentira",
       "claim": "Sergio Massa propuso arancelar la universidad pública en una entrevista con Clarín.",
       "explanation": "Circuló en redes sociales y en televisión una captura de una supuesta nota de Clarín de 2013 con ese textual, combinada con un fragmento de una entrevista de 2015 en Canal 26. El archivo digital de Clarín confirmó que esa nota nunca fue publicada y en el registro completo de la entrevista televisiva Massa tampoco llamó a arancelar las universidades.",
-      "source": "Archivo digital de Clarín, entrevista en Canal 26 (2015) y Chequeado / Reverso"
+      "source": "Archivo digital de Clarín, entrevista en Canal 26 (2015)"
     },
     {
       "id": "sergio-massa-mentira-2",
       "category": "mentira",
       "claim": "Durante la gestión de Sergio Massa como ministro de Economía los ingresos cayeron un 33%.",
       "explanation": "Si bien los salarios perdieron poder adquisitivo frente a la inflación desde agosto de 2022, ninguna serie oficial respalda una caída del 33%. Entre agosto de 2022 y septiembre de 2023, el RIPTE registró una baja real del 4,2% y el Índice de Variación Salarial del INDEC mostró un retroceso del 1,98%; tampoco al medirlo al dólar paralelo se alcanza esa cifra.",
-      "source": "INDEC, Ministerio de Trabajo (RIPTE) y Chequeado"
+      "source": "INDEC, Ministerio de Trabajo (RIPTE)"
     },
     {
       "id": "sergio-massa-media-verdad-3",
       "category": "media_verdad",
       "claim": "Se crearon 1,3 millones de puestos de trabajo en comparación con 2019.",
       "explanation": "El dato agregado coincide con el aumento de la población ocupada medido por el INDEC, pero omite la composición de esos puestos. Al desagregar las estadísticas oficiales, solo el 21,4% correspondió a empleo asalariado registrado, mientras que la mayoría fueron ocupaciones no registradas o cuentapropistas de baja calificación.",
-      "source": "INDEC y Chequeado"
+      "source": "INDEC"
     },
     {
       "id": "sergio-massa-verdad-4",
@@ -135,7 +135,7 @@ export const GENERATED_CANDIDATE_MYTHS = {
       "category": "mentira",
       "claim": "En las villas porteñas el Estado entregaba viviendas nuevas y regaladas sin que sus adjudicatarios tuvieran que pagarlas.",
       "explanation": "Un análisis conjunto de la fundación Techo y la Asociación Civil por la Igualdad y la Justicia (ACIJ) publicado por Chequeado confirma que los proyectos de integración sociourbana adjudicaron viviendas mediante créditos hipotecarios a 30 o 40 años con tasas de interés ajustadas a la capacidad de pago familiar, y no como entregas gratuitas. Estos programas fueron ejecutados con operatorias formales de vivienda social a través del Instituto de Vivienda de la Ciudad (IVC).",
-      "source": "Chequeado; Techo; Asociación Civil por la Igualdad y la Justicia (ACIJ); IVC"
+      "source": "Techo; Asociación Civil por la Igualdad; la Justicia (ACIJ); IVC"
     },
     {
       "id": "jorge-macri-media-verdad-3",
@@ -149,7 +149,7 @@ export const GENERATED_CANDIDATE_MYTHS = {
       "category": "media_verdad",
       "claim": "La gestión de Jorge Macri frenó obras en villas para priorizar la ayuda habitacional destinada a la clase media.",
       "explanation": "Aunque el jefe de Gobierno anunció un giro de su política habitacional hacia la clase media, un informe de la Asociación Civil por la Igualdad y la Justicia (ACIJ) sobre el Presupuesto 2026 porteño reveló que las partidas para organismos de vivienda cayeron un 22,9% en términos reales respecto de 2025 y representaron apenas el 0,9% del gasto total, el nivel más bajo en 14 años. Lejos de reforzarse, los programas de apoyo al alquiler orientados en gran medida a sectores medios sufrieron una caída real del 7,4%.",
-      "source": "Asociación Civil por la Igualdad y la Justicia (ACIJ); Chequeado"
+      "source": "Asociación Civil por la Igualdad; la Justicia (ACIJ)"
     }
   ],
   "martin-lousteau": [
@@ -165,14 +165,14 @@ export const GENERATED_CANDIDATE_MYTHS = {
       "category": "mentira",
       "claim": "Martín Lousteau votó a favor de la Ley Bases en el Senado acompañando al resto del bloque de la UCR.",
       "explanation": "En la sesión del 12 de junio de 2024 en el Senado, Lousteau presentó un dictamen propio de minoría de 150 páginas y fue el único integrante de la bancada radical en votar en contra de la Ley Bases en general. Los otros 12 senadores de la UCR votaron a favor junto a La Libertad Avanza y el PRO, resultando en un empate 36 a 36 que desempató la vicepresidenta Victoria Villarruel.",
-      "source": "Honorable Senado de la Nación; Chequeado; Página/12"
+      "source": "Honorable Senado de la Nación; Página; 12"
     },
     {
       "id": "martin-lousteau-media-verdad-3",
       "category": "media_verdad",
       "claim": "El espacio de Lousteau sostiene que en el Senado no coincide con el kirchnerismo porque presenta proyectos propios con reformas distintas.",
       "explanation": "Si bien su dictamen alternativo de la Ley Bases incluyó propuestas diferenciadas del kirchnerismo y del oficialismo, como disolver el RIGI, eliminar facultades delegadas y mantener otras reformas propias, en la votación en general del 12 de junio de 2024 su voto negativo se sumó al de los 33 senadores de Unión por la Patria y los 2 de Por Santa Cruz. De ese modo, en las definiciones centrales del recinto coincidió con el peronismo y se distanció de la mayoría de su propio bloque radical.",
-      "source": "Honorable Senado de la Nación; Chequeado; BorderPeriodismo; entrevistas públicas en El Intransigente"
+      "source": "Honorable Senado de la Nación; BorderPeriodismo; entrevistas públicas en El Intransigente"
     },
     {
       "id": "martin-lousteau-no-demostrado-4",
@@ -188,7 +188,7 @@ export const GENERATED_CANDIDATE_MYTHS = {
       "category": "media_verdad",
       "claim": "Los homicidios en Rosario cayeron hasta un 75% exclusivamente gracias al Plan Bandera desde diciembre de 2023.",
       "explanation": "Los datos del Observatorio de Seguridad Pública de Santa Fe muestran que la caída real en todo el departamento Rosario entre 2023 (262 víctimas) y 2025 (115 víctimas) fue del 56%, mientras que el 73%-75% correspondía solo a zonas acotadas con presencia federal en la vía pública durante parte de 2024. Además, el descenso había comenzado antes (de 288 homicidios en 2022 a 262 en 2023) y 6 de cada 10 crímenes en la ciudad siguen vinculados a economías ilegales.",
-      "source": "Chequeado y Observatorio de Seguridad Pública de Santa Fe"
+      "source": "Observatorio de Seguridad Pública de Santa Fe"
     },
     {
       "id": "maximiliano-pullaro-verdad-2",
@@ -202,7 +202,7 @@ export const GENERATED_CANDIDATE_MYTHS = {
       "category": "no_demostrado",
       "claim": "Un video viral acusó a Pullaro de haber hecho un arreglo con bandas criminales para calmar Rosario y favorecer a otro grupo.",
       "explanation": "En diciembre de 2024 circuló en redes sociales un video grabado por cuatro personas encapuchadas y armadas que lanzaron esa acusación contra Maximiliano Pullaro y Patricia Bullrich sin aportar pruebas. Tanto la Casa Rosada como el Gobierno de Santa Fe denunciaron el hecho como una amenaza narcoterrorista de una organización no identificada, y no existe ninguna causa con condena firme ni prueba judicial concluyente que respalde esa versión.",
-      "source": "Chequeado y comunicados oficiales de Presidencia de la Nación y Gobierno de Santa Fe"
+      "source": "comunicados oficiales de Presidencia de la Nación, Gobierno de Santa Fe"
     },
     {
       "id": "maximiliano-pullaro-mentira-4",
@@ -218,7 +218,7 @@ export const GENERATED_CANDIDATE_MYTHS = {
       "category": "verdad",
       "claim": "El Gobierno de Córdoba pagó más de $64 millones en 2026 a la empresa vinculada a Fernando Cerimedo y más de $30.300 millones en pauta en 2025.",
       "explanation": "Registros oficiales del Portal de Transparencia de Córdoba relevados por Chequeado y la red Ruido confirman pagos por al menos $64,7 millones en 2026 a Madero Media Group (holding vinculado a La Derecha Diario y a Fernando Cerimedo), sumados a $51,6 millones en 2025. Además, en 2025 la administración provincial ejecutó al menos $30.332 millones en servicios publicitarios y de propaganda.",
-      "source": "Portal de Transparencia de Córdoba / Chequeado y Red Ruido"
+      "source": "Portal de Transparencia de Córdoba, Red Ruido"
     },
     {
       "id": "martin-llaryora-media-verdad-2",
@@ -232,14 +232,14 @@ export const GENERATED_CANDIDATE_MYTHS = {
       "category": "mentira",
       "claim": "En Argentina cuatro de cada diez personas son pobres e indigentes, según afirmó Martín Llaryora.",
       "explanation": "La afirmación suma erróneamente dos indicadores superpuestos del INDEC correspondientes al segundo semestre de 2016: 30,3% de pobreza y 6,1% de indigencia. Según la metodología oficial, toda persona indigente ya está contabilizada dentro del total de pobres, por lo que la cifra real era de tres de cada diez personas.",
-      "source": "INDEC (EPH 2° semestre 2016) / Chequeado"
+      "source": "INDEC (EPH 2° semestre 2016)"
     },
     {
       "id": "martin-llaryora-no-demostrado-4",
       "category": "no_demostrado",
       "claim": "Los contratos de publicidad oficial de Córdoba con consultoras y firmas recién creadas constituyen un delito de desvío electoral probado.",
       "explanation": "En 2024 el Tribunal de Cuentas de Córdoba frenó pagos de publicidad oficial por sospecha de uso político tras detectarse contrataciones a empresas creadas hasta 19 días antes de recibir fondos públicos, y el Ejecutivo no informó los servicios prestados por Madero Media Group en 2026. No obstante, no existe condena judicial firme ni prueba penal concluyente que acredite delito, por lo que rige el principio de presunción de inocencia.",
-      "source": "Tribunal de Cuentas de Córdoba / Chequeado y Red Ruido"
+      "source": "Tribunal de Cuentas de Córdoba, Red Ruido"
     }
   ],
   "miguel-angel-pichetto": [
@@ -255,21 +255,21 @@ export const GENERATED_CANDIDATE_MYTHS = {
       "category": "media_verdad",
       "claim": "Pichetto denunció el cierre total de la fábrica de termos Lumilagro y que 170 trabajadores quedaron en la calle.",
       "explanation": "Es cierto que en marzo de 2026 la empresa dejó de fabricar ampollas de vidrio en el país y redujo su dotación directa de 220 a 50 empleados. Sin embargo, Lumilagro no cerró sus puertas ni cesó sus operaciones: implementó un esquema de retiros voluntarios dentro de un plan de reconversión que incluye apertura de locales propios y exportaciones a Uruguay y Brasil.",
-      "source": "Chequeado / Comunicados oficiales de Lumilagro"
+      "source": "Comunicados oficiales de Lumilagro"
     },
     {
       "id": "miguel-angel-pichetto-mentira-3",
       "category": "mentira",
       "claim": "Una cadena viral demostró irregularidades en el crecimiento de votos de la fórmula Macri-Pichetto entre las PASO y las generales de 2019.",
       "explanation": "El mensaje viral difundido bajo el hashtag #40Mentiroso realizó una comparación metodológicamente incorrecta al cotejar el escrutinio definitivo de las PASO (100% de las mesas) con el escrutinio provisorio de las elecciones generales (97%). Al comparar datos equivalentes de la Justicia Electoral, la fórmula Macri-Pichetto sumó alrededor de 2,7 millones de votos y el Frente de Todos más de un millón.",
-      "source": "Cámara Nacional Electoral / Reverso (Clarín)"
+      "source": "Cámara Nacional Electoral"
     },
     {
       "id": "miguel-angel-pichetto-mentira-4",
       "category": "mentira",
       "claim": "El 65% del presupuesto nacional se destina a planes sociales, piqueteros y cooperativas, según sostuvo Pichetto.",
       "explanation": "La afirmación es falsa: según datos oficiales de ejecución presupuestaria de 2019, la partida de Seguridad Social representaba el 49% del gasto total, pero estaba compuesta mayoritariamente por jubilaciones y pensiones (34% del presupuesto). Los programas de Promoción y Asistencia Social apenas alcanzaban el 1,82% del presupuesto nacional, o el 4,7% al sumar la Asignación Universal por Hijo.",
-      "source": "Ministerio de Economía de la Nación / ASAP / Chequeado"
+      "source": "Ministerio de Economía de la Nación, ASAP"
     }
   ],
   "cesar-biondini": [
@@ -285,7 +285,7 @@ export const GENERATED_CANDIDATE_MYTHS = {
       "category": "media_verdad",
       "claim": "Las carnicerías argentinas empezaron a vender carne de paloma como alternativa barata por la crisis económica, según publicaciones amplificadas por César Biondini.",
       "explanation": "Si bien existió un informe televisivo de Crónica TV sobre la venta de dos pichones de paloma a $ 4.999, correspondía a un único comercio puntual en la ciudad de Alem, Misiones, sin evidencia de réplica en el resto del país. Además, según el informe de octubre de 2026 de la Cámara de la Industria y el Comercio de Carnes y Derivados (CICCRA), el kilo de pollo ($ 4.734,2) resultaba más económico que dos pichones de paloma.",
-      "source": "Chequeado (24/11/2026) y Cámara de la Industria y el Comercio de Carnes y Derivados (CICCRA)"
+      "source": "11, 2026), Cámara de la Industria, el Comercio de Carnes, Derivados (CICCRA)"
     },
     {
       "id": "cesar-biondini-no-demostrado-3",

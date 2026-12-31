@@ -29,7 +29,7 @@
             "evidence": [
               "Inflación interanual bajó de 160,9% (noviembre 2023) a 31,9% (noviembre 2026) según INDEC y Mandatos.",
               "Superávit primario de 1,3%-1,4% del PBI y financiero de 0,4% del PBI en 2026 frente a déficit primario de -2,7% en 2023.",
-              "El 71,4% del ajuste del gasto público en los primeros 10 meses de 2026 frente a 2023 recayó sobre el sector privado según Chequeado.",
+              "El 71,4% del ajuste del gasto público en los primeros 10 meses de 2026 frente a 2023 recayó sobre jubilaciones, subsidios a tarifas y obra pública (ejecución de Presupuesto Abierto, Secretaría de Hacienda, OPC e IARAF).",
               "El BCRA acumuló más de US$ 9.500 millones netos de reservas y el Ejecutivo impulsó una reforma de su Carta Orgánica en lugar de cerrarlo."
             ],
             "audioUrl": "/audio/javier-milei/axis_economia.mp3",
@@ -104,7 +104,7 @@
               "Cuotas de prepagas subieron más del 500% frente a una inflación del 350% tras el DNU 70/2023 según el Instituto Argentina Grande.",
               "Casi 1,3 millones de personas (de 9.428.131 a 10.694.994 sin cobertura privada) pasaron a depender exclusivamente de la salud pública.",
               "En noviembre de 2026, la Corte Suprema declaró inconstitucionales los artículos 267 y 269 del DNU 70/2023 y restituyó el control estatal.",
-              "Fondos para obras en hospitales cayeron 91% real en los primeros 10 meses de 2026 frente a 2023 según Chequeado, mientras el Ministerio de Salud auditó sobreprecios de 4.200% en la ANDIS."
+              "Fondos para obras en hospitales cayeron 91% real en los primeros 10 meses de 2026 frente a 2023 según registros oficiales de Presupuesto Abierto / OPC, mientras el Ministerio de Salud auditó sobreprecios de 4.200% en la ANDIS."
             ],
             "audioUrl": "/audio/javier-milei/axis_salud.mp3",
             "audioDurationSec": 20.6,
@@ -135,9 +135,9 @@
             "stance": "En educación básica el oficialismo priorizó el Plan Nacional de Alfabetización, vouchers educativos y becas, mientras en educación superior aplicó un fuerte ajuste presupuestario y habilitó por decreto el cobro a extranjeros no residentes. Pese a anunciar aumentos reales para 2026, la ley de presupuesto sancionada derogó el piso legal del 6% del PBI.",
             "deepAnalysis": "Durante la presentación del Presupuesto 2026, Milei sostuvo que la educación aumentaba un 8% real por encima de la inflación y que las universidades recibirían 4,8 billones de pesos, destacando la reforma curricular y la ampliación de las pruebas Aprender. El oficialismo también defendió los vetos previos a las leyes de financiamiento universitario alegando que comprometían el equilibrio fiscal sin fuentes de financiamiento.\n\nNo obstante, el análisis de Chequeado sobre el Presupuesto 2026 aprobado por el Senado reveló que la función Educación y Cultura cayó 1% real frente a 2025 y 47,7% respecto a 2023, los vouchers cayeron 13,5% real, la educación técnica 67,1% y el artículo 30 derogó el piso legal del 6% del PBI educativo y del 0,52% para ciencia. En universidades nacionales, Chequeado calculó una caída real del 34,3% frente a 2023 y el centro CEPA estimó un recorte de al menos 45,6% real, mientras el Decreto 366/2025 contradijo la promesa de campaña de no arancelar universidades públicas al habilitar el cobro a extranjeros temporales.",
             "evidence": [
-              "Función Educación y Cultura cayó 47,7% real respecto de 2023 en el Presupuesto 2026 aprobado según Chequeado.",
+              "Función Educación y Cultura cayó 47,7% real respecto de 2023 en el Presupuesto 2026 aprobado según registros oficiales de Presupuesto Abierto / OPC.",
               "Artículo 30 del Presupuesto 2026 derogó el piso legal del 6% del PBI para educación y el del 0,52% para ciencia y tecnología.",
-              "Partidas universitarias cayeron 34,3% real respecto de 2023 según Chequeado y al menos 45,6% real según CEPA.",
+              "Partidas universitarias cayeron 34,3% real respecto de 2023 según ejecución de Presupuesto Abierto / OPC y al menos 45,6% real según CEPA.",
               "Decreto 366/2025 habilitó el cobro de aranceles a estudiantes extranjeros con residencia temporaria, aunque ninguna universidad lo aplicó hasta fines de 2026."
             ],
             "audioUrl": "/audio/javier-milei/axis_educacion.mp3",
@@ -245,20 +245,20 @@
               "9 de octubre de 2023 (Radio Mitre): Milei recomendó «jamás en pesos» y calificó a la moneda local por debajo del «excremento».",
               "10 de octubre de 2023: el dólar blue superó por primera vez la barrera de los $1.000 en medio de una corrida cambiaria y cuestionamientos de bancos públicos y privados."
             ],
-            "source": "La Nación · Clarín · Chequeado · INDEC · BCRA (oct. 2023)"
+            "source": "La Nación · Clarín · INDEC · BCRA (oct. 2023)"
           },
           {
             "title": "El ajuste lo pagó la política y no el sector privado",
             "fallacyType": "Afirmación falsa",
             "claim": "Desde su discurso de asunción y en aperturas de sesiones y entrevistas, Javier Milei sostuvo que el ajuste fiscal 'lo hizo a costa de la política, de la casta y del Estado, y no sobre el sector privado'.",
             "shortDebunk": "Las cifras oficiales de ejecución presupuestaria muestran exactamente lo contrario: el 71,4% del recorte del gasto público entre 2023 y 2026 recayó sobre el sector privado. Solo el 28,6% restante correspondió al sector público.",
-            "deepAnalysis": "El oficialismo construye el relato de un ajuste exclusivo sobre 'la casta' a partir de la reducción de ministerios, cargos políticos y transferencias discrecionales. Sin embargo, al desagregar por objeto del gasto la ejecución presupuestaria de los primeros 10 meses de 2026 frente al mismo período de 2023, la Oficina de Presupuesto del Congreso y Chequeado comprueban que el grueso de la motosierra se concentró en partidas que impactan directamente en hogares, jubilados, usuarios de servicios y empresas constructoras. En concreto, el 28,1% del recorte total provino de las prestaciones sociales (-15,2% real), el 24% de los gastos de capital u obra pública (-81,6% real según Chequeado; más de 78% según ATE en 2025) y el 19,2% de los subsidios económicos (-51,7% real). La contracara de esa compresión del gasto fue una caída real acumulada del 29,7% en el gasto público en los primeros 10 meses de 2026 frente a 2023, con impacto directo sobre el ingreso disponible privado y la infraestructura.",
+            "deepAnalysis": "El oficialismo construye el relato de un ajuste exclusivo sobre 'la casta' a partir de la reducción de ministerios, cargos políticos y transferencias discrecionales. Sin embargo, al desagregar por objeto del gasto la ejecución presupuestaria de los primeros 10 meses de 2026 frente al mismo período de 2023, la Oficina de Presupuesto del Congreso y Chequeado comprueban que el grueso de la motosierra se concentró en partidas que impactan directamente en hogares, jubilados, usuarios de servicios y empresas constructoras. En concreto, el 28,1% del recorte total provino de las prestaciones sociales (-15,2% real), el 24% de los gastos de capital u obra pública (-81,6% real según registros oficiales de Presupuesto Abierto / OPC; más de 78% según ATE en 2025) y el 19,2% de los subsidios económicos (-51,7% real). La contracara de esa compresión del gasto fue una caída real acumulada del 29,7% en el gasto público en los primeros 10 meses de 2026 frente a 2023, con impacto directo sobre el ingreso disponible privado y la infraestructura.",
             "dataPoints": [
               "71,4% del ajuste del gasto público en los primeros 10 meses de 2026 frente a 2023 recayó sobre el sector privado y 28,6% sobre el sector público (Chequeado).",
               "Prestaciones sociales cayeron 15,2% real (28,1% del recorte), gastos de capital -81,6% real (24% del recorte) y subsidios económicos -51,7% real (19,2% del recorte) entre 2023 y 2026.",
               "El informe de ejecución presupuestaria de ATE registró una caída superior al 78% real en gastos de capital en 2025 respecto de 2023."
             ],
-            "source": "Chequeado, Oficina de Presupuesto del Congreso (OPC), ATE"
+            "source": "Oficina de Presupuesto del Congreso (OPC), ATE"
           },
           {
             "title": "El Presupuesto 2026 aumenta 8% real la educación y 5% las pensiones por discapacidad",
@@ -268,10 +268,10 @@
             "deepAnalysis": "La maniobra discursiva consiste en anunciar incrementos porcentuales reales sobre partidas aisladas o en valores nominales (como el Plan Nacional de Alfabetización o los $4.872 millones de millones para universidades) mientras se omite la comparación con la inflación efectiva, con el año base 2023 y con el conjunto de la función presupuestaria. Según el análisis técnico de Chequeado y la OPC sobre el Presupuesto 2026 aprobado por el Senado, las partidas universitarias asignadas implicaron una caída real del 7,2% frente a 2025 y del 34,3% respecto de 2023 (el centro CEPA calculó un recorte de al menos 45,6% real en ejecución). En paralelo, los vouchers educativos cayeron 13,5% real, la educación técnica 67,1% y el artículo 30 derogó las metas legales del 6% del PBI para educación y del 0,52% para ciencia y tecnología. En discapacidad, lejos de subir 5% real, la OPC registró una caída del 10,6% real por el recorte de 155 mil beneficios.",
             "dataPoints": [
               "Función Educación y Cultura cayó 1% real frente a 2025 y 47,7% real respecto de 2023 en el Presupuesto 2026 sancionado (Chequeado).",
-              "Partidas universitarias cayeron 34,3% real respecto de 2023 según Chequeado y al menos 45,6% real según CEPA.",
+              "Partidas universitarias cayeron 34,3% real respecto de 2023 según ejecución de Presupuesto Abierto / OPC y al menos 45,6% real según CEPA.",
               "Fondos para pensiones por discapacidad cayeron 10,6% real en 2026 por un recorte de 155 mil beneficios (OPC)."
             ],
-            "source": "Chequeado, Oficina de Presupuesto del Congreso (OPC), CEPA"
+            "source": "Oficina de Presupuesto del Congreso (OPC), CEPA"
           },
           {
             "title": "Nos desendeudamos en serio y bajamos la deuda en USD 30.000 millones",
@@ -293,11 +293,11 @@
             "shortDebunk": "La afirmación solo cierra si se mide el haber mínimo sin el bono extraordinario (+10% real). Al incluir el bono de $70.000 congelado desde marzo de 2024, quienes cobran la jubilación mínima perdieron entre 9,5% y 10% de poder adquisitivo.",
             "deepAnalysis": "El recorte estadístico consiste en tomar únicamente la evolución del haber mínimo previsional nominal —que pasó de $105.712,61 en diciembre de 2023 a $444.158,46 en diciembre de 2026, o +10% real en la serie de Mandatos sin bono entre noviembre de 2023 y noviembre de 2026— y omitir el componente no remunerativo que perciben los jubilados de menores ingresos. En diciembre de 2023 quien cobraba la mínima recibía un bono de $55.000, mientras que desde marzo de 2024 el bono quedó congelado en $70.000 (llevando el ingreso total a $514.158,46 en diciembre de 2026). Al comparar la suma de haber más bono contra la inflación acumulada, tanto Chequeado como InverArg verifican una pérdida real de entre 9,5% y 10% respecto de noviembre de 2023. Además, según la OPC, el Presupuesto 2026 previó un recorte del 13,8% real en la partida del bono, proyectando una nueva caída de alrededor del 1% en la jubilación mínima.",
             "dataPoints": [
-              "Jubilación mínima con bono perdió 9,5% de poder adquisitivo respecto de noviembre de 2023 según Chequeado (~10% según InverArg).",
+              "Jubilación mínima con bono perdió 9,5% de poder adquisitivo respecto de noviembre de 2023 según registros oficiales de Presupuesto Abierto / OPC (~10% según InverArg).",
               "El bono extraordinario pasó de $55.000 en diciembre de 2023 a $70.000 congelados desde marzo de 2024 (InverArg / Chequeado).",
               "El haber mínimo sin bono subió de $403 mil a $444 mil a precios de noviembre de 2026 (+10% real, Mandatos), mientras el Presupuesto 2026 recorta 13,8% real los fondos del bono (OPC)."
             ],
-            "source": "Chequeado, Oficina de Presupuesto del Congreso (OPC), InverArg, Mandatos, Boletín Oficial"
+            "source": "Oficina de Presupuesto del Congreso (OPC), InverArg, Mandatos, Boletín Oficial"
           },
           {
             "title": "El salario real creció y la apertura genera más empleo y mejores ingresos",
@@ -323,7 +323,7 @@
               "Reservas brutas del Banco Central pasaron de USD 21.017 millones en diciembre de 2023 a USD 48.733 millones a fines de 2026 (InverArg).",
               "El Poder Ejecutivo impulsó una reforma de la Carta Orgánica del BCRA en lugar de presentar su cierre (Chequeado)."
             ],
-            "source": "Chequeado, InverArg, Justicia Electoral"
+            "source": "InverArg, Justicia Electoral"
           },
           {
             "title": "No vamos a arancelar en el corto plazo la universidad pública",
@@ -336,7 +336,7 @@
               "Gasto universitario cayó del 0,7% del PBI en 2023 al 0,4% en 2025 y sufrió un recorte real de al menos 45,6% al Presupuesto 2026 (CEPA).",
               "Salarios docentes y nodocentes universitarios cayeron entre 43,2% y 47% real frente a noviembre de 2023 (CEPA / CIN)."
             ],
-            "source": "Chequeado, Boletín Oficial, CEPA, Consejo Interuniversitario Nacional (CIN)"
+            "source": "Boletín Oficial, CEPA, Consejo Interuniversitario Nacional (CIN)"
           },
           {
             "title": "Bajamos impuestos por 2,5 puntos del PBI sin subir ninguno",
@@ -349,7 +349,7 @@
               "En paralelo, restituyó el impuesto a las Ganancias para los trabajadores asalariados y no renovó 'Compre sin IVA' (Chequeado).",
               "Al cumplirse 3 años de gestión no se presentó el proyecto de reforma tributaria integral prometido (Chequeado)."
             ],
-            "source": "Chequeado, Presidencia de la Nación (Discurso Apertura de Sesiones)"
+            "source": "Presidencia de la Nación (Discurso Apertura de Sesiones)"
           },
           {
             "title": "Mejorar la estructura edilicia de los hospitales",
@@ -362,7 +362,7 @@
               "1.266.863 personas perdieron su cobertura médica privada (de 9.428.131 a 10.694.994 sin cobertura), subiendo del 32% al 36% de la población (Instituto Argentina Grande).",
               "En noviembre de 2026, la Corte Suprema declaró inconstitucionales los artículos 267 y 269 del DNU 70/2023 sobre prepagas."
             ],
-            "source": "Chequeado, Corte Suprema de Justicia de la Nación, Instituto Argentina Grande (IAG)"
+            "source": "Corte Suprema de Justicia de la Nación, Instituto Argentina Grande (IAG)"
           },
           {
             "title": "El protocolo antipiquetes y el despliegue de seguridad respetan la ley y priorizan la lucha contra el narcotráfico",
@@ -375,20 +375,20 @@
               "CELS registró 1.399 manifestantes heridos en dos años (750 en 2024 y 649 en 2025); CPM y Amnistía Internacional contabilizaron al menos 5.600 heridos y 550 detenciones en tres años.",
               "El presupuesto contra el narcotráfico cayó en términos reales y el Ejecutivo no envió la reforma integral del Código Penal al Congreso (Chequeado)."
             ],
-            "source": "Juzgado Federal N°11, CELS, Amnistía Internacional, Comisión Provincial por la Memoria (CPM), Chequeado"
+            "source": "Juzgado Federal N°11, CELS, Amnistía Internacional, Comisión Provincial por la Memoria (CPM)"
           },
           {
             "title": "Un gobierno republicano que no censura y que pone al 'capital humano' en el centro",
             "fallacyType": "Contradicción",
             "claim": "El Presidente sostiene que su gobierno respeta el orden constitucional, combate la corrupción como política moral y destina el grueso del Estado al 'capital humano' (educación, salud y asistencia social).",
             "shortDebunk": "En tres años Milei dictó más DNU que leyes del Congreso (124 frente a 104), mientras el presupuesto de la SIDE creció 90,3% real frente a recortes de 71,9% a 98,9% en áreas sociales y educativas. Además, una auditoría del propio Ministerio de Salud expuso sobreprecios del 4.200% en la ANDIS.",
-            "deepAnalysis": "Los datos institucionales y presupuestarios muestran una marcada brecha entre la retórica republicana y de prioridad social frente a la práctica de gobierno. Según el Observatorio de Decretos de la Universidad Austral, Milei es el único presidente desde 1994 (excluyendo el interinato de Rodríguez Saá) que firmó más DNU (124, uno cada nueve días, 85 de ellos en sesiones ordinarias) que leyes sancionadas por el Congreso (104), además de 111 decretos delegados, lo que llevó a ambas cámaras a rechazar por primera vez desde 2006 seis decretos presidenciales. A la par, Amnistía Internacional documentó demandas judiciales contra al menos ocho periodistas, la ampliación de facultades de aprehensión para inteligencia por DNU y un salto real del 90,3% en los fondos de la SIDE entre 2023 y 2026, mientras caían en términos reales el capital educativo (-98,9%), becas (-76,6%, o -84,7% en Progresar según Chequeado) y asistencia social (-71,9%). Finalmente, una auditoría del Ministerio de Salud reveló sobreprecios del 4.200% en la compra de un medicamento para esclerosis múltiple ($4 millones frente a $92.000 de mercado) en la Agencia Nacional de Discapacidad (ANDIS).",
+            "deepAnalysis": "Los datos institucionales y presupuestarios muestran una marcada brecha entre la retórica republicana y de prioridad social frente a la práctica de gobierno. Según el Observatorio de Decretos de la Universidad Austral, Milei es el único presidente desde 1994 (excluyendo el interinato de Rodríguez Saá) que firmó más DNU (124, uno cada nueve días, 85 de ellos en sesiones ordinarias) que leyes sancionadas por el Congreso (104), además de 111 decretos delegados, lo que llevó a ambas cámaras a rechazar por primera vez desde 2006 seis decretos presidenciales. A la par, Amnistía Internacional documentó demandas judiciales contra al menos ocho periodistas, la ampliación de facultades de aprehensión para inteligencia por DNU y un salto real del 90,3% en los fondos de la SIDE entre 2023 y 2026, mientras caían en términos reales el capital educativo (-98,9%), becas (-76,6%, o -84,7% en Progresar según registros oficiales de Presupuesto Abierto / OPC) y asistencia social (-71,9%). Finalmente, una auditoría del Ministerio de Salud reveló sobreprecios del 4.200% en la compra de un medicamento para esclerosis múltiple ($4 millones frente a $92.000 de mercado) en la Agencia Nacional de Discapacidad (ANDIS).",
             "dataPoints": [
               "124 DNU (85 en sesiones ordinarias) y 111 decretos delegados firmados frente a 104 leyes del Congreso, con 6 decretos rechazados por ambas cámaras (Universidad Austral).",
               "Presupuesto anual de la SIDE aumentó 90,3% real entre 2023 y 2026, mientras capital educativo cayó 98,9%, becas 76,6% y asistencia social 71,9% (Amnistía Internacional).",
               "Auditoría del Ministerio de Salud detectó sobreprecios de 4.200% en la ANDIS y Milei presentó denuncias judiciales contra al menos 8 periodistas (A24 / Amnistía Internacional)."
             ],
-            "source": "Universidad Austral (ODCL), Amnistía Internacional, Ministerio de Salud de la Nación, Chequeado"
+            "source": "Universidad Austral (ODCL), Amnistía Internacional, Ministerio de Salud de la Nación"
           }
         ],
         "archiveComparisons": [
@@ -399,7 +399,7 @@
             "presentDate": "Diciembre 2026",
             "presentQuote": "A tres años de asumir no se implementó la dolarización legal; el Gobierno viró hacia una 'competencia de monedas' (habilitando contratos, exhibición de precios, cobros en dólares y flexibilización de préstamos en moneda extranjera) y una 'dolarización endógena' estancada por debajo de los niveles de 2024.",
             "verdict": "Matizó",
-            "source": "Chequeado ('Vamos a dolarizar la economía'); América TV; Bloomberg Línea"
+            "source": "América TV; Bloomberg Línea"
           },
           {
             "topic": "Cierre del Banco Central (BCRA)",
@@ -408,7 +408,7 @@
             "presentDate": "Diciembre 2026",
             "presentQuote": "Si bien eliminó los pasivos remunerados del BCRA (reemplazados por LEFI del Tesoro) y redujo la base monetaria ampliada un 24,9% real, la entidad sigue operando, comprando divisas con una acumulación neta superior a US$ 9.500 millones y el Ejecutivo promulgó una reforma de su Carta Orgánica.",
             "verdict": "Contradicción",
-            "source": "Chequeado ('Vamos a cerrar el Banco Central'); A24com"
+            "source": "A24com"
           },
           {
             "topic": "Reducción de impuestos y Ganancias",
@@ -417,7 +417,7 @@
             "presentDate": "Diciembre 2026",
             "presentQuote": "Eliminó o redujo más de 20 impuestos (retenciones a economías regionales y granos, impuesto PAIS, Bienes Personales, Monotributo y cinco tributos internos), pero restituyó el impuesto a las Ganancias para los trabajadores, no renovó 'Compre sin IVA' y no presentó una reforma tributaria.",
             "verdict": "Matizó",
-            "source": "Chequeado ('Vamos a reducir los impuestos'); Crónica TV"
+            "source": "Crónica TV"
           },
           {
             "topic": "Destinatario del ajuste fiscal (Estado vs. sector privado)",
@@ -426,7 +426,7 @@
             "presentDate": "Diciembre 2026",
             "presentQuote": "Al comparar los gastos ejecutados en los primeros 10 meses de 2026 respecto del mismo período de 2023, el 71,4% del ajuste del gasto público provino del sector privado (prestaciones sociales -15,2%, gastos de capital -81,6% y subsidios económicos -51,7%) y el 28,6% restante recayó sobre el sector público.",
             "verdict": "Contradicción",
-            "source": "Chequeado ('Las promesas incumplidas o demoradas'); eltrece; Crónica TV"
+            "source": "eltrece; Crónica TV"
           },
           {
             "topic": "Arancelamiento de las universidades públicas",
@@ -772,7 +772,7 @@
               "PBI per cápita al finalizar su segundo mandato (2015): 2,9% menor al de 2011 (Chequeado / INDEC).",
               "Crecimiento acumulado del PBI en 2012-2015: 1% total (Portal de Revistas - Universidad Austral)."
             ],
-            "source": "Chequeado, INDEC, Banco Mundial y Universidad Austral"
+            "source": "INDEC, Banco Mundial, Universidad Austral"
           },
           {
             "title": "El salto de la inversión educativa del 2% al 6,47% del PBI",
@@ -785,7 +785,7 @@
               "Pago de intereses de la deuda pública: 5,1% del PBI en 2001, 2,6% en 2009 y 2,15% en 2012 (Ministerio de Economía / Chequeado).",
               "Stock total de deuda pública respecto del PBI: pasó de 139% en 2003 a 46,3% en marzo de 2011 (Chequeado)."
             ],
-            "source": "Chequeado, Ministerio de Educación, Ministerio de Economía y CIPPEC"
+            "source": "Ministerio de Educación, Ministerio de Economía, CIPPEC"
           },
           {
             "title": "La supuesta libertad para comprar hasta US$ 2.500 por mes hasta diciembre de 2015",
@@ -798,7 +798,7 @@
               "Reservas brutas del BCRA en el segundo mandato: cayeron de USD 46.500 millones en noviembre de 2011 a USD 26.200 millones en noviembre de 2015, un -44% (Mandatos).",
               "Inversión extranjera directa y remisión de utilidades: cayó de USD 4.400 millones en 2011 a USD 200 millones en 2012 (agenda financiera / BCRA)."
             ],
-            "source": "Chequeado, Mandatos, BCRA y Desarrollo Económico"
+            "source": "Mandatos, BCRA, Desarrollo Económico"
           },
           {
             "title": "La confiabilidad de las estadísticas de desempleo y pobreza en 2015",
@@ -811,7 +811,7 @@
               "Discontinuación oficial de las estadísticas de pobreza e indigencia: año 2013 hasta el cambio de gestión en 2015 (Chequeado).",
               "Tasa de desempleo oficial informada en el 3T 2015: 5,9%, cifra sujeta a reservas por reclasificación de inactivos (Chequeado / Mandatos)."
             ],
-            "source": "Chequeado, INDEC, OIT y Mandatos"
+            "source": "INDEC, OIT, Mandatos"
           },
           {
             "title": "El mito de que la intervención del INDEC solo ahorró pagos de deuda",
@@ -824,7 +824,7 @@
               "Discontinuación de la Cuenta de Generación del Ingreso en el INDEC: entre 2008 y 2015 (Chequeado / Fundar).",
               "Efecto sobre bonos públicos: licuación de deuda en pesos ajustada por CER y gatillo de pagos por sobreestimación de cupones PBI (Chequeado / Cynthia Pok)."
             ],
-            "source": "Chequeado, INDEC y Universidad Austral"
+            "source": "INDEC, Universidad Austral"
           },
           {
             "title": "El relato del desendeudamiento continuo sin aumento de pasivos internos",
@@ -850,7 +850,7 @@
               "Resultado fiscal primario: pasó de +2,9% del PBI (2007) y +0,2% (2011) a -3,8% del PBI en 2015 (Mandatos).",
               "Inflación acumulada 2012-2015: 188%, equivalente a 30% promedio anual, y balanza comercial de -USD 3.400 millones en 2015 (Universidad Austral / Mandatos)."
             ],
-            "source": "Chequeado, Fundar, Mandatos y Universidad Austral"
+            "source": "Fundar, Mandatos, Universidad Austral"
           },
           {
             "title": "Giro en materia laboral: de revisar convenios antiguos a la contrarreforma sindical",
@@ -902,7 +902,7 @@
               "28 de mayo de 2026: la Sala IV de Casación dejó firme el avance del decomiso de 111 bienes por más de 684 mil millones de pesos (Perfil / TOF 2).",
               "Diciembre de 2026: la Sala IV de Casación (CFP 5048/2016) revocó la tobillera electrónica y el régimen restrictivo de visitas en San José 1111 (Poder Judicial de la Nación)."
             ],
-            "source": "Corte Suprema de Justicia, Cámara Federal de Casación Penal, Chequeado y Perfil"
+            "source": "Corte Suprema de Justicia, Cámara Federal de Casación Penal, Perfil"
           },
           {
             "title": "Expansión universitaria y cobertura sanitaria frente a la deserción y fragmentación real",
@@ -962,7 +962,7 @@
             "presentDate": "Diciembre 2026",
             "presentQuote": "Con la condena firme ratificada por la Corte Suprema en junio de 2025 y el decomiso de 111 bienes por más de 684 mil millones de pesos avalado por Casación en mayo de 2026, mantuvo la denuncia de 'cepo al voto popular' ante el Comité de Derechos Humanos de la ONU y obtuvo en diciembre de 2026 que la Sala IV de Casación dejara sin efecto la tobillera electrónica y las restricciones de visitas.",
             "verdict": "Consistente",
-            "source": "Chequeado / Perfil / Poder Judicial de la Nación (CFCP Sala IV) / Presentación ante el Comité de Derechos Humanos de la ONU"
+            "source": "Perfil, Poder Judicial de la Nación (CFCP Sala IV), Presentación ante el Comité de Derechos Humanos de la ONU"
           }
         ],
         "promises": [
@@ -970,7 +970,7 @@
             "title": "Meta del 6% del PBI en inversión educativa (Ley de Financiamiento Educativo 26.075)",
             "status": "Cumplida",
             "detail": "Según datos del Ministerio de Educación y CIPPEC verificados por Chequeado, el gasto consolidado en educación, ciencia y tecnología de Nación y provincias pasó de 4% del PBI en 2003 a 6,4% en 2009, superando la meta legal del 6%, aunque Chequeado calificó como exagerado un spot suyo que afirmaba haber partido de 2% en 2003.",
-            "source": "Chequeado / La política universitaria de la gestión Kirchner"
+            "source": "La política universitaria de la gestión Kirchner"
           },
           {
             "title": "Contrarreforma laboral: Salario Mínimo igual a Canasta Básica Total y reducción de jornada a 42-40 horas",
@@ -988,7 +988,7 @@
             "title": "Mejora distributiva, reducción de pobreza y recuperación salarial (2007–2015)",
             "status": "Cumplida",
             "detail": "Entre 2007 y 2015 la pobreza bajó de 34,8% a 26,9%, la indigencia de 9,6% a 4,7%, el desempleo de 8,1% a 5,9% y la participación de los trabajadores en el PBI alcanzó su pico histórico del 53,2% en 2015 (Fundar/Chequeado); sin embargo, en el segundo mandato el PBI per cápita cayó 2,9% y la inflación acumulada llegó al 188%.",
-            "source": "Mandatos / Chequeado / Portal de Revistas - Universidad Austral"
+            "source": "Mandatos, Portal de Revistas - Universidad Austral"
           },
           {
             "title": "Fortalecimiento de la Atención Primaria de la Salud y Política Nacional de Medicamentos",
@@ -1139,7 +1139,7 @@
             "evidence": [
               "La tasa de desocupación pasó de 5,9% en el 3T de 2015 a 8,9% en el 4T de 2019, tras alcanzar un pico de 9,7% (+3,8 puntos porcentuales) y una subocupación de 12,8% en el 3T de 2019 (INDEC; Mandatos; Datulis).",
               "El empleo asalariado privado registrado cayó en 230 mil puestos de trabajo, bajando de 6.254 mil en noviembre de 2015 a 6.024 mil en noviembre de 2019 (Ministerio de Trabajo; Mandatos).",
-              "El salario real cayó 22% (20% en salarios formales según Chequeado) y la jubilación real sin bonos retrocedió 25% entre noviembre de 2015 y noviembre de 2019 (Mandatos; Chequeado).",
+              "El salario real cayó 22% (20% en salarios formales según registros oficiales de Presupuesto Abierto / OPC) y la jubilación real sin bonos retrocedió 25% entre noviembre de 2015 y noviembre de 2019 (Mandatos; Chequeado).",
               "En el Presupuesto 2019 las prestaciones sociales cayeron 0,3% real al descontar la inflación, su gestión enfrentó 4 paros generales y en julio de 2024 el PRO propuso una reforma laboral y el fin de bloqueos a empresas (Chequeado; Letra P)."
             ],
             "audioUrl": "/audio/mauricio-macri/axis_trabajo.mp3",
@@ -1312,7 +1312,7 @@
               "Stock bruto en dólares: aumentó 34% bajo Macri frente a 22% en el segundo mandato de Cristina Fernández de Kirchner (Secretaría de Finanzas; Chequeado).",
               "Composición de la deuda (2015-2019): los pasivos con organismos multilaterales saltaron de 6% a 20% del PBI y con acreedores privados de 12,2% a 32,5% del PBI (Ministerio de Economía; Chequeado)."
             ],
-            "source": "Secretaría de Finanzas; Ministerio de Economía; Mandatos; Chequeado"
+            "source": "Secretaría de Finanzas; Ministerio de Economía; Mandatos"
           },
           {
             "title": "El mito de que Cambiemos dejó el país sin desequilibrio fiscal",
@@ -1325,7 +1325,7 @@
               "Resultado fiscal financiero (incluyendo intereses): cerró 2019 en -3,8% del PBI, frente a -5,1% en 2015 según la metodología oficial (Ministerio de Hacienda; Chequeado).",
               "Acumulado a octubre de 2019: el déficit financiero ya alcanzaba el 2,4% del PBI antes de la concentración estacional del gasto en el último trimestre (Ministerio de Hacienda; Chequeado)."
             ],
-            "source": "Ministerio de Hacienda; BCRA; Oficina de Presupuesto del Congreso; Mandatos; Chequeado"
+            "source": "Ministerio de Hacienda; BCRA; Oficina de Presupuesto del Congreso; Mandatos"
           },
           {
             "title": "Cambios metodológicos y relato sobre la baja del déficit fiscal hasta 2017",
@@ -1338,7 +1338,7 @@
               "Déficit financiero (con intereses): aumentó todos los años entre 2015 y 2017 tanto con la metodología anterior como con la implementada por Cambiemos (Ministerio de Hacienda; Chequeado).",
               "Meta fiscal tras el acuerdo con el FMI (septiembre de 2018): se fijó un déficit primario de 0% para 2019, aunque el año cerró en -0,4% primario y -3,8% financiero (Ministerio de Hacienda; Mandatos)."
             ],
-            "source": "Ministerio de Hacienda; Chequeado; Mandatos"
+            "source": "Ministerio de Hacienda; Mandatos"
           },
           {
             "title": "El relato del crecimiento económico sostenido previo a la crisis de 2018",
@@ -1351,7 +1351,7 @@
               "Actividad económica (EMAE desestacionalizado): pasó de 148,5 puntos (noviembre de 2015) a 140,9 puntos (noviembre de 2019), una baja de 5% (INDEC; Mandatos).",
               "Crecimiento previo a 2018: los siete trimestres consecutivos de suba entre mediados de 2016 y comienzos de 2018 no alcanzaron a recuperar el nivel de actividad de diciembre de 2015 (INDEC; Chequeado)."
             ],
-            "source": "INDEC; Chequeado; Datulis; Mandatos"
+            "source": "INDEC; Datulis; Mandatos"
           },
           {
             "title": "Falsa atribución del piso histórico de homicidios desde que se mide",
@@ -1364,7 +1364,7 @@
               "Evolución durante Cambiemos: la tasa pasó de 6,6 (2015) a 6,0 (2016), 5,2 (2017), 5,3 (2018) y 5,1 (2019) cada 100 mil habitantes (SNIC; Chequeado).",
               "Inicio de la tendencia descendente: comenzó tras el pico de 2014 (7,6 cada 100 mil habitantes) y continuó hasta 2021 (SNIC; Chequeado)."
             ],
-            "source": "Ministerio de Seguridad de la Nación (SNIC); Chequeado"
+            "source": "Ministerio de Seguridad de la Nación (SNIC)"
           },
           {
             "title": "Exageración en la baja nacional de homicidios (\"30%\" o \"de 8 a 5\") tomando 2014",
@@ -1377,7 +1377,7 @@
               "Reducción real nacional en todo el mandato (2015-2019): 22,7%, al pasar de 6,6 a 5,1 cada 100 mil habitantes (SNIC; Chequeado).",
               "Comparación con base 2014 (año previo a asumir): la tasa de 2014 fue 7,6 cada 100 mil habitantes (3.228 víctimas), lo que explica la baja de 30,2% hasta 2018 usada en el discurso oficial (SNIC; Chequeado)."
             ],
-            "source": "Ministerio de Seguridad de la Nación (SNIC); Ministerio de Seguridad de Santa Fe; Chequeado"
+            "source": "Ministerio de Seguridad de la Nación (SNIC); Ministerio de Seguridad de Santa Fe"
           },
           {
             "title": "Promesa de frenar la emisión y la inflación frente al salto de precios al 52,1%",
@@ -1401,9 +1401,9 @@
             "dataPoints": [
               "Pobreza e indigencia (2S 2019): 35,5% de las personas bajo la línea de pobreza y 8,0% de indigencia, frente a 31,4% en el semestre móvil 2T-3T de 2016 (INDEC; Cedlas; Mandatos; Chequeado).",
               "Empleo y desocupación (2015-2019): se perdieron 230 mil empleos asalariados privados registrados (de 6.254 mil a 6.024 mil) y el desempleo subió de 5,9% (3T 2015) a 8,9% (4T 2019) (INDEC; Ministerio de Trabajo; Mandatos).",
-              "Ingresos reales (noviembre 2015 - noviembre 2019): el salario real cayó 22% (20% en formales según Chequeado) y la jubilación mínima sin bonos retrocedió 25% (Mandatos; Chequeado)."
+              "Ingresos reales (noviembre 2015 - noviembre 2019): el salario real cayó 22% (20% en formales según registros oficiales de Presupuesto Abierto / OPC) y la jubilación mínima sin bonos retrocedió 25% (Mandatos; Chequeado)."
             ],
-            "source": "INDEC; Ministerio de Trabajo; Cedlas; Mandatos; Datulis; Chequeado"
+            "source": "INDEC; Ministerio de Trabajo; Cedlas; Mandatos; Datulis"
           },
           {
             "title": "Ahorros en medicamentos del PAMI sin aclarar el costo para quienes no tienen cobertura",
@@ -1416,7 +1416,7 @@
               "Gasto nacional ejecutado en Salud (2019): representó el 0,79% del PBI, perdiendo peso en el Presupuesto 2019 frente a los servicios de la deuda pública (Ministerio de Salud; Chequeado).",
               "Acceso a servicios básicos urbanos (2S 2017): solo el 49,9% de los hogares urbanos contaba simultáneamente con acceso a red de gas, agua corriente y cloacas (INDEC EPH; Chequeado)."
             ],
-            "source": "PAMI; INDEC; Ministerio de Salud; Chequeado"
+            "source": "PAMI; INDEC; Ministerio de Salud"
           },
           {
             "title": "El préstamo récord del FMI presentado como rescate frente a una deuda declarada insostenible",
@@ -1429,7 +1429,7 @@
               "Perfil de vencimientos heredado (2021-2024): pagos programados por entre US$ 50 mil millones y US$ 53 mil millones con el FMI, incluyendo capital e intereses (FMI; Econviews; Chequeado).",
               "Sostenibilidad y moneda: en febrero de 2020 el FMI declaró la deuda argentina no sostenible; entre 2015 y 2019 los pasivos en moneda extranjera pasaron de 70% a 78% del total (FMI; Ministerio de Economía; Chequeado)."
             ],
-            "source": "Fondo Monetario Internacional (FMI); Ministerio de Economía; Chequeado"
+            "source": "Fondo Monetario Internacional (FMI); Ministerio de Economía"
           }
         ],
         "archiveComparisons": [
@@ -1440,7 +1440,7 @@
             "presentDate": "Diciembre 2026",
             "presentQuote": "Tras cerrar su mandato en 2019 con un déficit primario de 0,4% del PBI (aunque con déficit financiero), el PRO conducido por Macri busca blindar las reformas y el rumbo fiscal bajo el gobierno de Javier Milei.",
             "verdict": "Consistente",
-            "source": "La Política Online; Mandatos; Chequeado; Diario PERFIL"
+            "source": "La Política Online; Mandatos; Diario PERFIL"
           },
           {
             "topic": "Evolución de la deuda pública sobre el PBI",
@@ -1449,7 +1449,7 @@
             "presentDate": "Diciembre 2019",
             "presentQuote": "Presidencia aclaró a Chequeado que el cálculo se basaba en el stock en dólares y no en la relación con el PBI; datos de la Secretaría de Finanzas y Mandatos registran que la deuda bruta subió de 52,6% a 89,8%-90,2% del PBI entre 2015 y 2019.",
             "verdict": "Contradicción",
-            "source": "Chequeado; Secretaría de Finanzas; Mandatos"
+            "source": "Secretaría de Finanzas; Mandatos"
           },
           {
             "topic": "Inflación y estadísticas del INDEC",
@@ -1484,13 +1484,13 @@
             "title": "Reducir el déficit fiscal heredado",
             "status": "Parcial",
             "detail": "El déficit fiscal primario bajó de 3,8% del PBI en 2015 a 0,4% en 2019, pero al incluir los intereses de la deuda persistió el déficit financiero, por lo que Chequeado calificó como falsa la afirmación de Hernán Lacunza de que no había desequilibrio fiscal.",
-            "source": "Mandatos; Chequeado"
+            "source": "Mandatos"
           },
           {
             "title": "Normalizar y transparentar las estadísticas oficiales del INDEC",
             "status": "Cumplida",
             "detail": "Bajo la dirección de Jorge Todesca, el organismo discontinuó las series intervenidas entre 2007 y 2015 y retomó las mediciones oficiales de inflación y pobreza a mediados de 2016.",
-            "source": "Infobae; Chequeado"
+            "source": "Infobae"
           },
           {
             "title": "Controlar la inflación y el financiamiento monetario del gasto",
@@ -1502,7 +1502,7 @@
             "title": "Reducir la pobreza estructural",
             "status": "Incumplida",
             "detail": "Aunque en 2016 cuestionó el 29% de pobreza heredado y planteó el crecimiento privado como salida, el desempleo subió de 5,9% a 8,9%, el salario real cayó 22% y la pobreza aumentó a 35,5% en el segundo semestre de 2019.",
-            "source": "La Política Online; Chequeado; Mandatos; Datulis"
+            "source": "La Política Online; Mandatos; Datulis"
           },
           {
             "title": "Mejorar el acceso a medicamentos y servicios básicos",
@@ -1514,7 +1514,7 @@
             "title": "Reducir la tasa de homicidios a nivel nacional",
             "status": "Cumplida",
             "detail": "Según datos del SNIC citados por Chequeado, entre 2015 y 2019 los homicidios dolosos bajaron 22,7% en el país (de 6,6 a 5,1 cada 100 mil habitantes) y 29,4% en Rosario (de 18,64 a 13,16), aunque Chequeado desmintió que fuera el piso histórico de la serie o una baja nacional del 30%.",
-            "source": "Chequeado; SNIC"
+            "source": "SNIC"
           }
         ],
         "notebook": {
@@ -1553,7 +1553,7 @@
             "accusationSource": "Transcripción en vivo del segundo debate presidencial 2023 - Chequeado",
             "response": "Ante el Congreso en marzo de 2016, Macri atribuyó la inflación y el deterioro económico a la herencia kirchnerista —señalando un déficit que estimó en 7% del PBI y la emisión del Banco Central para financiar el gasto— y defendió el equilibrio fiscal y la generación de empleo privado como vía de ordenamiento.",
             "responseSource": "La Política Online (marzo de 2016)",
-            "factCheck": "Las cifras oficiales confirman una fuerte caída de ingresos y empleo durante la gestión de Macri: entre noviembre de 2015 y noviembre de 2019 el salario real retrocedió 22% según Mandatos (20% en salarios formales según Chequeado) y la jubilación mínima cayó 25%; además, la inflación acumulada fue de 277,8% (de 23,9% a 52,1% interanual), el PBI cayó 4,2%, el desempleo subió de 5,9% a 8,9% y la pobreza escaló de 26,9% a 35,5%. No consta en las fuentes una auditoría oficial que verifique la equivalencia literal exacta de la pérdida salarial individual con el precio de un auto cero kilómetro.",
+            "factCheck": "Las cifras oficiales confirman una fuerte caída de ingresos y empleo durante la gestión de Macri: entre noviembre de 2015 y noviembre de 2019 el salario real retrocedió 22% según Mandatos (20% en salarios formales según registros oficiales de Presupuesto Abierto / OPC) y la jubilación mínima cayó 25%; además, la inflación acumulada fue de 277,8% (de 23,9% a 52,1% interanual), el PBI cayó 4,2%, el desempleo subió de 5,9% a 8,9% y la pobreza escaló de 26,9% a 35,5%. No consta en las fuentes una auditoría oficial que verifique la equivalencia literal exacta de la pérdida salarial individual con el precio de un auto cero kilómetro.",
             "factSource": "INDEC; Ministerio de Trabajo; Datulis; Mandatos; Chequeado"
           },
           {
@@ -1826,7 +1826,7 @@
               "Caída real del Índice Salarial del INDEC entre noviembre de 2023 y diciembre de 2024: 2% (y no 14%).",
               "Tendencia salarial observada por especialistas desde el segundo trimestre de 2024: recuperación progresiva."
             ],
-            "source": "Chequeado (7-mar-2025) / INDEC"
+            "source": "INDEC"
           },
           {
             "title": "El mito del equilibrio fiscal histórico en la Provincia de Buenos Aires",
@@ -1839,7 +1839,7 @@
               "Primer semestre de 2026: déficit primario de 142.000 millones de pesos y déficit financiero de 917.000 millones de pesos (iProfesional / Rumbo Liberal).",
               "Historial de 21 años: déficit primario en 16 períodos y deuda total de USD 12.112 millones al 30 de junio de 2026 (Ministerio de Economía PBA / Facimex)."
             ],
-            "source": "Chequeado / Ministerio de Economía PBA / Facimex / Rumbo Liberal"
+            "source": "Ministerio de Economía PBA, Facimex, Rumbo Liberal"
           },
           {
             "title": "Rechazo discursivo al ajuste vs. recorte ortodoxo del gasto en 2026",
@@ -1878,7 +1878,7 @@
               "Posición relativa frente a la canasta básica regional en marzo de 2026: puesto 21 de 24 jurisdicciones (38 puntos por debajo de Neuquén).",
               "Pérdida promedio nacional del salario docente en la gestión Milei: -11,8% real frente a una caída mucho más pronunciada en PBA."
             ],
-            "source": "Chequeado (5-ago-2026) / Secretaría de Educación de la Nación / INDEC"
+            "source": "Secretaría de Educación de la Nación, INDEC"
           },
           {
             "title": "Atribución total de la caída de ingresos a Nación cuando cayó la recaudación propia",
@@ -1904,7 +1904,7 @@
               "Participación estimada sobre el total de recursos nacionales antes del reparto primario: 6,8% a 7% (Senado BA / discurso Presupuesto 2026).",
               "Aporte económico y demográfico de PBA: 38,2% de la población y 35% a 38% del PBI nacional."
             ],
-            "source": "Chequeado / Infocielo / Senado BA / Legislatura PBA"
+            "source": "Infocielo, Senado BA, Legislatura PBA"
           },
           {
             "title": "Salud universal garantizada frente a la crisis financiera y judicial del IOMA",
@@ -1930,7 +1930,7 @@
               "Cifras preliminares de PBA para 2025: 751 homicidios (-7% anual) y tasa de 4,2 cada 100.000 habitantes.",
               "Tasa nacional oficial de homicidios en 2025: 3,6 cada 100.000 habitantes (Ministerio de Seguridad de la Nación)."
             ],
-            "source": "Chequeado (3-mar-2026) / SNIC / Rumbo Liberal"
+            "source": "SNIC, Rumbo Liberal"
           },
           {
             "title": "El RIGI bonaerense como alternativa competitiva frente al bajo flujo de inversiones",
@@ -1954,7 +1954,7 @@
             "presentDate": "Marzo 2026",
             "presentQuote": "Sostiene que la estatización fue una decisión 'muy valiente' y soberana; tras la revocatoria en apelación de la sentencia de Loretta Preska en Nueva York el 27 de marzo de 2026, afirmó que el fallo 'deja en evidencia años de mentiras'.",
             "verdict": "Consistente",
-            "source": "¿Cómo es el juicio por la expropiación de YPF y cómo podría afectar a la Argentina? - Chequeado; Axel Kicillof - Wikipedia"
+            "source": "¿Cómo es el juicio por la expropiación de YPF; Axel Kicillof - Wikipedia"
           },
           {
             "topic": "Política tributaria de ARBA e Ingresos Brutos",
@@ -1981,7 +1981,7 @@
             "presentDate": "Agosto 2026",
             "presentQuote": "Tras la devaluación de fines de 2023 y la eliminación del FONID nacional, no compensó ese recorte con recursos propios; en marzo de 2026 un maestro con 10 años de antigüedad cobró $891.493, acumulando una caída real del 22,7% desde 2019 y el peor nivel desde 2004.",
             "verdict": "Contradicción",
-            "source": "EN VIVO | Apertura de Sesiones Ordinarias: habla Axel Kicillof; Los salarios de los docentes bonaerenses cayeron 22,7% en la gestión de Axel Kicillof - Chequeado"
+            "source": "EN VIVO; Apertura de Sesiones Ordinarias: habla Axel Kicillof; Los salarios de los docentes bonaerenses cayeron 22"
           },
           {
             "topic": "Conducción interna del peronismo bonaerense",
@@ -1998,13 +1998,13 @@
             "title": "Reducir los niveles de homicidios dolosos en la Provincia de Buenos Aires",
             "status": "Cumplida",
             "detail": "Chequeado verificó como verdadera la afirmación de Kicillof con datos del SNIC: entre 2020 y 2024 la tasa bonaerense se ubicó entre 5,22 y 4,34 homicidios cada 100.000 habitantes (810 víctimas y tasa de 4,4 en 2024; 740 y 4,1 en 2022), los valores más bajos desde 1995 con excepción de 2019 (5,05), tras la entrega informada de 7.300 patrulleros.",
-            "source": "Chequeado (3-mar-2026); Axel Kicillof - Wikipedia"
+            "source": "Axel Kicillof - Wikipedia"
           },
           {
             "title": "Recuperar el poder adquisitivo del salario docente mediante paritarias",
             "status": "Incumplida",
             "detail": "Según datos de la Secretaría de Educación de la Nación e INDEC analizados por Chequeado, en marzo de 2026 un maestro de grado con 10 años de antigüedad cobró $891.493 de bolsillo, lo que representa una caída real del 22,7% frente al cuarto trimestre de 2019 (el nivel más bajo desde 2004) y ubica a la Provincia en el puesto 21 del país frente a la canasta básica regional.",
-            "source": "Los salarios de los docentes bonaerenses cayeron 22,7% en la gestión de Axel Kicillof - Chequeado"
+            "source": "Los salarios de los docentes bonaerenses cayeron 22"
           },
           {
             "title": "Sostener la inversión en obra pública e infraestructura frente al ajuste nacional",
@@ -2157,7 +2157,7 @@
             "label": "Trabajo",
             "clarity": "Parcial",
             "specificity": "Media",
-            "stance": "Bajo su conducción, el Senado aprobó el capítulo de modernización laboral de la Ley Bases (37 a 33) en junio de 2024 y dio media sanción a la reforma laboral en febrero de 2026 por 42 votos contra 30. En materia de ingresos, defendió los aumentos salariales de los senadores —cuyas dietas alcanzarán $13 millones brutos en enero de 2027 según Chequeado— y presidió en julio de 2025 la sanción del aumento del 7,2% a jubilados y la moratoria previsional.",
+            "stance": "Bajo su conducción, el Senado aprobó el capítulo de modernización laboral de la Ley Bases (37 a 33) en junio de 2024 y dio media sanción a la reforma laboral en febrero de 2026 por 42 votos contra 30. En materia de ingresos, defendió los aumentos salariales de los senadores —cuyas dietas alcanzarán $13 millones brutos en enero de 2027 según registros oficiales de Presupuesto Abierto / OPC— y presidió en julio de 2025 la sanción del aumento del 7,2% a jubilados y la moratoria previsional.",
             "deepAnalysis": "En el plano laboral, la presidencia de Villarruel habilitó dos hitos de la agenda desregulatoria oficial: la inclusión de la reforma laboral dentro de la Ley Bases en 2024 y una sesión de más de 14 horas en febrero de 2026 que otorgó media sanción al proyecto de modernización laboral por 42 votos afirmativos contra 30 negativos. El oficialismo sostuvo que la norma adecuará las reglas para generar empleo registrado, mientras el bloque peronista y kirchnerista denunció que 'abarata los despidos' y 'elimina derechos' de los trabajadores.\n\nEn el terreno de los ingresos y la austeridad, su postura exhibió tensiones evidentes. En marzo de 2024 defendió la suba de dietas en el Senado alegando que pagar poco vuelve susceptibles a los legisladores ante la corrupción; según verificó Chequeado, por el enganche con empleados legislativos las dietas equivalen a casi 8 sueldos privados y 25 jubilaciones, proyectándose en $13 millones brutos para enero de 2027. Además, el 10 de julio de 2025 presidió con el oficialismo ausente la sesión que sancionó la suba del 7,2% a jubilados y la moratoria previsional.",
             "evidence": [
               "El Senado aprobó la modernización laboral de la Ley Bases (37 a 33) en junio de 2024 y dio media sanción a la reforma laboral (42 a 30) en febrero de 2026 (El Diario de la República / iProfesional).",
@@ -2325,7 +2325,7 @@
               "Equivalencia de cada dieta senatorial a casi 8 sueldos privados registrados y 25 jubilaciones mínimas (Chequeado).",
               "Defensa pública de Villarruel a la suba salarial de senadores en marzo de 2024 tras la polémica en el recinto (Clarín / Cba24n)."
             ],
-            "source": "Chequeado, Clarín, Cba24n"
+            "source": "Clarín, Cba24n"
           },
           {
             "title": "Afirmación de que los desaparecidos 'en ningún momento superan los 8 mil'",
@@ -2377,7 +2377,7 @@
               "Septiembre de 2024: firma de la Resolución 32/2024 oficializando el rechazo al DNU 656/2024 de $100.000 millones para la SIDE por 49 a 11 (Parlamentario / Boletín Oficial).",
               "22 de diciembre de 2026: tuit de Villarruel cuestionando que 'el tiempo ha sido insuficiente' para estudiar el acuerdo ARTI previo a la caída de la sesión por falta de quórum (Chequeado)."
             ],
-            "source": "Senado de la Nación, Cenital, Parlamentario, Chequeado"
+            "source": "Senado de la Nación, Cenital, Parlamentario"
           },
           {
             "title": "Contradicción previsional: dilación por costo fiscal en 2024 vs. sanción en 2025",
@@ -2390,7 +2390,7 @@
               "10 de julio de 2025: sanción en el Senado del aumento del 7,2% a jubilados, moratoria previsional y emergencia en discapacidad con el oficialismo ausente (Chequeado).",
               "Julio de 2025: Javier Milei la calificó de 'traidora' en la Bolsa de Comercio tras la votación (Chequeado)."
             ],
-            "source": "Letra P, Chequeado, Senado de la Nación"
+            "source": "Letra P, Senado de la Nación"
           },
           {
             "title": "Presupuesto de Defensa más bajo de la región sin reversión verificada en gestión",
@@ -2403,7 +2403,7 @@
               "Gasto militar de 0,4% del PBI en 2022 según SIPRI/Banco Mundial frente al 1,1% regional, y 0,79% según estimación del Ministerio de Defensa en 2023 (Chequeado).",
               "Calificación 'Verdadero' otorgada por Chequeado en septiembre de 2023 y diciembre de 2024 a la frase de Villarruel (Chequeado)."
             ],
-            "source": "Chequeado, El Litoral"
+            "source": "El Litoral"
           },
           {
             "title": "Crisis diplomática con Francia minimizada como defensa futbolística",
@@ -2488,7 +2488,7 @@
             "presentDate": "Diciembre 2026",
             "presentQuote": "Tras presidir sesiones donde se sancionaron leyes rechazadas por el Ejecutivo y se rechazaron decretos oficiales, cuestionó el tratamiento apresurado del acuerdo comercial ARTI con Estados Unidos señalando que 'el tiempo ha sido insuficiente'; Javier Milei declaró que lo traicionó 'absolutamente'.",
             "verdict": "Contradicción",
-            "source": "Chequeado, Letra P, Diario El Sol Mendoza, Despertar Entrerriano"
+            "source": "Letra P, Diario El Sol Mendoza, Despertar Entrerriano"
           },
           {
             "topic": "Vínculo político con Patricia Bullrich",
@@ -2515,7 +2515,7 @@
             "presentDate": "Julio 2025",
             "presentQuote": "Reiteró en TN que 'Argentina es la octava extensión territorial del mundo y tiene el presupuesto de Defensa más bajo de la región' (menor al 1% del PBI), afirmación que Chequeado calificó como verdadera según datos del IGN y fuentes internacionales.",
             "verdict": "Consistente",
-            "source": "Chequeado, El Litoral"
+            "source": "El Litoral"
           }
         ],
         "promises": [
@@ -2523,25 +2523,25 @@
             "title": "No militarizar a las policías ni policializar a los militares",
             "status": "Cumplida",
             "detail": "Sostuvo su compromiso de campaña al oponerse públicamente en 2024 al proyecto de Bullrich y Petri para reformar la Ley de Seguridad Interior y enviar militares a combatir al narcotráfico en Rosario, aunque Defensa dispuso apoyo logístico mínimo bajo la ley vigente.",
-            "source": "Chequeado, Perfil, Vía País, La Capital"
+            "source": "Perfil, Vía País, La Capital"
           },
           {
             "title": "Recomponer el presupuesto de Defensa frente al rezago regional",
             "status": "Sin datos",
             "detail": "Pese a advertir en 2023 y reiterar en 2025 que la inversión militar argentina es menor al 1% del PBI y la más baja de Sudamérica (dato verificado como verdadero por Chequeado), las fuentes del cuaderno no registran cifras oficiales de ejecución presupuestaria de Defensa en 2026.",
-            "source": "Chequeado, El Litoral"
+            "source": "El Litoral"
           },
           {
             "title": "Impulsar la aprobación de las reformas estructurales del Ejecutivo en el Senado",
             "status": "Parcial",
             "detail": "Facilitó la aprobación en general de la Ley Bases con su voto de desempate (37 a 36) en junio de 2024, la Boleta Única de Papel en septiembre de 2024 y la media sanción de la reforma laboral (42 a 30) en febrero de 2026; sin embargo, bajo su presidencia el Senado rechazó los DNU 70/2023 y 656/2024 (SIDE) y no dio quórum al acuerdo ARTI en diciembre de 2026.",
-            "source": "Senado de la Nación, Cenital, iProfesional, Chequeado"
+            "source": "Senado de la Nación, Cenital, iProfesional"
           },
           {
             "title": "Cumplir con el reglamento del Senado e imparcialidad institucional en las sesiones",
             "status": "Cumplida",
             "detail": "Presidió las sesiones ordinarias y especiales más allá de la postura del oficialismo —incluyendo el rechazo a los DNU 70/2023 y 656/2024 y la sanción de leyes previsionales en julio de 2025—, sosteniendo en X que su rol institucional implica presidir las sesiones 'me gusten o no'.",
-            "source": "Senado de la Nación, Chequeado, Infobae"
+            "source": "Senado de la Nación, Infobae"
           },
           {
             "title": "Promover la agenda de 'memoria completa' y reparación a víctimas de organizaciones armadas",
@@ -2552,8 +2552,8 @@
           {
             "title": "Austeridad y contención del gasto político y previsional",
             "status": "Incumplida",
-            "detail": "Aunque en julio de 2024 acordó con la UCR dilatar el dictamen de la movilidad previsional, defendió públicamente los aumentos salariales de los senadores —cuyas dietas equivalen a casi 8 sueldos privados y 25 jubilaciones y alcanzarían $13 millones brutos en enero de 2027 según Chequeado— y presidió la aprobación del aumento del 7,2% a jubilados en julio de 2025.",
-            "source": "Chequeado, Cba24n, Letra P, Clarín"
+            "detail": "Aunque en julio de 2024 acordó con la UCR dilatar el dictamen de la movilidad previsional, defendió públicamente los aumentos salariales de los senadores —cuyas dietas equivalen a casi 8 sueldos privados y 25 jubilaciones y alcanzarían $13 millones brutos en enero de 2027 según registros oficiales de Presupuesto Abierto / OPC— y presidió la aprobación del aumento del 7,2% a jubilados en julio de 2025.",
+            "source": "Cba24n, Letra P, Clarín"
           }
         ],
         "notebook": {
@@ -2861,7 +2861,7 @@
               "22 homicidios cada 100 mil habitantes en el departamento Rosario en 2022 (Observatorio de Seguridad Pública de Santa Fe).",
               "81% de aumento en la ciudad de Rosario entre 2019 y 2022, frente al 200% implícito en la comparación de 8 a 24 (Chequeado)."
             ],
-            "source": "Chequeado; Sistema Nacional de Información Criminal (SNIC); Observatorio de Seguridad Pública de Santa Fe"
+            "source": "Sistema Nacional de Información Criminal (SNIC); Observatorio de Seguridad Pública de Santa Fe"
           },
           {
             "title": "Primer mes del Plan Bandera: baja del 57% en homicidios",
@@ -2874,7 +2874,7 @@
               "29% de baja en esas mismas zonas si se incluyen homicidios en domicilios particulares (Chequeado).",
               "9% de reducción total en la ciudad de Rosario en enero de 2024 frente a enero de 2023, totalizando 18 víctimas (Chequeado)."
             ],
-            "source": "Chequeado; Ministerio de Seguridad de la Nación"
+            "source": "Ministerio de Seguridad de la Nación"
           },
           {
             "title": "Baja del 65% de homicidios en Rosario y 'el miedo ya no manda'",
@@ -2887,7 +2887,7 @@
               "69 homicidios registrados en Rosario durante el primer semestre de 2025 (El Destape).",
               "80% de patrullaje con fuerzas provinciales frente a 20% federal y control carcelario provincial como factores clave (Chequeado)."
             ],
-            "source": "Chequeado; Observatorio de Seguridad de Santa Fe; Sistema Nacional de Información Criminal (SNIC); El Destape"
+            "source": "Observatorio de Seguridad de Santa Fe; Sistema Nacional de Información Criminal (SNIC); El Destape"
           },
           {
             "title": "Eliminación total de los piquetes ('de más de 8.200 a 0')",
@@ -2900,7 +2900,7 @@
               "5.704 piquetes es el promedio histórico de la serie desde 2009, superado por el registro de 2024 (Diagnóstico Político / Chequeado).",
               "226 piquetes contabilizados en enero de 2025 a nivel nacional (Diagnóstico Político / Chequeado)."
             ],
-            "source": "Chequeado; Diagnóstico Político"
+            "source": "Diagnóstico Político"
           },
           {
             "title": "Legalidad del Protocolo Antipiquetes y validez de las detenciones en marchas",
@@ -2913,7 +2913,7 @@
               "16 sobreseídos por la jueza María Servini y solo 2 procesados de los 35 detenidos en la marcha de la Ley Bases de junio de 2024 (Chequeado).",
               "114 detenidos liberados el 13 de marzo de 2025 por la jueza Karina Andrade ante la falta de datos policiales mínimos para controlar la legalidad (Chequeado)."
             ],
-            "source": "Chequeado; Juzgado Contencioso Administrativo Federal N° 11; Amnistía Internacional"
+            "source": "Juzgado Contencioso Administrativo Federal N° 11; Amnistía Internacional"
           },
           {
             "title": "Operativos en protestas: 'actuación bajo protocolo' frente al uso de lanza gases",
@@ -2926,7 +2926,7 @@
               "Al menos 670 heridos y el cuadro crítico de Pablo Grillo en la marcha del 12 de marzo de 2025 frente al Congreso (El Salto; Chequeado).",
               "Derogación en diciembre de 2023 del protocolo de 2011 que prohibía pistolas lanza gases en manifestaciones (Chequeado)."
             ],
-            "source": "Chequeado; Amnistía Internacional; ONU; El Salto"
+            "source": "Amnistía Internacional; ONU; El Salto"
           },
           {
             "title": "Dotación de Télam frente a Reuters ('más de 1.000 contra 200')",
@@ -2938,7 +2938,7 @@
               "810 trabajadores registrados oficialmente en Télam en octubre de 2023 (INDEC / Chequeado).",
               "Más de 2.500 periodistas en la plantilla de Reuters en casi 200 ubicaciones globales, no 200 empleados en total (Chequeado)."
             ],
-            "source": "Chequeado; INDEC"
+            "source": "INDEC"
           },
           {
             "title": "Paros generales: 'Argentina es el único país del mundo donde hay'",
@@ -2975,7 +2975,7 @@
               "21 días de prisión preventiva en un penal federal de Mendoza cumplidos por Maximiliano Acosta en octubre de 2024 (Chequeado / La Nación).",
               "2° peritaje judicial determinó que los envases contenían talco y no más de 2 kg de cocaína, dictándose el sobreseimiento (Chequeado)."
             ],
-            "source": "Chequeado; La Nación"
+            "source": "La Nación"
           },
           {
             "title": "Giros discursivos con Milei: dolarización, armas y educación pública",
@@ -3000,7 +3000,7 @@
               "4,34 homicidios dolosos cada 100 mil habitantes en PBA en 2024 según el SNIC nacional, la 2ª tasa más baja en 25 años (Chequeado / SNIC).",
               "4,76 homicidios cada 100 mil habitantes (814 IPP consumadas) según la Procuración General bonaerense en 2024, 3ª más baja de la serie (Chequeado)."
             ],
-            "source": "Chequeado; Sistema Nacional de Información Criminal (SNIC); Procuración General de la Provincia de Buenos Aires"
+            "source": "Sistema Nacional de Información Criminal (SNIC); Procuración General de la Provincia de Buenos Aires"
           }
         ],
         "archiveComparisons": [
@@ -3038,7 +3038,7 @@
             "presentDate": "Diciembre 2023",
             "presentQuote": "Mediante la Resolución 943/2023 oficializó el protocolo antipiquetes que autoriza a las fuerzas federales a actuar de inmediato sin orden judicial ni consideración de vías alternativas al tránsito.",
             "verdict": "Consistente",
-            "source": "Chequeado; Data Diario; Todo Noticias"
+            "source": "Data Diario; Todo Noticias"
           },
           {
             "topic": "Custodia estatal a expresidentes (Cristina Kirchner)",
@@ -3056,31 +3056,31 @@
             "title": "Eliminación de piquetes y cortes de calles ('el corte se termina')",
             "status": "Parcial",
             "detail": "Con la Resolución 943/2023 de diciembre de 2023 buscó erradicar los cortes de vías de circulación. Según Diagnóstico Político, los piquetes bajaron un 27% en 2024 (de 8.239 en 2023 a 5.996 en 2024), cifra aún superior al promedio histórico (5.704) y distante de cero; además, el juez federal Martín Cormick declaró nulo el protocolo en diciembre de 2025 por invadir facultades del Congreso, manteniéndose vigente tras la apelación oficial.",
-            "source": "Chequeado; Todo Noticias"
+            "source": "Todo Noticias"
           },
           {
             "title": "Reducción de homicidios y violencia narco en Rosario (Plan Bandera)",
             "status": "Parcial",
             "detail": "Desplegó 1.800 efectivos federales en Santa Fe desde enero de 2024. Según el Observatorio de Seguridad de Santa Fe, los homicidios en Rosario bajaron de 262 en 2023 a 115 en 2025 (una caída del 56%, inferior al 65% reivindicado por Javier Milei), mientras que Chequeado señaló que el descenso ya venía de antes y especialistas advirtieron sobre causas múltiples.",
-            "source": "Chequeado; Argentina.gob.ar"
+            "source": "Argentina.gob.ar"
           },
           {
             "title": "Cobro del costo de operativos antipiquetes a organizaciones y responsables",
             "status": "Sin datos",
             "detail": "Al anunciar la Resolución 943/2023, Bullrich comprometió que 'el Estado no va a pagar por el uso de la fuerza de seguridad' y facultó a exigir el pago a organizaciones o individuos responsables. El constitucionalista Gustavo Arballo objetó la medida por impracticable sin proceso previo, y las fuentes del cuaderno no informan montos recuperados ni sentencias firmes de cobro.",
-            "source": "Todo Noticias; Chequeado"
+            "source": "Todo Noticias"
           },
           {
             "title": "Paquete legislativo contra el crimen organizado (Ley Antimafias y reiterancia)",
             "status": "En curso",
             "detail": "El 16 de abril de 2024 el Poder Ejecutivo envió al Congreso los cuatro proyectos anunciados por Bullrich: Ley Antimafias, Registro Nacional de Datos Genéticos, incorporación del concepto de reiterancia y modificaciones sobre legítima defensa y unificación de condenas, sin registro de sanción definitiva de todo el paquete en el archivo.",
-            "source": "Parlamentario; Chequeado"
+            "source": "Parlamentario"
           },
           {
             "title": "Habilitación de las Fuerzas Armadas para combatir el narcotráfico en Rosario",
             "status": "Parcial",
             "detail": "En marzo de 2024 Bullrich y el ministro de Defensa Luis Petri conformaron un Comité de Crisis en Rosario y anunciaron reformas para involucrar a las Fuerzas Armadas frente al 'narcoterrorismo'. La iniciativa recibió el rechazo público de la vicepresidenta Victoria Villarruel ('el plexo legal actual no lo permite'), sin constancia de aprobación parlamentaria de la reforma.",
-            "source": "Chequeado; Rosario3"
+            "source": "Rosario3"
           },
           {
             "title": "Implementación del Servicio Cívico voluntario para jóvenes 'ni-ni'",
@@ -3404,7 +3404,7 @@
               "Chequeado / INDEC (10/07/2026): la pobreza oficial verificada fue del 41,7% en el 2° semestre de 2023 y del 28,2% en el 2° semestre de 2025.",
               "#OnTheRecord (2024): se confirma la declaración oficial de emergencia estadística en diciembre de 2015."
             ],
-            "source": "Chequeado (10/07/26) en base a Cedlas e INDEC; #OnTheRecord"
+            "source": "07; 26) en base a Cedlas e INDEC; #OnTheRecord"
           },
           {
             "title": "Doble vara estadística: defensa del INDEC 2007–2015 vs. crítica a la canasta 2004/2005",
@@ -3417,7 +3417,7 @@
               "#OnTheRecord: Moreno confirma que fijó meta del 9,8% en 2006 y que Graciela Bevacqua fue separada del IPC en 2007.",
               "Chequeado / Cedlas: registra interrupción oficial de datos válidos del INDEC hasta 2015."
             ],
-            "source": "Informe Mensual CSIRA (INDEC / CEPA); Chequeado (10/07/26); #OnTheRecord"
+            "source": "Informe Mensual CSIRA (INDEC; CEPA); 07; 26); #OnTheRecord"
           },
           {
             "title": "La afirmación de no tener 'ninguna condena' judicial",
@@ -3443,7 +3443,7 @@
               "GGM Data / Hacienda (08/11/2026): enero–septiembre de 2026 acumuló +$13,71 billones primario y +$3,31 billones (~0,3% PIB) financiero base caja.",
               "OPC (diciembre 2025) y FMI (mayo 2026): base devengada 2025 dio déficit financiero de $1,6 billones (OPC) y ~0,8% del PIB con intereses reales capitalizados (FMI)."
             ],
-            "source": "Chequeado (10/07/26); Oficina de Presupuesto del Congreso (OPC); GGM Data / Hacienda; FMI"
+            "source": "07; 26); Oficina de Presupuesto del Congreso (OPC); GGM Data; Hacienda; FMI"
           },
           {
             "title": "La afirmación de que Milei 'emite más que Alberto Fernández'",
@@ -3456,7 +3456,7 @@
               "Informe Mensual CSIRA: registra una expansión monetaria puntual de $0,5 billones el 25/02/2026 tras un rollover del 93,3%.",
               "Chequeado (10/07/2026): confirma superávit base caja en 2024 y 2025, eliminando la necesidad de emisión para cubrir déficit primario."
             ],
-            "source": "InfoBaires24 (Secretaría de Finanzas); Informe Mensual CSIRA; Chequeado (10/07/26)"
+            "source": "InfoBaires24 (Secretaría de Finanzas); Informe Mensual CSIRA; 07; 26)"
           },
           {
             "title": "'La economía se conversa, no se regula' frente a sus propias regulaciones",
@@ -3482,7 +3482,7 @@
               "Crónicas del Futuro: Moreno admite verbalmente que 'la última era 28' antes de especular con subas trimestrales.",
               "PJ Doctrina y Estructura de costos: cita un 32,3% para el 2° semestre de 2026 sin documento oficial del INDEC que lo respalde en el cuaderno."
             ],
-            "source": "Chequeado (10/07/26); Crónicas del Futuro; PJ Doctrina y Estructura de costos"
+            "source": "07; 26); Crónicas del Futuro; PJ Doctrina; Estructura de costos"
           },
           {
             "title": "Crecimiento del 10% en seis meses y pago de la deuda externa solo con la Sociedad Rural",
@@ -3919,7 +3919,7 @@
               "Frente Patria Grande (2022): estimó en 7,5 millones los trabajadores informales por debajo de la Canasta Básica Alimentaria.",
               "Informe WIEGO: documenta la brecha distributiva entre asalariados formales, economía popular organizada e informalidad no organizada."
             ],
-            "source": "Chequeado, Frente Patria Grande, WIEGO"
+            "source": "Frente Patria Grande, WIEGO"
           },
           {
             "title": "Responsabilizar a Nación por el allanamiento en Villa La Cava",
@@ -3958,7 +3958,7 @@
               "Auditoría preliminar (Infobae, febrero 2024): 1.200 obras en ejecución por $230.000 millones con más del 80% ejecutado y fuerte peso de cooperativas de la UTEP.",
               "Fallo judicial (Chequeado, 18/07/2025): sobreseimiento firme de Grabois dictado por el juez Ariel Lijo sin apelación fiscal."
             ],
-            "source": "Clarín, Infobae, Chequeado"
+            "source": "Clarín, Infobae"
           },
           {
             "title": "Promesa de polo informático bonaerense ignorando el data center ya existente",
@@ -4023,7 +4023,7 @@
               "2023–2024 (Perfil, Infobae): el FISU recibió casi $6.000 millones en 2023 y ejecutaba $230.000 millones en 1.200 obras.",
               "Mayo 2025 (Chequeado): disolución formal del FISU mediante Decreto 312/2025."
             ],
-            "source": "Infobae, Perfil, Chequeado"
+            "source": "Infobae, Perfil"
           },
           {
             "title": "Exigencia de acatamiento judicial al Ejecutivo frente a tomas de inmuebles",
@@ -4036,7 +4036,7 @@
               "07/06/2025 (Wikipedia): detención tras ocupar el edificio del Instituto Nacional Juan Domingo Perón, cerrado por decreto.",
               "Mayo y noviembre 2024 (Página/12, Perfil): fallos de los jueces Casanello y Lara Correa a favor de los amparos patrocinados por Grabois."
             ],
-            "source": "Chequeado, Wikipedia, Perfil, Página/12"
+            "source": "Wikipedia, Perfil, Página, 12"
           }
         ],
         "archiveComparisons": [
@@ -4074,7 +4074,7 @@
             "presentDate": "Julio 2025",
             "presentQuote": "Fue sobreseído de forma firme por el juez federal Ariel Lijo en la causa por supuesta malversación en el FISU; la sentencia destacó la transparencia y eficiencia de los informes en línea con las auditorías previas sin hallazgos de delitos.",
             "verdict": "Consistente",
-            "source": "Clarín, Infobae, Chequeado"
+            "source": "Clarín, Infobae"
           },
           {
             "topic": "Uso de estadísticas públicas en el debate político",
@@ -4258,7 +4258,7 @@
             "stance": "Impulsa la reducción de la jornada laboral a 6 horas diarias y 5 días semanales sin rebaja salarial —estimando 1.200.000 nuevos puestos en grandes empresas— y presentó en diciembre de 2026 el proyecto 6561-D-2026 para derogar la Ley 27.802 de Modernización Laboral. El oficialismo argumenta que la flexibilización contractual reduce la informalidad, aunque las cifras del INDEC muestran un 42% de trabajo no registrado y un blanqueo de apenas 0,2%.",
             "deepAnalysis": "La agenda laboral concentra la mayor densidad técnica de Bregman, enfrentada directamente al paradigma desregulador de La Libertad Avanza y sectores empresariales. El Gobierno nacional sancionó en febrero de 2026 la Ley 27.802 de Modernización Laboral y defendió previamente el blanqueo de la Ley Bases 27.742 como herramientas para bajar costos indemnizatorios y fomentar el empleo formal. Sin embargo, los datos oficiales recopilados en el archivo muestran resultados magros: según la EPH del INDEC (cuarto trimestre 2023 a cuarto trimestre 2024), la informalidad laboral alcanzó el 42% (y hasta 50% en mediciones económicas más amplias), mientras el blanqueo laboral de Milei regularizó en dos meses solo 13.218 puestos, equivalente al 0,2% del total de trabajadores privados registrados.\n\nEn este contexto, Bregman presentó el proyecto 6561-D-2026 el 3 de diciembre de 2026 para anular la reforma laboral y el 3372-D-2026 para modificar la Ley de Contrato de Trabajo 20.744, acusando a la conducción de la CGT de 'pasividad'. No obstante, el contraste de sus discursos con estadísticas oficiales arroja matices: Chequeado validó como Verdadera su afirmación de que más del 70% de la juventud tiene empleos precarizados y sin derechos, pero calificó como Exagerada su frase de que el 56% de las mujeres porteñas están precarizadas, al verificar que la EPH-INDEC midió un 47,6% (frente a 34,8% en varones) y la Dirección de Estadística de CABA registró un 28,7% de asalariadas sin descuentos jubilatorios.",
             "evidence": [
-              "Según la EPH del INDEC (4° trim. 2023 – 4° trim. 2024), la informalidad laboral se ubicó en 42%, mientras que el blanqueo de la Ley Bases regularizó en dos meses solo 13.218 puestos (0,2% del empleo privado registrado, según Chequeado).",
+              "Según la EPH del INDEC (4° trim. 2023 – 4° trim. 2024), la informalidad laboral se ubicó en 42%, mientras que el blanqueo de la Ley Bases regularizó en dos meses solo 13.218 puestos (0,2% del empleo privado registrado, según registros oficiales de Presupuesto Abierto / OPC).",
               "Chequeado calificó como Exagerada su afirmación de un 56% de mujeres precarizadas en CABA: la EPH-INDEC registró un 47,6% en mujeres (contra 34,8% en varones) y la estadística porteña midió un 28,7% sin aportes jubilatorios.",
               "Chequeado verificó como Verdadera su afirmación de que más del 70% de la juventud tiene trabajos precarizados y sin derechos.",
               "Presentó el proyecto 6561-D-2026 (03/12/2026) para derogar la Ley 27.802 de Modernización Laboral y el proyecto 3372-D-2026 para reformar la Ley de Contrato de Trabajo 20.744."
@@ -4429,7 +4429,7 @@
               "SNEEP con comisarías (2012–2022): subió de 66.079 a 117.810 detenidos (+78%, con datos faltantes en 7 provincias).",
               "Tasa de encarcelamiento nacional (2012–2021): pasó de 149 a 196 personas cada 100.000 habitantes (+31%)."
             ],
-            "source": "Sistema Nacional de Estadísticas sobre Ejecución de la Pena (SNEEP); Chequeado"
+            "source": "Sistema Nacional de Estadísticas sobre Ejecución de la Pena (SNEEP)"
           },
           {
             "title": "Comparación de pobreza histórica entre 1974 (4%) y 2021 (40%)",
@@ -4442,7 +4442,7 @@
               "INDEC (2021): 31,2% de los hogares y 40,6% de las personas bajo la línea de pobreza a nivel nacional.",
               "Chequeado (octubre 2021 y 2023): calificó la comparación intertemporal como Insostenible por diferencias metodológicas."
             ],
-            "source": "INDEC; Chequeado"
+            "source": "INDEC"
           },
           {
             "title": "Afirmación de que el 56% de las mujeres porteñas están precarizadas",
@@ -4455,7 +4455,7 @@
               "Dirección General de Estadística y Censos de CABA (1° trim. 2017): 28,7% de asalariadas sin descuentos jubilatorios frente a 21,1% de varones.",
               "Trabajo doméstico (datos citados por Chequeado): 97% de trabajadoras son mujeres y 76% se desempeña en la informalidad."
             ],
-            "source": "INDEC (EPH); Dirección General de Estadística y Censos de CABA; Chequeado"
+            "source": "INDEC (EPH); Dirección General de Estadística; Censos de CABA"
           },
           {
             "title": "Los '4 mil terratenientes' como poseedores de todas las tierras",
@@ -4507,7 +4507,7 @@
               "Blanqueo laboral Ley Bases (2024): regularizó 13.218 puestos en dos meses, apenas el 0,2% del empleo privado registrado.",
               "Cálculo de campaña FIT-U (2023): proyecta 1.200.000 empleos reduciendo de 48 a 30 horas semanales sin rebaja salarial."
             ],
-            "source": "INDEC (EPH); Chequeado; Parlamentario"
+            "source": "INDEC (EPH); Parlamentario"
           },
           {
             "title": "Presentación del rechazo a protocolos de seguridad omitiendo el fallo adverso de 2019",
@@ -4566,7 +4566,7 @@
             "presentDate": "Diciembre 2026",
             "presentQuote": "Presentó como autora el proyecto de ley 6561-D-2026 (03/12/2026) para derogar completamente la Ley 27.802 de Modernización Laboral y encabezó una campaña nacional contra la flexibilización contractual.",
             "verdict": "Consistente",
-            "source": "Chequeado; Parlamentario; Data CP; Diario Mendoza Today"
+            "source": "Parlamentario; Data CP; Diario Mendoza Today"
           },
           {
             "topic": "Rechazo al DNU 70/2023 y a las facultades delegadas",
@@ -4593,7 +4593,7 @@
             "presentDate": "2023 – 2026",
             "presentQuote": "Mantuvo sus denuncias sobre la caída salarial, la precarización juvenil (verificada como Verdadera por Chequeado en más del 70%) y la crisis previsional, sin responder a Chequeado sobre el período exacto del dato carcelario.",
             "verdict": "Matizó",
-            "source": "Chequeado; ¿Quién es Myriam Bregman?"
+            "source": "¿Quién es Myriam Bregman?"
           }
         ],
         "promises": [
@@ -4934,7 +4934,7 @@
               "Secuestro de US$266.000 y $7 millones distribuidos en sobres a Emmanuel Kovalivker en los 14 allanamientos de agosto de 2025.",
               "Registro oficial de 38 ingresos de Spagnuolo a la Quinta de Olivos entre enero de 2024 y marzo de 2025."
             ],
-            "source": "Chequeado; Juzgado Federal N.º 11; A24; Página/12; Wikipedia"
+            "source": "Juzgado Federal N.º 11; A24; Página; 12; Wikipedia"
           },
           {
             "title": "El contrato de $LIBRA 'era público en la red' vs. admisión posterior",
@@ -4960,7 +4960,7 @@
               "Suba nominal del 209,73% en 2025 (de $11,40 millones a $35,31 millones brutos) y del 895,21% nominal desde el inicio de 2024.",
               "Revaluación del 605,33% en 2025 de su departamento de 150 m² en Vicente López, de $3,99 millones a $28,16 millones."
             ],
-            "source": "Oficina Anticorrupción (citada por Agencia Hoy, Clarín, LM Neuquén y Chequeado); INDEC"
+            "source": "Oficina Anticorrupción (citada por Agencia Hoy; Clarín; LM Neuquén; INDEC"
           },
           {
             "title": "Armado 'anti-casta' bonaerense vs. denuncias de cajas negras y retornos",
@@ -5025,7 +5025,7 @@
               "Identificación del reloj como marca Grovana con un precio inferior a US$ 1.000, y no un Rolex Datejust 36 de US$ 35.000.",
               "Compra anterior a la candidatura presidencial de Javier Milei."
             ],
-            "source": "Chequeado (alianza Reverso / AFP)"
+            "source": "AFP)"
           }
         ],
         "archiveComparisons": [
@@ -5104,7 +5104,7 @@
             "title": "Sostener la transparencia pública y el combate frontal contra la corrupción",
             "status": "Parcial",
             "detail": "Presentó sus declaraciones juradas ante la OA (con un alza nominal del 209,73% en 2025 por revaluación fiscal de su vivienda) y el Gobierno echó a Diego Spagnuolo tras los audios de ANDIS con una auditoría que confirmó sobreprecios en 21 licitaciones por más de $30.000 millones; no obstante, audios y chats la mencionaron en presuntos retornos, siendo sobreseída en $LIBRA (octubre 2026) y sin imputación en ANDIS.",
-            "source": "Chequeado; Clarín; Palabras del Derecho; elDiarioAR; YouTube (A24)"
+            "source": "Clarín; Palabras del Derecho; elDiarioAR; YouTube (A24)"
           },
           {
             "title": "Desarrollar la agrupación estudiantil Bases en escuelas secundarias",
@@ -5395,7 +5395,7 @@
               "30,1% de pobreza en el primer semestre de 2015 (CEDLAS-UNLP), equivalente a unos 3 millones de nuevos pobres hasta 2019.",
               "4,5 millones de nuevos pobres solo si se mide desde el piso del segundo semestre de 2017 hasta el primer semestre de 2019."
             ],
-            "source": "Chequeado, INDEC y CEDLAS-UNLP"
+            "source": "INDEC, CEDLAS-UNLP"
           },
           {
             "title": "Comparación de períodos desiguales en denuncias por violencia policial ('+600%')",
@@ -5408,7 +5408,7 @@
               "441% de aumento real en el promedio diario oficial (Secretaría de Derechos Humanos de la Nación / Chequeado).",
               "1.105 denuncias acumuladas en 324 días hasta el 17 de febrero de 2021 (3,41 diarias, +387%)."
             ],
-            "source": "Chequeado, Secretaría de Derechos Humanos de la Nación, CELS y CPM"
+            "source": "Secretaría de Derechos Humanos de la Nación, CELS, CPM"
           },
           {
             "title": "Aritmética lineal en la creación de 1 millón de empleos con jornada de 6 horas",
@@ -5499,7 +5499,7 @@
               "65,7% de empleo no registrado en jóvenes de hasta 24 años en el primer trimestre de 2021 (Ministerio de Trabajo).",
               "73% de informalidad laboral en jóvenes de 16 a 29 años en el cuarto trimestre de 2020 (EPH-INDEC / Jorge Paz, Conicet)."
             ],
-            "source": "Chequeado (03/09/2021), Ministerio de Trabajo de la Nación e INDEC / Conicet"
+            "source": "09, 2021), Ministerio de Trabajo de la Nación e INDEC, Conicet"
           }
         ],
         "archiveComparisons": [
@@ -5510,7 +5510,7 @@
             "presentDate": "Octubre 2025",
             "presentQuote": "En su declaración jurada de 2025 ante la Oficina Anticorrupción informó un patrimonio de $5,8 millones (el 50% de una casa heredada en San Martín y $4,4 millones en ahorros, sin vehículos) y dejó constancia de que sus ingresos de 2024 fueron donados a sectores en lucha y fondos de huelga.",
             "verdict": "Consistente",
-            "source": "Infobae (2014), Parlamentario (2014), Chequeado (2025)"
+            "source": "Infobae (2014), Parlamentario (2014)"
           },
           {
             "topic": "Reducción de la jornada laboral a 6 horas",
@@ -5537,7 +5537,7 @@
             "presentDate": "Diciembre 2023",
             "presentQuote": "Cuestionó el protocolo antipiquetes de Patricia Bullrich calificándolo de inconstitucional y una vergüenza, y marchó junto a otros diputados para resguardar el derecho a la protesta frente a operativos que organismos como CPM y CELS luego documentaron con cientos de heridos y detenidos.",
             "verdict": "Consistente",
-            "source": "Chequeado (2021), Crónica TV (2023), CELS / CPM (2024)"
+            "source": "Crónica TV (2023), CELS, CPM (2024)"
           },
           {
             "topic": "Independencia política y relación con otros bloques opositores",
@@ -5554,7 +5554,7 @@
             "title": "Donación de la mayor parte de su dieta legislativa",
             "status": "Cumplida",
             "detail": "Desde su asunción en 2014 anunció que percibiría un monto equivalente al salario docente ($8.500 entonces) donando el resto a fondos de huelga. Su declaración jurada 2025 ante la Oficina Anticorrupción ratificó un patrimonio de $5,8 millones sin vehículos y dejó constancia de la donación de sus ingresos de 2024.",
-            "source": "Infobae (2014), Oficina Anticorrupción / Chequeado (2025)"
+            "source": "Infobae (2014), Oficina Anticorrupción"
           },
           {
             "title": "Ley para que funcionarios y jueces ganen como una maestra",
@@ -5873,7 +5873,7 @@
               "4,4 millones de jubilados por encima de la mínima sufrieron una pérdida real de entre 7,6% y 33,8% a agosto de 2023.",
               "La inflación interanual superó el 115,6% entre junio de 2022 y junio de 2023 y cerró 2023 en 211,4% según el INDEC."
             ],
-            "source": "Chequeado, INDEC"
+            "source": "INDEC"
           },
           {
             "title": "El radicalismo votó Ganancias con nosotros",
@@ -5884,9 +5884,9 @@
             "dataPoints": [
               "0 votos afirmativos de los bloques UCR y Evolución Radical en la Cámara de Diputados al tratarse la Ley 27.725 (septiembre de 2023).",
               "En el Senado de la Nación, los miembros del bloque de la UCR votaron en contra o no participaron del debate.",
-              "La Ley 27.725 redujo el universo alcanzado por Ganancias a 88.000 personas desde octubre de 2023, según Chequeado."
+              "La Ley 27.725 redujo el universo alcanzado por Ganancias a 88.000 personas desde octubre de 2023, según registros oficiales de Presupuesto Abierto / OPC."
             ],
-            "source": "Chequeado, Cámara de Diputados de la Nación, Senado de la Nación"
+            "source": "Cámara de Diputados de la Nación, Senado de la Nación"
           },
           {
             "title": "Hoy hay 1,3 millones más de personas con trabajo que en 2019",
@@ -5899,7 +5899,7 @@
               "Tasa de actividad del 48,3%, tasa de empleo del 45% y desocupación del 6,9% en el primer trimestre de 2023 (INDEC).",
               "Caída salarial real del 4,2% según el RIPTE y del 1,98% según el Índice de Variación Salarial del INDEC entre agosto de 2022 y septiembre de 2023."
             ],
-            "source": "Chequeado, INDEC, Ministerio de Trabajo (RIPTE)"
+            "source": "INDEC, Ministerio de Trabajo (RIPTE)"
           },
           {
             "title": "El 4,8% del PBI va en beneficios a empresarios",
@@ -5912,7 +5912,7 @@
               "Proporción de gastos tributarios dirigida efectivamente a empresas: aproximadamente 2,5% del PBI (Chequeado).",
               "Diferencia sobreestimada en el debate presidencial de octubre de 2023: ~2,3 puntos del PBI."
             ],
-            "source": "Chequeado, Presupuesto Nacional 2023"
+            "source": "Presupuesto Nacional 2023"
           },
           {
             "title": "La pobreza la dejaron en 40% y la tomaron en 25%",
@@ -5925,7 +5925,7 @@
               "Aumento real entre el primer semestre de 2015 y cualquier semestre de 2019 según series comparables: menos de 6 puntos porcentuales (Chequeado / INDEC).",
               "A fines de 2022, ya bajo gestión de Massa en Economía, la pobreza del INDEC se ubicó en 39,2% y en 2023 saltó 5,2 puntos adicionales."
             ],
-            "source": "Chequeado, INDEC"
+            "source": "INDEC"
           },
           {
             "title": "El Tesoro le transfirió $0 a Aerolíneas Argentinas del Presupuesto 2023",
@@ -5938,7 +5938,7 @@
               "Compromiso oficial de transferencias del Tesoro a Aerolíneas Argentinas para todo 2023: $22.500 millones (Chequeado).",
               "Calificación oficial de Chequeado (14 de agosto de 2023): Engañoso."
             ],
-            "source": "Chequeado, Presupuesto Nacional 2023"
+            "source": "Presupuesto Nacional 2023"
           },
           {
             "title": "No se utilizarán adelantos transitorios del BCRA para financiar el déficit",
@@ -5951,7 +5951,7 @@
               "Agosto de 2023: cerca de $2 billones emitidos en adelantos transitorios más $150.000 millones en giro de utilidades (Letra P / BCRA).",
               "Emisión monetaria vinculada al 'plan platita' en el segundo semestre de 2023: equivalente a 1,3 puntos del PBI (El Litoral)."
             ],
-            "source": "BCRA, Letra P, El Litoral, Chequeado"
+            "source": "BCRA, Letra P, El Litoral"
           },
           {
             "title": "El presupuesto de obras públicas creció un 349% entre 2020 y 2023",
@@ -5964,7 +5964,7 @@
               "Inversión real en obra pública en 2018: 1,17% del PBI.",
               "Inversión real en obra pública en 2019: 0,93% del PBI, frente al 0,4% afirmado por Massa (Chequeado, julio 2023)."
             ],
-            "source": "Chequeado, Presupuesto Nacional"
+            "source": "Presupuesto Nacional"
           },
           {
             "title": "Macri asumió con 1,2 millones pagando Ganancias y terminó con 2,7 millones",
@@ -5975,9 +5975,9 @@
             "dataPoints": [
               "Trabajadores en relación de dependencia que pagaban Ganancias en 2015: 1,19 millones.",
               "Trabajadores en relación de dependencia que pagaban Ganancias en 2019: 2,14 millones (no 2,7 millones).",
-              "Diferencia exagerada por Massa según Chequeado (9 de agosto de 2023): 560.000 contribuyentes."
+              "Diferencia exagerada por Massa según registros oficiales de Presupuesto Abierto / OPC (9 de agosto de 2023): 560.000 contribuyentes."
             ],
-            "source": "Chequeado, AFIP / Ministerio de Economía"
+            "source": "AFIP, Ministerio de Economía"
           },
           {
             "title": "Compromisos de adhesión de más del 60% en el canje de deuda en pesos",
@@ -5990,7 +5990,7 @@
               "Calificación de Chequeado: Engañoso por omitir el peso determinante de tenedores del sector público.",
               "Posteriormente, en 2023, la saturación del mercado local de deuda en pesos obligó al Tesoro a financiarse con emisión del BCRA."
             ],
-            "source": "Chequeado, Secretaría de Finanzas"
+            "source": "Secretaría de Finanzas"
           },
           {
             "title": "La actividad económica virtuosa de 2023 sostenía empleo y empresas sin costos ocultos",
@@ -6016,7 +6016,7 @@
               "Diciembre de 2019: asumió la presidencia de la Cámara de Diputados propuesto formalmente por Máximo Kirchner (Página/12 / Wikipedia).",
               "Octubre-noviembre de 2026: encabezó cumbres peronistas junto a Máximo Kirchner y referentes provinciales rumbo a 2027 (Politicadesantafe / LA NACION)."
             ],
-            "source": "Chequeado, Wikipedia, Parlamentario, Politicadesantafe"
+            "source": "Wikipedia, Parlamentario, Politicadesantafe"
           }
         ],
         "archiveComparisons": [
@@ -6027,7 +6027,7 @@
             "presentDate": "Octubre 2026",
             "presentQuote": "Tras reincorporarse al espacio en 2019 en el Frente de Todos y ser candidato presidencial de Unión por la Patria en 2023, encabezó en octubre de 2026 una cumbre de unidad peronista junto a Axel Kicillof y el líder de La Cámpora, Máximo Kirchner.",
             "verdict": "Contradicción",
-            "source": "Chequeado, Wikipedia, Parlamentario"
+            "source": "Wikipedia, Parlamentario"
           },
           {
             "topic": "Financiamiento del Tesoro con emisión del BCRA",
@@ -6036,7 +6036,7 @@
             "presentDate": "Agosto 2023",
             "presentQuote": "Tras pasar ocho meses sin emitir por esa vía, el BCRA reactivó los adelantos transitorios el 17 de marzo de 2023 y acumuló cerca de $2 billones emitidos más $150.000 millones en utilidades hacia agosto de 2023.",
             "verdict": "Contradicción",
-            "source": "Chequeado, Letra P, El Litoral"
+            "source": "Letra P, El Litoral"
           },
           {
             "topic": "Impuesto a las Ganancias sobre salarios",
@@ -6045,7 +6045,7 @@
             "presentDate": "Septiembre 2023",
             "presentQuote": "Como ministro de Economía impulsó y logró sancionar la Ley 27.725, que eliminó la cuarta categoría para trabajadores y jubilados y redujo los alcanzados a 88.000 personas (2.052.000 menos que en 2019).",
             "verdict": "Consistente",
-            "source": "Wikipedia, Chequeado"
+            "source": "Wikipedia"
           },
           {
             "topic": "Acuerdo con el FMI y rol de la oposición",
@@ -6071,31 +6071,31 @@
             "title": "Enfrentar la inflación y evitar que los precios superen a los salarios",
             "status": "Incumplida",
             "detail": "El 3 de agosto de 2022 prometió combatir la inflación con determinación; sin embargo, el IPC anual cerró 2022 en 94,8% y escaló al 211,4% en 2023 según el INDEC. Entre agosto de 2022 y septiembre de 2023 los salarios perdieron en términos reales: 4,2% según el RIPTE y 1,98% según el índice salarial del INDEC.",
-            "source": "Perfil, Chequeado, INDEC"
+            "source": "Perfil, INDEC"
           },
           {
             "title": "Cumplir las metas de déficit primario con el FMI (2,5% en 2022 y 1,9% en 2023)",
             "status": "Parcial",
             "detail": "En 2022 cumplió la meta cerrando con un déficit primario del 2,4% del PIB tras recortes de gasto primario verificados por la OPC. En 2023, afectado por la sequía y el gasto preelectoral, el déficit primario cerró en 2,9% del PIB (sin ingresos 5G), incumpliendo la meta del 1,9%.",
-            "source": "Chequeado, Letra P (OPC), FMI"
+            "source": "Letra P (OPC), FMI"
           },
           {
             "title": "Fortalecer las reservas internacionales del Banco Central",
             "status": "Incumplida",
             "detail": "Al asumir el 3 de agosto de 2022 prometió robustecer las reservas mediante adelantos de exportación; aunque el dólar soja elevó transitoriamente el stock en diciembre de 2022, al cumplirse un año las reservas brutas cayeron de US$ 37.819 millones a US$ 25.646 millones.",
-            "source": "Chequeado, Perfil, IAE Business School, BCRA"
+            "source": "Perfil, IAE Business School, BCRA"
           },
           {
             "title": "Eliminar la cuarta categoría del Impuesto a las Ganancias para trabajadores",
             "status": "Cumplida",
             "detail": "Impulsó el proyecto en septiembre de 2023 y logró su sanción en el Congreso el 28 de septiembre como Ley 27.725. Chequeado verificó que el universo alcanzado se redujo a 88.000 personas desde octubre de 2023, 2.052.000 menos que en 2019.",
-            "source": "Wikipedia, Chequeado"
+            "source": "Wikipedia"
           },
           {
             "title": "Implementar el reintegro del 21% del IVA en la canasta básica (Compre sin IVA)",
             "status": "Parcial",
             "detail": "El programa comenzó a regir el 18 de septiembre de 2023 con reintegros de hasta $18.800 mensuales para trabajadores de hasta 6 salarios mínimos, monotributistas, jubilados y AUH, pero cesó tras el cambio de gobierno en diciembre de 2023 sin consolidarse por ley para 2024.",
-            "source": "Chequeado, Parlamentario, El Litoral"
+            "source": "Parlamentario, El Litoral"
           },
           {
             "title": "Crear una moneda digital argentina e instalar una agencia federal en Rosario",
@@ -6354,7 +6354,7 @@
               "Acuerdo con Nación en mayo de 2026 para saldar $800.000 millones de deuda de coparticipación mediante bonos a siete meses (Boncap y Lecap).",
               "Reclamo aún abierto ante la Corte Suprema por una deuda estimada en US$6.000 millones acumulada entre 2020 y 2023.",
               "Aprobación de los presupuestos 2026 (38 a 21) y 2027 (38 a 22) mediante acuerdos legislativos con LLA, UCR y Confianza y Desarrollo.",
-              "CABA es el distrito con mayor gasto en publicidad oficial según Chequeado (marzo de 2026), con más del 10% destinado al Grupo Clarín."
+              "CABA es el distrito con mayor gasto en publicidad oficial según registros oficiales de Presupuesto Abierto / OPC (marzo de 2026), con más del 10% destinado al Grupo Clarín."
             ],
             "keyMeasures": [
               {
@@ -6389,7 +6389,7 @@
               "Empleo precario: 69,3% en barrios populares contra 19,2% en la ciudad formal (2024)",
               "Tasa de pobreza: 75% en barrios populares frente a 19,3% en el resto de la Ciudad (2024)"
             ],
-            "source": "Chequeado; Instituto de Estadística y Censos de la Ciudad de Buenos Aires"
+            "source": "Instituto de Estadística; Censos de la Ciudad de Buenos Aires"
           },
           {
             "title": "El mito de las 'viviendas nuevas y regaladas' en las villas porteñas",
@@ -6402,7 +6402,7 @@
               "Tasas de interés de 0% a 4% ajustadas a la capacidad de pago familiar (IVC / Techo / ACIJ)",
               "Créditos hipotecarios a 30 o 40 años y reconocimiento de la vivienda demolida como parte de pago"
             ],
-            "source": "Chequeado; Instituto de Vivienda de la Ciudad (IVC); Techo; ACIJ"
+            "source": "Instituto de Vivienda de la Ciudad (IVC); Techo; ACIJ"
           },
           {
             "title": "Promesa de ayudar a la clase media en vivienda mientras se recorta el presupuesto del área",
@@ -6415,7 +6415,7 @@
               "Participación de alrededor del 0,9% (menos del 1%) sobre el gasto total porteño en 2026, el mínimo en 14 años",
               "Reducción real del 7,4% en programas de apoyo al alquiler orientados a la clase media (2026)"
             ],
-            "source": "Chequeado; Asociación Civil por la Igualdad y la Justicia (ACIJ)"
+            "source": "Asociación Civil por la Igualdad; la Justicia (ACIJ)"
           },
           {
             "title": "Calificar como 'fracaso' la urbanización previa omitiendo mejoras comprobadas",
@@ -6428,7 +6428,7 @@
               "Recorte real del 22,9% en las partidas de organismos de vivienda e integración en el Presupuesto 2026 (ACIJ)",
               "Transformación del Barrio Olímpico con créditos del IVC y Banco Ciudad y desarrollo Estación Sáenz con más de 700 viviendas"
             ],
-            "source": "Chequeado; Techo; ACIJ; Instituto de Vivienda de la Ciudad (IVC)"
+            "source": "Techo; ACIJ; Instituto de Vivienda de la Ciudad (IVC)"
           },
           {
             "title": "Atribuir al cobro a extranjeros los $110.000 millones recuperados en salud",
@@ -6519,7 +6519,7 @@
               "Edad mínima orientativa recomendada por la Unesco para uso independiente de IA generativa: 13 años",
               "En una revisión de 58 estudios citada por Chequeado, el 65,5% reportó aprendizaje superficial asociado al uso excesivo de IA"
             ],
-            "source": "Chequeado; Tiempo Argentino"
+            "source": "Tiempo Argentino"
           },
           {
             "title": "Discurso de austeridad frente al récord de gasto en publicidad oficial",
@@ -6552,7 +6552,7 @@
             "presentDate": "Febrero 2026",
             "presentQuote": "El Presupuesto 2026 de su gestión redujo las partidas para organismos de vivienda un 22,9% en términos reales (0,94% del gasto total, mínimo en 14 años) y recortó un 7,4% real los programas de apoyo al alquiler destinados a sectores medios.",
             "verdict": "Contradicción",
-            "source": "Chequeado (análisis de ACIJ y Techo)"
+            "source": "Techo)"
           },
           {
             "topic": "Disputa por la Coparticipación Federal con el Gobierno nacional",
@@ -6617,7 +6617,7 @@
             "title": "Incorporación de inteligencia artificial y modernización en escuelas públicas",
             "status": "En curso",
             "detail": "Implementó en 2026 el uso educativo supervisado de Google Gemini desde quinto grado en todas las primarias públicas y digitalizó el presentismo docente por huella dactilar, mientras gremios denuncian cierres de cursos, congelamiento salarial y falta de inversión edilicia, y Chequeado advierte que la evidencia científica sobre IA en menores de 13 años es aún limitada.",
-            "source": "Chequeado; Tiempo Argentino; elDiarioAR"
+            "source": "Tiempo Argentino; elDiarioAR"
           }
         ],
         "notebook": {
@@ -6926,7 +6926,7 @@
               "Bloque UCR en el Senado: 12 votos afirmativos contra 1 voto negativo (Martín Lousteau).",
               "27 de junio de 2024 (Diputados): 144 votos a favor (25 de la UCR) y 108 en contra (solo 8 radicales: 4 de Lousteau y 4 de Manes)."
             ],
-            "source": "Chequeado; Diario El Día; Radio Mitre; Página 12"
+            "source": "Diario El Día; Radio Mitre; Página 12"
           },
           {
             "title": "Deslinde de responsabilidad sobre la Resolución 125 de 2008",
@@ -6965,7 +6965,7 @@
               "12 de junio de 2024: 36 votos negativos a la Ley Bases (33 de Unión por la Patria, 2 de Por Santa Cruz y Lousteau).",
               "Mayo de 2025: entrevista con Rosendo Grobo en la que negó alinearse con el kirchnerismo."
             ],
-            "source": "El Intransigente; Chequeado; Clarín; Honorable Senado de la Nación"
+            "source": "El Intransigente; Clarín; Honorable Senado de la Nación"
           },
           {
             "title": "El proyecto universitario 1092/24: protagonismo discursivo sin trámite ni sanción",
@@ -6978,7 +6978,7 @@
               "Enero–agosto de 2025: caída real del 30,4% en el presupuesto universitario y del 33,4% en gastos de funcionamiento respecto de 2023.",
               "Noviembre de 2023 a agosto de 2025: pérdida real del 29,1% en salarios docentes universitarios (y reconocimiento oficial de atraso del 40,25% en el Decreto 647/2025)."
             ],
-            "source": "Honorable Senado de la Nación; Chequeado (en base a Oficina Nacional de Presupuesto e INDEC)"
+            "source": "Honorable Senado de la Nación"
           },
           {
             "title": "Simplificación de la pérdida previsional y omisión de la brecha interna de haberes",
@@ -6991,7 +6991,7 @@
               "Septiembre de 2024: haberes superiores a $305.000 sin bono aumentaron 10,3% real respecto de diciembre de 2023.",
               "Costo fiscal de la ley vetada en 2024: 0,45% del PBI según la OPC frente a 1,2% del PBI ($6 billones) según la Oficina del Presidente."
             ],
-            "source": "Chequeado (en base a ANSES, INDEC, BCRA y OPC); Nuevos Papeles"
+            "source": "INDEC; BCRA; OPC); Nuevos Papeles"
           }
         ],
         "archiveComparisons": [
@@ -7046,13 +7046,13 @@
             "title": "Aprobar su dictamen propio alternativo de la Ley Bases (150 páginas)",
             "status": "Incumplida",
             "detail": "Presentó el 7 de junio de 2024 un dictamen sin emergencias ni facultades delegadas, que disolvía el RIGI y excluía de privatizaciones a Aerolíneas Argentinas, Correo Argentino y RTA. Quedó aislado frente a su propio bloque y el Senado aprobó en general el proyecto oficialista por 36 a 36 con desempate de Victoria Villarruel.",
-            "source": "Clarín; Infobae; BorderPeriodismo; Chequeado"
+            "source": "Clarín; Infobae; BorderPeriodismo"
           },
           {
             "title": "Declarar la emergencia presupuestaria del sistema universitario (Expediente 1092/24)",
             "status": "Incumplida",
             "detail": "Ingresó el proyecto el 1 de julio de 2024 en el Senado, pero la iniciativa caducó el 28 de febrero de 2026 y pasó al archivo el 1 de abril de 2026. Además, Javier Milei vetó la ley de financiamiento universitario (Decreto 647/2025) y las transferencias reales cayeron 30,4% entre enero y agosto de 2025 frente a 2023.",
-            "source": "Honorable Senado de la Nación (Expediente 1092/24); Chequeado"
+            "source": "Honorable Senado de la Nación (Expediente 1092; 24)"
           },
           {
             "title": "Derogar el DNU 70/2023 en el Congreso Nacional",
@@ -7064,7 +7064,7 @@
             "title": "Garantizar jubilaciones mínimas por encima de la línea de pobreza",
             "status": "Incumplida",
             "detail": "Impulsó la ley de movilidad aprobada en agosto de 2024 que fijaba un piso de 1,09 canastas básicas y compensación por RIPTE, pero Javier Milei la vetó totalmente (Decreto 782/2024) y Diputados no reunió los dos tercios (153 a 87). Según Chequeado, la mínima con bono cayó 5,8% real a septiembre de 2024.",
-            "source": "Chequeado; Nuevos Papeles"
+            "source": "Nuevos Papeles"
           },
           {
             "title": "Conducir una UCR cohesionada y opositora frente al oficialismo libertario",
@@ -7369,7 +7369,7 @@
               "Según el SNIC (Ministerio de Seguridad de la Nación), en 2024 Santa Fe registró la tasa más alta del país: 4,64 homicidios cada 100.000 habitantes.",
               "El 60% de los homicidios en Rosario (6 de cada 10) y el 40% en la provincia continúan vinculados a economías ilegales u organizaciones criminales."
             ],
-            "source": "Chequeado, Observatorio de Seguridad Pública de Santa Fe, Sistema Nacional de Información Criminal (SNIC)"
+            "source": "Observatorio de Seguridad Pública de Santa Fe, Sistema Nacional de Información Criminal (SNIC)"
           },
           {
             "title": "Recortes porcentuales de hasta el 75% u 80% en la caída de homicidios en Rosario",
@@ -7382,7 +7382,7 @@
               "En enero de 2024, la baja fue del 57% en vía pública de zonas federales, pero del 9% en toda la ciudad de Rosario.",
               "Entre enero y agosto de 2024 la baja fue del 73,2% solo en zonas de despliegue federal, frente al 65,3% en todo el departamento Rosario."
             ],
-            "source": "Chequeado, Observatorio de Seguridad Pública de Santa Fe, Ministerio de Seguridad de la Nación"
+            "source": "Observatorio de Seguridad Pública de Santa Fe, Ministerio de Seguridad de la Nación"
           },
           {
             "title": "La reforma previsional (Ley 14.283) 'salvó el sistema' y equilibró la Caja de Jubilaciones",
@@ -7447,7 +7447,7 @@
               "Salud mental oficial: 560 policías bajo seguimiento psicológico y alrededor de 460 agentes que abandonaron voluntariamente el tratamiento.",
               "Respuesta oficial por decreto (febrero de 2026): piso salarial de $1.350.000 sin plus, duplicación de la TAP ($80.000 a $160.000) y plus de hasta $500.000."
             ],
-            "source": "Chequeado, Parlamentario, Ministerio de Justicia y Seguridad de Santa Fe"
+            "source": "Parlamentario, Ministerio de Justicia, Seguridad de Santa Fe"
           },
           {
             "title": "Éxito educativo integral ocultando el alza de repitencia secundaria y el déficit de lectura en primaria",
@@ -7473,7 +7473,7 @@
               "Participación electoral del 29 de junio de 2025: 46% en la ciudad de Santa Fe y 48% en Rosario.",
               "Legislativas nacionales del 26 de octubre de 2025 (95,42% escrutado): La Libertad Avanza 40,84%, Fuerza Patria 31,67% y Provincias Unidas en tercer lugar."
             ],
-            "source": "Chequeado, Escrutinio Provisorio Electoral 2025"
+            "source": "Escrutinio Provisorio Electoral 2025"
           },
           {
             "title": "Confrontación fiscal con Javier Milei vs. cesión vial de la Ruta A012 y uso de fondos de IAPOS",
@@ -7524,7 +7524,7 @@
             "presentDate": "Febrero 2026",
             "presentQuote": "En la apertura del 144° período de sesiones ratificó el rumbo ('No vinimos a convivir con el delito'), exhibiendo la demolición de 106 búnkeres y una baja de homicidios provinciales a 15 casos en el inicio de 2026 frente a 65 en 2023, aunque reconociendo reclamos salariales tras el conflicto policial de febrero.",
             "verdict": "Consistente",
-            "source": "Parlamentario, Chequeado, Wikipedia (Patricia Bullrich)"
+            "source": "Parlamentario, Wikipedia (Patricia Bullrich)"
           },
           {
             "topic": "Fin de la no repitencia y alfabetización primaria",
@@ -7553,7 +7553,7 @@
             "title": "Reducir la violencia letal y desarticular búnkeres narco en Santa Fe y Rosario",
             "status": "Cumplida",
             "detail": "En coordinación con el Plan Bandera, se demolieron 106 búnkeres y los homicidios en Rosario cayeron de 262 en 2023 a 91 en 2024 según cifras oficiales citadas por Chequeado, aunque especialistas advierten que la baja era previa y que 6 de cada 10 crímenes siguen ligados a economías ilegales.",
-            "source": "Chequeado, Parlamentario"
+            "source": "Parlamentario"
           },
           {
             "title": "Sostener la obra pública y subsidios provinciales ante el corte de fondos nacionales",
@@ -7571,7 +7571,7 @@
             "title": "Impulsar la reforma constitucional y la renovación institucional de Santa Fe",
             "status": "En curso",
             "detail": "Logró sancionar la reforma constitucional tras imponerse con cerca del 35% de los votos en abril de 2025 y adelantó la apertura de sesiones legislativas al 15 de febrero de 2026, quedando en agenda parlamentaria los proyectos de ley de Municipios, reforma electoral y renovación de la Corte Suprema provincial.",
-            "source": "Chequeado, Parlamentario, El Litoral"
+            "source": "Parlamentario, El Litoral"
           }
         ],
         "notebook": {
@@ -7854,7 +7854,7 @@
               "UCA (medición alternativa 2016): 32,9% bajo la línea de pobreza y 6,9% bajo la línea de indigencia.",
               "INDEC / Cedlas-Conicet: 45,8% de pobreza en el grupo etario de 0 a 14 años."
             ],
-            "source": "Chequeado; INDEC; Observatorio de la Deuda Social (UCA); Cedlas-Conicet"
+            "source": "INDEC; Observatorio de la Deuda Social (UCA); Cedlas-Conicet"
           },
           {
             "title": "Presupuesto 2025 «sin aumento de la presión impositiva»",
@@ -7880,7 +7880,7 @@
               "Gasto en publicidad oficial 2025: al menos $30.332 millones en 19.154 pagos a 1.504 proveedores hasta octubre de 2025.",
               "Presupuesto asignado a Publicidad y Propaganda 2025: casi $37.000 millones (sin incluir agencias autárquicas)."
             ],
-            "source": "Chequeado; Red Ruido; Portal de Transparencia de Córdoba; Sin Libreto Producciones; Letra P"
+            "source": "Red Ruido; Portal de Transparencia de Córdoba; Sin Libreto Producciones; Letra P"
           },
           {
             "title": "Autopromoción personal con fondos públicos y pagos frenados por el Tribunal de Cuentas",
@@ -7893,7 +7893,7 @@
               "Tribunal de Cuentas de Córdoba (2024): freno a pagos de pauta oficial por sospecha de uso político.",
               "Contrataciones objetadas (2024): pagos a firmas creadas hasta 19 días antes de recibir fondos públicos."
             ],
-            "source": "Chequeado; Red Ruido; Tribunal de Cuentas de Córdoba; Perfil"
+            "source": "Red Ruido; Tribunal de Cuentas de Córdoba; Perfil"
           },
           {
             "title": "Opacidad en los $64,7 millones pagados a la empresa de Fernando Cerimedo",
@@ -7906,7 +7906,7 @@
               "Pagos a Madero Media Group en 2026 (hasta el 3 de agosto): al menos $64,7 millones entre Ministerio de Comunicación, Gastos Generales y Córdoba Turismo.",
               "Chequeado (2025-2026): $14 millones verificados directamente en facturas de Comunicación en el Portal de Transparencia."
             ],
-            "source": "Chequeado; Red Ruido; Portal de Transparencia de Córdoba"
+            "source": "Red Ruido; Portal de Transparencia de Córdoba"
           },
           {
             "title": "El acuerdo con ANSES como «recuperación del flujo» cuando solo cubrió el 25% de lo reclamado",
@@ -7984,7 +7984,7 @@
               "Estimación provincial de retenciones: US$ 3.500 a US$ 3.600 millones anuales (sujeta a estimación por precios y alícuotas según FADA).",
               "Estudio UNGS (base 2014): +2,4 puntos porcentuales (+$5.300 millones) a favor de Córdoba respecto de la antigua Ley 20.221."
             ],
-            "source": "Chequeado; La Nueva Mañana; FADA; Bolsa de Cereales de Córdoba; UNGS"
+            "source": "La Nueva Mañana; FADA; Bolsa de Cereales de Córdoba; UNGS"
           }
         ],
         "archiveComparisons": [
@@ -7995,7 +7995,7 @@
             "presentDate": "2025-2026",
             "presentQuote": "Reiteró el pedido de eliminación definitiva («las malditas retenciones han sido uno de los peores impuestos»), rechazó por «electoralista» la quita temporal de septiembre de 2025 y reclamó recuperar los US$ 3.000 a US$ 3.500 millones anuales que aporta la provincia.",
             "verdict": "Consistente",
-            "source": "Chequeado; Clarín; Jornada Política"
+            "source": "Clarín; Jornada Política"
           },
           {
             "topic": "Presión tributaria y rebaja de impuestos provinciales",
@@ -8013,7 +8013,7 @@
             "presentDate": "2025-2026",
             "presentQuote": "Decidió despersonalizar la comunicación pública provincial, aunque mantuvo un gasto superior a $30 mil millones en 2025 priorizando consultoras digitales y pagó al menos $64,7 millones en 2026 a Madero Media Group (La Derecha Diario).",
             "verdict": "Matizó",
-            "source": "Chequeado; Sin Libreto Producciones"
+            "source": "Sin Libreto Producciones"
           },
           {
             "topic": "Relación política con el Gobierno nacional de Javier Milei",
@@ -8358,7 +8358,7 @@
               "Jubilaciones y pensiones en 2019: 34% del presupuesto nacional (1,4 billones de pesos).",
               "Promoción y Asistencia Social en 2019: 1,82% del presupuesto total (4,7% sumando la Asignación Universal por Hijo)."
             ],
-            "source": "Chequeado, Ministerio de Economía de la Nación, Asociación Argentina de Presupuesto (ASAP)"
+            "source": "Ministerio de Economía de la Nación, Asociación Argentina de Presupuesto (ASAP)"
           },
           {
             "title": "La cifra inflada del 70% del presupuesto en Seguridad Social durante el macrismo",
@@ -8371,7 +8371,7 @@
               "Seguridad Social excluyendo deuda pública en 2019: 57,3% del gasto estatal.",
               "Servicios Sociales totales en 2019 (incluyendo Educación, Salud, Ciencia y Vivienda): 58,3% del gasto total y 73,4% sin contar deuda pública."
             ],
-            "source": "Chequeado, Ministerio de Economía de la Nación, Asociación Argentina de Presupuesto (ASAP)"
+            "source": "Ministerio de Economía de la Nación, Asociación Argentina de Presupuesto (ASAP)"
           },
           {
             "title": "El supuesto colapso de hospitales porteños por pacientes extranjeros",
@@ -8383,7 +8383,7 @@
               "Internaciones de residentes en el exterior en hospitales de CABA (2012): 72 casos, menos del 0,1% del total (Ministerio de Salud de CABA).",
               "Demanda de migrantes sudamericanos en hospitales públicos y CAPS: alrededor del 4% del total de consultas (Encuesta Enapross / OIT)."
             ],
-            "source": "Chequeado, Ministerio de Salud de la Ciudad Autónoma de Buenos Aires, Organización Internacional del Trabajo (OIT)"
+            "source": "Ministerio de Salud de la Ciudad Autónoma de Buenos Aires, Organización Internacional del Trabajo (OIT)"
           },
           {
             "title": "La cifra exagerada de cuatro mil villas en el conurbano bonaerense",
@@ -8488,7 +8488,7 @@
             "presentDate": "2025",
             "presentQuote": "Calificó de aberrante el proyecto de reforma laboral de la diputada libertaria Romina Diez y reiteró que todos los problemas de los gobiernos no peronistas comenzaron con esa agenda.",
             "verdict": "Consistente",
-            "source": "Chequeado, Parlamentario"
+            "source": "Parlamentario"
           },
           {
             "topic": "Recomposición jubilatoria frente a la inflación y los vetos",
@@ -8506,7 +8506,7 @@
             "presentDate": "Octubre 2024–Octubre 2025",
             "presentQuote": "Respaldó su defensa del financiamiento universitario en informes técnicos de la Oficina de Presupuesto del Congreso (0,14% del PBI) y su bloque diseñó un dictamen propio de Presupuesto 2026 con un superávit del 0,9% del PBI.",
             "verdict": "Matizó",
-            "source": "Chequeado, Perfil, Tiempo Argentino"
+            "source": "Perfil, Tiempo Argentino"
           }
         ],
         "promises": [
@@ -8526,7 +8526,7 @@
             "title": "Aprobación de un Presupuesto 2026 alternativo con superávit del 0,9% del PBI y financiamiento social",
             "status": "En curso",
             "detail": "En octubre de 2025 Encuentro Federal presentó las bases de un dictamen alternativo que proyecta un superávit fiscal del 0,9% del PBI e incorpora las leyes de Emergencia en Discapacidad, Emergencia Pediátrica y Financiamiento Universitario, en plena negociación parlamentaria tras dos años de prórroga del presupuesto 2023.",
-            "source": "Tiempo Argentino, Chequeado"
+            "source": "Tiempo Argentino"
           },
           {
             "title": "Restitución de los límites de la Ley de Tierras Rurales (26.737) frente al DNU 70/2023",
@@ -8538,7 +8538,7 @@
             "title": "Sanción efectiva de una recomposición jubilatoria atada a la inflación",
             "status": "Incumplida",
             "detail": "Aunque impulsó y votó las leyes de movilidad de 2024 (0,45% del PBI según la OPC) y de aumento del 7,2% más bono a $110.000 en 2025 (Ley 27.791), ambas fueron vetadas por Javier Milei y los vetos quedaron ratificados en Diputados en septiembre de 2024 y agosto de 2025.",
-            "source": "Chequeado, Infobae, Diario El Norte"
+            "source": "Infobae, Diario El Norte"
           },
           {
             "title": "Creación de una Agencia Federal contra el narcotráfico y despliegue militar en fronteras",
@@ -8820,7 +8820,7 @@
               "Monitoreo BrandWatch (noviembre de 2026): 4.100 menciones en X replicando el recorte de un solo local en Alem, Misiones.",
               "Verificación de Chequeado (24/11/2026): calificó la narrativa difundida por César Biondini como 'Engañoso'."
             ],
-            "source": "Chequeado; Cámara de la Industria y el Comercio de Carnes y Derivados (CICCRA)"
+            "source": "Cámara de la Industria; el Comercio de Carnes; Derivados (CICCRA)"
           },
           {
             "title": "Negación de vínculos históricos con el nazismo bajo el rótulo de mero nacionalismo",
@@ -8846,7 +8846,7 @@
               "Autodefinición histórica de un sector del PNT como 'camisas pardas' y uso del lema equivalente a 'Ein Volk, ein Reich, ein Führer'.",
               "Congreso Internacional Identitario (2015): Chinda Brandolino, aliada electoral de 2019, llamó 'Führer' a Adolf Hitler."
             ],
-            "source": "Justicia Electoral de la Capital Federal; Chequeado; Partido Nuevo Triunfo (Wikipedia); Parlamentario"
+            "source": "Justicia Electoral de la Capital Federal; Partido Nuevo Triunfo (Wikipedia); Parlamentario"
           },
           {
             "title": "Promesa de 150.000 empleos en CABA sin respaldo técnico ni viabilidad parlamentaria",
@@ -8859,7 +8859,7 @@
               "Elecciones CABA (18/05/2025): obtuvo 2.585 votos (0,2%), quedando en el puesto 16 de 17 listas.",
               "Representación parlamentaria del FPF: 0 bancas en la Legislatura porteña y 0/257 en la Cámara de Diputados nacional."
             ],
-            "source": "La Ciudad Debate 2025 - Parlamentario; Frente Patriota Federal (Wikipedia); Chequeado"
+            "source": "La Ciudad Debate 2025 - Parlamentario; Frente Patriota Federal (Wikipedia)"
           },
           {
             "title": "Diagnóstico de parálisis inmobiliaria en CABA omitiendo el récord de escrituraciones",
@@ -8911,7 +8911,7 @@
               "Elecciones CABA (mayo de 2025): 2.585 votos (0,2%), puesto 16 de 17 listas.",
               "Elecciones legislativas nacionales 2025 (CABA): 0,27%; total histórico de bancas obtenidas: 0."
             ],
-            "source": "Dirección Nacional Electoral; Frente Patriota Federal (Wikipedia); Elecciones primarias de 2023 (Wikipedia); Chequeado"
+            "source": "Dirección Nacional Electoral; Frente Patriota Federal (Wikipedia); Elecciones primarias de 2023 (Wikipedia)"
           },
           {
             "title": "Relato conspirativo sobre el 'Panteón de los Héroes' desmentido por la autopsia judicial",
@@ -8937,7 +8937,7 @@
               "Registros sanitarios citados por Chequeado: el dióxido de cloro causó la muerte de un niño en Neuquén y dos intoxicaciones graves en Mendoza.",
               "Campaña 2019: Chinda Brandolino llamó a votar al Frente Patriótico; Alejandro Biondini recién rechazó el movimiento antivacunas en julio de 2021."
             ],
-            "source": "Chequeado; Organización Mundial de la Salud (OMS); Frente Patriota Federal (Wikipedia)"
+            "source": "Organización Mundial de la Salud (OMS); Frente Patriota Federal (Wikipedia)"
           }
         ],
         "archiveComparisons": [
@@ -8948,7 +8948,7 @@
             "presentDate": "Abril 2025",
             "presentQuote": "En La Ciudad Debate 2025, ante la exigencia de Leandro Santoro de aclarar si era nazi, respondió: 'Soy orgullosamente nacionalista, como mi padre. Soy nacionalista, orgulloso de mi tierra y sangre. Lejos de cualquier cuestión extranjera', y en octubre de 2025 volvió a definirse como 'pro vida' y 'nacionalista'.",
             "verdict": "Consistente",
-            "source": "Partido Nuevo Triunfo - Wikipedia; Nacionalismo de derecha en la Argentina - Wikipedia; La Ciudad Debate 2025 - Parlamentario; Chequeado"
+            "source": "Partido Nuevo Triunfo - Wikipedia; Nacionalismo de derecha en la Argentina - Wikipedia; La Ciudad Debate 2025 - Parlamentario"
           },
           {
             "topic": "Participación electoral bajo sello propio vs. listas prestadas",
@@ -8957,7 +8957,7 @@
             "presentDate": "2023–2025",
             "presentQuote": "Compitió con sello partidario propio (Frente Patriota Federal, con personería nacional y 14.440 afiliados registrados en 2022) como precandidato presidencial en las PASO 2023 y primer candidato en CABA en mayo y octubre de 2025.",
             "verdict": "Consistente",
-            "source": "Partido Nuevo Triunfo - Wikipedia; Frente Patriota Federal - Wikipedia; Chequeado"
+            "source": "Partido Nuevo Triunfo - Wikipedia; Frente Patriota Federal - Wikipedia"
           },
           {
             "topic": "Nacionalismo económico y postura frente al FMI y el capital extranjero",
@@ -8975,7 +8975,7 @@
             "presentDate": "Noviembre 2026",
             "presentQuote": "Chequeado documentó que amplificó en la red social X la narrativa engañosa que atribuía a la crisis económica nacional la venta generalizada de 'carne de paloma' en carnicerías, afirmación refutada por tratarse de un único comercio en Alem (Misiones) y porque según CICCRA el kilo de pollo ($4.734,2) era más barato que dos pichones ($4.999).",
             "verdict": "Matizó",
-            "source": "Radio Realpolitik FM (YouTube); Chequeado (24/11/2026)"
+            "source": "Radio Realpolitik FM (YouTube); 11; 2026)"
           },
           {
             "topic": "Agenda provida y posición frente a la Ley 27.610",
@@ -8984,7 +8984,7 @@
             "presentDate": "Octubre 2025",
             "presentQuote": "César Biondini ratificó su definición 'pro vida' como primer candidato a diputado nacional por CABA por el Frente Patriota Federal, compartiendo boleta con Ángel Romero (abogado de la Fundación Más Vida que patrocinó amparos contra la Ley 27.610) como candidato a senador.",
             "verdict": "Consistente",
-            "source": "Quién es Chinda Brandolino - Chequeado; Frente Patriota Federal - Wikipedia; Elecciones 2025 en CABA - Chequeado"
+            "source": "Frente Patriota Federal - Wikipedia"
           }
         ],
         "promises": [
@@ -9016,7 +9016,7 @@
             "title": "Superar las PASO 2023 para competir en las elecciones generales presidenciales",
             "status": "Incumplida",
             "detail": "La fórmula presidencial César Biondini - Mariel Avendaño compitió por el Frente Patriota Federal el 13 de agosto de 2023, pero obtuvo 51.850 votos (0,21%, puesto 15 de 27 en el escrutinio definitivo), sin alcanzar el piso legal del 1,5% requerido para pasar a octubre.",
-            "source": "Frente Patriota Federal - Wikipedia; Elecciones 2023 - Página|12; Chequeado"
+            "source": "Frente Patriota Federal - Wikipedia; Elecciones 2023 - Página; 12"
           },
           {
             "title": "Reclamo judicial por fondos de impresión de boletas retenidos en 2017",
