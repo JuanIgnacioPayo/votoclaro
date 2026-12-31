@@ -611,14 +611,29 @@ export default function StudioPage() {
                       <article
                         key={r.id}
                         className={`card space-y-2.5 p-4 ${
-                          r.status === 'needs_human_review' ? 'border-rose-400/35 bg-rose-500/[0.04]' : ''
+                          r.requestedByAdmin
+                            ? 'border-violet-400/40 bg-violet-500/[0.05]'
+                            : r.status === 'needs_human_review'
+                              ? 'border-rose-400/35 bg-rose-500/[0.04]'
+                              : ''
                         }`}
                       >
                         <div className="flex flex-wrap items-center justify-between gap-2">
                           <div>
-                            <p className="text-sm font-bold text-white">
-                              {r.politicianName || r.politicianId} · {r.claimTitle}
-                            </p>
+                            <div className="flex flex-wrap items-center gap-2">
+                              <p className="text-sm font-bold text-white">
+                                {r.politicianName || r.politicianId} · {r.claimTitle}
+                              </p>
+                              <span
+                                className={`rounded-full border px-2 py-0.5 text-[10px] font-extrabold uppercase tracking-wide ${
+                                  r.requestedByAdmin
+                                    ? 'border-violet-400/50 bg-violet-500/20 text-violet-200'
+                                    : 'border-emerald-400/40 bg-emerald-500/15 text-emerald-200'
+                                }`}
+                              >
+                                {r.requestedByAdmin ? 'Admin' : 'Lector externo'}
+                              </span>
+                            </div>
                             <p className="text-[11px] text-white/45">Sección: {r.kind || 'análisis'}</p>
                           </div>
                           <span

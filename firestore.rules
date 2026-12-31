@@ -215,9 +215,12 @@ service cloud.firestore {
       allow list: if isAdmin();
       allow create: if request.resource.data.keys().hasOnly([
           'politicianId', 'politicianName', 'itemId', 'kind',
-          'claimTitle', 'claimText', 'argument', 'sourceUrl', 'status', 'createdAt'
+          'claimTitle', 'claimText', 'argument', 'sourceUrl', 'status', 'requestedByAdmin', 'createdAt'
         ])
         && request.resource.data.status == 'pending_ai'
+        && (!('requestedByAdmin' in request.resource.data)
+            || (request.resource.data.requestedByAdmin is bool
+                && (request.resource.data.requestedByAdmin == false || isAdmin())))
         && request.resource.data.politicianId is string
         && request.resource.data.politicianId.size() >= 1
         && request.resource.data.politicianId.size() <= 120

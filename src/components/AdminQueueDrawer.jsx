@@ -251,8 +251,23 @@ export default function AdminQueueDrawer() {
                       {pendingRevisions.map((r) => (
                         <div
                           key={r.id}
-                          className="rounded-xl border border-amber-400/25 bg-amber-500/[0.06] p-2.5 text-xs"
+                          className={`rounded-xl border p-2.5 text-xs ${
+                            r.requestedByAdmin
+                              ? 'border-violet-400/35 bg-violet-500/[0.08]'
+                              : 'border-amber-400/25 bg-amber-500/[0.06]'
+                          }`}
                         >
+                          <div className="mb-1 flex items-center justify-between gap-1.5">
+                            <span
+                              className={`rounded-full border px-1.5 py-0.5 text-[9px] font-extrabold uppercase ${
+                                r.requestedByAdmin
+                                  ? 'border-violet-400/45 bg-violet-500/20 text-violet-200'
+                                  : 'border-emerald-400/40 bg-emerald-500/15 text-emerald-200'
+                              }`}
+                            >
+                              {r.requestedByAdmin ? 'Admin' : 'Lector externo'}
+                            </span>
+                          </div>
                           <div className="flex items-center justify-between gap-2">
                             <span className="font-extrabold text-white">
                               Revisión · {r.politicianName || r.politicianId || 'General'}

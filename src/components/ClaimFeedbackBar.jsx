@@ -11,6 +11,7 @@ import {
 } from 'firebase/firestore';
 import { CheckCircle2, Flag, Info, Loader2, Send, ThumbsUp, X } from 'lucide-react';
 import { db } from '../lib/firebase';
+import { useAuth } from '../lib/AuthContext';
 import { useModalBackClose } from '../lib/useModalBackClose';
 
 const LIKED_STORAGE_KEY = 'vc_liked_claims_v1';
@@ -55,6 +56,7 @@ export default function ClaimFeedbackBar({
   claimTitle = '',
   claimText = '',
 }) {
+  const { isAdmin } = useAuth();
   const itemId = makeItemId(politicianId, kind, claimTitle);
   const [likes, setLikes] = useState(0);
   const [liked, setLiked] = useState(() => Boolean(readLikedMap()[itemId]));
@@ -168,6 +170,7 @@ export default function ClaimFeedbackBar({
         argument: arg.slice(0, 2000),
         sourceUrl: src.slice(0, 500),
         status: 'pending_ai',
+        requestedByAdmin: Boolean(isAdmin),
         createdAt: serverTimestamp(),
       });
       setRequestId(ref.id);
@@ -196,9 +199,12 @@ export default function ClaimFeedbackBar({
         kind: String(kind || 'falacia').slice(0, 40),
         claimTitle: String(claimTitle || 'Análisis').slice(0, 240),
         claimText: String(claimText || '').slice(0, 1500),
-        argument: 'Solicitud automática de verificación de fuente y exactitud enviada con un clic por un lector.',
+        argument: isAdmin
+          ? 'Solicitud automática de verificación enviada con un clic por el administrador.'
+          : 'Solicitud automática de verificación de fuente y exactitud enviada con un clic por un lector.',
         sourceUrl: '',
         status: 'pending_ai',
+        requestedByAdmin: Boolean(isAdmin),
         createdAt: serverTimestamp(),
       });
       setRequestId(ref.id);
