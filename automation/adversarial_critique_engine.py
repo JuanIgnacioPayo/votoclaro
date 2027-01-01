@@ -167,11 +167,17 @@ def fetch_rss_x_radar(name: str, max_items: int = 8) -> list[dict]:
 # Medios/portales afines por polo ideológico para relevar la narrativa propia (logros, placas, descargos)
 # y contrastarla siempre contra fuentes primarias (INDEC, BCRA, OPC, CIJ) para detectar eventuales falacias.
 POLE_ALLIED_MEDIA_QUERY = {
-    "libertario": "(site:derechadiario.com.ar OR site:panampost.com OR site:argentina.gob.ar)",
+    "libertario": "(site:derechadiario.com.ar OR site:panampost.com OR site:data24.com.ar OR site:libertadyprogreso.org OR site:argentina.gob.ar OR site:bcra.gob.ar)",
     "pro_centro": "(site:lanacion.com.ar OR site:clarin.com)",
     "peronismo_k": "(site:eldestapeweb.com OR site:pagina12.com.ar)",
     "nacionalista": "(site:agencianova.com OR site:politicargentina.com)",
     "izquierda": "(site:laizquierdadiario.com OR site:prensaobrera.com)",
+}
+
+POLE_ALLIED_YT_CHANNELS = {
+    "libertario": "Carajo OR Neura OR \"El Peluca Milei\" OR \"Voceria Presidencial\"",
+    "peronismo_k": "\"El Destape\" OR Gelatina OR C5N",
+    "izquierda": "\"La Izquierda Diario\" OR \"Prensa Obrera\"",
 }
 
 
@@ -220,6 +226,51 @@ def fetch_rss_defense_radar(name: str, pid: str = "", max_items: int = 5) -> lis
         except Exception as exc:
             log(f"  Aviso Radar Defensa RSS ({name}): {exc}")
     return items
+
+
+def fetch_youtube_defense_radar(name: str, pid: str = "", max_items: int = 3) -> list[dict]:
+    """Fase 1E ($0): Radar YouTube de canales/streamings afines (Carajo, Neura, El Peluca Milei, etc.)."""
+    ytdlp = find_bin("yt-dlp")
+    my_pole = next((p for p, members in POLES.items() if pid in members), "")
+    ch_hint = POLE_ALLIED_YT_CHANNELS.get(my_pole, "")
+    if not ytdlp or not ch_hint:
+        return []
+    query = f"ytsearch{max_items + 2}:{name} ({ch_hint})"
+    try:
+        proc = subprocess.run(
+            [ytdlp, "--flat-playlist", "--dump-json", "--no-warnings", query],
+            capture_output=True,
+            text=True,
+            timeout=25,
+        )
+        if proc.returncode != 0:
+            return []
+        results = []
+        for line in (proc.stdout or "").splitlines():
+            line = line.strip()
+            if not line.startswith("{"):
+                continue
+            try:
+                meta = json.loads(line)
+            except Exception:
+                continue
+            title = str(meta.get("title") or "").strip()
+            channel = str(meta.get("channel") or meta.get("uploader") or "Streaming/YT").strip()
+            if not title or len(title) < 12:
+                continue
+            results.append(
+                {
+                    "fromPole": f"YT Afín ({channel[:18]})",
+                    "topic": "Narrativa propia YT",
+                    "critique": title[:120],
+                }
+            )
+            if len(results) >= max_items:
+                break
+        return results
+    except Exception as exc:
+        log(f"  Aviso Radar YT Afín ({name}): {exc}")
+        return []
 
 
 def fetch_youtube_critique_radar(name: str, max_items: int = 4) -> list[dict]:
@@ -326,9 +377,11 @@ def discover_and_verify_critiques(pid: str, pols_by_id: dict) -> dict:
             log(f"  Aviso adversario {adv_id}: {exc}")
         time.sleep(1.5)
 
-    # FASE 1D: Radar de defensas oficialistas / afines ($0, incluye La Derecha Diario y portales por polo)
+    # FASE 1D + 1E: Radar de defensas oficialistas / afines ($0, portales + streaming YouTube por polo)
     log(f"[Fase 1D/3] Radar de defensas oficialistas/afines ($0) para {name}...")
-    defense_attacks = fetch_rss_defense_radar(name, pid=pid, max_items=5)
+    defense_rss = fetch_rss_defense_radar(name, pid=pid, max_items=4)
+    defense_yt = fetch_youtube_defense_radar(name, pid=pid, max_items=3)
+    defense_attacks = defense_rss[:3] + defense_yt[:2]
 
     # Mezcla balanceada de los radares (máximo 8 críticas + 3 defensas, <= 1.400 chars para respetar límite de NotebookLM)
     combined = adv_attacks[:3] + rss_attacks[:3] + yt_attacks[:2]
