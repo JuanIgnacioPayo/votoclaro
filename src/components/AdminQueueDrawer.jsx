@@ -33,6 +33,13 @@ const SCHEDULED_VPS_JOBS = [
     cost: '$0',
   },
   {
+    id: 'presidential-factcheck',
+    name: 'Monitor rápido de dichos del Presidente (/chequeos)',
+    schedule: 'Cada 3 horas (8 corridas/día)',
+    detail: 'Detecta entrevistas y discursos nuevos del Presidente, audita con fuentes primarias y publica en vivo en Firestore.',
+    cost: '$0',
+  },
+  {
     id: 'daily-research',
     name: 'Investigación profunda proactiva',
     schedule: 'Cada 4 horas (6 corridas/día)',

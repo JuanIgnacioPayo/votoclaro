@@ -179,6 +179,12 @@ service cloud.firestore {
       allow write: if isAdmin();
     }
 
+    // Chequeos recientes al Presidente (actualizado cada 3h por VPS + NotebookLM): lectura pública, escritura Admin/SDK.
+    match /recent_factchecks/{id} {
+      allow read: if true;
+      allow write: if isAdmin();
+    }
+
     // Curaciones editoriales en vivo de posiciones por eje (lectura pública, escritura solo admin).
     match /ideology_overrides/{politicianId} {
       allow read: if true;

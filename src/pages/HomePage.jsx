@@ -10,6 +10,7 @@ import TopicSearchBar from '../components/TopicSearchBar';
 import DataStoriesSection from '../components/DataStoriesSection';
 import PresidentialTimelineChart from '../components/PresidentialTimelineChart';
 import AdminParadigmsMap from '../components/AdminParadigmsMap';
+import RecentFactchecksSection from '../components/RecentFactchecksSection';
 
 const BASE_TOP9 = [
   { id: 'javier-milei', displayOrder: 1, name: 'Javier Milei', role: 'Presidente de la Nación' },
@@ -506,6 +507,9 @@ export default function HomePage() {
           </Link>
         </div>
       </section>
+
+      {/* Chequeos recientes al Presidente (en vivo desde Firestore + seed de hoy) */}
+      <RecentFactchecksSection />
 
       {/* Buscador instantáneo por tema */}
       <TopicSearchBar politicians={ordered} />
