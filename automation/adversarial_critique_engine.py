@@ -164,41 +164,61 @@ def fetch_rss_x_radar(name: str, max_items: int = 8) -> list[dict]:
     return items
 
 
-def fetch_rss_defense_radar(name: str, max_items: int = 4) -> list[dict]:
-    """Fase 1D ($0): Radar de defensas oficialistas/afines (respuestas a críticas, logros y argumentos en X/medios)."""
-    query = f'"{name}" (defendió OR respondió OR destacó OR explicó OR logró OR rechazó) economía OR gestión Argentina'
-    url = (
-        "https://news.google.com/rss/search?q="
-        + urllib.parse.quote(query)
-        + "&hl=es-419&gl=AR&ceid=AR:es-419"
+# Medios/portales afines por polo ideológico para relevar la narrativa propia (logros, placas, descargos)
+# y contrastarla siempre contra fuentes primarias (INDEC, BCRA, OPC, CIJ) para detectar eventuales falacias.
+POLE_ALLIED_MEDIA_QUERY = {
+    "libertario": "(site:derechadiario.com.ar OR site:panampost.com OR site:argentina.gob.ar)",
+    "pro_centro": "(site:lanacion.com.ar OR site:clarin.com)",
+    "peronismo_k": "(site:eldestapeweb.com OR site:pagina12.com.ar)",
+    "nacionalista": "(site:agencianova.com OR site:politicargentina.com)",
+    "izquierda": "(site:laizquierdadiario.com OR site:prensaobrera.com)",
+}
+
+
+def fetch_rss_defense_radar(name: str, pid: str = "", max_items: int = 5) -> list[dict]:
+    """Fase 1D ($0): Radar de defensas oficialistas/afines (incluyendo La Derecha Diario y portales por polo)."""
+    my_pole = next((p for p, members in POLES.items() if pid in members), "")
+    allied_site = POLE_ALLIED_MEDIA_QUERY.get(my_pole, "")
+    queries = []
+    if allied_site:
+        queries.append(f'"{name}" {allied_site}')
+    queries.append(
+        f'"{name}" (defendió OR respondió OR destacó OR explicó OR logró OR rechazó) economía OR gestión Argentina'
     )
+
     items = []
     seen = set()
     headers = {"User-Agent": "Mozilla/5.0 (compatible; AquienVotoRadar/1.0)"}
-    try:
-        req = urllib.request.Request(url, headers=headers)
-        with urllib.request.urlopen(req, timeout=15) as resp:
-            xml_data = resp.read()
-        root = ET.fromstring(xml_data)
-        for item in root.findall("./channel/item"):
-            raw_title = html.unescape((item.findtext("title") or "").strip())
-            source = html.unescape((item.findtext("source") or "Medios/X").strip())
-            clean_title = re.sub(r"\s+-\s+[^-]+$", "", raw_title).strip()
-            norm = re.sub(r"\W+", "", clean_title.lower())[:55]
-            if not clean_title or norm in seen:
-                continue
-            seen.add(norm)
-            items.append(
-                {
-                    "fromPole": f"Defensa/Afín ({source[:20]})",
-                    "topic": "Descargo / Defensa",
-                    "critique": clean_title[:125],
-                }
-            )
-            if len(items) >= max_items:
-                break
-    except Exception as exc:
-        log(f"  Aviso Radar Defensa RSS ({name}): {exc}")
+    for query in queries:
+        url = (
+            "https://news.google.com/rss/search?q="
+            + urllib.parse.quote(query)
+            + "&hl=es-419&gl=AR&ceid=AR:es-419"
+        )
+        try:
+            req = urllib.request.Request(url, headers=headers)
+            with urllib.request.urlopen(req, timeout=15) as resp:
+                xml_data = resp.read()
+            root = ET.fromstring(xml_data)
+            for item in root.findall("./channel/item"):
+                raw_title = html.unescape((item.findtext("title") or "").strip())
+                source = html.unescape((item.findtext("source") or "Medios/X").strip())
+                clean_title = re.sub(r"\s+-\s+[^-]+$", "", raw_title).strip()
+                norm = re.sub(r"\W+", "", clean_title.lower())[:55]
+                if not clean_title or norm in seen:
+                    continue
+                seen.add(norm)
+                items.append(
+                    {
+                        "fromPole": f"Defensa/Afín ({source[:20]})",
+                        "topic": "Descargo / Datos afines",
+                        "critique": clean_title[:125],
+                    }
+                )
+                if len(items) >= max_items:
+                    return items
+        except Exception as exc:
+            log(f"  Aviso Radar Defensa RSS ({name}): {exc}")
     return items
 
 
@@ -306,9 +326,9 @@ def discover_and_verify_critiques(pid: str, pols_by_id: dict) -> dict:
             log(f"  Aviso adversario {adv_id}: {exc}")
         time.sleep(1.5)
 
-    # FASE 1D: Radar de defensas oficialistas / afines ($0)
+    # FASE 1D: Radar de defensas oficialistas / afines ($0, incluye La Derecha Diario y portales por polo)
     log(f"[Fase 1D/3] Radar de defensas oficialistas/afines ($0) para {name}...")
-    defense_attacks = fetch_rss_defense_radar(name, max_items=4)
+    defense_attacks = fetch_rss_defense_radar(name, pid=pid, max_items=5)
 
     # Mezcla balanceada de los radares (máximo 8 críticas + 3 defensas, <= 1.400 chars para respetar límite de NotebookLM)
     combined = adv_attacks[:3] + rss_attacks[:3] + yt_attacks[:2]
