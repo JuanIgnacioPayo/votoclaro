@@ -1,7 +1,7 @@
 import { useState } from 'react';
 import { Link } from 'react-router-dom';
 import { addDoc, collection, serverTimestamp } from 'firebase/firestore';
-import { Calendar, CheckCircle2, Eye, Heart, Mail, ShieldCheck } from 'lucide-react';
+import { Calendar, CheckCircle2, ExternalLink, Eye, Heart, Landmark, Mail, ShieldCheck } from 'lucide-react';
 import Logo from './Logo';
 import { db } from '../lib/firebase';
 import { useSiteStats } from '../lib/SiteStatsContext';
@@ -138,6 +138,34 @@ export default function SiteFooter() {
           </div>
         </div>
 
+        {/* Portal hermano: Congreso Argentino (votoclaro.com.ar) */}
+        <a
+          href="https://votoclaro.com.ar"
+          target="_blank"
+          rel="noopener"
+          className="group flex flex-col justify-between gap-3 rounded-2xl border border-brand-400/25 bg-gradient-to-r from-brand-500/[0.08] via-white/[0.03] to-emerald-500/[0.08] p-4 transition hover:border-brand-400/55 hover:bg-brand-500/[0.12] sm:flex-row sm:items-center"
+        >
+          <div className="flex items-start gap-3">
+            <span className="grid h-10 w-10 shrink-0 place-items-center rounded-xl border border-brand-400/35 bg-brand-400/15 text-brand-200">
+              <Landmark size={18} />
+            </span>
+            <div>
+              <p className="text-[10px] font-extrabold uppercase tracking-wider text-brand-300">
+                Portal hermano · Congreso Nacional Argentino
+              </p>
+              <p className="mt-0.5 text-sm font-extrabold text-white">
+                Seguimiento verificable de 257 Diputados y 72 Senadores en votoclaro.com.ar
+              </p>
+              <p className="mt-0.5 text-xs text-white/65">
+                Votaciones nominales, proyectos, asistencia y actividad parlamentaria solo con fuentes oficiales.
+              </p>
+            </div>
+          </div>
+          <span className="inline-flex shrink-0 items-center gap-1.5 self-start rounded-xl border border-brand-400/40 bg-brand-400/15 px-3 py-1.5 text-xs font-extrabold text-brand-100 transition group-hover:bg-brand-400 group-hover:text-ink-950 sm:self-center">
+            Ir a votoclaro.com.ar <ExternalLink size={12} />
+          </span>
+        </a>
+
         {/* Pie compacto con logo y links */}
         <div className="flex flex-col items-start justify-between gap-4 border-t border-white/[0.06] pt-5 text-xs text-white/45 sm:flex-row sm:items-center">
           <div className="flex items-center gap-3">
@@ -150,8 +178,11 @@ export default function SiteFooter() {
             <Link to="/" className="transition hover:text-white">
               Inicio
             </Link>
-            <Link to="/videos" className="transition hover:text-white">
-              Videos
+            <Link to="/chequeos" className="transition hover:text-white">
+              Chequeos
+            </Link>
+            <Link to="/justicia" className="transition hover:text-white">
+              Justicia
             </Link>
             <Link to="/perfiles" className="transition hover:text-white">
               Candidatos
@@ -159,6 +190,14 @@ export default function SiteFooter() {
             <Link to="/metodologia" className="transition hover:text-white">
               Cómo funciona
             </Link>
+            <a
+              href="https://votoclaro.com.ar"
+              target="_blank"
+              rel="noopener"
+              className="inline-flex items-center gap-1 text-brand-300 transition hover:text-brand-200"
+            >
+              Congreso (votoclaro.com.ar) <ExternalLink size={11} />
+            </a>
           </nav>
         </div>
       </div>

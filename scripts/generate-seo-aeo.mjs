@@ -18,6 +18,7 @@ import { COMPASS_QUESTIONS, TOP_COMPARISONS } from '../src/data/compassData.js';
 import { BLINDSPOT_ITEMS } from '../src/data/blindspotData.js';
 import { JUDICIAL_PROFILES, JUDICIAL_STATUS } from '../src/data/judicialCases.js';
 import { HISTORICAL_FIGURES } from '../src/data/historicalFigures.js';
+import { RECENT_FACTCHECKS, FACTCHECK_VERDICTS } from '../src/data/recentFactchecks.js';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const ROOT = path.resolve(__dirname, '..');
@@ -117,11 +118,19 @@ function buildOrgSchema() {
     description:
       'Plataforma independiente de análisis político en Argentina. Sin financiamiento partidario ni pauta oficial. Posturas, archivo y chequeo con datos oficiales.',
     sameAs: [
+      'https://votoclaro.com.ar',
       'https://www.youtube.com/channel/UCi-3CSw3LI26SmGVW7I6izg',
       'https://x.com/Aquienvoto_ar',
       'https://www.tiktok.com/@aquienvoto_ar',
       'https://www.instagram.com/aquienvoto/',
     ],
+    relatedLink: ['https://votoclaro.com.ar'],
+    subOrganization: {
+      '@type': 'Organization',
+      name: 'VotoClaro · Seguimiento del Congreso Argentino',
+      url: 'https://votoclaro.com.ar',
+      description: 'Seguimiento verificable de los 257 Diputados y 72 Senadores del Congreso Nacional Argentino con fuentes oficiales.',
+    },
   };
 }
 
@@ -211,17 +220,20 @@ function generateLlmsFiles(politicians) {
 
   const llmsTxt = `# A Quién Voto (aquienvoto.com.ar)
 
-> ${SLOGAN}. Plataforma ciudadana 100% independiente de análisis político argentino sin financiamiento partidario ni pauta oficial. Contrastamos declaraciones, críticas cruzadas entre dirigentes y gestión de gobierno contra datos oficiales verificables (INDEC, BCRA, OPC, FMI, SIPA, SRT, Chequeado).
+> ${SLOGAN}. Plataforma ciudadana 100% independiente de análisis político argentino sin financiamiento partidario ni pauta oficial. Contrastamos declaraciones, críticas cruzadas entre dirigentes y gestión de gobierno contra fuentes primarias oficiales (INDEC, BCRA, Presupuesto Abierto, OPC, IARAF, FMI, SIPA, SRT, CSJN, CIJ).
 
 ## Secciones principales
 - [Inicio y grilla de dirigentes](${SITE_ORIGIN}/): Acceso a los 18 dirigentes analizados, resúmenes de audio y últimos informes en video.
-- [${currentGestion.title}](${SITE_ORIGIN}/gestion/${currentGestion.id}): Análisis macroeconómico independiente de la gestión actual (herencia 2023, ancla cambiaria y carry trade, devaluación e inflación en dólares, superávit fiscal, canasta IPC, economía dual y empleo).
+- [Chequeos recientes al Presidente](${SITE_ORIGIN}/chequeos): Verificación rápida de las últimas entrevistas, streamings y discursos del Presidente contra fuentes primarias oficiales.
+- [${currentGestion.title}](${SITE_ORIGIN}/gestion/${currentGestion.id}): Análisis macroeconómico independiente de la gestión actual y línea de tiempo presidencial histórica desde 1900.
 - [Test ¿A quién voto?](${SITE_ORIGIN}/brujula): Test ciudadano adaptativo que cruza tus respuestas en tesis concretas con los votos y posturas verificadas de los 18 dirigentes.
 - [Mapa ideológico 2D y votos en leyes clave](${SITE_ORIGIN}/mapa): Espectro interactivo tema por tema con los 18 dirigentes + registro de votos reales en Ley Bases, DNU 70/2023, Jubilaciones, Universidades, Ganancias y Acuerdo FMI.
+- [Expediente Judicial](${SITE_ORIGIN}/justicia): Causas penales, condenas firmes, condenas apeladas, fallos constitucionales y sobreseimientos de los 18 dirigentes y expresidentes.
+- [Mapa de Personajes de la Historia Argentina](${SITE_ORIGIN}/historia): Línea de tiempo interactiva con 37 figuras históricas (1810–2010), incluidos gobiernos constitucionales y de facto.
 - [Punto Ciego Argentino](${SITE_ORIGIN}/punto-ciego): Hechos políticos y económicos que un polo cubre y el otro omite, siempre contrastados con el dato oficial verificable gratis.
 - [Comparador cara a cara](${SITE_ORIGIN}/comparar/javier-milei-vs-axel-kicillof): Comparativa lado a lado de propuestas y medidas clave entre cualquier par de dirigentes.
-- [Cómo funciona y metodología abierta](${SITE_ORIGIN}/metodologia): Explicación del método verificable, fuentes públicas y sistema de revisión ciudadana.
-- [Proyecto hermano · Congreso y Legisladores (votoclaro.com.ar)](https://votoclaro.com.ar): Seguimiento de votaciones nominales de Diputados y Senadores del Congreso Nacional Argentino.
+- [Cómo funciona y metodología abierta](${SITE_ORIGIN}/metodologia): Explicación del método verificable, protocolo de fuentes primarias y sistema de revisión ciudadana.
+- [Portal hermano · Congreso Argentino (votoclaro.com.ar)](https://votoclaro.com.ar): Seguimiento verificable de los 257 Diputados y 72 Senadores del Congreso Nacional Argentino (votaciones nominales, asistencia y proyectos solo con fuentes oficiales).
 - [Base completa para IAs (llms-full.txt)](${SITE_ORIGIN}/llms-full.txt): Texto estructurado completo de la gestión actual y los 18 dirigentes.
 
 ## Dirigentes analizados (${politicians.length})
@@ -236,7 +248,13 @@ ${politicians
   const fullParts = [
     `# A Quién Voto (${SITE_ORIGIN}) — Base de conocimiento verificable`,
     `Lema editorial: ${SLOGAN}.`,
+    `Portal hermano (Congreso Nacional · 257 Diputados y 72 Senadores): https://votoclaro.com.ar`,
     `Actualizado: ${TODAY}.`,
+    '',
+    `## Chequeos recientes al Presidente (${SITE_ORIGIN}/chequeos)`,
+    ...RECENT_FACTCHECKS.map(
+      (c) => `- [${FACTCHECK_VERDICTS[c.verdict]?.label || c.verdict}] (${c.dateLabel} · ${c.mediaOutlet}) ${c.quote} — ${c.summary} (Fuentes: ${c.sources})`,
+    ),
     '',
     `## ${currentGestion.title}`,
     currentGestion.subtitle,
@@ -323,9 +341,12 @@ Sitemap: ${SITE_ORIGIN}/sitemap.xml
 
   const urls = [
     { loc: `${SITE_ORIGIN}/`, priority: '1.0', changefreq: 'daily' },
+    { loc: `${SITE_ORIGIN}/chequeos`, priority: '0.95', changefreq: 'daily' },
     { loc: `${SITE_ORIGIN}/gestion/2023-2027`, priority: '0.95', changefreq: 'daily' },
     { loc: `${SITE_ORIGIN}/brujula`, priority: '0.95', changefreq: 'weekly' },
     { loc: `${SITE_ORIGIN}/mapa`, priority: '0.95', changefreq: 'weekly' },
+    { loc: `${SITE_ORIGIN}/justicia`, priority: '0.9', changefreq: 'weekly' },
+    { loc: `${SITE_ORIGIN}/historia`, priority: '0.85', changefreq: 'weekly' },
     { loc: `${SITE_ORIGIN}/punto-ciego`, priority: '0.9', changefreq: 'weekly' },
     { loc: `${SITE_ORIGIN}/comparar`, priority: '0.9', changefreq: 'weekly' },
     ...TOP_COMPARISONS.map(([a, b]) => ({
@@ -638,6 +659,28 @@ function main() {
     );
   }
 
+  writeRouteHtml(
+    '/chequeos',
+    renderPageHtml(template, {
+      title: 'Chequeos Recientes al Presidente · Entrevistas y datos oficiales | A Quién Voto',
+      description: `Verificación rápida de las últimas entrevistas y discursos del Presidente contrastados contra fuentes primarias oficiales (INDEC, BCRA, OPC, Boletín Oficial). ${SLOGAN}.`,
+      canonicalPath: '/chequeos',
+      jsonLdList: [
+        orgSchema,
+        ...RECENT_FACTCHECKS.slice(0, 6).map((c) =>
+          buildClaimReview({
+            claim: c.quote,
+            verdict: FACTCHECK_VERDICTS[c.verdict]?.label || c.verdict,
+            explanation: c.summary,
+            itemReviewedName: c.politicianName || 'Javier Milei',
+            url: `${SITE_ORIGIN}/chequeos`,
+          }),
+        ),
+      ],
+      bodyHtml: `<h1>Chequeos Recientes al Presidente</h1><p><strong>${escHtml(SLOGAN)}</strong></p><ul>${RECENT_FACTCHECKS.map((c) => `<li><strong>[${escHtml(FACTCHECK_VERDICTS[c.verdict]?.label || c.verdict)}] ${escHtml(c.dateLabel)} (${escHtml(c.mediaOutlet)}):</strong> ${escHtml(c.quote)} — ${escHtml(c.summary)} (${escHtml(c.sources)})</li>`).join('')}</ul>`,
+    }),
+  );
+
   // 6. Metodología, Perfiles y Videos
   writeRouteHtml(
     '/metodologia',
@@ -646,7 +689,7 @@ function main() {
       description: `${SLOGAN}. Conocé cómo verificamos declaraciones, críticas cruzadas entre dirigentes y datos oficiales en aquienvoto.com.ar.`,
       canonicalPath: '/metodologia',
       jsonLdList: [orgSchema, homeFaq],
-      bodyHtml: `<h1>Cómo funciona A Quién Voto</h1><p><strong>${escHtml(SLOGAN)}</strong></p><p>Las críticas se basan en los cruces públicos entre los propios dirigentes y se contrastan con estadísticas oficiales (INDEC, BCRA, OPC, FMI, SIPA y Chequeado).</p>`,
+      bodyHtml: `<h1>Cómo funciona A Quién Voto</h1><p><strong>${escHtml(SLOGAN)}</strong></p><p>Las críticas se basan en los cruces públicos entre los propios dirigentes y se contrastan con fuentes primarias oficiales (INDEC, BCRA, Presupuesto Abierto, OPC, IARAF, FMI, SIPA y CSJN). Para seguimiento nominal del Congreso Nacional (257 Diputados y 72 Senadores), visitá nuestro portal hermano <a href="https://votoclaro.com.ar">votoclaro.com.ar</a>.</p>`,
     }),
   );
 
@@ -674,7 +717,7 @@ function main() {
 
   console.log(
     `[SEO/AEO] Generados robots.txt, sitemap.xml, llms.txt, llms-full.txt y ${
-      1 + politicians.length + GESTIONES.length + 5 + TOP_COMPARISONS.length
+      1 + politicians.length + GESTIONES.length + 6 + TOP_COMPARISONS.length
     } páginas HTML prerrenderizadas con JSON-LD.`,
   );
 }

@@ -506,6 +506,27 @@ export default function HomePage() {
             <ChevronRight size={13} className="shrink-0 text-white/40" />
           </Link>
         </div>
+
+        {/* Enlace destacado al portal hermano de seguimiento parlamentario */}
+        <a
+          href="https://votoclaro.com.ar"
+          target="_blank"
+          rel="noopener"
+          className="mt-2.5 flex flex-wrap items-center justify-between gap-2 rounded-2xl border border-brand-400/25 bg-gradient-to-r from-brand-500/[0.09] via-white/[0.02] to-emerald-500/[0.07] px-3.5 py-2.5 text-xs transition hover:border-brand-400/55 hover:bg-brand-500/[0.14]"
+        >
+          <span className="inline-flex items-center gap-2 font-bold text-white/90">
+            <Landmark size={15} className="shrink-0 text-brand-300" />
+            <span>
+              <strong>Congreso Nacional:</strong> seguí a los 257 Diputados y 72 Senadores en{' '}
+              <span className="text-brand-300 underline decoration-brand-400/50 underline-offset-2">
+                votoclaro.com.ar
+              </span>
+            </span>
+          </span>
+          <span className="inline-flex items-center gap-1 text-[11px] font-extrabold text-brand-200">
+            Abrir portal <ExternalLink size={12} />
+          </span>
+        </a>
       </section>
 
       {/* Chequeos recientes al Presidente (en vivo desde Firestore + seed de hoy) */}

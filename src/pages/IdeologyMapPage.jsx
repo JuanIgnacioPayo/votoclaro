@@ -10,6 +10,8 @@ import {
   ChevronRight,
   ChevronUp,
   Compass,
+  ExternalLink,
+  Landmark,
   RotateCcw,
   Scale,
   ShieldCheck,
@@ -742,9 +744,19 @@ export default function IdeologyMapPage() {
         </div>
 
         <div className="card space-y-4 p-4 sm:p-5">
-          <div>
-            <h3 className="text-sm font-extrabold text-white sm:text-base">{activeLaw.title}</h3>
-            <p className="mt-1 text-xs text-white/65">{activeLaw.summary}</p>
+          <div className="flex flex-wrap items-start justify-between gap-2">
+            <div>
+              <h3 className="text-sm font-extrabold text-white sm:text-base">{activeLaw.title}</h3>
+              <p className="mt-1 text-xs text-white/65">{activeLaw.summary}</p>
+            </div>
+            <a
+              href="https://votoclaro.com.ar"
+              target="_blank"
+              rel="noopener"
+              className="inline-flex shrink-0 items-center gap-1.5 rounded-xl border border-brand-400/35 bg-brand-400/10 px-3 py-1.5 text-[11px] font-extrabold text-brand-200 transition hover:bg-brand-400/20"
+            >
+              <Landmark size={13} /> Ver los 257 Diputados y 72 Senadores en votoclaro.com.ar <ExternalLink size={11} />
+            </a>
           </div>
 
           <div className="grid grid-cols-1 gap-4 md:grid-cols-2">

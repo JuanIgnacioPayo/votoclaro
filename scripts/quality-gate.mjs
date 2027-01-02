@@ -124,9 +124,10 @@ for (const dir of publicUiDirs) {
     const content = fs.readFileSync(full, 'utf8');
     const lines = content.split(/\r?\n/);
     lines.forEach((line, idx) => {
-      // Ignorar comentarios, imports y rutas/IDs internos
+      // Ignorar comentarios, imports, rutas internas y enlaces explícitos al portal hermano votoclaro.com.ar
       const trimmed = line.trim();
       if (trimmed.startsWith('//') || trimmed.startsWith('*') || trimmed.startsWith('import ')) return;
+      if (/votoclaro\.com\.ar/i.test(line)) return;
       if (/\bVotoClaro\b/.test(line)) {
         warnings.push(`[MARCA] ${path.relative(ROOT, full)}:${idx + 1} menciona "VotoClaro" (usar "A Quién Voto")`);
       }
