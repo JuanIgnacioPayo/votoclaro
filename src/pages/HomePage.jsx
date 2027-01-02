@@ -140,46 +140,37 @@ export default function HomePage() {
     };
   }, []);
 
-  const toggleCandidateAudio = async (e, polId, audioUrl, fallbackDuration = 0) => {
+  const toggleCandidateAudio = (e, polId, audioUrl, fallbackDuration = 0) => {
     e.preventDefault();
     e.stopPropagation();
-    if (!audioUrl) return;
-    if (!audioRef.current) {
-      const a = new Audio();
-      a.addEventListener('timeupdate', () => {
-        setAudioProgress((prev) => ({
-          current: a.currentTime || 0,
-          duration: Number.isFinite(a.duration) && a.duration > 0 ? a.duration : prev.duration,
-        }));
-      });
-      a.addEventListener('loadedmetadata', () => {
-        if (Number.isFinite(a.duration) && a.duration > 0) {
-          setAudioProgress((prev) => ({ ...prev, duration: a.duration }));
-        }
-      });
-      a.addEventListener('ended', () => {
-        setPlayingId('');
-        setAudioProgress((prev) => ({ current: 0, duration: prev.duration }));
-      });
-      audioRef.current = a;
-    }
     const el = audioRef.current;
+    if (!audioUrl || !el) return;
+
     if (playingId === polId && !el.paused) {
       el.pause();
       setPlayingId('');
       return;
     }
+
     const targetHref = new URL(audioUrl, window.location.origin).href;
     if (el.src !== targetHref) {
       el.src = audioUrl;
       setAudioProgress({ current: 0, duration: Number(fallbackDuration) || 0 });
     }
     setActiveAudioId(polId);
-    try {
-      await el.play();
+    const playPromise = el.play();
+    if (playPromise && typeof playPromise.then === 'function') {
+      playPromise
+        .then(() => {
+          setPlayingId(polId);
+        })
+        .catch(() => {
+          setPlayingId('');
+          setToastMsg('Tocá de nuevo para reproducir el audio en tu dispositivo.');
+          setTimeout(() => setToastMsg(''), 3000);
+        });
+    } else {
       setPlayingId(polId);
-    } catch {
-      setPlayingId('');
     }
   };
 
@@ -319,7 +310,7 @@ export default function HomePage() {
         {/* Nombre + rol (dejando espacio a la derecha si hay botón de audio) */}
         <div
           className={`absolute bottom-2 left-2 sm:bottom-3.5 sm:left-3.5 ${
-            globalAudioUrl ? 'right-10 sm:right-12' : 'right-2 sm:right-3.5'
+            globalAudioUrl ? 'right-11 sm:right-12' : 'right-2 sm:right-3.5'
           }`}
         >
           <p className="line-clamp-2 text-[11px] font-extrabold leading-tight text-white drop-shadow sm:text-sm">
@@ -331,70 +322,69 @@ export default function HomePage() {
             </p>
           )}
         </div>
-
-        {/* Botón Play de resumen de audio en esquina inferior derecha con anillo de progreso circular */}
-        {globalAudioUrl && (
-          <div className="absolute bottom-2 right-2 z-10 flex items-center gap-1.5 sm:bottom-3 sm:right-3">
-            {isActiveAudio && effDuration > 0 && (
-              <span className="hidden rounded-full border border-brand-400/35 bg-black/80 px-2 py-0.5 text-[10px] font-bold tabular-nums text-brand-200 backdrop-blur-md sm:inline-block">
-                {formatMmSs(effCurrent)} / {formatMmSs(effDuration)}
-              </span>
-            )}
-            <button
-              type="button"
-              onClick={(e) => toggleCandidateAudio(e, pol.id, globalAudioUrl, globalDurationSec)}
-              aria-label={isPlaying ? `Pausar resumen de ${pol.name}` : `Escuchar resumen de ${pol.name}`}
-              title={
-                effDuration > 0
-                  ? `${isPlaying ? 'Pausar' : 'Escuchar'} resumen (${formatMmSs(effCurrent)} / ${formatMmSs(effDuration)})`
-                  : isPlaying
-                    ? 'Pausar resumen'
-                    : 'Escuchar resumen de audio'
-              }
-              className={`relative grid h-8 w-8 place-items-center rounded-full shadow-lg backdrop-blur-md transition active:scale-95 sm:h-9 sm:w-9 ${
-                isPlaying
-                  ? 'bg-brand-400/20 text-white'
-                  : 'bg-black/70 text-white hover:bg-brand-400/25'
-              }`}
-            >
-              <svg
-                viewBox="0 0 36 36"
-                className="pointer-events-none absolute inset-0 h-full w-full -rotate-90"
-                aria-hidden="true"
-              >
-                <circle
-                  cx="18"
-                  cy="18"
-                  r={ringRadius}
-                  fill="none"
-                  stroke={isPlaying ? 'rgba(255,255,255,0.22)' : 'rgba(255,255,255,0.28)'}
-                  strokeWidth="2.5"
-                />
-                {pct > 0 && (
-                  <circle
-                    cx="18"
-                    cy="18"
-                    r={ringRadius}
-                    fill="none"
-                    stroke="#38bdf8"
-                    strokeWidth="2.8"
-                    strokeLinecap="round"
-                    strokeDasharray={ringCirc}
-                    strokeDashoffset={ringOffset}
-                    className="transition-[stroke-dashoffset] duration-200"
-                  />
-                )}
-              </svg>
-              {isPlaying ? (
-                <Pause size={12} className="relative z-10 fill-current text-brand-200 sm:h-3.5 sm:w-3.5" />
-              ) : (
-                <Play size={12} className="relative z-10 ml-0.5 fill-current sm:h-3.5 sm:w-3.5" />
-              )}
-            </button>
-          </div>
-        )}
       </>
     );
+
+    const playButtonNode = globalAudioUrl ? (
+      <div className="absolute bottom-2 right-2 z-20 flex items-center gap-1.5 sm:bottom-3 sm:right-3">
+        {isActiveAudio && effDuration > 0 && (
+          <span className="hidden rounded-full border border-brand-400/35 bg-black/80 px-2 py-0.5 text-[10px] font-bold tabular-nums text-brand-200 backdrop-blur-md sm:inline-block">
+            {formatMmSs(effCurrent)} / {formatMmSs(effDuration)}
+          </span>
+        )}
+        <button
+          type="button"
+          onClick={(e) => toggleCandidateAudio(e, pol.id, globalAudioUrl, globalDurationSec)}
+          aria-label={isPlaying ? `Pausar resumen de ${pol.name}` : `Escuchar resumen de ${pol.name}`}
+          title={
+            effDuration > 0
+              ? `${isPlaying ? 'Pausar' : 'Escuchar'} resumen (${formatMmSs(effCurrent)} / ${formatMmSs(effDuration)})`
+              : isPlaying
+                ? 'Pausar resumen'
+                : 'Escuchar resumen de audio'
+          }
+          className={`relative grid h-9 w-9 touch-manipulation place-items-center rounded-full shadow-lg backdrop-blur-md transition active:scale-95 sm:h-9 sm:w-9 ${
+            isPlaying
+              ? 'bg-brand-400/25 text-white ring-1 ring-brand-400/50'
+              : 'bg-black/75 text-white hover:bg-brand-400/25'
+          }`}
+        >
+          <svg
+            viewBox="0 0 36 36"
+            className="pointer-events-none absolute inset-0 h-full w-full -rotate-90"
+            aria-hidden="true"
+          >
+            <circle
+              cx="18"
+              cy="18"
+              r={ringRadius}
+              fill="none"
+              stroke={isPlaying ? 'rgba(255,255,255,0.22)' : 'rgba(255,255,255,0.28)'}
+              strokeWidth="2.5"
+            />
+            {pct > 0 && (
+              <circle
+                cx="18"
+                cy="18"
+                r={ringRadius}
+                fill="none"
+                stroke="#38bdf8"
+                strokeWidth="2.8"
+                strokeLinecap="round"
+                strokeDasharray={ringCirc}
+                strokeDashoffset={ringOffset}
+                className="transition-[stroke-dashoffset] duration-200"
+              />
+            )}
+          </svg>
+          {isPlaying ? (
+            <Pause size={13} className="relative z-10 fill-current text-brand-200 sm:h-3.5 sm:w-3.5" />
+          ) : (
+            <Play size={13} className="relative z-10 ml-0.5 fill-current sm:h-3.5 sm:w-3.5" />
+          )}
+        </button>
+      </div>
+    ) : null;
 
     return pol._placeholder ? (
       <div
@@ -402,15 +392,21 @@ export default function HomePage() {
         className="group relative block aspect-[3/4] w-full min-w-0 overflow-hidden rounded-2xl border border-white/[0.08] bg-ink-900"
       >
         {cardInner}
+        {playButtonNode}
       </div>
     ) : (
-      <Link
+      <div
         key={pol.id}
-        to={`/perfiles/${pol.id}`}
-        className="group relative block aspect-[3/4] w-full min-w-0 overflow-hidden rounded-2xl border border-white/[0.08] bg-ink-900 transition duration-200 hover:-translate-y-0.5 hover:border-brand-400/50 focus:outline-none focus-visible:ring-2 focus-visible:ring-brand-400"
+        className="group relative aspect-[3/4] w-full min-w-0 overflow-hidden rounded-2xl border border-white/[0.08] bg-ink-900 transition duration-200 hover:-translate-y-0.5 hover:border-brand-400/50"
       >
-        {cardInner}
-      </Link>
+        <Link
+          to={`/perfiles/${pol.id}`}
+          className="absolute inset-0 block focus:outline-none focus-visible:ring-2 focus-visible:ring-brand-400"
+        >
+          {cardInner}
+        </Link>
+        {playButtonNode}
+      </div>
     );
   };
 
@@ -811,6 +807,31 @@ export default function HomePage() {
 
       {/* Mapa de Paradigmas por Sector Ideológico (SOLO VISIBLE PARA ADMINISTRADOR) */}
       <AdminParadigmsMap />
+
+      {/* Reproductor de audio nativo en el DOM para máxima compatibilidad en iOS Safari y Android Chrome */}
+      <audio
+        ref={audioRef}
+        playsInline
+        preload="none"
+        className="hidden"
+        onTimeUpdate={(e) => {
+          const a = e.currentTarget;
+          setAudioProgress((prev) => ({
+            current: a.currentTime || 0,
+            duration: Number.isFinite(a.duration) && a.duration > 0 ? a.duration : prev.duration,
+          }));
+        }}
+        onLoadedMetadata={(e) => {
+          const a = e.currentTarget;
+          if (Number.isFinite(a.duration) && a.duration > 0) {
+            setAudioProgress((prev) => ({ ...prev, duration: a.duration }));
+          }
+        }}
+        onEnded={() => {
+          setPlayingId('');
+          setAudioProgress((prev) => ({ current: 0, duration: prev.duration }));
+        }}
+      />
 
       {player && (() => {
         const active = player.items[player.index];

@@ -219,7 +219,8 @@ def publish_to_firestore(checks: list[dict]) -> int:
     from automation.config import PipelineConfig
     from automation.firestore_client import init_firestore
 
-    db = init_firestore(PipelineConfig.from_env())
+    cfg = PipelineConfig.from_env()
+    db = init_firestore(cfg.firebase_service_account)
     count = 0
     for ch in checks:
         db.collection("recent_factchecks").document(ch["id"]).set(ch, merge=True)
